@@ -179,7 +179,11 @@ export interface CatalogIndex {
   school: string;
   schoolName: string;
   year: string;
-  terms: { names: string[]; summer: string; yearStartsWith: string };
+  terms: {
+    names: string[]; summer: string; yearStartsWith: string;
+    /** Approximate last day of each term (after finals) as "MM-DD", used to infer which terms are completed. */
+    ends?: Record<string, string>;
+  };
   graduation: { minCredits: number; maxTerms?: number };
   ge: GeArea[];
   examsFile: string;

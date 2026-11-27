@@ -5,8 +5,8 @@ import { loadCatalog } from '../src/catalog';
 import { evaluate, requirementsFor } from '../src/engine/evaluate';
 import { examSummary } from '../src/engine/exams';
 import { allPrereqIssues, prereqGaps } from '../src/engine/prereqs';
-import { planTerms } from '../src/engine/terms';
-import { defaultPlan, exportPlanJson, importPlanJson, keptCollegeCourses, PlanError, setCollege } from '../src/plan';
+import { inferLastCompleted, planTerms } from '../src/engine/terms';
+import { addProgram, defaultPlan, exportPlanJson, importPlanJson, keptCollegeCourses, PlanError, setCollege } from '../src/plan';
 import type { Catalog, Plan } from '../src/types';
 
 const DIR = path.join(__dirname, '../public/data/ucsc/2026-27/');
@@ -207,6 +207,33 @@ describe('credits and GE', () => {
     expect(ge(4)).toEqual(['SPAN 4 (via AP Language and Culture: Spanish)']);
     expect(ge(3)).toEqual([]);
   });
+  it('treats Undeclared as a major with no requirements, replaced when a major is added', () => {
+    const p = plan();
+    addProgram(cat.index, p, 'undeclared');
+    addProgram(cat.index, p, 'stat-minor');
+    expect(p.programs.map((x) => x.id)).toEqual(['undeclared', 'stat-minor']);
+    const ev = evaluate(cat, p);
+    expect(ev.programs[0].results).toEqual([]);
+    addProgram(cat.index, p, 'am-bs');
+    expect(p.programs.map((x) => x.id)).toEqual(['stat-minor', 'am-bs']);
+    addProgram(cat.index, p, 'undeclared'); // not with a major
+    expect(p.programs.map((x) => x.id)).toEqual(['stat-minor', 'am-bs']);
+  });
+
+  it('infers the last completed term from the date', () => {
+    const p = plan(); // starts Fall 2026, no summers
+    const at = (y: number, m: number, d: number) => inferLastCompleted(cat, p, new Date(y, m - 1, d, 12).getTime());
+    expect(at(2026, 8, 1)).toBe(-2); // the summer before the start is still going
+    expect(at(2026, 11, 27)).toBe(-1); // only the summer before the start has ended
+    expect(at(2026, 12, 12)).toBe(-1); // Fall's last day
+    expect(at(2026, 12, 13)).toBe(0); // Fall 2026 done
+    expect(at(2027, 6, 20)).toBe(2); // Spring 2027 done
+    expect(at(2027, 9, 1)).toBe(2); // summers aren't in this plan
+    expect(at(2040, 1, 1)).toBe(p.termCount - 1); // past the end of the plan
+    const s = plan({ summers: true });
+    expect(inferLastCompleted(cat, s, new Date(2027, 8, 1).getTime())).toBe(3); // Summer 2027 is term 3
+  });
+
   it('defaults the start to fall of the current academic year', () => {
     const y = (m: number, yr = 2026) => defaultPlan(cat.index, new Date(yr, m, 15).getTime()).start;
     expect(y(10)).toEqual({ term: 'Fall', year: 2026 }); // November

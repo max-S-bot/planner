@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import fs from 'node:fs';
 import path from 'node:path';
-import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadCatalog } from '../src/catalog';
 import { courseInfo } from '../src/engine/courses';
 import type { Catalog, Plan } from '../src/types';
@@ -14,11 +14,19 @@ beforeAll(async () => {
   cat = await loadCatalog(DIR, async (f) => JSON.parse(fs.readFileSync(f, 'utf8')));
 });
 beforeEach(() => {
+  // Completed terms follow the date: pin it to before Fall 2026 ends (only the summer before it has).
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 10, 27));
   window.scrollTo = () => {}; // jsdom has no layout
+  // jsdom has no object URLs. Kept for the whole file: download() revokes its URL a second later.
+  URL.createObjectURL = () => 'blob:test';
+  URL.revokeObjectURL = () => {};
   const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
   document.body.innerHTML = html.slice(html.indexOf('<body>') + 6, html.indexOf('<script'));
   localStorage.clear();
 });
+
+afterEach(() => { vi.useRealTimers(); });
 
 const byText = <T extends HTMLElement>(sel: string, text: string) =>
   [...document.querySelectorAll<T>(sel)].find((e) => e.textContent!.trim().includes(text))!;
@@ -71,6 +79,20 @@ describe('start screen', () => {
     expect(opened!.college).toBe('crown');
     expect(opened!.manualGe).toEqual(['ELWR', 'AHI']);
     expect(opened!.placements).toEqual({ 'CRWN 1A': -1, 'CRWN 1': 0 });
+  });
+
+  it('creates a plan for an undeclared student', () => {
+    let opened: Plan | null = null;
+    showWelcome(document.getElementById('welcome')!, cat, null, (p) => { opened = p; });
+    byText<HTMLButtonElement>('button', 'Start new plan').click();
+    byText<HTMLButtonElement>('button', 'I haven’t declared a major yet').click();
+    expect(byText<HTMLButtonElement>('button', 'Create plan').disabled).toBe(false);
+    expect(document.querySelector('button[aria-label="Remove Undeclared"]')).not.toBeNull();
+    expect([...document.querySelectorAll('button')].some((b) => b.textContent === 'I haven’t declared a major yet')).toBe(false);
+    byText<HTMLButtonElement>('button', 'Create plan').click();
+    expect(opened!.programs.map((p) => p.id)).toEqual(['undeclared']);
+    showPlanner(cat, opened!, () => {});
+    expect(document.getElementById('panel')!.textContent).toContain('No major chosen yet');
   });
 
   it('reports a bad plan file without leaving the start screen', async () => {
@@ -168,14 +190,8 @@ describe('planner', () => {
     expect(document.getElementById('savemsg')!.textContent).toContain('Saved in this browser');
     const clicks: string[] = [];
     const orig = HTMLAnchorElement.prototype.click;
-    const u = URL as unknown as Record<string, unknown>;
-    const urls = { create: u.createObjectURL, revoke: u.revokeObjectURL };
     HTMLAnchorElement.prototype.click = function () { clicks.push(this.download); };
-    u.createObjectURL = () => 'blob:test'; u.revokeObjectURL = () => {};
-    try { btn.click(); } finally {
-      HTMLAnchorElement.prototype.click = orig;
-      u.createObjectURL = urls.create; u.revokeObjectURL = urls.revoke;
-    }
+    try { btn.click(); } finally { HTMLAnchorElement.prototype.click = orig; }
     expect(clicks).toEqual(['T.json']);
   });
 

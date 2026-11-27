@@ -2,7 +2,7 @@ import type { Catalog, ChoiceRequirement, Exam, Plan, Requirement } from '../typ
 import { chosenOption } from '../engine/evaluate';
 import { allCodes, courseInfo, courseNumber } from '../engine/courses';
 import { equivalencyGe, examRule, findExam, scoreRange, type ExamSummary } from '../engine/exams';
-import { findCollege, keptCollegeCourses, setCollege } from '../plan';
+import { addProgram, findCollege, keptCollegeCourses, setCollege, UNDECLARED } from '../plan';
 import { h } from './dom';
 
 /** Applies a change to the plan and re-renders (and saves, inside the planner). */
@@ -44,7 +44,7 @@ export function programPicker(cat: Catalog, plan: Plan, change: Change, search: 
   const chosenList = chosen.length
     ? h('ul', { class: 'exams' }, chosen.map(({ pp, ref, prog }) => h('li', { class: 'erow' },
       h('div', null,
-        h('b', null, ref?.name ?? pp.id), ' ', h('span', { class: 'muted small' }, ref?.type === 'minor' ? 'minor' : 'major'),
+        h('b', null, ref?.name ?? pp.id), ' ', h('span', { class: 'muted small' }, pp.id === UNDECLARED ? 'no major yet' : ref?.type === 'minor' ? 'minor' : 'major'),
         ref?.status === 'draft' ? h('span', { class: 'pill draft', title: 'Generated from the catalog; not yet reviewed' }, 'draft') : null,
         prog ? choicesOf(prog.requirements, plan, pp.id).map((r) => h('label', { class: 'row choice' }, r.label + ' ',
           h('select', { onchange: (e: Event) => change(() => { pp.choices[r.id] = (e.target as HTMLSelectElement).value; }) },
@@ -66,23 +66,27 @@ export function programPicker(cat: Catalog, plan: Plan, change: Change, search: 
   const words = search.q.toLowerCase().split(/\s+/).filter(Boolean);
   const taken = new Set(plan.programs.map((p) => p.id));
   const hay = (r: typeof refs[number]) => [r.name, r.type, r.department ?? '', r.division ?? ''].join(' ').toLowerCase().replace(/-/g, ' ');
-  const matches = words.length ? refs.filter((r) => !taken.has(r.id) && words.every((w) => hay(r).includes(w))) : [];
+  const hasMajor = plan.programs.some((p) => p.id !== UNDECLARED && refs.find((r) => r.id === p.id)?.type === 'major');
+  const offerUndeclared = !hasMajor && !taken.has(UNDECLARED) && refs.some((r) => r.id === UNDECLARED);
+  const matches = words.length ? refs.filter((r) => !taken.has(r.id) && !(r.id === UNDECLARED && !offerUndeclared) && words.every((w) => hay(r).includes(w))) : [];
   matches.sort((a, b) => Number(a.type === 'minor') - Number(b.type === 'minor') || a.name.localeCompare(b.name));
   const shown = matches.slice(0, 12);
 
-  const nMajors = refs.filter((r) => r.type === 'major').length;
+  const catalogRefs = refs.filter((r) => r.id !== UNDECLARED);
+  const nMajors = catalogRefs.filter((r) => r.type === 'major').length;
   return h('div', null,
     chosenList,
-    h('div', { class: 'row' }, input),
+    h('div', { class: 'row' }, input,
+      offerUndeclared ? h('button', { type: 'button', onclick: () => change(() => addProgram(cat.index, plan, UNDECLARED)) }, 'I haven’t declared a major yet') : null),
     words.length
       ? (shown.length
         ? h('ul', { class: 'bank' }, shown.map((r) => h('li', { class: 'bi' },
           h('div', { style: 'grid-column:1' }, h('b', null, r.name), ' ', h('span', { class: 'muted small' }, r.type),
             r.status === 'draft' ? h('span', { class: 'pill draft' }, 'draft') : null,
             r.division ? h('div', { class: 'muted small' }, [r.department ? titleCase(r.department) : null, titleCase(r.division)].filter(Boolean).join(' · ')) : null),
-          h('button', { type: 'button', style: 'grid-row:1;grid-column:2', onclick: () => { search.q = ''; change(() => { plan.programs = [...plan.programs, { id: r.id, choices: {} }]; }); } }, 'Add'))))
+          h('button', { type: 'button', style: 'grid-row:1;grid-column:2', onclick: () => { search.q = ''; change(() => addProgram(cat.index, plan, r.id)); } }, 'Add'))))
         : h('p', { class: 'muted small' }, 'No matching programs.'))
-      : h('p', { class: 'muted small' }, `${nMajors} majors and ${refs.length - nMajors} minors. “draft” programs were generated from the catalog and not yet reviewed.`),
+      : h('p', { class: 'muted small' }, `${nMajors} majors and ${catalogRefs.length - nMajors} minors. “draft” programs were generated from the catalog and not yet reviewed.`),
     matches.length > shown.length ? h('p', { class: 'muted small' }, `${matches.length - shown.length} more — keep typing to narrow.`) : null);
 }
 

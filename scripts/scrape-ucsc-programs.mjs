@@ -103,6 +103,11 @@ for (const p of programs) {
   fs.writeFileSync(file, JSON.stringify(program, null, 1) + '\n');
   refs.push({ id: program.id, name: program.name, type: program.type, file: `programs/${p.slug}.json`, status: 'draft', division: p.division, department: p.department ?? undefined });
 }
+// Hand-written programs that aren't catalog pages (e.g. "Undeclared", which has no requirements).
+for (const id of ['undeclared']) {
+  const prog = JSON.parse(fs.readFileSync(path.join(OUT, 'programs', id + '.json'), 'utf8'));
+  refs.push({ id, name: prog.name, type: prog.type, file: `programs/${id}.json`, status: 'reviewed' });
+}
 refs.sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
 index.programs = refs;
 // The app loads every program in one request; `prose` stays only in the per-program files.

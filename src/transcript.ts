@@ -7,12 +7,13 @@
 //   "Beginning of Undergraduate Record"         -> UCSC terms follow (anything before is test/transfer credit)
 //   "2026 Fall Quarter"                          -> a term
 //   ["Plan:", "Applied Mathematics"]             -> a declared major/minor or the college
-//   ["CRWN", "1A", title, attempted, earned, grade, points] -> a course (no grade = in progress)
+//   ["CRWN", "1A", title, attempted, earned, grade, points] -> a course (no credit earned with a grade = skipped)
 //   "…Entry Level Writing Requirement" then ["Status:", "Completed"] -> a milestone
 //
 // Parsing happens in the browser; nothing is uploaded. The student's name and ID are not read.
+import { addProgram, UNDECLARED } from './plan';
 import type { Catalog, Plan } from './types';
-import { PRE_START } from './engine/terms';
+import { inferLastCompleted, PRE_START } from './engine/terms';
 
 export interface TranscriptCourse {
   code: string;
@@ -128,10 +129,10 @@ const isFailing = (c: TranscriptCourse) => c.grade !== '' && c.earned === 0 && c
 
 /**
  * Build a plan from a transcript: start term, placements (completed and in-progress courses),
- * college, declared programs, and ELWR / AHI milestones. `base` supplies everything else
+ * college, declared programs, and ELWR / AHI milestones. Completed terms follow `now`, as in the planner. `base` supplies everything else
  * (catalog, defaults), so the result can be finished in the new-plan form.
  */
-export function transcriptToPlan(cat: Catalog, tr: Transcript, base: Plan): TranscriptImport {
+export function transcriptToPlan(cat: Catalog, tr: Transcript, base: Plan, now: number = Date.now()): TranscriptImport {
   const plan: Plan = structuredClone(base);
   const notes: string[] = [];
   const tn = cat.index.terms;
@@ -161,22 +162,20 @@ export function transcriptToPlan(cat: Catalog, tr: Transcript, base: Plan): Tran
   plan.custom = [];
   const skipped: string[] = [];
   const unknown: string[] = [];
-  let ungraded = Infinity, lastGraded = -2;
   for (const x of terms) {
     const idx = indexOf(x);
     for (const c of x.courses) {
       if (isFailing(c)) { skipped.push(`${c.code} (${c.grade}, ${x.name} ${x.year})`); continue; }
       plan.placements[c.code] = idx;
-      if (c.grade === '') ungraded = Math.min(ungraded, idx); else lastGraded = Math.max(lastGraded, idx);
       if (!cat.courses[c.code] && !plan.custom.some((u) => u.code === c.code)) {
         unknown.push(c.code);
         plan.custom.push({ code: c.code, title: c.title || '(no title)', credits: c.attempted, ge: [], upperDivision: /^\d+/.test(c.code.split(' ')[1]) && parseInt(c.code.split(' ')[1]) >= 100 });
       }
     }
   }
-  plan.lastCompleted = ungraded === Infinity ? lastGraded : Math.max(-2, ungraded - 1);
   const maxIdx = Math.max(...Object.values(plan.placements));
   if (maxIdx >= plan.termCount) plan.termCount = Math.ceil((maxIdx + 1) / 3) * 3;
+  plan.lastCompleted = inferLastCompleted(cat, plan, now);
   const n = Object.keys(plan.placements).length;
   const nDone = Object.values(plan.placements).filter((i) => i <= plan.lastCompleted).length;
   notes.push(`Imported ${n} course${n === 1 ? '' : 's'}: ${nDone} completed, ${n - nDone} in progress. Starting ${plan.start.term} ${plan.start.year}.`);
@@ -203,7 +202,12 @@ export function transcriptToPlan(cat: Catalog, tr: Transcript, base: Plan): Tran
     else if (hits.length > 1) { ambiguous.push(p); notes.push(`Your transcript lists “${p}”, which matches ${hits.map((h) => h.name).join(' and ')}. Choose one in step 1.`); }
     else notes.push(`Your transcript lists “${p}”, which didn’t match a program in this catalog. Choose it in step 1.`);
   }
-  if (!declared.length) notes.push('No major is declared on your transcript. Choose your programs in step 1.');
+  const latestPlans = [...tr.terms].reverse().find((x) => x.plans.length)?.plans ?? [];
+  const hasMajor = plan.programs.some((p) => cat.index.programs.find((r) => r.id === p.id)?.type === 'major');
+  if (!hasMajor && !ambiguous.length && latestPlans.some((p) => /undeclared|undecided/i.test(p)) && cat.index.programs.some((r) => r.id === UNDECLARED)) {
+    addProgram(cat.index, plan, UNDECLARED);
+    notes.push('Major: undeclared. Add your major in the Plan tab once you declare.');
+  } else if (!declared.length) notes.push('No major is declared on your transcript. Choose your programs in step 1, or “I haven’t declared a major yet”.');
 
   // ELWR and AHI milestones.
   const done = (re: RegExp) => Object.entries(tr.milestones).some(([k, v]) => re.test(k) && /^(completed?|satisfied|met)$/i.test(v.trim()));

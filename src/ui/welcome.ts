@@ -129,7 +129,7 @@ export function showWelcome(root: HTMLElement, cat: Catalog, stored: Plan | null
       h('div', { class: 'row actions' },
         h('button', { type: 'submit', class: 'primary', disabled: !ready }, 'Create plan'),
         h('button', { type: 'button', onclick: () => { st.mode = 'choose'; render(); } }, 'Back'),
-        ready ? null : h('span', { class: 'muted small' }, 'Choose at least one major or minor.')));
+        ready ? null : h('span', { class: 'muted small' }, 'Choose at least one major or minor, or “I haven’t declared a major yet”.')));
   }
 
   render();

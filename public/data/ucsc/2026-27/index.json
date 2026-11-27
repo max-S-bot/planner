@@ -10,7 +10,13 @@
       "Summer"
     ],
     "summer": "Summer",
-    "yearStartsWith": "Fall"
+    "yearStartsWith": "Fall",
+    "ends": {
+      "Fall": "12-12",
+      "Winter": "03-20",
+      "Spring": "06-12",
+      "Summer": "08-28"
+    }
   },
   "graduation": {
     "minCredits": 180,
@@ -764,6 +770,13 @@
       "status": "draft",
       "division": "arts-division",
       "department": "performance-play-and-design"
+    },
+    {
+      "id": "undeclared",
+      "name": "Undeclared",
+      "type": "major",
+      "file": "programs/undeclared.json",
+      "status": "reviewed"
     },
     {
       "id": "classical-studies-minor",

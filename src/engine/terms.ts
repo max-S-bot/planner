@@ -3,6 +3,8 @@ import type { Catalog, Plan } from '../types';
 export interface Term {
   index: number;
   name: string;
+  /** Calendar year the term falls in. */
+  year: number;
   label: string;
 }
 
@@ -25,7 +27,7 @@ export function planTerms(cat: Catalog, plan: Plan): Term[] {
     const ay = Math.floor(idx / order.length);
     // Terms after the year-start term in the order fall in the next calendar year.
     const year = name === t.yearStartsWith ? y0 + ay : y0 + ay + 1;
-    out.push({ index: k, name, label: `${name} ${year}` });
+    out.push({ index: k, name, year, label: `${name} ${year}` });
   }
   return out;
 }
@@ -43,3 +45,30 @@ export function termLabel(cat: Catalog, plan: Plan, index: number): string {
 export const inPlan = (plan: Plan, index: number) => index < plan.termCount;
 /** True if this placement is completed as of `plan.lastCompleted`. */
 export const isCompleted = (plan: Plan, index: number) => index <= plan.lastCompleted;
+
+/** Fallback term end dates ("MM-DD") for catalogs that don't list them: a quarter calendar. */
+const DEFAULT_ENDS: Record<string, string> = { Fall: '12-15', Winter: '03-25', Spring: '06-15', Summer: '08-31' };
+
+/** End of a term (the day after its last day, local time). */
+function termEnd(cat: Catalog, name: string, year: number): number {
+  const md = cat.index.terms.ends?.[name] ?? DEFAULT_ENDS[name] ?? '12-31';
+  const [m, d] = md.split('-').map(Number);
+  return new Date(year, m - 1, d + 1).getTime();
+}
+
+/**
+ * The last completed term as of `now`: -2 if nothing has ended, -1 (PRE_START) if only the summer
+ * before the start has, otherwise the index of the last plan term whose end date has passed.
+ */
+export function inferLastCompleted(cat: Catalog, plan: Plan, now: number = Date.now()): number {
+  const t = cat.index.terms;
+  // The summer before the start falls in the calendar year its academic year began.
+  const startYear0 = plan.start.term === t.yearStartsWith ? plan.start.year : plan.start.year - 1;
+  if (now < termEnd(cat, t.summer, startYear0)) return -2;
+  let last = PRE_START;
+  for (const T of planTerms(cat, plan)) {
+    if (now < termEnd(cat, T.name, T.year)) break;
+    last = T.index;
+  }
+  return last;
+}

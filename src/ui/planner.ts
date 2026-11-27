@@ -3,7 +3,7 @@ import { allCodes, courseInfo, courseNumber } from '../engine/courses';
 import { MANUAL_LABEL, eligibleCodes, evaluate, geTags, requirementsFor, type Evaluation, type ReqResult } from '../engine/evaluate';
 import type { AwardedExam } from '../engine/exams';
 import { allPrereqIssues, prereqGaps, type PrereqIssue } from '../engine/prereqs';
-import { PRE_START, planTerms, preStartLabel, termLabel } from '../engine/terms';
+import { inferLastCompleted, PRE_START, planTerms, preStartLabel, termLabel } from '../engine/terms';
 import { storePlan } from '../plan';
 import { $, h } from './dom';
 import { collegePicker, examEditor, programPicker, tagButtons, testOutEditor, toggle, universityReqToggles } from './shared';
@@ -45,6 +45,7 @@ export function showPlanner(catalog: Catalog, p: Plan, close: () => void, messag
   renderedTab = null;
   ui = { tab: 'req', q: '', facets: emptyFacets(), sel: null, pick: {}, pendingExam: { exam: '', score: '' }, programSearch: { q: '' }, message: message ? { text: message } : null, saveMsg: '', scroll: {} };
   installDragListeners();
+  plan.lastCompleted = inferLastCompleted(cat, plan);
   save();
   render();
 }
@@ -55,6 +56,8 @@ function save() {
 
 function mutate(fn: () => void) {
   fn();
+  // Completed terms follow today's date (and move if the start term changes).
+  plan.lastCompleted = inferLastCompleted(cat, plan);
   save();
   render();
 }
@@ -529,6 +532,10 @@ function reqTab(body: HTMLElement, ev: Evaluation, att: Evaluation) {
       .sort((x, y) => (x.r.ok ? (x.a.ok ? 2 : 1) : 0) - (y.r.ok ? (y.a.ok ? 2 : 1) : 0) || x.i - y.i);
     const prog = pr.program;
     const kind = pr.program.type === 'minor' ? ' minor' : '';
+    if (!pr.results.length) { // Undeclared: nothing to track beyond GE and credits
+      body.append(h('details', { open: true }, h('summary', null, prog.name), (prog.notes ?? []).map((n) => h('p', { class: 'muted small' }, n))));
+      return;
+    }
     body.append(h('details', { open: true },
       h('summary', null, `${pr.program.name}${kind}  (${ap.results.filter((r) => r.ok).length} attained · ${pr.results.filter((r) => r.ok).length} with plan / ${pr.results.length})`),
       prog.status === 'draft' ? h('div', { class: 'warn ovr small' }, 'Generated automatically from the catalog and not yet reviewed — check it against ',
@@ -596,7 +603,6 @@ function warnTab(body: HTMLElement, ev: Evaluation, iss: PrereqIssue[]) {
 // ---------- plan settings ----------
 
 function planTab(body: HTMLElement, ev: Evaluation) {
-  const terms = planTerms(cat, plan);
   const startTerms = cat.index.terms.names.filter((n) => n !== cat.index.terms.summer);
 
   body.append(h('details', { open: true }, h('summary', null, 'Plan'),
@@ -610,13 +616,8 @@ function planTab(body: HTMLElement, ev: Evaluation) {
   if (cat.index.colleges?.length) body.append(h('details', { open: true }, h('summary', null, 'College'), collegePicker(cat, plan, mutate)));
 
   body.append(h('details', { open: true }, h('summary', null, 'Progress so far'),
-    h('label', { class: 'row' }, 'Last completed term ', h('select', {
-      'aria-label': 'Last completed term', onchange: (e: Event) => mutate(() => { plan.lastCompleted = +(e.target as HTMLSelectElement).value; }),
-    },
-      h('option', { value: -2, selected: plan.lastCompleted === -2 }, 'Nothing completed yet'),
-      h('option', { value: PRE_START, selected: plan.lastCompleted === PRE_START }, preStartLabel(cat, plan)),
-      terms.map((T) => h('option', { value: T.index, selected: plan.lastCompleted === T.index }, T.label)))),
-    h('p', { class: 'muted small' }, 'Courses in terms up to this one count as attained; later ones count as planned.')));
+    h('p', null, 'Completed through: ', h('b', null, lastDoneLabel())),
+    h('p', { class: 'muted small' }, 'Worked out from today’s date and your start term: courses in terms that have ended count as attained; later ones count as planned.')));
 
   body.append(h('details', { open: true }, h('summary', null, 'Timeline'),
     h('div', { class: 'row' },

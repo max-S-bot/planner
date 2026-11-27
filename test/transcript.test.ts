@@ -52,12 +52,12 @@ describe('transcript import', () => {
   });
 
   it('builds a plan: start term, summers, completed vs in progress, retakes, college, programs', () => {
-    const { plan, notes, programQuery } = transcriptToPlan(cat, parseTranscript(SAMPLE), defaultPlan(cat.index));
+    const { plan, notes, programQuery } = transcriptToPlan(cat, parseTranscript(SAMPLE), defaultPlan(cat.index), new Date(2027, 1, 10).getTime());
     expect(plan.start).toEqual({ term: 'Fall', year: 2026 });
     expect(plan.summers).toBe(true); // a summer after the start has courses
     // Fall 2026 = 0, Winter 2027 = 1, Spring = 2, Summer 2027 = 3; the summer before the start = -1.
     expect(plan.placements).toEqual({ 'STEV 1A': -1, 'MATH 19A': 0, 'STEV 1': 0, 'CSE 20': 1, 'ZZZ 1': 1, 'MATH 19B': 3 });
-    expect(plan.lastCompleted).toBe(0); // Winter is in progress
+    expect(plan.lastCompleted).toBe(0); // on Feb 10, 2027 Fall has ended and Winter hasn't
     expect(plan.college).toBe('stevenson');
     expect(plan.custom).toEqual([{ code: 'ZZZ 1', title: 'Mystery Course', credits: 3, ge: [], upperDivision: false }]);
     // "Computer Science" is both a B.A. and a B.S.: left for the student, with the search pre-filled.
@@ -68,6 +68,13 @@ describe('transcript import', () => {
     expect(all).toContain('Not imported (no credit earned): CSE 20 (F, Fall 2026)');
     expect(all).toContain('20 credits of test credit');
     expect(all).toMatch(/Computer Science B\.A\. and Computer Science B\.S\./);
+  });
+
+  it('imports an undeclared student as Undeclared', () => {
+    const html = transcript(term('2026 Fall Quarter', ['Undeclared', 'Stevenson College'], [['MATH', '19A', 'Calculus', '5.00', '0.00', '', '0']]));
+    const { plan, notes } = transcriptToPlan(cat, parseTranscript(html), defaultPlan(cat.index), new Date(2026, 10, 1).getTime());
+    expect(plan.programs).toEqual([{ id: 'undeclared', choices: {} }]);
+    expect(notes.join(' ')).toContain('Major: undeclared');
   });
 
   it('rejects files that are not transcripts', () => {

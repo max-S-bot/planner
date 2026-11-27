@@ -29,6 +29,20 @@ export function defaultPlan(index: CatalogIndex, now: number = Date.now()): Plan
   };
 }
 
+// ---------- programs ----------
+
+/** Id of the catalog's "Undeclared" program (no requirements), for students without a major yet. */
+export const UNDECLARED = 'undeclared';
+
+/** Add a program. Choosing a major replaces Undeclared; Undeclared is only added when there's no major. */
+export function addProgram(index: CatalogIndex, plan: Plan, id: string) {
+  if (plan.programs.some((p) => p.id === id)) return;
+  const type = (pid: string) => index.programs.find((r) => r.id === pid)?.type;
+  if (id === UNDECLARED && plan.programs.some((p) => type(p.id) === 'major')) return;
+  if (type(id) === 'major') plan.programs = plan.programs.filter((p) => p.id !== UNDECLARED);
+  plan.programs = [...plan.programs, { id, choices: {} }];
+}
+
 // ---------- college ----------
 
 export const findCollege = (index: CatalogIndex, id: string | undefined) => index.colleges?.find((c) => c.id === id);

@@ -82,7 +82,9 @@ const index = {
   school: 'ucsc',
   schoolName: 'UC Santa Cruz',
   year: '2026-27',
-  terms: { names: ['Fall', 'Winter', 'Spring', 'Summer'], summer: 'Summer', yearStartsWith: 'Fall' },
+  terms: { names: ['Fall', 'Winter', 'Spring', 'Summer'], summer: 'Summer', yearStartsWith: 'Fall',
+    // Approximate last day of each quarter incl. finals (UCSC academic calendar), for inferring completed terms.
+    ends: { Fall: '12-12', Winter: '03-20', Spring: '06-12', Summer: '08-28' } },
   graduation: { minCredits: 180, maxTerms: 15 },
   ge: [...GE_AREAS.map(([code, name, credits]) => ({ code, name: name.replace(/ \(via major: [^)]*\)/, ' (via your major)'), credits })), { code: 'CORE', name: 'College core course', credits: 5 },
     { code: 'ELWR', name: 'Entry Level Writing Requirement', credits: 0 }, { code: 'AHI', name: 'American History and Institutions', credits: 0 }],

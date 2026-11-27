@@ -1,0 +1,11 @@
+{
+  "id": "undeclared",
+  "name": "Undeclared",
+  "type": "major",
+  "status": "reviewed",
+  "requirements": [],
+  "notes": [
+    "No major chosen yet: the plan tracks General Education, university requirements and the minimum credits to graduate.",
+    "When you know which major you want, add it in the Plan tab (Undeclared is removed automatically). Your college adviser can tell you when you need to declare."
+  ]
+}

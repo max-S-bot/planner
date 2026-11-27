@@ -5,6 +5,12 @@ AM degree planner (kept in `reference/` for comparison).
 
 - First visit shows a start screen: create a plan (programs, start term, AP scores) or open an exported
   plan file. After that the saved plan opens directly; Plan → "Close plan" returns to the start screen.
+- "Undeclared" (`programs/undeclared.json`, hand-written, added to the index by the program generator)
+  is a major with no requirements, so undeclared students still get GE / credit tracking. Adding a real
+  major replaces it (`addProgram` in `src/plan.ts`).
+- Completed terms aren't chosen by hand: `inferLastCompleted` (`src/engine/terms.ts`) compares today's
+  date with approximate term end dates (`terms.ends` in the catalog index, "MM-DD") whenever a plan is
+  opened or changed. Courses in ended terms count as attained.
 - "Start from your transcript" reads a MyUCSC unofficial transcript (the saved HTML report,
   `SSR_TSPRT_H.htm`) in the browser (`src/transcript.ts`) and pre-fills the new-plan form: courses by
   term (graded = completed, no grade = in progress, no credit earned = skipped), start term, summers,
