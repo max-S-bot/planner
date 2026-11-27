@@ -16,7 +16,7 @@ beforeAll(async () => {
 });
 
 function plan(over: Partial<Plan> = {}): Plan {
-  return { ...defaultPlan(cat.index, new Date(2026, 0, 1)), ...over };
+  return { ...defaultPlan(cat.index, new Date(2026, 8, 1).getTime()), ...over };
 }
 
 describe('catalog data', () => {
@@ -207,6 +207,14 @@ describe('credits and GE', () => {
     expect(ge(4)).toEqual(['SPAN 4 (via AP Language and Culture: Spanish)']);
     expect(ge(3)).toEqual([]);
   });
+  it('defaults the start to fall of the current academic year', () => {
+    const y = (m: number, yr = 2026) => defaultPlan(cat.index, new Date(yr, m, 15).getTime()).start;
+    expect(y(10)).toEqual({ term: 'Fall', year: 2026 }); // November
+    expect(y(6)).toEqual({ term: 'Fall', year: 2026 }); // July (summer)
+    expect(y(2, 2027)).toEqual({ term: 'Fall', year: 2026 }); // March (spring)
+    expect(y(0, 2027)).toEqual({ term: 'Fall', year: 2026 }); // January (winter)
+  });
+
   it('marks ELWR satisfied without a course or exam (Directed Self-Placement)', () => {
     const p = plan({ manualGe: ['ELWR'] });
     expect(evaluate(cat, p, true).ge.ELWR).toEqual(['Marked satisfied (e.g. Directed Self-Placement)']); // counts as attained

@@ -86,20 +86,28 @@ export function programPicker(cat: Catalog, plan: Plan, change: Change, search: 
     matches.length > shown.length ? h('p', { class: 'muted small' }, `${matches.length - shown.length} more — keep typing to narrow.`) : null);
 }
 
-// ---------- writing requirement ----------
+// ---------- university requirements met without a course ----------
 
-/** Checkbox for marking the Entry Level Writing Requirement satisfied without a course or exam. */
-export function elwrToggle(cat: Catalog, plan: Plan, change: Change) {
-  if (!cat.index.ge.some((g) => g.code === 'ELWR')) return null;
-  return h('div', null,
+const MANUAL_TOGGLES: { code: string; label: string; hint: string }[] = [
+  { code: 'ELWR', label: 'Entry Level Writing Requirement already satisfied',
+    hint: 'For example through Directed Self-Placement, which lets you satisfy it without an exam or a course. An AP English exam satisfies it too (add the exam instead).' },
+  { code: 'AHI', label: 'American History and Institutions already satisfied',
+    hint: 'For example with high school U.S. history and government (grade C or better). An AP U.S. History or Government exam may satisfy it too (add the exam instead).' },
+];
+
+/** Checkboxes for marking ELWR / AHI satisfied without a course or exam (only those the catalog has). */
+export function universityReqToggles(cat: Catalog, plan: Plan, change: Change) {
+  const items = MANUAL_TOGGLES.filter((t) => cat.index.ge.some((g) => g.code === t.code));
+  if (!items.length) return null;
+  return h('div', null, items.map((t) => h('div', null,
     h('label', { class: 'row' }, h('input', {
-      type: 'checkbox', checked: plan.manualGe.includes('ELWR'),
+      type: 'checkbox', checked: plan.manualGe.includes(t.code),
       onchange: (e: Event) => change(() => {
         const on = (e.target as HTMLInputElement).checked;
-        plan.manualGe = on ? [...new Set([...plan.manualGe, 'ELWR'])] : plan.manualGe.filter((g) => g !== 'ELWR');
+        plan.manualGe = on ? [...new Set([...plan.manualGe, t.code])] : plan.manualGe.filter((g) => g !== t.code);
       }),
-    }), ' Entry Level Writing Requirement already satisfied'),
-    h('p', { class: 'muted small' }, 'For example through Directed Self-Placement, which lets you satisfy it without an exam or a course. An AP English exam satisfies it too (add the exam instead).'));
+    }), ' ' + t.label),
+    h('p', { class: 'muted small' }, t.hint))));
 }
 
 // ---------- college ----------

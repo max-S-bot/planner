@@ -61,6 +61,7 @@ describe('start screen', () => {
     byText<HTMLButtonElement>('button', 'Add test-out').click();
 
     check('Entry Level Writing Requirement already satisfied');
+    check('American History and Institutions already satisfied');
 
     byText<HTMLButtonElement>('button', 'Create plan').click();
     expect(opened).not.toBeNull();
@@ -68,7 +69,7 @@ describe('start screen', () => {
     expect(opened!.exams).toEqual([{ exam: 'ap-mathematics-calculus-bc', score: 4 }]);
     expect(opened!.testOuts).toEqual([{ code: 'CSE 20' }, { code: 'MATH 3' }]);
     expect(opened!.college).toBe('crown');
-    expect(opened!.manualGe).toEqual(['ELWR']);
+    expect(opened!.manualGe).toEqual(['ELWR', 'AHI']);
     expect(opened!.placements).toEqual({ 'CRWN 1A': -1, 'CRWN 1': 0 });
   });
 
@@ -145,6 +146,39 @@ describe('planner', () => {
     expect(plan.placements['MATH 19B']).toBeUndefined();
   });
 
+  it('places a course dragged from the Courses tab onto a term, and ignores drops elsewhere', () => {
+    const plan = basePlan();
+    showPlanner(cat, plan, () => {});
+    byText<HTMLButtonElement>('#panel .tabs button', 'Courses').click();
+    const dt = { data: '', setData(_: string, v: string) { this.data = v; }, getData() { return this.data; }, effectAllowed: '' };
+    const ev = (type: string) => Object.assign(new Event(type, { bubbles: true, cancelable: true }), { dataTransfer: dt });
+    const row = () => [...document.querySelectorAll('#panel .bank li')].find((li) => li.querySelector('.bn b')!.textContent === 'AM 10')!;
+    row().dispatchEvent(ev('dragstart'));
+    expect(document.body.classList.contains('dragging')).toBe(false); // no "drop here to remove" bar
+    document.getElementById('panel')!.dispatchEvent(ev('drop'));
+    expect(plan.placements['AM 10']).toBeUndefined();
+    row().dispatchEvent(ev('dragstart'));
+    document.querySelectorAll('.qcol')[2].dispatchEvent(ev('drop')); // index 1 = Winter 2027
+    expect(plan.placements['AM 10']).toBe(1);
+  });
+
+  it('downloads the plan from the button next to the save status', () => {
+    showPlanner(cat, basePlan(), () => {});
+    const btn = byText<HTMLButtonElement>('#savemsg button', 'Download');
+    expect(document.getElementById('savemsg')!.textContent).toContain('Saved in this browser');
+    const clicks: string[] = [];
+    const orig = HTMLAnchorElement.prototype.click;
+    const u = URL as unknown as Record<string, unknown>;
+    const urls = { create: u.createObjectURL, revoke: u.revokeObjectURL };
+    HTMLAnchorElement.prototype.click = function () { clicks.push(this.download); };
+    u.createObjectURL = () => 'blob:test'; u.revokeObjectURL = () => {};
+    try { btn.click(); } finally {
+      HTMLAnchorElement.prototype.click = orig;
+      u.createObjectURL = urls.create; u.revokeObjectURL = urls.revoke;
+    }
+    expect(clicks).toEqual(['T.json']);
+  });
+
   it('removes a focused course with the Delete key', () => {
     const plan = basePlan();
     showPlanner(cat, plan, () => {});
@@ -207,6 +241,15 @@ describe('planner', () => {
     byText<HTMLButtonElement>('#panel .tabs button', 'Plan').click();
     const box = byText<HTMLLabelElement>('#panel label', 'Entry Level Writing Requirement already satisfied').querySelector('input')!;
     expect(box.checked).toBe(true);
+  });
+
+  it('marks AHI satisfied from the Requirements tab', () => {
+    const plan = basePlan();
+    showPlanner(cat, plan, () => {});
+    byText<HTMLButtonElement>('#panel button', 'Mark satisfied (e.g. high school U.S. history and government)').click();
+    expect(plan.manualGe).toEqual(['AHI']);
+    byText<HTMLButtonElement>('#panel .tabs button', 'Plan').click();
+    expect(byText<HTMLLabelElement>('#panel label', 'American History and Institutions already satisfied').querySelector('input')!.checked).toBe(true);
   });
 
   it('marks a course as tested out from its details', () => {

@@ -4,9 +4,11 @@ export const PLAN_FORMAT = 'degree-planner-plan';
 export const PLAN_VERSION = 3;
 const STORAGE_KEY = 'degree-planner:plan';
 
-export function defaultPlan(index: CatalogIndex, now = new Date()): Plan {
-  // Next fall: this year if we're before September, otherwise next year.
-  const year = now.getMonth() < 8 ? now.getFullYear() : now.getFullYear() + 1;
+export function defaultPlan(index: CatalogIndex, now: number = Date.now()): Plan {
+  // The fall of the current academic year: this year in summer and fall (June–December),
+  // last year in winter and spring (January–May).
+  const d = new Date(now);
+  const year = d.getMonth() >= 5 ? d.getFullYear() : d.getFullYear() - 1;
   return {
     format: PLAN_FORMAT,
     version: PLAN_VERSION,

@@ -118,6 +118,12 @@ function evalRequirement(cat: Catalog, plan: Plan, programId: string, req: Requi
   }
 }
 
+/** How a requirement marked satisfied by hand is described, for those with a common non-course route. */
+export const MANUAL_LABEL: Record<string, string> = {
+  ELWR: 'Marked satisfied (e.g. Directed Self-Placement)',
+  AHI: 'Marked satisfied (e.g. high school U.S. history and government)',
+};
+
 export function evaluateProgram(cat: Catalog, plan: Plan, program: Program, done: Set<string>): ProgramResult {
   const used = new Set<string>();
   const results = program.requirements.map((r) => evalRequirement(cat, plan, program.id, r, done, used));
@@ -169,7 +175,7 @@ export function evaluate(cat: Catalog, plan: Plan, attainedOnly = false): Evalua
     // Course equivalencies bring their own GE areas (AP Spanish 5 -> SPAN 4 -> CC).
     equivalencyGe(cat, a.rule).forEach((x) => addGe(`${x.code} (via ${a.exam.name})`, x.ge));
   });
-  plan.manualGe.forEach((g) => addGe(g === 'ELWR' ? 'Marked satisfied (e.g. Directed Self-Placement)' : 'Marked satisfied (Plan tab)', [g]));
+  plan.manualGe.forEach((g) => addGe(MANUAL_LABEL[g] ?? 'Marked satisfied (Plan tab)', [g]));
 
   return {
     done, programs, examCredits, courseCredits, total: examCredits + courseCredits, perTerm,

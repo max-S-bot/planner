@@ -42,6 +42,7 @@ button.danger{color:var(--bad)}
 .bank{list-style:none;padding:0;margin:0}
 .bi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:7px 0;border-bottom:1px solid var(--line)}
 .bi.placed{opacity:.6}.bn{border:0;background:none;text-align:left;padding:0;grid-column:1;color:var(--fg);overflow-wrap:anywhere}
+.bi[draggable=true]{cursor:grab}#savemsg button{margin-left:6px}
 .bt{grid-column:1;display:flex;flex-wrap:wrap;gap:4px}.bi select{grid-row:1/3;grid-column:2;align-self:center;width:9.5em}
 .pill{font-size:11px;background:var(--soft);border-radius:10px;padding:1px 7px;color:var(--mute)}
 .custom{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}

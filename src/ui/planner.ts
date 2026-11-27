@@ -1,12 +1,12 @@
 import type { Catalog, Plan } from '../types';
 import { allCodes, courseInfo, courseNumber } from '../engine/courses';
-import { eligibleCodes, evaluate, geTags, requirementsFor, type Evaluation, type ReqResult } from '../engine/evaluate';
+import { MANUAL_LABEL, eligibleCodes, evaluate, geTags, requirementsFor, type Evaluation, type ReqResult } from '../engine/evaluate';
 import type { AwardedExam } from '../engine/exams';
 import { allPrereqIssues, prereqGaps, type PrereqIssue } from '../engine/prereqs';
 import { PRE_START, planTerms, preStartLabel, termLabel } from '../engine/terms';
 import { storePlan } from '../plan';
 import { $, h } from './dom';
-import { collegePicker, elwrToggle, examEditor, programPicker, tagButtons, testOutEditor, toggle } from './shared';
+import { collegePicker, examEditor, programPicker, tagButtons, testOutEditor, toggle, universityReqToggles } from './shared';
 import { download } from './welcome';
 
 type Tab = 'bank' | 'req' | 'warn' | 'plan';
@@ -112,7 +112,8 @@ function render() {
   renderHeader(ev, att, iss.filter((i) => !i.overridden));
   renderTimeline(ev, iss);
   renderPanel(ev, att, iss);
-  $('savemsg').textContent = ui.saveMsg;
+  $('savemsg').replaceChildren(ui.saveMsg, ' ',
+    h('button', { class: 'small', title: 'Download this plan as a .json file', onclick: () => download(plan) }, 'Download'));
 
   const nb = document.querySelector<HTMLElement>('#panel .pbody');
   if (nb) nb.scrollTop = ui.scroll[ui.tab] ?? 0;
@@ -204,7 +205,9 @@ function renderTimeline(ev: Evaluation, iss: PrereqIssue[]) {
         e.preventDefault(); col.classList.remove('over');
         endDrag();
         const c = e.dataTransfer!.getData('text/plain');
-        if (c) mutate(() => { plan.placements[c] = T.index; });
+        // Chips (moved between terms) and Courses-tab rows (placed) both carry the course code;
+        // ignore text dragged in from elsewhere.
+        if (c && (cat.courses[c] || plan.custom.some((x) => x.code === c))) mutate(() => { plan.placements[c] = T.index; });
       },
     },
       h('header', null, h('b', null, T.label + (isDone ? ' ✓' : '')), h('span', { class: 'ld' }, (isDone ? 'completed · ' : '') + (ev.perTerm[T.index] ?? 0) + ' cr')),
@@ -343,7 +346,10 @@ function bankTab(body: HTMLElement, ev: Evaluation, iss: PrereqIssue[]) {
     const tags = c.custom ? ['Your custom course'] : requirementsFor(cat, plan, c.code);
     const viaExam = examsCovering(ev, c.code).filter((a) => !a.forfeitedBy.length);
     const done = plan.placements[c.code] !== undefined || viaExam.length || plan.testOuts.some((t) => t.code === c.code);
-    ul.append(h('li', { class: 'bi' + (done ? ' placed' : '') },
+    ul.append(h('li', {
+      class: 'bi' + (done ? ' placed' : ''), draggable: true, title: 'Drag onto a term to place it',
+      ondragstart: (e: DragEvent) => { e.dataTransfer!.setData('text/plain', c.code); e.dataTransfer!.effectAllowed = 'copyMove'; },
+    },
       h('button', { class: 'bn', onclick: () => selectCourse(c.code) }, h('b', null, c.code), ' ', c.title, ' ',
         h('span', { class: 'muted' }, `· ${c.credits} cr${c.assumedCredits ? ' ?' : ''}${c.upperDivision ? ' · UD' : ''}`)),
       h('div', { class: 'bt' },
@@ -548,7 +554,7 @@ function reqTab(body: HTMLElement, ev: Evaluation, att: Evaluation) {
       const st: Status = ha.length ? 'ok' : have.length ? 'pl' : 'no';
       return h('li', { class: st }, mark(st), h('div', null, h('b', null, `${a.code} — ${a.name}`),
         h('div', { class: 'muted small' }, have.length ? (ha.length ? 'Attained: ' + ha.join(', ') : 'Planned: ' + have.join(', ')) : 'Tag a course (select it → GE tags)' + (a.credits ? `. ${a.credits} credits.` : '.')),
-        a.code === 'ELWR' && !have.length ? h('button', { class: 'small', onclick: () => mutate(() => { plan.manualGe = [...new Set([...plan.manualGe, 'ELWR'])]; }) }, 'Mark satisfied (e.g. Directed Self-Placement)') : null));
+        MANUAL_LABEL[a.code] && !have.length ? h('button', { class: 'small', onclick: () => mutate(() => { plan.manualGe = [...new Set([...plan.manualGe, a.code])]; }) }, MANUAL_LABEL[a.code].replace('Marked', 'Mark')) : null));
     })),
     h('p', { class: 'muted small' }, 'A course counts for an area only if it is tagged. ✓ = attained, ◐ = planned only, ○ = not met.')));
 }
@@ -634,7 +640,7 @@ function planTab(body: HTMLElement, ev: Evaluation) {
   body.append(h('details', { open: true }, h('summary', null, 'Test-outs'),
     testOutEditor(cat, plan, mutate, ev.exams.redundantTestOuts)));
 
-  body.append(h('details', { open: true }, h('summary', null, 'Writing requirement'), elwrToggle(cat, plan, mutate)));
+  body.append(h('details', { open: true }, h('summary', null, 'Writing and American History requirements'), universityReqToggles(cat, plan, mutate)));
 
   body.append(h('details', { open: true }, h('summary', null, 'GE areas satisfied some other way'),
     tagButtons(cat, plan.manualGe, (t) => mutate(() => { plan.manualGe = toggle(plan.manualGe, t); })),
