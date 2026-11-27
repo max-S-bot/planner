@@ -1,0 +1,111 @@
+{
+ "id": "language-studies-ba",
+ "name": "Language Studies B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/linguistics/language-studies-ba",
+ "division": "humanities-division",
+ "department": "linguistics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Language Requirements",
+   "kind": "allOf",
+   "courses": [
+    "CHIN 6",
+    "FREN 6",
+    "ITAL 6",
+    "JAPN 6",
+    "SPAN 6",
+    "SPHS 6"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Linguistics Requirements",
+   "kind": "allOf",
+   "courses": [
+    "LING 50",
+    "LING 53"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r3",
+   "label": "Upper-Division Linguistics Requirements",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "LING 100",
+    "LING 101"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r4",
+   "label": "Upper-Division: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LING 111"
+    ],
+    [
+     "LING 112"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LING 101"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Disciplinary Communication (DC) Requirement: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LING 111"
+    ],
+    [
+     "LING 112"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Option 1: Capstone Course",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 1,
+   "pool": [
+    "LING 190"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r8",
+   "label": "Students must enroll in the following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "LING 195"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Advanced Language Course: For students concentrating in French, Italian, or Spanish, one 5-credit advanced language course is required. For students concentrating in Chinese or Japanese, two 5-credit advanced language courses are required, the…",
+  "Electives: The major requires five 5-credit upper-division elective courses. Courses may be chosen from:",
+  "Option 3: Graduate-Level Course: By exception, students in their senior year may enroll in a graduate-level linguistics class , by permission of the instructor. This option is for students who have performed exceptionally in the available undergradua…"
+ ],
+ "prose": "Language studies majors must satisfy course requirements in languages and linguistics and complete elective coursework in linguistics and/or the cultural context of the language of concentration.\nLower-Division\nLower-Division Language Requirements\nStudents must demonstrate a level of competency in the language of concentration. This is accomplished by completing one of the Level 6 language courses below, or its equivalent. These courses all have prerequisites of levels 1-5 or their equivalent.\nLower-Division Linguistics Requirements\nUpper-Division\nStudents in the language studies major are required to complete a minimum of 10 upper-division courses (50 upper-division credits) in linguistics, cultural context, and advanced language study. The requirements include three named courses in linguistics and at least one upper-division course conducted in the language of concentration.\nAdvanced Language Course\nFor students concentrating in French, Italian, or Spanish, one 5-credit advanced language course is required. For students concentrating in Chinese or Japanese, two 5-credit advanced language courses are required, the second of which counts toward the upper-division electives requirement. Courses must be within the language of concentration and can be chosen from the following:\nChinese: CHIN 100-199\nFrench: FREN 111 -114 and 120-199 or from the LIT 182 series\nItalian: ITAL 100 -199 (excluding ITAL 101 ) or from the LIT 185 series\nJapanese: JAPN 100-199\nSpanish: SPAN 100-199, SPHS 100-199, or from the LIT 188 or 189 series\nNote : The LIT courses listed above may only be used to fulfill the Advanced Language requirement if a student has completed or tested out of Level 6 of the corresponding lower-division language prior to taking the class. If Level 6 has not yet been completed in that language, students may use the LIT courses toward the upper-division electives requirement.\nUpper-Division Linguistics Requirements\nOne of the following courses:\nPlus the Senior Comprehensive requirement\nSee Comprehensive Requirement section below for details.\nElectives\nThe major requires five 5-credit upper-division elective courses. Courses may be chosen from:\nLING 102 -189 (excluding LING 111 and LING 112 )\nLING 200-289 (one of which could satisfy the senior comprehensive)\nThe list of approved cultural context courses\nAdditional advanced language courses listed above\nThe five electives may be any combination of these four options. Cultural context courses allow students to study disciplines such as literature, history, and politics as they relate to their language of concentration. Cultural context courses and advanced language courses must align with the language of concentration. Students choosing to complete their senior comprehensive with a Senior Thesis may be able to apply up to two quarters of LING 195 toward their electives. See the Course Substitution Policy in the Information and Policies section for information on this and about using pre-approved outside courses not listed above. Students must receive instructor permission to enroll in graduate level courses.\nA list of course options being offered in the upcoming quarters is available on the Linguistics Department's Language Studies Major Requirements webpage.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in language studies is satisfied by completing:\nPlus one of the following courses:\nComprehensive Requirement\nIn their senior year, and after completing the Disciplinary Communication requirement, language studies majors must satisfy the senior comprehensive requirement in one of three ways:\nOption 1: Capstone Course\nStudents complete a 2-credit senior research course, LING 190 . Each instance of LING 190 is taught concurrently with one of the upper-division linguistics electives offered in that quarter. Students must enroll in both an instance of LING 190 and its associated upper-division elective. This elective can also serve as the one linguistics elective required for the major.\nStudents must enroll concurrently in an upper-division elective and in the corresponding instance of the following course:\nOption 2: Senior Thesis\nThe senior thesis is supervised by a faculty member. The proposal for a senior thesis must be submitted for the approval of the department faculty at least three quarters prior to the quarter of graduation. The senior thesis is an original investigation of the major language in some relevant way, such as the linguistic structure or history of the language or its historical, literary, cultural, sociological, ethnographic, or political context.\nStudents must enroll in the following course:\nOption 3: Graduate-Level Course\nBy exception, students in their senior year may enroll in a graduate-level linguistics class , by permission of the instructor. This option is for students who have performed exceptionally in the available undergraduate courses in a particular sub-discipline of the field. Under these conditions, a graduate-level course may may satisfy the senior exit requirement."
+}

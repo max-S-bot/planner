@@ -1,0 +1,518 @@
+{
+ "id": "global-and-community-health-bs",
+ "name": "Global and Community Health B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/copy-of-global-and-community-health-bs-pbsci/global-and-community-health-bs",
+ "division": "physical-and-biological-sciences-division",
+ "department": "copy-of-global-and-community-health-bs-pbsci",
+ "requirements": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "kind": "choice",
+   "options": {
+    "Biomedical Concentration": {
+     "id": "conc1",
+     "label": "Biomedical Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c1-r1",
+       "label": "Lower-Division Courses: all of the following courses",
+       "kind": "allOf",
+       "courses": [
+        "BIOE 20B",
+        "BIOL 20A",
+        "BIOL 20L",
+        "CHEM 8A",
+        "CHEM 8L",
+        "CHEM 8B",
+        "CHEM 8M",
+        "GCH 1",
+        "PHYS 6A",
+        "PHYS 6B",
+        "PHYS 6C",
+        "PHYS 6L",
+        "STAT 7",
+        "STAT 7L"
+       ]
+      },
+      {
+       "id": "c1-r2",
+       "label": "Lower-Division Courses: one of the following series of courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 3A",
+         "CHEM 3B",
+         "CHEM 3C"
+        ],
+        [
+         "CHEM 4A",
+         "CHEM 4AL",
+         "CHEM 4B",
+         "CHEM 4BL"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r3",
+       "label": "Lower-Division Courses: one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 11A",
+         "MATH 11B"
+        ],
+        [
+         "MATH 16A",
+         "MATH 16B"
+        ],
+        [
+         "MATH 19A",
+         "MATH 19B"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r4",
+       "label": "Language Requirement",
+       "kind": "allOf",
+       "courses": [
+        "SPAN 1",
+        "SPAN 2",
+        "SPAN 3",
+        "SPAN 4",
+        "SPAN 5M"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r5",
+       "label": "Upper-Division Courses: all of the following courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BIOL 100",
+        "BIOL 101",
+        "BIOL 105",
+        "BIOL 110",
+        "BIOL 113",
+        "BIOL 130",
+        "BIOL 130L",
+        "GCH 190",
+        "GCH 195",
+        "METX 115"
+       ]
+      },
+      {
+       "id": "c1-r6",
+       "label": "Internship Requirement",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BIOL 189"
+       ]
+      },
+      {
+       "id": "c1-r7",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "GCH 190",
+        "GCH 195"
+       ]
+      }
+     ]
+    },
+    "Public and Community Health Concentration": {
+     "id": "conc2",
+     "label": "Public and Community Health Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c2-r1",
+       "label": "Lower-Division Courses: core Courses",
+       "kind": "allOf",
+       "courses": [
+        "BIOE 20B",
+        "BIOL 20A",
+        "BIOL 20L",
+        "CHEM 8A",
+        "CHEM 8L",
+        "CHEM 8B",
+        "CHEM 8M",
+        "GCH 1",
+        "METX 41",
+        "STAT 7",
+        "STAT 7L"
+       ]
+      },
+      {
+       "id": "c2-r2",
+       "label": "Lower-Division Courses: core Courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 11A",
+         "MATH 11B"
+        ],
+        [
+         "MATH 16A",
+         "MATH 16B"
+        ],
+        [
+         "MATH 19A",
+         "MATH 19B"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r3",
+       "label": "Lower-Division Courses: one of the following series of courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 3A",
+         "CHEM 3B",
+         "CHEM 3C"
+        ],
+        [
+         "CHEM 4A",
+         "CHEM 4AL",
+         "CHEM 4B",
+         "CHEM 4BL"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r4",
+       "label": "Lower-Division Courses: lower-Division Breadth Requirement (Choose One)",
+       "kind": "oneOf",
+       "options": [
+        [
+         "ANTH 2"
+        ],
+        [
+         "BIOL 80A"
+        ],
+        [
+         "BIOL 80J"
+        ],
+        [
+         "CMMU 10"
+        ],
+        [
+         "CSE 80A"
+        ],
+        [
+         "ENVS 25"
+        ],
+        [
+         "ENVS 80F"
+        ],
+        [
+         "FMST 10"
+        ],
+        [
+         "FMST 30"
+        ],
+        [
+         "FMST 31"
+        ],
+        [
+         "FMST 41"
+        ],
+        [
+         "HIS 81"
+        ],
+        [
+         "LALS 55"
+        ],
+        [
+         "LALS 57"
+        ],
+        [
+         "LIT 80K"
+        ],
+        [
+         "POLI 17"
+        ],
+        [
+         "POLI 20"
+        ],
+        [
+         "POLI 61"
+        ],
+        [
+         "PSYC 1"
+        ],
+        [
+         "SOCY 1"
+        ],
+        [
+         "SOCY 10"
+        ],
+        [
+         "SOCY 15"
+        ],
+        [
+         "SPAN 3"
+        ],
+        [
+         "SPAN 4"
+        ],
+        [
+         "SPAN 5M"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r5",
+       "label": "Upper-Division Courses: all of the following courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BIOL 100",
+        "BIOL 113",
+        "GCH 190",
+        "GCH 195",
+        "METX 115"
+       ]
+      },
+      {
+       "id": "c2-r6",
+       "label": "Upper-Division Courses: all of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "METX 108"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r7",
+       "label": "Internship Requirement",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BIOL 189"
+       ]
+      },
+      {
+       "id": "c2-r8",
+       "label": "STEM Elective (Choose One)",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "BIOE 118"
+        ],
+        [
+         "BIOL 101"
+        ],
+        [
+         "BIOL 105"
+        ],
+        [
+         "BIOL 117"
+        ],
+        [
+         "CHEM 169"
+        ],
+        [
+         "CHEM 171"
+        ],
+        [
+         "METX 100"
+        ],
+        [
+         "METX 133"
+        ],
+        [
+         "METX 135"
+        ],
+        [
+         "METX 135L"
+        ],
+        [
+         "ANTH 110E"
+        ],
+        [
+         "ANTH 110F"
+        ],
+        [
+         "ANTH 110M"
+        ],
+        [
+         "ANTH 110T"
+        ],
+        [
+         "ANTH 110Y"
+        ],
+        [
+         "ANTH 111"
+        ],
+        [
+         "ANTH 112"
+        ],
+        [
+         "ANTH 129"
+        ],
+        [
+         "ANTH 134"
+        ],
+        [
+         "ANTH 136"
+        ],
+        [
+         "ANTH 144"
+        ],
+        [
+         "ANTH 146"
+        ],
+        [
+         "ANTH 160"
+        ],
+        [
+         "ANTH 161"
+        ],
+        [
+         "ANTH 161S"
+        ],
+        [
+         "ANTH 162"
+        ],
+        [
+         "BIOL 188"
+        ],
+        [
+         "CMMU 156"
+        ],
+        [
+         "CMMU 160"
+        ],
+        [
+         "CMMU 161"
+        ],
+        [
+         "CMMU 162"
+        ],
+        [
+         "CMMU 163"
+        ],
+        [
+         "CMMU 164"
+        ],
+        [
+         "DANM 136"
+        ],
+        [
+         "FMST 124"
+        ],
+        [
+         "GCH 123"
+        ],
+        [
+         "GCH 186"
+        ],
+        [
+         "HIS 101D"
+        ],
+        [
+         "HIS 101F"
+        ],
+        [
+         "HIS 139C"
+        ],
+        [
+         "HIS 151"
+        ],
+        [
+         "HIS 151A"
+        ],
+        [
+         "HIS 151B"
+        ],
+        [
+         "HIS 177A"
+        ],
+        [
+         "LALS 175"
+        ],
+        [
+         "LALS 194X"
+        ],
+        [
+         "LGST 108"
+        ],
+        [
+         "LGST 137"
+        ],
+        [
+         "POLI 102"
+        ],
+        [
+         "POLI 155"
+        ],
+        [
+         "POLI 166"
+        ],
+        [
+         "POLI 187"
+        ],
+        [
+         "POLI 189"
+        ],
+        [
+         "POLI 190S"
+        ],
+        [
+         "SOCY 121"
+        ],
+        [
+         "SOCY 121G"
+        ],
+        [
+         "SOCY 127P"
+        ],
+        [
+         "SOCY 132"
+        ],
+        [
+         "SOCY 135"
+        ],
+        [
+         "SOCY 153"
+        ],
+        [
+         "SOCY 154"
+        ],
+        [
+         "SOCY 159"
+        ],
+        [
+         "SOCY 161"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r9",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "GCH 190",
+        "GCH 195"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "prose": "Students complete the Biomedical Concentration by satisfying the following requirements. Some courses may be satisfied via exam credit .\nLower-Division Courses\nAll of the following courses:\nBIOL 20L is not required for students who have completed BIOL 20A and BIOE 20B at California community colleges.\nPlus one of the following series of courses:\nCHEM 3B and 3C taken Fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to Fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nPlus one of the following options:\nStudents may transition between the MATH 11 and 19 series per the Calculus Series Transition Policy.\nLanguage Requirement\nSPAN 1 - SPAN 4 or the equivalent and one quarter of Spanish for health-care workers ( SPAN 5M ).\nUpper-Division Courses\nAll of the following courses:\nNote: CHEM 109 is also recommended for pre-med students.\nInternship Requirement:\nStudents must participate in a community health-care service activity approved by the health sciences internship coordinator. Students will accrue a minimum of 80 hours over one quarter. This requirement satisfies the Comprehensive Requirement.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in global and community health B.S. degree is satisfied by completing the following courses:\nComprehensive Requirement\nAll majors have a comprehensive requirement. For the global and community health B.S., this requirement can be satisfied by receiving a passing grade in the Health Sciences Internship, BIOL 189 . Any student who is terminated from their internship will receive a failing grade. Such students will be ineligible for future placement in a Health Sciences internship at UCSC and will be unable to complete the GCH B.S. degree.\nLower-Division Courses\nCore Courses\nPlus one of the following options:\nBIOL 20L is not required for students who have completed BIOL 20A and BIOE 20B at California community colleges.\nPlus one of the following series of courses:\nCHEM 3B and 3C taken Fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to Fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nLower-Division Breadth Requirement (Choose One)\nUpper-Division Courses\nAll of the following courses:\nOne of the following courses:\nNote: CHEM 109 is also recommended for pre-med students.\nInternship Requirement:\nStudents must participate in a community health-care service activity approved by the health sciences internship coordinator. Students will accrue a minimum of 80 hours over one quarter. This requirement satisfies the Comprehensive Requirement.\nSTEM Elective (Choose One):\nEnrollment in METX 135 requires concurrent enrollment in METX 135L .\nA number of courses offered by UC Online are relevant to the GCH B.S. and have been approved for substitution of major requirements. Please see a GCH B.S. advisor for a current list of these courses.\nNon-STEM Electives (Choose two):\nStudents may petition for substitution of elective courses.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in the global and community health B.S. degree is satisfied by completing the following courses:\nComprehensive Requirement\nAll majors have a comprehensive requirement. For the global and community health B.S., this requirement can be satisfied by receiving a passing grade in the Health Sciences Internship, BIOL 189 . Any student who is terminated from their internship will receive a failing grade. Such students will be ineligible for future placement in a Health Sciences internship at UCSC and will be unable to complete the GCH BS degree."
+}

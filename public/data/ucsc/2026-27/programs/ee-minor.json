@@ -340,5 +340,9 @@
   "notes": [
     "Catalog says ECE 141 may not count toward the core or elective, which seems to conflict with Option 2 — confirm with the department.",
     "Concentration lists exclude lab co-courses (e.g. ECE 130L)."
-  ]
+  ],
+  "status": "reviewed",
+  "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/electrical-and-computer-engineering/electrical-engineering-minor",
+  "division": "baskin-engineering",
+  "department": "electrical-and-computer-engineering"
 }

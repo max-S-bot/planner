@@ -1,0 +1,141 @@
+{
+ "id": "chemistry-minor",
+ "name": "Chemistry Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/chemistry-and-biochemistry/chemistry-minor",
+ "division": "physical-and-biological-sciences-division",
+ "department": "chemistry-and-biochemistry",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Chemistry",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CHEM 3A",
+     "CHEM 3B",
+     "CHEM 3C"
+    ],
+    [
+     "CHEM 4A",
+     "CHEM 4B",
+     "CHEM 4AL",
+     "CHEM 4BL"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "These courses",
+   "kind": "allOf",
+   "courses": [
+    "CHEM 8A",
+    "CHEM 8B",
+    "CHEM 8L",
+    "CHEM 8M"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r3",
+   "label": "Calculus: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 11A",
+     "MATH 11B"
+    ],
+    [
+     "MATH 19A",
+     "MATH 19B"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Calculus: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 22"
+    ],
+    [
+     "MATH 23A",
+     "MATH 23B",
+     "AM 30"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Physics",
+   "kind": "allOf",
+   "courses": [
+    "PHYS 5A",
+    "PHYS 5B",
+    "PHYS 5C",
+    "PHYS 5L",
+    "PHYS 5M",
+    "PHYS 5N",
+    "PHYS 6A",
+    "PHYS 6B",
+    "PHYS 6C",
+    "PHYS 6L",
+    "PHYS 6M",
+    "PHYS 6N"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r6",
+   "label": "This course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CHEM 163A"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Upper-Division Courses: two of the following courses",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "CHEM 103",
+    "CHEM 110",
+    "CHEM 151A"
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "BIOC 100A",
+    "BIOC 100B",
+    "BIOC 163B",
+    "CHEM 122",
+    "CHEM 143",
+    "CHEM 144",
+    "CHEM 151B",
+    "CHEM 156C",
+    "CHEM 163B",
+    "CHEM 163C",
+    "CHEM 169",
+    "CHEM 171",
+    "METX 101",
+    "OCEA 120",
+    "OCEA 121",
+    "PHYS 180"
+   ]
+  }
+ ],
+ "unchecked": [
+  ": Students who plan to do advanced work in biochemistry and molecular biology should take the biochemistry and molecular biology (BIOC) 100ABC series. Completing the series will fulfill the requirement of CHEM 103 (Bioc…"
+ ],
+ "prose": "Lower-Division Courses\nChemistry\nand these courses:\nCalculus\nOne of the following options\nA student may combine the MATH 11 series with the MATH 19 series to complete this portion of the major requirement(s), (for example, a student can take and complete MATH 19A and then take and complete MATH 11B ) but must follow the Mathematics Department’s Calculus Series Transition Policy .\nPlus one of the following options\nPhysics\nA student may combine the PHYS 5 series with the PHYS 6 series to complete this portion of the major requirement(s) but should contact a Chemistry and Biochemistry Department advisor to make sure the Physics Transition policies will be satisfied.\nUpper-Division Courses\nThis course\nStudents may substitute BIOC 163A for CHEM 163A .\nPlus two of the following courses\n\nStudents who plan to do advanced work in biochemistry and molecular biology should take the biochemistry and molecular biology (BIOC) 100ABC series. Completing the series will fulfill the requirement of CHEM 103 (Biochemistry) plus fulfill one elective. Students who have finished CHEM 103 can, with instructor permission, enroll in BIOC 100C without taking BIOC 100A and BIOC 100B . In this case, BIOC 100C may be used as an elective.\nElectives\nPlus two chemistry upper-division electives from the following:\nStudents cannot receive elective credit toward the minor for 1) both BIOC-100A \" style=\"text-decoration: none\"> BIOC 100A and CHEM 103 ; 2) both BIOC 163B and CHEM 163B .\nStudents may also satisfy the elective requirements by completing a chemistry graduate course with the permission of the instructor and department. To do so, please consult with the department undergraduate adviser prior to enrolling."
+}

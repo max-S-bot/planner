@@ -1,4 +1,4 @@
-import type { Catalog, ChoiceRequirement, Exam, Plan, Program } from '../types';
+import type { Catalog, ChoiceRequirement, Exam, Plan, Requirement } from '../types';
 import { chosenOption } from '../engine/evaluate';
 import { allCodes, courseInfo, courseNumber } from '../engine/courses';
 import { equivalencyGe, examRule, findExam, scoreRange, type ExamSummary } from '../engine/exams';
@@ -17,27 +17,73 @@ export function tagButtons(cat: Catalog, current: string[], onToggle: (tag: stri
 
 // ---------- programs ----------
 
-export function programPicker(cat: Catalog, plan: Plan, change: Change) {
-  const section = (type: Program['type'], title: string) => {
-    const refs = cat.index.programs.filter((p) => p.type === type);
-    return h('fieldset', { class: 'progs' }, h('legend', null, title), refs.map((ref) => {
-      const pp = plan.programs.find((p) => p.id === ref.id);
-      const prog = cat.programs[ref.id];
-      const choices = pp && prog ? prog.requirements.filter((r): r is ChoiceRequirement => r.kind === 'choice') : [];
-      return h('div', { class: 'prog' },
-        h('label', null, h('input', {
-          type: 'checkbox', checked: !!pp,
-          onchange: (e: Event) => change(() => {
-            plan.programs = (e.target as HTMLInputElement).checked ? [...plan.programs, { id: ref.id, choices: {} }] : plan.programs.filter((p) => p.id !== ref.id);
-          }),
-        }), ' ' + ref.name),
-        choices.map((r) => h('label', { class: 'row choice' }, r.label + ' ',
-          h('select', { onchange: (e: Event) => change(() => { pp!.choices[r.id] = (e.target as HTMLSelectElement).value; }) },
-            Object.keys(r.options).map((o) => h('option', { value: o, selected: chosenOption(plan, ref.id, r) === o }, o))))));
-    }));
-  };
-  return h('div', null, section('major', 'Majors'), section('minor', 'Minors'),
-    h('p', { class: 'muted small' }, `${cat.index.programs.length} programs available so far; more are being added.`));
+/** "baskin-engineering" -> "Baskin Engineering" */
+export const titleCase = (slug: string) => slug.split('-').map((w) => (['and', 'of', 'the'].includes(w) ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
+
+/** Every choice requirement in a program, including ones nested in groups (e.g. a concentration's own options). */
+function choicesOf(reqs: Requirement[], plan: Plan, programId: string): ChoiceRequirement[] {
+  const out: ChoiceRequirement[] = [];
+  for (const r of reqs) {
+    if (r.kind === 'choice') {
+      out.push(r);
+      const picked = r.options[chosenOption(plan, programId, r)];
+      if (picked?.kind === 'group') out.push(...choicesOf(picked.requirements, plan, programId));
+    } else if (r.kind === 'group') out.push(...choicesOf(r.requirements, plan, programId));
+  }
+  return out;
+}
+
+/**
+ * Chosen programs (with their track/concentration choices) plus a search box to add more.
+ * `search` holds the query between renders; `rerender` redraws without saving.
+ */
+export function programPicker(cat: Catalog, plan: Plan, change: Change, search: { q: string }, rerender: () => void) {
+  const refs = cat.index.programs;
+  const chosen = plan.programs.map((pp) => ({ pp, ref: refs.find((r) => r.id === pp.id), prog: cat.programs[pp.id] }));
+
+  const chosenList = chosen.length
+    ? h('ul', { class: 'exams' }, chosen.map(({ pp, ref, prog }) => h('li', { class: 'erow' },
+      h('div', null,
+        h('b', null, ref?.name ?? pp.id), ' ', h('span', { class: 'muted small' }, ref?.type === 'minor' ? 'minor' : 'major'),
+        ref?.status === 'draft' ? h('span', { class: 'pill draft', title: 'Generated from the catalog; not yet reviewed' }, 'draft') : null,
+        prog ? choicesOf(prog.requirements, plan, pp.id).map((r) => h('label', { class: 'row choice' }, r.label + ' ',
+          h('select', { onchange: (e: Event) => change(() => { pp.choices[r.id] = (e.target as HTMLSelectElement).value; }) },
+            Object.keys(r.options).map((o) => h('option', { value: o, selected: chosenOption(plan, pp.id, r) === o }, o))))) : null),
+      h('span', null),
+      h('button', { type: 'button', class: 'x', 'aria-label': `Remove ${ref?.name ?? pp.id}`, onclick: () => change(() => { plan.programs = plan.programs.filter((x) => x !== pp); }) }, '×'))))
+    : h('p', { class: 'muted small' }, 'No programs chosen yet.');
+
+  const input = h('input', {
+    type: 'search', value: search.q, placeholder: 'Search majors and minors, e.g. psychology', 'aria-label': 'Search programs', style: 'flex:1 1 auto',
+    oninput: (e: Event) => {
+      search.q = (e.target as HTMLInputElement).value;
+      rerender();
+      const n = document.querySelector<HTMLInputElement>('input[aria-label="Search programs"]');
+      if (n) { n.focus(); n.setSelectionRange(search.q.length, search.q.length); }
+    },
+  });
+
+  const words = search.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const taken = new Set(plan.programs.map((p) => p.id));
+  const hay = (r: typeof refs[number]) => [r.name, r.type, r.department ?? '', r.division ?? ''].join(' ').toLowerCase().replace(/-/g, ' ');
+  const matches = words.length ? refs.filter((r) => !taken.has(r.id) && words.every((w) => hay(r).includes(w))) : [];
+  matches.sort((a, b) => Number(a.type === 'minor') - Number(b.type === 'minor') || a.name.localeCompare(b.name));
+  const shown = matches.slice(0, 12);
+
+  const nMajors = refs.filter((r) => r.type === 'major').length;
+  return h('div', null,
+    chosenList,
+    h('div', { class: 'row' }, input),
+    words.length
+      ? (shown.length
+        ? h('ul', { class: 'bank' }, shown.map((r) => h('li', { class: 'bi' },
+          h('div', { style: 'grid-column:1' }, h('b', null, r.name), ' ', h('span', { class: 'muted small' }, r.type),
+            r.status === 'draft' ? h('span', { class: 'pill draft' }, 'draft') : null,
+            r.division ? h('div', { class: 'muted small' }, [r.department ? titleCase(r.department) : null, titleCase(r.division)].filter(Boolean).join(' · ')) : null),
+          h('button', { type: 'button', style: 'grid-row:1;grid-column:2', onclick: () => { search.q = ''; change(() => { plan.programs = [...plan.programs, { id: r.id, choices: {} }]; }); } }, 'Add'))))
+        : h('p', { class: 'muted small' }, 'No matching programs.'))
+      : h('p', { class: 'muted small' }, `${nMajors} majors and ${refs.length - nMajors} minors. “draft” programs were generated from the catalog and not yet reviewed.`),
+    matches.length > shown.length ? h('p', { class: 'muted small' }, `${matches.length - shown.length} more — keep typing to narrow.`) : null);
 }
 
 // ---------- writing requirement ----------

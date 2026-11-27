@@ -1,0 +1,275 @@
+{
+ "id": "electrical-engineering-bs",
+ "name": "Electrical Engineering B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/electrical-and-computer-engineering/electrical-engineering-bs",
+ "division": "baskin-engineering",
+ "department": "electrical-and-computer-engineering",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Electrical and Computer Engineering",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECE 80T"
+    ],
+    [
+     "ECE 8"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Computer Science and Engineering",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CSE 20"
+    ],
+    [
+     "CSE 30"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "This course",
+   "kind": "allOf",
+   "courses": [
+    "CSE 12"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Computer Science and Engineering",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECE 13"
+    ],
+    [
+     "CSE 13S"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Mathematics",
+   "kind": "allOf",
+   "courses": [
+    "MATH 19A",
+    "MATH 19B"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Mathematics",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 23A",
+     "MATH 23B"
+    ],
+    [
+     "AM 30",
+     "AM 100"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Applied Mathematics",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 10"
+    ],
+    [
+     "MATH 21"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Applied Mathematics",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 20"
+    ],
+    [
+     "MATH 24"
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Physics",
+   "kind": "allOf",
+   "courses": [
+    "PHYS 5A",
+    "PHYS 5B",
+    "PHYS 5C",
+    "PHYS 5L",
+    "PHYS 5M",
+    "PHYS 5N",
+    "PHYS 5D"
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Electrical and Computer Engineering",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ECE 101",
+    "ECE 101L",
+    "ECE 102",
+    "ECE 102L",
+    "ECE 103",
+    "ECE 103L",
+    "ECE 135",
+    "ECE 135L",
+    "ECE 151",
+    "ECE 171",
+    "ECE 171L"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r11",
+   "label": "Computer Science and Engineering",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CSE 100",
+    "CSE 100L"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r12",
+   "label": "Statistics",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "CSE 107"
+    ],
+    [
+     "STAT 131"
+    ]
+   ]
+  },
+  {
+   "id": "r13",
+   "label": "Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 4,
+   "pool": [
+    "ECE 104",
+    "ECE 110",
+    "ECE 115",
+    "ECE 118",
+    "ECE 121",
+    "ECE 130",
+    "ECE 130L",
+    "ECE 136",
+    "ECE 141",
+    "ECE 145",
+    "ECE 157",
+    "ECE 157L",
+    "ECE 163",
+    "ECE 167",
+    "ECE 172",
+    "ECE 173",
+    "ECE 169",
+    "ECE 170",
+    "ECE 175",
+    "ECE 175L",
+    "ECE 176",
+    "ECE 176L",
+    "ECE 177",
+    "ECE 177L",
+    "ECE 178",
+    "ECE 180J",
+    "ECE 183",
+    "ECE 185",
+    "ECE 193",
+    "ECE 198",
+    "ECE 201",
+    "ECE 203",
+    "ECE 207",
+    "ECE 210",
+    "ECE 215",
+    "ECE 221",
+    "ECE 222A",
+    "ECE 230",
+    "ECE 231",
+    "ECE 241",
+    "ECE 242",
+    "ECE 243",
+    "ECE 245",
+    "ECE 275",
+    "PHYS 137",
+    "ECE 152",
+    "ECE 153",
+    "ECE 237",
+    "ECE 244",
+    "ECE 250",
+    "ECE 251",
+    "ECE 252",
+    "ECE 255",
+    "ECE 256",
+    "CSE 150"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r14",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECE 129A",
+     "ECE 129B",
+     "ECE 129C"
+    ],
+    [
+     "ECE 129A",
+     "ECE 195"
+    ]
+   ],
+   "upperDivision": true
+  },
+  {
+   "id": "r15",
+   "label": "Project Course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ECE 129A",
+    "ECE 129B",
+    "ECE 129C"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r16",
+   "label": "Project Course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ECE 129A",
+    "ECE 195"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Exit Requirement: Students are required to complete an exit survey and attend an exit interview. Portfolios of the students work will be collected from our courses for program evaluation. The portfolios will be reviewed by the Electric…"
+ ],
+ "prose": "Complete the following requirements. Some courses may be satisfied via exam credit .\nLower-Division Courses\nStudents gain a solid foundation in calculus, engineering mathematics, physics, computer science, and computer engineering during their first two years. Majors must complete the following 13 lower-division courses (including corresponding laboratories). These courses form part of the prerequisite sequence and should be completed during the first two years at UC Santa Cruz. The requirements are rigorous; students must be prepared to begin these courses early in their studies.\nElectrical and Computer Engineering\nOne of these courses:\nThis course is waived for transfer students.\nComputer Science and Engineering\nOne of these courses:\nA test-out option is available for CSE 20 .\nPlus this course:\nAnd one of the following\nMathematics\nTake the following courses:\nPlus one of the following options:\nApplied Mathematics\nOne of the following\nPlus one of the following\nPhysics\nAll of the following:\nPHYS 15A can be used as a substitute for PHYS 5A , and PHYS 15C as a substitute for PHYS 5C . These are honors courses and should only be taken by students who wish to take physics courses that are more challenging than PHYS 5A and PHYS 5C .\nUpper-Division Courses\nFifteen upper-division courses along with associated 1- or 2-credit laboratories are required for the major. The course requirements include both depth and breadth, technical writing, and a comprehensive capstone design project.\nAll students are required to take the following eight upper-division courses, with associated laboratories.\nElectrical and Computer Engineering\nComputer Science and Engineering\nStatistics\nOne of the following\nLecture/lab combinations count as one course.\nElectives\nIn addition to completing the courses required for both concentrations, electrical engineering majors must complete four elective courses chosen from the lists below. Students pursuing the Electronics/Optics concentration must choose at least three courses from the Electronics/Optics courses listed below. Students pursuing the Communications, Signals and Systems concentration must choose at least three courses from the Communication and Signals courses listed below.\nCertain graduate-level courses as well as those courses taught in conjunction with graduate courses may also be used to fulfill an elective requirement as listed below. No course may be counted twice.\nECE 183 can be taken as an elective course with an approval of the undergraduate director.\nDesign Elective: One of the four concentration courses chosen must include at least one of the following design electives ECE 118 , ECE 121 , ECE 157 & ECE 157L , ECE167 and ECE 173 . This course must be taken before the first capstone course ECE 129A .\nElectronics/Optics Concentration Courses\nElectrical and Computer Engineering\nPhysics\nLecture/lab combinations count as one course. Each of the ECE 183 , ECE 193 , and ECE 198 courses can be taken only once as an elective course.\n[( ECE 130 and ECE 230 ), ( ECE 141 and ECE 241 ), and ( ECE 172 and ECE 221 ) are undergraduate and graduate courses, and from each pair of classes only one can be taken for this program.] Students can petition to substitute ECE 218 for ECE 118 to fulfill program requirements, but will not fulfill the PR GE requirement.\nCommunications, Signals, Systems Concentration Courses\nElectrical and Computer Engineering\nComputer Science and Engineering\nLecture/lab combinations count as one course. Each of the ECE 183 , ECE 193 and ECE 198 courses can be taken only once as an elective course.\n[( ECE 130 and ECE 230 ), ( ECE 152 and ECE 252 ), ( ECE 141 and ECE 241 ), and ( ECE 153 and ECE 250 ) are undergraduate and graduate courses, and from each pair of classes only one can be taken for this program.] Students can petition to substitute ECE 218 for ECE 118 to fulfill program requirements, but will not fulfill the PR GE requirement.\nThe senior-year curriculum enables students to pursue independent study with a faculty member. Electrical engineering students are encouraged to take advantage of the opportunity to work within a faculty member’s research group as part of their educational experience. Internship programs with local industry are also available.\nDisciplinary Communication (DC) Requirement\nStudents in all majors must satisfy that major's upper-division Disciplinary Communication (DC) requirement. The DC requirement is satisfied by completing the senior capstone course sequence:\nEither these three courses:\nOr these two courses:\n10 credits for the senior thesis course, ECE-195 \"> ECE 195 , must be completed for this option.\nComprehensive Requirement\nThe senior comprehensive requirement for electrical engineering majors is in two parts: a project course and assessment options.\nProject Course\nThese senior-level courses encompass an in-depth project, including analysis, design, testing, and documentation, requiring students to call upon knowledge acquired throughout their undergraduate studies. Students must complete one capstone design course that spans three quarters. Current course choices include the following:\nOr complete the following courses:\n10 credits for the senior thesis course, ECE 195 , must be completed for this option.\nExit Requirement\nStudents are required to complete an exit survey and attend an exit interview. Portfolios of the students work will be collected from our courses for program evaluation. The portfolios will be reviewed by the Electrical and Computer Engineering undergraduate committee and will include project report(s) and one- or two-page overview of the student’s contribution to the project(s). One of the reports has to be either capstone report ( ECE 129A / ECE 129B / ECE 129C ) or the student's senior thesis. Students with a GPA below 2.5 and without a senior thesis also need to submit a two-page essay concerning the relationship of engineering to society (specific topic will be provided by the Electrical and Computer Engineering Department)."
+}

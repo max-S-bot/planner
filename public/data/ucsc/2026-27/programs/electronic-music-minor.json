@@ -1,0 +1,154 @@
+{
+ "id": "electronic-music-minor",
+ "name": "Electronic Music Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/arts-division/music/electronic-music-minor",
+ "division": "arts-division",
+ "department": "music",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Electronic Music History Requirement",
+   "kind": "allOf",
+   "courses": [
+    "MUSC 80C"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Music History Elective",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MUSC 11A"
+    ],
+    [
+     "MUSC 11B"
+    ],
+    [
+     "MUSC 11C"
+    ],
+    [
+     "MUSC 11D"
+    ],
+    [
+     "MUSC 11E"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Technical Sound Elective",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MUSC 71"
+    ],
+    [
+     "MUSC 72"
+    ],
+    [
+     "MUSC 80K"
+    ],
+    [
+     "MUSC 80L"
+    ],
+    [
+     "MUSC 80R"
+    ],
+    [
+     "FILM 171A"
+    ],
+    [
+     "THEA 114"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Introductory Programming Elective",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CSE 5J"
+    ],
+    [
+     "CSE 20"
+    ],
+    [
+     "CT 20"
+    ],
+    [
+     "ECE 101"
+    ],
+    [
+     "ECE 153"
+    ],
+    [
+     "ECE 171"
+    ],
+    [
+     "PHYS 160"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Lecture/Seminar Electives",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MUSC 105H"
+    ],
+    [
+     "MUSC 123A"
+    ],
+    [
+     "MUSC 123B"
+    ],
+    [
+     "MUSC 123C"
+    ],
+    [
+     "MUSC 150N"
+    ],
+    [
+     "MUSC 150P"
+    ],
+    [
+     "MUSC 150R"
+    ],
+    [
+     "MUSC 150Z"
+    ],
+    [
+     "MUSC 206B"
+    ],
+    [
+     "MUSC 206C"
+    ],
+    [
+     "MUSC 254A"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Upper-Division Workshop/Ensemble Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 1,
+   "pool": [
+    "MUSC 73",
+    "MUSC 129",
+    "MUSC 167",
+    "MUSC 167R",
+    "MUSC 267"
+   ],
+   "unverified": true
+  }
+ ],
+ "prose": "Complete the following requirements. All upper-division courses attempted toward the minor must be taken for a letter grade. Lower-division courses can be taken for a letter grade or Pass/No Pass.\nLower-Division Courses\nElectronic Music History Requirement\nTake the following course.\nLower-Division Music History Elective\nTake one course from the following list. A similar music survey/history course taken here or at another institution may be approved by the department. Email music@ucsc.edu if you have questions regarding a possible substitution.\nLower-Division Music Theory Requirement\nStudents must take the Theory Placement Exam in order to test into the appropriate western music theory course ( MUSC 14 , or MUSC 30A ). If a student places into MUSC 30A via the exam, they will automatically satisfy the minor's theory requirement. Students who place into MUSC 14 must pass the course to satisfy the minor's theory requirement.\nStudents that have passed theory/musicianship courses at California community colleges (CCC) with the following C-ID descriptors can have those courses articulated for certain Western theory courses at UC Santa Cruz, including MUSC 14 , MUSC 30A , MUSC 30B , and MUSC 30C (and MUSC 31 : Ear Training).\nRelevant theory C-ID articulations:\nMUSC 110 -> MUSC 14\nMUSC 120 and MUSC 125 -> MUSC 30A and MUSC 31\nMUSC 130 and MUSC 135 -> MUSC 30B and MUSC 31\nMUSC 140 and MUSC 145 -> MUSC 30C and MUSC 31\nTechnical Sound Elective\nTake one course from the following list. A similar music course that has a technical focus may be approved by the department. Email music@ucsc.edu if you have questions regarding a possible substitution.\nIntroductory Programming Elective\nTake one of the following courses. A similar programming course taken here or at another institution may be approved by the department. Email music@ucsc.edu if you have questions regarding a possible substitution. A test-out option is available for CSE 20 . If a student tests out of CSE 20 via the exam, they will automatically satisfy the minor's programming requirement. Students who place into CSE 20 must pass the course, or another from the list, to satisfy the minor's programming requirement.\nUpper-Division Courses\nUpper-Division Lecture/Seminar Electives\nTake four (4) of the following courses. Testing out of MUSC 123A is possible via technical assessment. If a student tests out of MUSC 123A via assessment, they should plan to take another course from this list, outside the 123 series, to fulfill their last elective.\nMUSC 254A does have an undergraduate equivalent, MUSC 105X (a new course, first being offered in the spring 2026 term). Students can take either 105X or MUSC 254A to satisfy an elective, but not both.\nUpper-Division Workshop/Ensemble Electives\nTake three (3) of the following courses. All courses in list, except MUSC 167R , can be repeated for credit.\nPlanner\nThe table below is for informational purposes and does not reflect all university, general education, and credit requirements. See Undergraduate Graduation Requirements for more information.\nTwo-Year Electronic Music Minor Plan\n^Satisfies programming elective; can be replaced with CSE 5J , or other classes from list\n~Satisfies music theory requirement; can be fulfilled by placing directly into MUSC 30A via the Theory Placement Exam\n#Satisfies technical sound elective; can be replaced with MUSC 71 , MUSC 72 , MUSC 80K , MUSC 80R , MUSC 80U, or other classes\n*Satisfies the music history requirement; can be replaced with MUSC 11A , 11C 11D, or 11E\n%Satisfies an upper-division elective requirement; can be replaced with other courses from the list\n+Satisfies an upper-division workshop/ensemble requirement; can be replaced with other courses from the list\nGeneral Education (GE) Codes\nThe MUSC 11 requirement can satisfy one of the following GE codes: MUSC 11A - IM; MUSC 11B - ER, MUSC 11C - ER, MUSC 11D - CC; & MUSC 11E - ER.\nAll workshops/ensembles listed satisfy the PR-C GE, except MUSC 167 .\nThe technical sound elective can satisfy one of the following GE codes: MUSC 71 - PR-C; MUSC 80K - PE-E; MUSC 80L - MF; MUSC 80R - PE-T; MUSC 80U - MF.\nThe programming requirement can satisfy one of the following GE codes: CSE 5J - MF; and CSE 20 - MF."
+}

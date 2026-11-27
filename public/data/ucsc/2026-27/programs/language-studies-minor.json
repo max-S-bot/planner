@@ -1,0 +1,53 @@
+{
+ "id": "language-studies-minor",
+ "name": "Language Studies Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/linguistics/language-studies-minor",
+ "division": "humanities-division",
+ "department": "linguistics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: take the following course",
+   "kind": "allOf",
+   "courses": [
+    "LING 50"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Language",
+   "kind": "allOf",
+   "courses": [
+    "CHIN 6",
+    "FREN 6",
+    "ITAL 6",
+    "JAPN 6",
+    "SPAN 6",
+    "SPHS 6"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r3",
+   "label": "Upper-Division Courses: take two of the following courses",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "LING 100",
+    "LING 101",
+    "LING 111",
+    "LING 112",
+    "LING 171"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Advanced Language Requirement: One 5-credit Advanced Language course is required. Courses must be within the language of concentration and can be chosen from the following:",
+  "Upper-Division Electives: The minor requires two 5-credit upper-division elective courses. Courses may be chosen from:",
+  "Course Substitution Policy: Students may substitute up to two outside courses toward the Upper-Division Electives requirement. These courses include independent study ( LING 199 ), language-focused courses from other UC Santa Cruz departments, a…"
+ ],
+ "prose": "Complete the following requirements for the language studies minor. Courses may be taken for a letter grade or Pass/No Pass.\nLower-Division Courses\nTake the following course:\nLower-Division Language\nStudents must demonstrate a level of competency in the language of concentration. This is accomplished by completing one of the Level 6 language courses below, or its equivalent. These courses all have prerequisites of levels 1-5 or their equivalent.\nUpper-Division Courses\nThe minor requires 25 upper-division credits. These requirements are comprised of two required linguistics courses, one advanced language course, and two electives, as follows:\nTake two of the following courses:\nStudents may not apply both LING 111 and LING 112 toward the minor.\nAdvanced Language Requirement\nOne 5-credit Advanced Language course is required. Courses must be within the language of concentration and can be chosen from the following:\nChinese: CHIN 100-199\nFrench: FREN 111 -114 and 120-199 or from the LIT 182 series\nItalian: ITAL 100 -199 (excluding ITAL 101 ) or from the LIT 185 series\nJapanese: JAPN 100-199\nSpanish: SPAN 100-199, SPHS 100-199, or from the LIT 188 or 189 series\nNote : The LIT courses listed above may only be used to fulfill the Advanced Language requirement if a student has completed or tested out of Level 6 of the corresponding lower-division language prior to taking the class. If Level 6 is not yet completed in that language, students may use the LIT courses toward the Cultural Context/Upper-Division Electives requirement.\nUpper-Division Electives\nThe minor requires two 5-credit upper-division elective courses. Courses may be chosen from:\nLING 100 -189\nLING 200-289 (with instructor permission)\nThe list of approved cultural context courses\nAdditional Advanced Language courses listed above\nThe two courses may be any combination of these four options. Cultural context courses allow students to study disciplines such as literature, history, and politics as they relate to their language of concentration. Cultural context courses and advanced language courses must align with the language of concentration. See the Course Substitution Policy section for information about using pre-approved outside courses not listed above. Students must receive instructor permission to enroll in graduate-level courses. A list of course options being offered in the upcoming quarters is available.\nCourse Substitution Policy\nStudents may substitute up to two outside courses toward the Upper-Division Electives requirement. These courses include independent study ( LING 199 ), language-focused courses from other UC Santa Cruz departments, and courses from other institutions. Substitutions must be upper-division courses and fit into a coherent program of study. A list of pre-approved outside courses is available for reference. Students should contact the department to inquire about using courses not on this list. Students may apply no more than one quarter of LING 199 . Advanced language courses taken at UCSC and courses listed as Cultural Context Courses for the language of concentration do not count toward the two-course limit."
+}

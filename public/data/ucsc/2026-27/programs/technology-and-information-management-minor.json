@@ -1,0 +1,120 @@
+{
+ "id": "technology-and-information-management-minor",
+ "name": "Technology and Information Management Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/technology-and-information-management/technology-and-information-management-minor",
+ "division": "baskin-engineering",
+ "department": "technology-and-information-management",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 11A"
+    ],
+    [
+     "MATH 11A"
+    ],
+    [
+     "MATH 20A"
+    ],
+    [
+     "MATH 19A"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 11B"
+    ],
+    [
+     "MATH 11B"
+    ],
+    [
+     "MATH 19B"
+    ],
+    [
+     "MATH 20B"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CSE 20"
+    ],
+    [
+     "CSE 30"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: the following course",
+   "kind": "allOf",
+   "courses": [
+    "TIM 50"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "TIM 58"
+    ],
+    [
+     "TIM 80C"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Upper-Division Courses: mathematics (1 Course)",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "CSE 107"
+    ],
+    [
+     "ECON 113"
+    ],
+    [
+     "STAT 131"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Upper-Division Courses: electives (4 Courses)",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 4,
+   "pool": [
+    "CSE 150",
+    "CSE 180",
+    "CSE 182",
+    "ECON 100A",
+    "ECON 100M",
+    "ECON 100B",
+    "ECON 100N",
+    "TIM 172A",
+    "TIM 172B",
+    "TIM 175"
+   ]
+  }
+ ],
+ "prose": "Below are the requirements for the Technology and Information Management Minor. Some courses may be satisfied via exam credit. Courses may be taken for a letter grade or pass/no pass.\nLower-Division Courses\nMathematics (2 Courses)\nMath placement is required for one or more of the foundational courses for this minor. For more information, please review the Math Placement website .\nOne of the following\nPlus one of the following\nComputer Science and Engineering (3 Courses)\nOne of the following\nClearing the CSE 20 “ CSE 20 “Test Out” bar will also satisfy this requirement.\" target=\"_blank\">Test Out ” bar will also satisfy this requirement.\nPlus the following course\nPlus one of the following options\nUpper-Division Courses\nMathematics (1 Course)\nOne of the following courses:\nElectives (4 Courses)\nFour courses from the following list:\nStrongly recommend TIM 172A or TIM 175 as one of the four electives.\nEither CSE 180 or CSE 182\nEither ECON 100A or ECON 100M\nEither ECON 100B or ECON 100N"
+}

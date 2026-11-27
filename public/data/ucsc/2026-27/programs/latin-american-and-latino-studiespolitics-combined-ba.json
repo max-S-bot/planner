@@ -1,0 +1,74 @@
+{
+ "id": "latin-american-and-latino-studiespolitics-combined-ba",
+ "name": "Latin American and Latino Studies/Politics Combined B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/latin-american-and-latino-studies/latin-american-and-latino-studiespolitics-combined-ba",
+ "division": "social-sciences-division",
+ "department": "latin-american-and-latino-studies",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Requirements: one LALS introductory course",
+   "kind": "oneOf",
+   "options": [
+    [
+     "LALS 1"
+    ],
+    [
+     "LALS 5"
+    ],
+    [
+     "LALS 10"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Upper-Division Requirements: take the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "LALS 100",
+    "LALS 100A",
+    "LALS 100L",
+    "POLI 140C"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Upper-Division Requirements: three politics core courses chosen from",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "POLI 140A",
+    "POLI 140D",
+    "POLI 140E",
+    "POLI 160A",
+    "POLI 160C",
+    "POLI 160D"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LALS 100A"
+    ],
+    [
+     "LALS 100L"
+    ]
+   ]
+  }
+ ],
+ "unchecked": [
+  "A minimum of 12 courses and one lab are required for the Latin American and Latino Studies (LALS) and Politics Combined B.A. Students considering a double major or major/minor plan with the combined major in LALS and politics should contact the LALS undergr…",
+  "One lower-division POLI course: Students take one 5-credit course chosen from POLI 1 -70. See the courses section of the UCSC General Catalog for a list of options.",
+  "Three upper-division electives: Students choose two additional 5-credit upper-division electives from LALS courses numbered 101-190, and one additional 5-credit upper-division elective from politics courses numbered 100-189."
+ ],
+ "prose": "A minimum of 12 courses and one lab are required for the Latin American and Latino Studies (LALS) and Politics Combined B.A. Students considering a double major or major/minor plan with the combined major in LALS and politics should contact the LALS undergraduate advisor to discuss their options.\nLower-Division Requirements\nStudents complete a lower-division politics course, chosen from politics courses numbered 1-70, and one LALS introductory course, chosen from LALS 1 or LALS 5 or LALS 10 .\nOne LALS introductory course\nOne lower-division POLI course\nStudents take one 5-credit course chosen from POLI 1 -70. See the courses section of the UCSC General Catalog for a list of options.\nUpper-Division Requirements\nTake the following courses:\nThree politics core courses chosen from:\nThree upper-division electives\nStudents choose two additional 5-credit upper-division electives from LALS courses numbered 101-190, and one additional 5-credit upper-division elective from politics courses numbered 100-189.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy a disciplinary communication (DC) requirement. The DC requirement for the LALS and politics combined B.A. is met by completing:\nComprehensive Requirement\nStudents satisfy the Comprehensive Requirement by completing either an LALS senior seminar (LALS 194 A-Z, excluding L) and seminar lab ( LALS 194L ), or a politics senior seminar (POLI 190 A-Z)."
+}

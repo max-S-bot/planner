@@ -1,0 +1,204 @@
+{
+ "id": "feminist-studies-ba",
+ "name": "Feminist Studies B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/feminist-studies/feminist-studies-ba",
+ "division": "humanities-division",
+ "department": "feminist-studies",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: take the following course",
+   "kind": "allOf",
+   "courses": [
+    "FMST 1"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "FMST 10"
+    ],
+    [
+     "FMST 12"
+    ],
+    [
+     "FMST 14"
+    ],
+    [
+     "FMST 15"
+    ],
+    [
+     "FMST 16"
+    ],
+    [
+     "FMST 18"
+    ],
+    [
+     "FMST 19"
+    ],
+    [
+     "FMST 20"
+    ],
+    [
+     "FMST 21"
+    ],
+    [
+     "FMST 30"
+    ],
+    [
+     "FMST 31"
+    ],
+    [
+     "FMST 40"
+    ],
+    [
+     "FMST 41"
+    ],
+    [
+     "FMST 43"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Upper-Division Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "FMST 100"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 7,
+   "pool": [
+    "APLX 112",
+    "CRES 100",
+    "CRES 101",
+    "HIS 106B",
+    "HIS 109A",
+    "HIS 110A",
+    "HIS 112",
+    "HIS 113C",
+    "HIS 121B",
+    "HIS 128",
+    "HIS 131",
+    "HIS 140C",
+    "HIS 140D",
+    "HIS 140E",
+    "HIS 150F",
+    "HIS 151A",
+    "HIS 159B",
+    "HIS 196H",
+    "HISC 113",
+    "HISC 125",
+    "LIT 112P",
+    "LIT 121M",
+    "LIT 121O",
+    "LIT 146G",
+    "LIT 156A",
+    "LIT 161B",
+    "LIT 162C",
+    "LIT 166A",
+    "LIT 166E",
+    "LIT 167E",
+    "ANTH 110T",
+    "ANTH 130E",
+    "ANTH 130L",
+    "ANTH 130O",
+    "ANTH 131",
+    "ANTH 134",
+    "ANTH 158",
+    "ANTH 160",
+    "ANTH 194M",
+    "ANTH 194X",
+    "CMMU 151",
+    "CMMU 161",
+    "EDUC 135",
+    "LALS 144",
+    "LALS 172",
+    "LALS 175",
+    "POLI 103",
+    "PSYC 107",
+    "PSYC 140G",
+    "PSYC 140H",
+    "PSYC 140L",
+    "PSYC 140Q",
+    "PSYC 140T",
+    "PSYC 149",
+    "PSYC 153",
+    "SOCY 158",
+    "PSYC 159A",
+    "PSYC 159D",
+    "SOCY 111",
+    "SOCY 120",
+    "SOCY 121",
+    "SOCY 126",
+    "SOCY 132",
+    "SOCY 145",
+    "SOCY 149",
+    "SOCY 150",
+    "SOCY 152",
+    "SOCY 157",
+    "SOCY 156",
+    "SOCY 172",
+    "SOCY 176",
+    "SOCY 187",
+    "FILM 130",
+    "FILM 165A",
+    "FILM 165B",
+    "FILM 165C",
+    "FILM 165D",
+    "FILM 165E",
+    "FILM 165G",
+    "FILM 194E",
+    "HAVC 115",
+    "HAVC 140C",
+    "HAVC 141F",
+    "HAVC 170",
+    "HAVC 172",
+    "HAVC 186",
+    "HAVC 186Q",
+    "THEA 161M",
+    "THEA 161T",
+    "JRLC 135",
+    "OAKS 150"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r5",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "FMST 194A",
+    "FMST 194B",
+    "FMST 194C",
+    "FMST 194D",
+    "FMST 194F",
+    "FMST 194G",
+    "FMST 194H",
+    "FMST 194I",
+    "FMST 194T",
+    "FMST 194W",
+    "FMST 194X",
+    "FMST 194Y",
+    "FMST 195"
+   ],
+   "unverified": true
+  }
+ ],
+ "unchecked": [
+  "Feminist studies majors must complete 11 courses including FMST 1 , one lower-division feminist studies course, FMST 100 , and a comprehensive senior exit requirement. To satisfy the major requirements, students must complete a minimum of five courses at UC…"
+ ],
+ "prose": "Feminist studies majors must complete 11 courses including FMST 1 , one lower-division feminist studies course, FMST 100 , and a comprehensive senior exit requirement. To satisfy the major requirements, students must complete a minimum of five courses at UC Santa Cruz taught directly in the feminist studies program (courses designated FMST, not including FMST 193 , FMST 198 , or FMST 199 ). FMST 100 and the senior exit requirement should be included in these courses absent an approved student petition.\nLower-Division Courses\nTake the following course:\nAnd one of the following courses:\nUpper-Division Courses\nStudents are required to complete FMST 100 , Feminist Theories, at UC Santa Cruz absent a petition.\nElectives\nStudents complete seven additional 5-credit upper-division electives. Courses may be chosen from FMST 100 -199, or the lists of approved electives from affiliated departments below. As stated in the Course Substitution Policy, a minimum of five courses used toward major requirements must be taken in the feminist studies program at UC Santa Cruz (i.e. courses designated FMST). FMST 193 , 198, and 199 do not count toward this five-course minimum. Courses cross-listed with a FMST course will count toward this five-course minimum. At most three courses may be transferred to count toward the major, including three Education Abroad Program (EAP) courses or courses from another university. The Feminist Studies Tentative Curriculum is the definitive list of courses offered during the current academic year that will satisfy major requirements and is comprised of courses offered both from within the feminist studies program but also with approved courses originating from many different departments throughout UC Santa Cruz. Please consult Feminist Studies Advising with any questions regarding this requirement.\nDivision of the Humanities Approved Electives\nDivision of Social Sciences Approved Electives\nDivision of the Arts Approved Electives\nThe Colleges Approved Electives\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement. The DC requirement in feminist studies is satisfied by completing the comprehensive requirement (FMST 194 or FMST 195 ).\nComprehensive Requirement\nComprehensive requirement options include a senior seminar taught by core faculty or a senior thesis/project. Completion of the Entry Level Writing and Composition Requirements are prerequisites to FMST 194 and FMST 195 .\nStudents who wish to complete FMST 195 , Senior Thesis or Project, should consult early with the feminist studies advisor and a prospective faculty advisor. The senior thesis or project option is by petition only, and faculty advisors may request that students complete a Senior Seminar (FMST 194) before agreeing to supervise a senior thesis or project.\nDouble majors may be able to write a thesis of 50 or more pages over three quarters to satisfy the comprehensive requirements of feminist studies and the second major. The feminist studies program will review and approve or deny proposals for a double thesis on a case-by-case basis.\nStudents should be aware that not all departments will accept a double thesis. Students who wish to propose a double thesis should consult with both major advisors before the end of their junior year. Such a proposal must be approved by both departments or referred to the Committee on Educational Policy. In evaluating such proposals, the departments will require the student to have completed significantly more work than the minimum required for the comprehensive requirement of each major. The student's work must clearly explain to the reader the relevance of the work to both disciplines."
+}

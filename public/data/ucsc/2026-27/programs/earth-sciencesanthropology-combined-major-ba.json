@@ -1,0 +1,151 @@
+{
+ "id": "earth-sciencesanthropology-combined-major-ba",
+ "name": "Earth Sciences/Anthropology Combined Major B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/earth-and-planetary-sciences/earth-sciencesanthropology-combined-major-ba",
+ "division": "physical-and-biological-sciences-division",
+ "department": "earth-and-planetary-sciences",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: all of the following courses",
+   "kind": "allOf",
+   "courses": [
+    "ANTH 1",
+    "ANTH 2",
+    "ANTH 3"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "EART 5",
+     "EART 5L"
+    ],
+    [
+     "EART 10",
+     "EART 10L"
+    ],
+    [
+     "EART 20",
+     "EART 20L"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 11A"
+    ],
+    [
+     "MATH 11B"
+    ],
+    [
+     "MATH 19A"
+    ],
+    [
+     "MATH 19B"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: five lower-division science courses",
+   "kind": "pick",
+   "count": 5,
+   "pool": [
+    "BIOL 20A",
+    "BIOE 20B",
+    "BIOE 20C",
+    "PHYS 6A",
+    "PHYS 6L",
+    "PHYS 6B",
+    "PHYS 6M",
+    "CHEM 3A",
+    "CHEM 3B",
+    "CHEM 3C",
+    "CHEM 4A",
+    "CHEM 4AL",
+    "CHEM 4B",
+    "CHEM 4BL"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Courses: take the following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "EART 110A"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Disciplinary Communication (DC) Requirement: one of the following options",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "EART 189A",
+     "EART 189B"
+    ],
+    [
+     "EART 191",
+     "EART 191C",
+     "EART 191D",
+     "EART 195"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Disciplinary Communication (DC) Requirement: or one course from this list",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ANTH 194C"
+    ],
+    [
+     "ANTH 194H"
+    ],
+    [
+     "ANTH 194L"
+    ],
+    [
+     "ANTH 194U"
+    ],
+    [
+     "ANTH 194V"
+    ],
+    [
+     "ANTH 194Y"
+    ],
+    [
+     "ANTH 196L"
+    ],
+    [
+     "ANTH 196T"
+    ],
+    [
+     "ANTH 196U"
+    ],
+    [
+     "ANTH 196W"
+    ]
+   ]
+  }
+ ],
+ "unchecked": [
+  "Earth Sciences Electives: Three upper-division Earth sciences courses of 5 or more credits, chosen from EART 100 -199 (excluding EART 196B and EART 198 ). No more than one quarter of EART 199 may be used as an elective. Lecture/lab combination…",
+  "Anthropology Electives: Four 5-credit or more upper-division archeology, biological/medical/environmental anthropology, or laboratory methods courses. Students should consult the Anthropology Department’s course list , and reference courses …"
+ ],
+ "prose": "Complete the following requirements. Some courses may be satisfied via exam credit .\nLower-Division Courses\nAll of the following courses:\nPlus one of the following options:\nEART 5 , EART 10 , EART 20 , and the corresponding labs are interchangeable.\nPlus one of the following options:\nPlus five lower-division science courses\nStudents choose five courses from the following list. Where the lab course follows a lecture course, the lab must be taken. The pair of courses counts as a single course.\nStudents may count courses either from the CHEM 3 series or the CHEM 4 series, but they may not count both.\nCHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nUpper-Division Courses\nTake the following course:\nElectives\nStudents complete seven electives, three in Earth sciences and four in anthropology, as follows:\nEarth Sciences Electives\nThree upper-division Earth sciences courses of 5 or more credits, chosen from EART 100 -199 (excluding EART 196B and EART 198 ). No more than one quarter of EART 199 may be used as an elective. Lecture/lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be passed to count for this requirement.\nAnthropology Electives\nFour 5-credit or more upper-division archeology, biological/medical/environmental anthropology, or laboratory methods courses. Students should consult the Anthropology Department’s course list , and reference courses listed under the Archeology, Biological/Medical/Environmental Anthropology, and Laboratory Methods courses heading.\nDisciplinary Communication (DC) Requirement\nIn order to satisfy the DC requirement, students must fulfill one of the two options:\nOne of the following options:\nOr one course from this list:\nStudents may complete one Anthropology 194 or 196 series senior seminar in physical anthropology or archaeology, listed below.\nCourses may simultaneously satisfy both the DC requirement and the upper-division Earth sciences or anthropology elective requirement.\nComprehensive Requirement\nAll students must satisfy the senior comprehensive requirement. The intent of this requirement is to synthesize knowledge and skills from a student’s undergraduate career. Therefore, prior to completing an activity to satisfy the senior comprehensive requirement, students should have already completed EART 110A , and three other upper-division courses that fulfill major requirements. Students should consult an adviser if they have any questions about the timing of their proposed comprehensive requirement activity.\nNote: Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement.\nTo satisfy the comprehensive requirement, each student in this major must complete one of the following options:\nOption 1: Satisfactory completion of an Anthropology 194 or 196 series senior seminar in physical anthropology or archaeology, listed in the DC section above.\nOption 2: Satisfactory completion of EART 189A and EART 189B *, Geographic Information Systems with Applications in Earth Sciences and Summer Field Internship.\nOption 3: Satisfactory completion of EART 191 or EART 191D , Earth Sciences Capstone Seminar or Practical Geochemistry.\nOption 4: Satisfactory completion of a senior thesis ( EART 195 ) with faculty readers from both departments, which must include a significant element of independent research or original work and can only be undertaken after agreement is obtained from faculty members to supervise it (at least three quarters in advance of completion).\nOption 5: Satisfactory completion of a 5-credit internship ( EART 198 ) under the guidance of an on-site supervisor, with coordination and prior approval of the Earth and Planetary Science Department’s internship director. The project must include a comprehensive final written report.\n* EART 189A and EART 189B have as prerequisites EART 109 and EART 109L , EART 110A , and EART 110B and EART 110M ."
+}

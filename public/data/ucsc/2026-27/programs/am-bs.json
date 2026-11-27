@@ -332,5 +332,9 @@
   ],
   "notes": [
     "Also required: exit survey; letter grades in all major courses (not tracked)."
-  ]
+  ],
+  "status": "reviewed",
+  "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/applied-mathematics/applied-mathematics-bs",
+  "division": "baskin-engineering",
+  "department": "applied-mathematics"
 }

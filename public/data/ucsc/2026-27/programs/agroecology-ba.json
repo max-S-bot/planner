@@ -1,0 +1,265 @@
+{
+ "id": "agroecology-ba",
+ "name": "Agroecology B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/environmental-studies/agroecology-ba",
+ "division": "social-sciences-division",
+ "department": "environmental-studies",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ENVS 23"
+    ],
+    [
+     "CHEM 3A",
+     "CHEM 3B"
+    ],
+    [
+     "CHEM 4A",
+     "CHEM 4AL",
+     "CHEM 4B",
+     "CHEM 4BL"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ENVS 24"
+    ],
+    [
+     "BIOE 20C"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: both of the following",
+   "kind": "allOf",
+   "courses": [
+    "ENVS 25",
+    "ENVS 80F"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 3"
+    ],
+    [
+     "AM 11A"
+    ],
+    [
+     "MATH 3"
+    ],
+    [
+     "MATH 11A"
+    ],
+    [
+     "MATH 16A"
+    ],
+    [
+     "MATH 19A"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Lower-Division Courses: one of these statistics series",
+   "kind": "oneOf",
+   "options": [
+    [
+     "STAT 7",
+     "STAT 7L"
+    ],
+    [
+     "STAT 17",
+     "STAT 17L"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ANTH 2"
+    ],
+    [
+     "SOCY 1"
+    ],
+    [
+     "SOCY 10"
+    ],
+    [
+     "SOCY 15"
+    ],
+    [
+     "ENVS 26"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Upper-Division Courses: all of the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ENVS 100",
+    "ENVS 100L",
+    "ENVS 130A",
+    "ENVS 130L"
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Upper-Division Courses: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ENVS 130C"
+    ],
+    [
+     "ENVS 133"
+    ],
+    [
+     "ENVS 133B"
+    ],
+    [
+     "ENVS 135"
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Upper-Division Courses: four Agroecology electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 4,
+   "pool": [
+    "ENVS 108",
+    "ENVS 108L",
+    "ENVS 130C",
+    "ENVS 131",
+    "ENVS 133",
+    "ENVS 133B",
+    "ENVS 135",
+    "ENVS 142",
+    "ENVS 143",
+    "ENVS 160",
+    "ENVS 161A",
+    "ENVS 162",
+    "ENVS 162L",
+    "ENVS 163",
+    "ENVS 163L",
+    "ENVS 164",
+    "ENVS 166",
+    "ENVS 168",
+    "ENVS 169",
+    "ENVS 170",
+    "ENVS 183A",
+    "ENVS 195A",
+    "BIOE 118",
+    "BIOE 145",
+    "CMMU 149",
+    "CMMU 186"
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Required Internship or Independent Study",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ENVS 83"
+    ],
+    [
+     "ENVS 84"
+    ],
+    [
+     "ENVS 99F"
+    ],
+    [
+     "ENVS 183"
+    ],
+    [
+     "ENVS 199F"
+    ]
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ENVS 100"
+    ],
+    [
+     "ENVS 100L"
+    ]
+   ]
+  },
+  {
+   "id": "r12",
+   "label": "Disciplinary Communication (DC) Requirement: one of the following",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ENVS 183B"
+    ],
+    [
+     "ENVS 190"
+    ],
+    [
+     "ENVS 195B"
+    ],
+    [
+     "ENVS 196"
+    ],
+    [
+     "ENVS 196G"
+    ]
+   ]
+  },
+  {
+   "id": "r13",
+   "label": "Comprehensive Requirement: one of the following",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ENVS 183B"
+    ],
+    [
+     "ENVS 190"
+    ],
+    [
+     "ENVS 195B"
+    ],
+    [
+     "ENVS 196"
+    ],
+    [
+     "ENVS 196G"
+    ]
+   ]
+  }
+ ],
+ "prose": "Continuing students must complete all lower-division course requirements before taking ENVS 100 and ENVS 100L . Some courses may be satisfied via exam credit .\nLower-Division Courses\nOne of the following options:\nCHEM 3B taken fall 2026 or later will satisfy this requirement as it is inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL .\nPlus one of the following courses:\nPlus both of the following:\nPlus one of the following courses:\nMay also be satisfied with a score of 3 or higher on the AP Calculus exam or a score of 300 or higher on the ALEKS Math Placement Exam.\nPlus one of these statistics series:\nPlus one of the following courses:\nUpper-Division Courses\nAll of the following courses:\nENVS 100 and ENVS 100L are offered twice yearly, during the winter and spring quarters. ENVS 130A and ENVS 130L are offered fall quarter only. ENVS 130B is offered winter quarter only.\nPlus one of the following courses:\nPlus four Agroecology electives:\nStudents take four courses from the following list. These may not include any courses used to fulfill the requirements listed above.\nLecture/lab combinations count as one course. Associated labs are required only when required by the lecture.\nStudents may take ENVS 183A or ENVS 195A , but not both. ENVS 133 and ENVS 133B may not both be counted toward the major.\nIf students wish to petition to substitute a course not on the agroecology elective list, contact envsadvi@ucsc.edu.\nRequired Internship or Independent Study\nComplete one of the following in a topic related to agroecology, aquaculture, or sustainable food systems:\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. A primary goal of the agroecology major is to train students who are able to critically analyze interdisciplinary environmental problems, justify their position on an issue, and communicate that position to a range of audiences verbally and in writing.\nThe DC requirement in agroecology is satisfied by completing:\nPlus one of the following:\nENVS 183B and ENVS 195B are usually taken after successfully completing ENVS 183A and ENVS 195A respectively.\nComprehensive Requirement\nThe senior comprehensive may be satisfied by completing one of the options listed below. All courses used to satisfy the senior comprehensive requirement must be taken for a letter grade. The topic engaged in the senior comprehensive courses must be relevant to the field of agroecology.\nBefore enrolling in the senior thesis or senior internship option, students must formally apply to work with a particular faculty mentor very early in their thesis or project preparation. The senior thesis and senior internship option require careful planning, additional independent research, and at least a two-quarter commitment.\nStudents with advanced skills in one of the graduate focal areas may also take a graduate seminar by invitation from the instructor.\nPlus one of the following:\nENVS 183B and ENVS 195B are usually taken after successfully completing ENVS 183A and ENVS 195A respectively."
+}

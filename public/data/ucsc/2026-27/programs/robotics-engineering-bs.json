@@ -1,0 +1,317 @@
+{
+ "id": "robotics-engineering-bs",
+ "name": "Robotics Engineering B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/electrical-and-computer-engineering/robotics-engineering-bs",
+ "division": "baskin-engineering",
+ "department": "electrical-and-computer-engineering",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: either of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 10"
+    ],
+    [
+     "MATH 21"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: either of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 20"
+    ],
+    [
+     "MATH 24"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "The following",
+   "kind": "allOf",
+   "courses": [
+    "CSE 12",
+    "CSE 20",
+    "CSE 30"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: either of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 23A"
+    ],
+    [
+     "AM 30"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Lower-Division Courses: either of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECE 13"
+    ],
+    [
+     "CSE 13S"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Lower-Division Courses: all the following courses",
+   "kind": "allOf",
+   "courses": [
+    "CSE 16",
+    "MATH 19A",
+    "MATH 19B",
+    "PHYS 5A",
+    "PHYS 5L",
+    "PHYS 5C",
+    "PHYS 5N",
+    "ECE 9",
+    "ECE 10"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Upper-Division Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CSE 100",
+    "CSE 100L",
+    "ECE 141",
+    "ECE 167",
+    "CSE 101",
+    "ECE 101",
+    "ECE 101L",
+    "ECE 103",
+    "ECE 103L",
+    "ECE 118",
+    "ECE 121"
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Upper-Division Courses: either of the following",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "CSE 107"
+    ],
+    [
+     "STAT 131"
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Advanced Robotics Elective",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECE 215"
+    ],
+    [
+     "ECE 216"
+    ],
+    [
+     "ECE 240"
+    ],
+    [
+     "ECE 242"
+    ],
+    [
+     "ECE 243"
+    ],
+    [
+     "ECE 244"
+    ],
+    [
+     "ECE 245"
+    ],
+    [
+     "ECE 246"
+    ],
+    [
+     "ECE 249"
+    ],
+    [
+     "ECE 263"
+    ]
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Upper-Division and Graduate Elective",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECE 102"
+    ],
+    [
+     "ECE 102L"
+    ],
+    [
+     "ECE 110"
+    ],
+    [
+     "ECE 130"
+    ],
+    [
+     "ECE 130L"
+    ],
+    [
+     "ECE 135"
+    ],
+    [
+     "ECE 135L"
+    ],
+    [
+     "ECE 145"
+    ],
+    [
+     "ECE 149"
+    ],
+    [
+     "ECE 151"
+    ],
+    [
+     "ECE 152"
+    ],
+    [
+     "ECE 153"
+    ],
+    [
+     "ECE 163"
+    ],
+    [
+     "ECE 169"
+    ],
+    [
+     "ECE 171"
+    ],
+    [
+     "ECE 171L"
+    ],
+    [
+     "ECE 172"
+    ],
+    [
+     "ECE 173"
+    ],
+    [
+     "ECE 175"
+    ],
+    [
+     "ECE 175L"
+    ],
+    [
+     "ECE 193"
+    ],
+    [
+     "ECE 198"
+    ],
+    [
+     "ECE 222A"
+    ],
+    [
+     "ECE 264"
+    ],
+    [
+     "ECE 269"
+    ],
+    [
+     "AM 114"
+    ],
+    [
+     "AM 147"
+    ],
+    [
+     "CMPM 146"
+    ],
+    [
+     "CSE 118"
+    ],
+    [
+     "CSE 131"
+    ],
+    [
+     "CSE 140"
+    ],
+    [
+     "CSE 142"
+    ],
+    [
+     "CSE 156"
+    ],
+    [
+     "CSE 156L"
+    ],
+    [
+     "CSE 276"
+    ]
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECE 129A",
+     "ECE 129B",
+     "ECE 129C"
+    ],
+    [
+     "ECE 129A",
+     "ECE 195"
+    ]
+   ],
+   "upperDivision": true
+  },
+  {
+   "id": "r12",
+   "label": "Capstone Requirement",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ECE 129A",
+    "ECE 129B",
+    "ECE 129C"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r13",
+   "label": "Capstone Requirement",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ECE 129A",
+    "ECE 195"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Exit Requirement: Students are required to complete an exit survey and attend an exit interview. Portfolios of the students work will be collected from our courses for program evaluation. The portfolios will be reviewed by the Electric…"
+ ],
+ "prose": "Completing the major declaration requirements in math and physics during the first two years is a priority to meet upper-division prerequisites. Although not required, it is recommended that students interested in the robotics engineering major take ECE 8 , Introduction to Robot Automation. Please contact BE Advising if you have questions. The senior comprehensive requirement for robotics engineering majors is satisfied by completion of the capstone course and the portfolio exit requirement. Students not making sufficient progress in the major may be recommended to change to another major. Some courses may be satisfied via exam credit .\nLower-Division Courses\nStudents who may have originally pursued another major should discuss with the Baskin Engineering Undergraduate Advising office whether or not already completed coursework may be substituted for one or more lower-division requirements.\nEither of the following:\nEither of the following:\nAnd the following:\nStudents with no prior programming will take CSE 20 before CSE 30 . Students with a prior programming course, AP credit, or clearing the “ Test-out ” bar will start with CSE 30 .\nAnd either of the following:\nAnd either of the following:\nAnd all the following courses:\nPHYS 15A can be used as a substitute for PHYS 5A , and PHYS 15C as a substitute for PHYS 5C . These are honors courses and should only be taken by students who wish to take physics courses that are more challenging than PHYS 5A and PHYS 5C .\nUpper-Division Courses\nAll of the following:\nStudents can petition to substitute ECE 218 for ECE 118 to fulfill program requirements, but ECE 218 will not fulfill the PR GE requirement.\nAnd either of the following:\nElectives\nAdvanced Robotics Elective\nOne of the following:\nUpper-Division and Graduate Elective\nOne course from the following:\nLecture and required concurrent lab course counts as one course.\nDisciplinary Communication (DC) Requirement\nStudents in all majors must satisfy that major's upper-division Disciplinary Communication (DC) requirement. The DC requirement in robotics is satisfied by completing the senior capstone course sequence:\nEither these three courses:\nOr these two courses:\n10 credits for the senior thesis course, ECE-195 \"> ECE 195 , must be completed for this option.\nComprehensive Requirement\nThe senior comprehensive requirement for robotics engineering majors is in two parts: a project course and assessment options.\nCapstone Requirement\nStudents must complete one capstone design course that spans three quarters\nor complete the following courses:\n10 credits for the senior thesis course, ECE 195 , must be completed for this option.\nExit Requirement\nStudents are required to complete an exit survey and attend an exit interview. Portfolios of the students work will be collected from our courses for program evaluation. The portfolios will be reviewed by the Electrical and Computer Engineering undergraduate committee and will include two project reports and one- or two-page overview of the student’s contribution to the projects: ECE 118 and either the senior capstone report ( ECE 129A / ECE 129B / ECE 129C ) or the student’s senior thesis. Students with a GPA below 2.5 and without a senior thesis also need to submit a two-page essay concerning the relationship of engineering to society (specific topic will be provided by the Electrical and Computer Engineering Department)."
+}

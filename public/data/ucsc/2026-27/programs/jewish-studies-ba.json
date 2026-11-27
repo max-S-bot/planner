@@ -1,0 +1,254 @@
+{
+ "id": "jewish-studies-ba",
+ "name": "Jewish Studies B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/history/jewish-studies-ba",
+ "division": "humanities-division",
+ "department": "history",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Language Requirement",
+   "kind": "allOf",
+   "courses": [
+    "HEBR 1",
+    "HEBR 2",
+    "HEBR 3",
+    "HEBR 4",
+    "HEBR 80",
+    "YIDD 1",
+    "YIDD 2",
+    "YIDD 3"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: lower-Division Core Courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "HIS 74"
+    ],
+    [
+     "HIS 74A"
+    ],
+    [
+     "HIS 74B"
+    ],
+    [
+     "LIT 61J"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: lower-Division Core Courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "HIS 75"
+    ],
+    [
+     "HIS 76"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Upper-Division Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "HIS 155",
+    "HIS 163B",
+    "HIS 172A",
+    "HIS 172B",
+    "HIS 178E",
+    "HIS 185C",
+    "HIS 185I",
+    "HIS 185J",
+    "HIS 185K",
+    "HIS 185L",
+    "HIS 185M",
+    "HIS 185O",
+    "HAVC 135E",
+    "LGST 114",
+    "LGST 115",
+    "LIT 118A",
+    "LIT 164A",
+    "LIT 164B",
+    "LIT 164C",
+    "LIT 164D",
+    "LIT 164G",
+    "LIT 164H",
+    "LIT 164J",
+    "LIT 181A",
+    "PHIL 148",
+    "LIT 181B"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Electives",
+   "kind": "pick",
+   "count": 4,
+   "pool": [
+    "HIS 2A",
+    "HIS 2B",
+    "HIS 5C",
+    "HIS 70A",
+    "HIS 70B",
+    "HIS 78",
+    "HIS 167A",
+    "HIS 167B",
+    "HIS 169",
+    "HIS 172C",
+    "HIS 174",
+    "HIS 176",
+    "HIS 178A",
+    "HIS 178B",
+    "HIS 178C",
+    "HIS 184B",
+    "JWST 199",
+    "LIT 112I",
+    "LIT 160U",
+    "MUSC 80I",
+    "MUSC 80T",
+    "MUSC 80Y",
+    "MUSC 81P"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r6",
+   "label": "Choose an exit seminar",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "HIS 190G"
+    ],
+    [
+     "HIS 194L"
+    ],
+    [
+     "HIS 194V"
+    ],
+    [
+     "HIS 196E"
+    ],
+    [
+     "HIS 196G"
+    ],
+    [
+     "HIS 196M"
+    ],
+    [
+     "HIS 196N"
+    ],
+    [
+     "HIS 196S"
+    ],
+    [
+     "LIT 190Y"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "JWST 195A"
+    ],
+    [
+     "JWST 195B"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Choose an exit seminar",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "HIS 190G"
+    ],
+    [
+     "HIS 194L"
+    ],
+    [
+     "HIS 194V"
+    ],
+    [
+     "HIS 196E"
+    ],
+    [
+     "HIS 196G"
+    ],
+    [
+     "HIS 196M"
+    ],
+    [
+     "HIS 196N"
+    ],
+    [
+     "HIS 196S"
+    ],
+    [
+     "LIT 190Y"
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Or a thesis",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "JWST 195A",
+    "JWST 195B"
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Classical Chronological Distribution Requirement",
+   "kind": "oneOf",
+   "options": [
+    [
+     "HEBR 80"
+    ],
+    [
+     "HIS 74"
+    ],
+    [
+     "HIS 74A"
+    ],
+    [
+     "HIS 163B"
+    ],
+    [
+     "LIT 61J"
+    ],
+    [
+     "LIT 118A"
+    ],
+    [
+     "LIT 181A"
+    ],
+    [
+     "LIT 181B"
+    ]
+   ]
+  }
+ ],
+ "unchecked": [
+  "The Jewish studies major requires a minimum of 11 courses, including the comprehensive requirement, and an additional three language courses (or equivalent)."
+ ],
+ "prose": "The Jewish studies major requires a minimum of 11 courses, including the comprehensive requirement, and an additional three language courses (or equivalent).\nIn consultation with a faculty advisor, students will plan a program of study to fulfill the following distribution of courses:\nLower-Division Courses\nLanguage Requirement\nThree quarters of lower-division instruction (or equivalent) in a Jewish language in any combination of the student’s choosing:\nStudents with prior knowledge of Hebrew or Yiddish are advised to complete a language placement exam to determine if they have satisfied any of the elementary language course requirements. Instructions for the placement exam can be found on the Languages and Applied Linguistics website .\nLower-Division Core Courses\nChoose one of the following courses:\nPlus one of the following courses:\nUpper-Division Courses\nFour 5-credit upper-division Jewish studies core courses:\nElectives\nFour additional Jewish studies courses of the student's choice, three of which must be 5-credit upper-division courses.\nThe following courses are electives only. However, students may also satisfy the elective requirement by taking additional language, lower-division core, or upper-division core courses from the Jewish Studies curriculum listed above.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in Jewish studies is satisfied by completing an exit seminar or thesis:\nChoose an exit seminar\nOne quarter; choose one of the following courses:\nOr a thesis\nTwo quarters; all-of-the-following-courses:\nComprehensive Requirement\nStudents may satisfy the Jewish studies comprehensive exit requirement by completing an approved exit seminar or senior thesis:\nChoose an exit seminar\nOne quarter; choose one of the following courses:\nOr a thesis\nTwo quarters; all of the following courses:\nClassical Chronological Distribution Requirement\nOne course from the following:"
+}

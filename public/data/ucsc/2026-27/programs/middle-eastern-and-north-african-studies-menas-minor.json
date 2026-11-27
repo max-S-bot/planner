@@ -1,0 +1,124 @@
+{
+ "id": "middle-eastern-and-north-african-studies-menas-minor",
+ "name": "Middle Eastern and North African Studies MENAS Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/middle-eastern-and-north-african-studies-menas-minor",
+ "division": "humanities-division",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "At least three quarters of language instruction: three from the following",
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "ARBC 1",
+    "ARBC 2",
+    "ARBC 3",
+    "ARBC 4"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "At least three quarters of language instruction: or three from the following",
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "HEBR 1",
+    "HEBR 2",
+    "HEBR 3",
+    "HEBR 4"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "HIS 5B"
+    ],
+    [
+     "HIS 41"
+    ],
+    [
+     "HIS 50"
+    ],
+    [
+     "HIS 51"
+    ],
+    [
+     "HIS 58"
+    ],
+    [
+     "HIS 74A"
+    ],
+    [
+     "HIS 74B"
+    ],
+    [
+     "LIT 81D"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Upper-Division Courses",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 5,
+   "pool": [
+    "ANTH 130T",
+    "ANTH 130Y",
+    "CRES 134",
+    "CRES 170",
+    "CRES 171",
+    "CRES 172",
+    "CRES 173",
+    "CRES 174",
+    "FILM 168",
+    "HAVC 153",
+    "HAVC 154",
+    "HAVC 155",
+    "HAVC 190C",
+    "HAVC 190N",
+    "HIS 154",
+    "HIS 156A",
+    "HIS 156B",
+    "HIS 156C",
+    "HIS 157",
+    "HIS 159A",
+    "HIS 159B",
+    "HIS 159C",
+    "HIS 159D",
+    "HIS 163B",
+    "HIS 163C",
+    "HIS 170C",
+    "HIS 185C",
+    "HIS 185M",
+    "HIS 185O",
+    "HIS 194L",
+    "HIS 194S",
+    "HIS 194V",
+    "HIS 194W",
+    "LIT 117A",
+    "LIT 125H",
+    "LIT 130B",
+    "LIT 130D",
+    "LIT 141A",
+    "LIT 141D",
+    "LIT 141E",
+    "LIT 141G",
+    "LIT 168A",
+    "LIT 168B",
+    "POLI 140E",
+    "POLI 187"
+   ]
+  }
+ ],
+ "unchecked": [
+  "The minor consists of completing the language requirement and six additional courses from at least two different departments. Students can take up to two MENAS minor requirements pass/no pass. The remainder of the classes must be taken for a letter grade.",
+  "Course Substitution Policy: Transfer Credits and Course Substitutions"
+ ],
+ "prose": "The minor consists of completing the language requirement and six additional courses from at least two different departments. Students can take up to two MENAS minor requirements pass/no pass. The remainder of the classes must be taken for a letter grade.\nAt least three quarters of language instruction\nAt least three quarters of language instruction from a single language or complete the highest level of your chosen language ( ARBC 4 , HEBR 4 ), or demonstrate proficiency above the level of ARBC 4 or HEBR 4 through a placement exam. Language proficiency exam information is below.\nThree from the following:\nTake three from the following OR complete the highest-level course, ARBC 4 .\nOr three from the following:\nTake three from the following OR complete the highest-level course, HEBR 4 .\nLower-Division Courses\nPlus at least one lower-division survey course from the following list:\nUpper-Division Courses\nPlus at least five upper-division courses from the following list. Between the upper- and lower-division elective options, courses must be taken from at least two different departments.\nThe primary focus is the history, politics, artistic production, and/or cultures of the Middle East and/or North Africa.\nCourse Substitution Policy\nTransfer Credits and Course Substitutions\nCourses from the following categories may also be applied to the MENAS minor:\nTransfer Courses/Courses taken at another institution (three courses)\nEducation Abroad Program (no limit). See Global Learning for available course offerings.\nCourse Substitutions/Related courses not currently on the pre-approved MENAS course list (no limit)\nIndependent and Field Studies (two courses)\nTransfer Coursework\nStudents may petition up to three courses taken at another college or university for use toward their MENAS minor requirements. Courses must appear on your UC Santa Cruz Transfer Credit Summary Report before they will be approved for use toward your MENAS minor requirements."
+}

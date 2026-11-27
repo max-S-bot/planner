@@ -1,0 +1,98 @@
+{
+ "id": "bioelectronics-and-biophotonics-minor",
+ "name": "Bioelectronics and Biophotonics Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/electrical-and-computer-engineering/bioelectronics-and-biophotonics-minor",
+ "division": "baskin-engineering",
+ "department": "electrical-and-computer-engineering",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: all of the following",
+   "kind": "allOf",
+   "courses": [
+    "MATH 19A",
+    "MATH 19B",
+    "PHYS 5A",
+    "PHYS 5L",
+    "PHYS 5C",
+    "PHYS 5N",
+    "CSE 12"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECE 13"
+    ],
+    [
+     "CSE 13S"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 10"
+    ],
+    [
+     "MATH 21"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 20"
+    ],
+    [
+     "MATH 24"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Courses: all of the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CSE 100",
+    "CSE 100L",
+    "ECE 101",
+    "ECE 101L",
+    "ECE 103",
+    "ECE 121",
+    "ECE 167"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Upper-Division Courses: one of the following options",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECE 104"
+    ],
+    [
+     "ECE 130",
+     "ECE 130L"
+    ],
+    [
+     "BME 140"
+    ]
+   ]
+  }
+ ],
+ "prose": "Essential courses for the minor in bioelectronics and biophotonics deal with the analog electronics to interface biological systems to sensors and with the signals they produce, both analog and digital, for interfacing to computer systems. The minor requirements may satisfy the requirements of other majors or minors under the campus policy discussed under Major and Minor Requirements. Though courses for the minor may be taken for a letter grade or Pass/No Pass (P/NP), many of the courses may be required for a student's major which could require a letter grade (including all Baskin Engineering majors). Students should be aware of the letter grade policy for their chosen major before choosing Pass/No Pass.\nRequirements for the minor in bioelectronics and biophotonics consist of the following:\nLower-Division Courses\nMath placement is required for one or more of the foundational courses for this minor. For more information please review the Math placement website .\nAll of the following\nPHYS 15A can be used as a substitute for PHYS 5A , and PHYS 15C as a substitute for PHYS 5C . These are honors courses and should only be taken by students who wish to take physics courses that are more challenging than PHYS 5A and PHYS 5C .\nPlus one of the following:\nPlus one of the following:\nPlus one of the following:\nUpper-Division Courses\nAll of the following courses:\nPlus one of the following options\nECE 130 and ECE 130L requires PHYS 5B"
+}

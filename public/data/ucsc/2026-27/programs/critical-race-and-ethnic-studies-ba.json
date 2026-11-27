@@ -1,0 +1,100 @@
+{
+ "id": "critical-race-and-ethnic-studies-ba",
+ "name": "Critical Race and Ethnic Studies B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/critical-race-and-ethnic-studies/critical-race-and-ethnic-studies-ba",
+ "division": "humanities-division",
+ "department": "critical-race-and-ethnic-studies",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: take the following course",
+   "kind": "allOf",
+   "courses": [
+    "CRES 10"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following lower-division electives",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CRES 14"
+    ],
+    [
+     "CRES 15"
+    ],
+    [
+     "CRES 25"
+    ],
+    [
+     "CRES 45"
+    ],
+    [
+     "CRES 60E"
+    ],
+    [
+     "CRES 68"
+    ],
+    [
+     "CRES 70B"
+    ],
+    [
+     "CRES 70S"
+    ],
+    [
+     "CRES 70U"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Upper-Division Courses: take the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CRES 100",
+    "CRES 101"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "CRES 101"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 1,
+   "pool": [
+    "CRES 190B",
+    "CRES 190C",
+    "CRES 190D",
+    "CRES 190E",
+    "CRES 190F",
+    "CRES 190I",
+    "CRES 190N",
+    "CRES 190P",
+    "CRES 190T",
+    "CRES 190W",
+    "CRES 190X",
+    "CRES 190Y"
+   ],
+   "unverified": true
+  }
+ ],
+ "unchecked": [
+  "Plus Five Upper-Division Electives:: Students must complete five upper-division electives. These courses are chosen from the General Electives, Transnational, and Social Movements lists on the CRES B.A. Electives List page . Students may also take additi…"
+ ],
+ "prose": "To graduate with a major in CRES, a student is required to complete 10 courses with the approval of the department. Some courses may be satisfied via exam credit .\nLower-Division Courses\nThe lower-division curriculum consists of one foundation course ( CRES 10 ) and one lower-division CRES elective.\nTake the following course\nPlus one of the following lower-division electives:\nThe lower-division elective may count toward the transnational and/or social movements requirement, as outlined in the upper-division elective section below.\nOne elective should be a lower-division CRES elective. Students, may satisfy the lower-division elective requirement with an additional upper-division, however it must be a CRES designated course or cross-listed with a CRES course.\nUpper-Division Courses\nThe upper-division curriculum consists of eight courses. This includes two core courses, five upper-division electives, and one senior comprehensive course.\nTake the following courses:\nCRES 101 satisfies the Disciplinary Communication (DC) requirement.\nPlus Five Upper-Division Electives:\nStudents must complete five upper-division electives. These courses are chosen from the General Electives, Transnational, and Social Movements lists on the CRES B.A. Electives List page . Students may also take additional senior comprehensive courses to count as upper-division electives. Among the lower-division and upper-division elective courses taken:\nTwo must be from the Transnational list,\nOne must be from the Social Movements list, and\nOne must be an upper-division CRES course. This course may overlap with the transnational or social movements course. Courses which are cross-listed with a CRES course may also count toward this requirement.\nOne class may count toward both the Transnational and Social Movement requirements, however, a total of five upper-division electives must still be completed.\nThe course used to satisfy the senior comprehensive will not count as one of the five upper-division electives, however additional courses taken will. Senior comprehensive courses do not count toward the transnational or social movements requirements.\nFor current offerings, please visit the CRES course page .\nStudents are encouraged to supplement their upper-division coursework with language study, internships, and individual or group independent studies. Students may petition to have up to 10 credits (two courses) of such activities substituted for upper-division elective requirements, so long as these activities serve, or do not interfere with, the breadth requirements.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) requirement. The DC requirement in CRES is satisfied by the following course. Students must complete their DC requirement prior to the Senior Seminar.\nComprehensive Requirement\nThe comprehensive requirement is fulfilled by completing a senior seminar from the CRES 190 series or one of the other senior seminars listed below. CRES 190 series courses in the current General Catalog are listed below. Any CRES 190 series course that is listed in a subsequent General Catalog will also satisfy the comprehensive requirement.\nThe course used to satisfy the senior comprehensive will not count as one of the five upper-division electives, however, additional courses taken will. Senior comprehensive courses do not count toward the transnational or social movements requirements.\nPrerequisites for the CRES 190 series include CRES 10 , CRES 100 , and CRES 101 and satisfaction of the Entry Level Writing and Composition requirements. Senior seminars outside of CRES may have additional enrollment restrictions or prerequisites.\nHIS 190C was previously offered as FMST 194L with a crosslisting of CRES 190L . The course is now offered as CRES 190L with a crosslisting of FMST 194L."
+}

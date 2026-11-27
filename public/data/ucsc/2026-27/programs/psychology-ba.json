@@ -1,0 +1,361 @@
+{
+ "id": "psychology-ba",
+ "name": "Psychology B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/psychology/psychology-ba",
+ "division": "social-sciences-division",
+ "department": "psychology",
+ "requirements": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "kind": "choice",
+   "options": {
+    "General Psychology Major": {
+     "id": "conc1",
+     "label": "General Psychology Major",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c1-r1",
+       "label": "Lower-Division Courses: take this course",
+       "kind": "allOf",
+       "courses": [
+        "PSYC 1"
+       ]
+      },
+      {
+       "id": "c1-r2",
+       "label": "Lower-Division Courses: one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "PSYC 2"
+        ],
+        [
+         "STAT 5"
+        ],
+        [
+         "STAT 7",
+         "STAT 7L"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r3",
+       "label": "Plus",
+       "kind": "allOf",
+       "courses": [
+        "PSYC 10"
+       ]
+      },
+      {
+       "id": "c1-r4",
+       "label": "Plus",
+       "kind": "allOf",
+       "courses": [
+        "PSYC 20"
+       ]
+      },
+      {
+       "id": "c1-r5",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 3"
+        ],
+        [
+         "AM 6"
+        ],
+        [
+         "AM 11A"
+        ],
+        [
+         "MATH 3"
+        ],
+        [
+         "MATH 4"
+        ],
+        [
+         "MATH 11A"
+        ],
+        [
+         "MATH 16A"
+        ],
+        [
+         "MATH 19A"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r6",
+       "label": "Research Methods",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "PSYC 100"
+       ]
+      },
+      {
+       "id": "c1-r7",
+       "label": "Or a specific course from the list below",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "APLX 102"
+        ],
+        [
+         "APLX 116"
+        ],
+        [
+         "CMPM 146"
+        ],
+        [
+         "CMPM 148"
+        ],
+        [
+         "CSE 104"
+        ],
+        [
+         "CSE 140"
+        ],
+        [
+         "HAVC 141F"
+        ],
+        [
+         "HAVC 141K"
+        ],
+        [
+         "HAVC 141O"
+        ],
+        [
+         "HAVC 185"
+        ],
+        [
+         "HAVC 186"
+        ],
+        [
+         "METX 108"
+        ],
+        [
+         "METX 135"
+        ],
+        [
+         "STAT 131"
+        ],
+        [
+         "STAT 132"
+        ]
+       ]
+      }
+     ]
+    },
+    "Intensive Psychology Major": {
+     "id": "conc2",
+     "label": "Intensive Psychology Major",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c2-r1",
+       "label": "Lower-Division Courses: take this course",
+       "kind": "allOf",
+       "courses": [
+        "PSYC 1"
+       ]
+      },
+      {
+       "id": "c2-r2",
+       "label": "Lower-Division Courses: one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "PSYC 2"
+        ],
+        [
+         "STAT 5"
+        ],
+        [
+         "STAT 7",
+         "STAT 7L"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r3",
+       "label": "Plus",
+       "kind": "allOf",
+       "courses": [
+        "PSYC 10"
+       ]
+      },
+      {
+       "id": "c2-r4",
+       "label": "Plus",
+       "kind": "allOf",
+       "courses": [
+        "PSYC 20"
+       ]
+      },
+      {
+       "id": "c2-r5",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 3"
+        ],
+        [
+         "AM 6"
+        ],
+        [
+         "AM 11A"
+        ],
+        [
+         "MATH 3"
+        ],
+        [
+         "MATH 4"
+        ],
+        [
+         "MATH 11A"
+        ],
+        [
+         "MATH 16A"
+        ],
+        [
+         "MATH 19A"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r6",
+       "label": "Research Methods",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "PSYC 100"
+       ]
+      },
+      {
+       "id": "c2-r7",
+       "label": "Upper-Division Courses: one of the following",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "PSYC 181"
+        ],
+        [
+         "PSYC 182"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r8",
+       "label": "Upper-Division Courses: two quarters of study from one of the following",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "PSYC 193"
+        ],
+        [
+         "PSYC 193I"
+        ],
+        [
+         "PSYC 194A"
+        ],
+        [
+         "PSYC 194B"
+        ],
+        [
+         "PSYC 194C"
+        ],
+        [
+         "PSYC 194D"
+        ],
+        [
+         "PSYC 195A"
+        ],
+        [
+         "PSYC 195B"
+        ],
+        [
+         "PSYC 195C"
+        ],
+        [
+         "PSYC 193S"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r9",
+       "label": "Or a specific course from the list below",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "APLX 102"
+        ],
+        [
+         "APLX 116"
+        ],
+        [
+         "CMPM 146"
+        ],
+        [
+         "CMPM 148"
+        ],
+        [
+         "CSE 104"
+        ],
+        [
+         "CSE 140"
+        ],
+        [
+         "HAVC 141F"
+        ],
+        [
+         "HAVC 141K"
+        ],
+        [
+         "HAVC 141O"
+        ],
+        [
+         "HAVC 185"
+        ],
+        [
+         "HAVC 186"
+        ],
+        [
+         "METX 108"
+        ],
+        [
+         "METX 135"
+        ],
+        [
+         "STAT 131"
+        ],
+        [
+         "STAT 132"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "unchecked": [
+  "General Psychology Major: One course in each of the following subfields (three courses):: Developmental (courses numbered PSYC 101- PSYC 119A -Z)",
+  "General Psychology Major: One additional 5-credit upper-division course from THREE of the subfields listed below (i.e., a total of three courses, each from a separate subfield):: Developmental (PSYC 101- PSYC 119A -Z)",
+  "General Psychology Major: Upper-Division Seminar:: One of the upper-division courses must be an upper-division seminar; these courses are psychology courses identified within the General Catalog by their course descriptions containing the phrase “satisfies seminar req…",
+  "Intensive Psychology Major: One course in each of the following subfields (three courses):: Developmental (courses numbered PSYC 101- PSYC 119A -Z)",
+  "Intensive Psychology Major: One additional 5-credit upper-division course from THREE of the subfields listed below (i.e., a total of three courses, each from a separate subfield):: Developmental (PSYC 101- PSYC 119A -Z)",
+  "Intensive Psychology Major: Upper-Division Seminar:: One of the upper-division courses must be an upper-division seminar; these courses are Psychology courses identified within the General Catalog by their course descriptions containing the phrase “satisfies seminar req…"
+ ],
+ "prose": "Thirteen courses are required for the general major. Some courses may be satisfied via exam credit . Here is a brief overview of these courses:\nFive lower-division courses are required before completing most upper-division courses. These should be completed as soon as possible, ideally by the end of the sophomore year. They include: three lower-division courses required for declaration ( PSYC 1 , mathematics requirement, and statistics requirement), and\ntwo additional lower-division courses ( PSYC 10 , PSYC 20 )\nPSYC 100 , Research Methods in Psychology, which is a prerequisite for many other upper-division courses and fulfills half of the Disciplinary Communication requirement. This course MUST be taken at UC Santa Cruz.\nSix additional upper-division courses in psychology, including a senior seminar (see below for details)\nOne non-psychology upper-division course (see below for details)\nLower-Division Courses\nTake this course:\nPlus one of the following options:\nPlus:\nPlus:\nPlus one of the following courses:\nMay also be satisfied with a score of 300 or higher on the ALEKS Mathematics Placement.\nAppropriate equivalent courses may be substituted for any of the lower-division requirements.\nUpper-Division Courses\nEight upper-division courses are required for the general major. At least four must be PSYC courses taken at UC Santa Cruz: PSYC 100 , and one from each of the Developmental, Cognitive, and Social subfields, including a senior seminar.\nResearch Methods:\nOne course in each of the following subfields (three courses):\nDevelopmental (courses numbered PSYC 101- PSYC 119A -Z)\nCognitive (courses numbered PSYC 120 -PSYC 139A-Z)\nSocial (courses numbered PSYC 140- PSYC 159A -Z)\nOne additional 5-credit upper-division course from THREE of the subfields listed below (i.e., a total of three courses, each from a separate subfield):\nDevelopmental (PSYC 101- PSYC 119A -Z)\nCognitive ( PSYC 120 -PSYC 139A-Z)\nSocial (PSYC 140- PSYC 159A -Z)\nClinical-Personality ( PSYC 160 - PSYC 179A -Z)\nMethods (PSYC 180-PSYC 189)\nIndependent Study ( PSYC 193 - PSYC 199 )\nOne upper-division course outside of psychology:\nOne upper-division course, numbered 100-189 from one of the following related areas outside of psychology. The course must be 5 credits, and neither cross-listed with psychology nor taught by psychology faculty. Please check with an advisor if you are a double major or minor in one of the below subjects:\nAnthropology\nCommunity Studies\nCritical Race and Ethnic Studies\nEcology and Evolutionary Biology\nEconomics\nEducation\nEnvironmental Studies\nFeminist Studies\nHistory of Consciousness\nLatin American and Latino Studies\nLegal Studies\nLinguistics\nPhilosophy\nPolitics\nSociology\nOr a specific course from the list below:\nMETX 108 will NOT be accepted as a substitution for PSYC 100 .\nUpper-Division Seminar:\nOne of the upper-division courses must be an upper-division seminar; these courses are psychology courses identified within the General Catalog by their course descriptions containing the phrase “satisfies seminar requirement.” These are any course in the PSYC 119, 139, 159, or 179 series.\nStudents can access a full list of courses on the department’s website. Upper-division courses and their catalog descriptions are grouped within each of the subfields.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. The DC requirement in Psychology is satisfied by completing PSYC 100 and a seminar. Seminar courses are Psychology courses identified within the General Catalog by their course descriptions containing the phrase “satisfies seminar requirement,” and are numbered PSYC 119A -Z, PSYC 139A-Z, PSYC 159A -Z, and PSYC 179A -Z.\nComprehensive Requirement\nUC Santa Cruz requires that every student satisfy a senior exit/comprehensive requirement prior to graduation. Psychology students will satisfy this requirement by receiving a passing grade in a Psychology seminar which is also part of the DC requirement (see above). These are any course in the PSYC 119, 139, 159, or 179 series. To ensure that all students can meet the seminar requirement, students will enroll in only one senior seminar. Students are only allowed to enroll in additional seminars after all other students who still need to fulfill their seminar requirement have enrolled.\nThe Intensive Psychology major involves additional upper-division coursework, including a requirement of an advanced methods class and independent study. Students intending to pursue the Intensive concentration should declare this on their proposed study plan during the junior year to ensure there is enough time to complete the additional requirements.\nNote : The intensive concentration designation appears on the transcript, but it does not formally appear on students' diplomas.\nSixteen courses are required for the Intensive concentration. Some courses may be satisfied via exam credit . Here is a brief overview of these courses:\nFive lower-division courses (course numbers 1-99) are required before completing most upper-division courses. These should be completed as soon as possible, ideally by the end of the sophomore year. They include: three lower-division courses required for declaration ( PSYC 1 , mathematics requirement, and statistics requirement), and\ntwo additional lower-division courses ( PSYC 10 , PSYC 20 )\nPSYC 100 , Research Methods in Psychology, which is a prerequisite for many other upper-division courses and fulfills half of the Disciplinary Communication requirement. This course MUST be taken at UC Santa Cruz.\nSeven additional upper-division courses in Psychology, including an advanced research course and a senior seminar (see below for details)\nTwo quarters of independent study (research, field study, or senior thesis- see below for details)\nOne non-psychology upper-division course (see below for details)\nLower-Division Courses\nTake this course:\nPlus one of the following options:\nPlus:\nPlus\nPlus one of the following courses:\nMay also be satisfied with a score of 300 or higher on the ALEKS Mathematics Placement.\nAppropriate equivalent courses may be substituted for any of the lower-division requirements.\nUpper-Division Courses\nEleven upper-division courses are required for the intensive major:\nResearch Methods:\nOne course in each of the following subfields (three courses):\nDevelopmental (courses numbered PSYC 101- PSYC 119A -Z)\nCognitive (courses numbered PSYC 120 -PSYC 139A-Z)\nSocial (courses numbered PSYC 140- PSYC 159A -Z)\nOne additional 5-credit upper-division course from THREE of the subfields listed below (i.e., a total of three courses, each from a separate subfield):\nDevelopmental (PSYC 101- PSYC 119A -Z)\nCognitive ( PSYC 120 -PSYC 139A-Z)\nSocial (PSYC 140- PSYC 159A -Z)\nClinical-Personality ( PSYC 160 - PSYC 179A -Z)\nMethods (PSYC 180-PSYC 189)\nIndependent Study ( PSYC 193 - PSYC 199 )\nOne of the following:\nTwo quarters of study from one of the following:\nPSYC 193I is equivalent to two quarters of field study and will satisfy the Advanced Requirement in its entirety.\nOne upper-division course outside of psychology:\nOne upper-division course, numbered 100-189, from one of the following related areas outside of Psychology. The course must be 5 credits, and neither cross-listed with Psychology nor taught by Psychology faculty. Please check with an advisor if you are a double major or minor in one of the following subjects:\nAnthropology\nCommunity Studies\nCritical Race and Ethnic Studies\nEcology and Evolutionary Biology\nEconomics\nEducation\nEnvironmental Studies\nFeminist Studies\nHistory of Consciousness\nLatin American and Latino Studies\nLegal Studies\nLinguistics\nPhilosophy\nPolitics\nSociology\nOr a specific course from the list below:\nMETX 108 will NOT be accepted as a substitution for PSYC 100 .\nUpper-Division Seminar:\nOne of the upper-division courses must be an upper-division seminar; these courses are Psychology courses identified within the General Catalog by their course descriptions containing the phrase “satisfies seminar requirement.” These are any course in the PSYC 119, 139, 159, or 179 series.\nStudents can access a full list of courses on the department’s website. Upper-division courses and their catalog descriptions are grouped within each of the subfields.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. The DC requirement in Psychology is satisfied by completing PSYC 100 and a seminar. Seminar courses are Psychology courses identified within the General Catalog by their course descriptions containing the phrase “satisfies seminar requirement” and are numbered PSYC 119A -Z, PSYC 139A-Z, PSYC 159A -Z, and PSYC 179A -Z.\nComprehensive Requirement\nUC Santa Cruz requires that every student satisfy a senior exit/comprehensive requirement prior to graduation. Psychology students will satisfy this requirement by receiving a passing grade in a Psychology seminar, which is also part of the DC requirement (see above). Passing a seminar course is also required for the major. Courses that meet this requirement are designated as seminars in the campus catalog as “satisfies seminar requirement.” These are any course in the PSYC 119, 139, 159, or 179 series."
+}

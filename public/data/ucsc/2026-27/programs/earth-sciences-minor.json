@@ -1,0 +1,35 @@
+{
+ "id": "earth-sciences-minor",
+ "name": "Earth Sciences Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/earth-and-planetary-sciences/earth-sciences-minor",
+ "division": "physical-and-biological-sciences-division",
+ "department": "earth-and-planetary-sciences",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "EART 5",
+     "EART 5L"
+    ],
+    [
+     "EART 10",
+     "EART 10L"
+    ],
+    [
+     "EART 20",
+     "EART 20L"
+    ]
+   ]
+  }
+ ],
+ "unchecked": [
+  "Upper-Division Courses: Students take five upper-division Earth sciences or ocean sciences courses of 5 credits or more, chosen from EART 100 -199 (excluding EART 196B and EART 198 ) or OCEA 100 -199. No more than one quarter of EART 199 or …",
+  "Letter Grade Policy: All courses used to satisfy requirements for the Earth sciences minor must be taken for a letter grade with the exception of EART 195 , EART 198 , EART 199 and OCEA 199 . These courses may be taken pass/no pass."
+ ],
+ "prose": "Students can earn a minor in Earth sciences by taking the following courses:\nLower-Division Courses\nChoose one of the following options:\nEART 5 , EART 10 , EART 20 , and the corresponding labs are interchangeable.\nUpper-Division Courses\nStudents take five upper-division Earth sciences or ocean sciences courses of 5 credits or more, chosen from EART 100 -199 (excluding EART 196B and EART 198 ) or OCEA 100 -199. No more than one quarter of EART 199 or OCEA 199 may be used as an elective. Lecture/lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be passed to count for this requirement.\nENVS 115A and ENVS 115L are open to Earth science students with permission of the instructor, and taken together are approved as one elective.\nStudents are encouraged to take more than the minimum number of elective courses and may craft an elective distribution from many areas of specific research and career interests.\nLetter Grade Policy\nAll courses used to satisfy requirements for the Earth sciences minor must be taken for a letter grade with the exception of EART 195 , EART 198 , EART 199 and OCEA 199 . These courses may be taken pass/no pass."
+}

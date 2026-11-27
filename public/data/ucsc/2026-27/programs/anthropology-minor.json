@@ -1,0 +1,29 @@
+{
+ "id": "anthropology-minor",
+ "name": "Anthropology Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/anthropology/anthropology-minor",
+ "division": "social-sciences-division",
+ "department": "anthropology",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses",
+   "kind": "allOf",
+   "courses": [
+    "ANTH 1",
+    "ANTH 2",
+    "ANTH 3"
+   ],
+   "unverified": true
+  }
+ ],
+ "unchecked": [
+  "Upper-Division Courses: one course in regional specialization",
+  "Letter Grade Policy: Anthropology students can choose to take courses required for the minor for a Pass/No Pass (P/NP) grading option. Students receive a P (Pass) for work that is performed at C level or better. However, all students must…",
+  "Courses from Other Four-Year Universities: The Anthropology Department may also accept introductory anthropology courses equivalent to ANTH 1 , ANTH 2 , and ANTH 3 from other four-year universities but students must petition to have these courses count toward …",
+  "Coursework Petition Process: Step 1"
+ ],
+ "prose": "Lower-Division Courses\nFor information on receiving credit for lower-division coursework taken at other institutions, see the section Transfer Credit Toward Major/Minor Requirements\nUpper-Division Courses\none course in regional specialization\none course in sociocultural anthropology\none course in archaeology\none course in biological, medical, or environmental anthropology\nthree additional anthropology courses from the Courses in Anthropology by Category List\nLetter Grade Policy\nAnthropology students can choose to take courses required for the minor for a Pass/No Pass (P/NP) grading option. Students receive a P (Pass) for work that is performed at C level or better. However, all students must abide by the campus policy that no more than 25 percent of their UC Santa Cruz credits applied toward graduation may be graded on a Pass/No Pass basis. The Anthropology Department does not set any additional restrictions on how many required anthropology courses students can take for Pass/No Pass. However, it is recommended that students take very few of their upper-division anthropology courses for Pass/No Pass.\nIndependent Study\nCourses from California Community Colleges\nCourses taken at community colleges or four-year universities may be used to satisfy the lower-division requirements for the minor. View the UC Articulation Agreements to determine which California community college courses are equivalent to our ANTH 1 , ANTH 2 , and ANTH 3 .\nCourses from Other Four-Year Universities\nThe Anthropology Department may also accept introductory anthropology courses equivalent to ANTH 1 , ANTH 2 , and ANTH 3 from other four-year universities but students must petition to have these courses count toward the anthropology minor requirements.\nYou may also apply up to 10 credits (two classes) of upper-division credit toward the minor. These credits must be taken at four-year universities, through EAP, or through an approved field study program. The Anthropology director of undergraduate studies must approve each course. For more information about the approval and waiver process, see the Anthropology Coursework Petition .\nCoursework Petition Process\nStep 1\nInitiate the Anthropology Coursework Petition . Step 2\nComplete and sign the form in DocuSign. It will be sent to the anthropology undergraduate advisor for review.\nStep 3\nThe director of undergraduate studies reviews petitions to approve/deny to satisfy lower-division/upper-division elective major/minor requirements.\nStep 4\nThe undergraduate advisor processes coursework in MyUCSC and completes the petition, and the student saves the completed form for their records.\nApproval of ANTH 1 , ANTH 2 , and/or ANTH 3\nAnthropology undergraduate advisor processes \"Other Credit Quick\" to indicate satisfaction of the course prerequisite.\nAnthropology Undergraduate Advisor processes \"Requirement Waiver\" in the Degree Progress Report in MyUCSC to indicate that the major/minor requirement is satisfied.\nApproval for Upper-Division Elective Credit"
+}

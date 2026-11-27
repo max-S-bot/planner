@@ -133,5 +133,9 @@
         }
       ]
     }
-  ]
+  ],
+  "status": "reviewed",
+  "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/physics/physics-minor",
+  "division": "physical-and-biological-sciences-division",
+  "department": "physics"
 }

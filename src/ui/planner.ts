@@ -18,6 +18,7 @@ interface UiState {
   sel: string | null;
   pick: Record<string, { o: string; t: string }>;
   pendingExam: { exam: string; score: number | '' };
+  programSearch: { q: string };
   message: { text: string; error?: boolean; undo?: () => void } | null;
   saveMsg: string;
   /** Panel scroll position per tab, so re-renders and tab switches don't jump to the top. */
@@ -42,7 +43,7 @@ export function showPlanner(catalog: Catalog, p: Plan, close: () => void, messag
   plan = p;
   onClose = close;
   renderedTab = null;
-  ui = { tab: 'req', q: '', facets: emptyFacets(), sel: null, pick: {}, pendingExam: { exam: '', score: '' }, message: message ? { text: message } : null, saveMsg: '', scroll: {} };
+  ui = { tab: 'req', q: '', facets: emptyFacets(), sel: null, pick: {}, pendingExam: { exam: '', score: '' }, programSearch: { q: '' }, message: message ? { text: message } : null, saveMsg: '', scroll: {} };
   installDragListeners();
   save();
   render();
@@ -478,8 +479,21 @@ function usedChips(r: ReqResult) {
   }));
 }
 
-function reqLine(r: ReqResult, attained: boolean, key: string, done: Set<string>) {
+function reqLine(r: ReqResult, att: ReqResult | undefined, key: string, done: Set<string>): HTMLElement {
+  const attained = !!att?.ok;
   const e = r.effective;
+  const unverified = r.req.unverified || e.unverified
+    ? h('span', { class: 'pill draft', title: 'Generated from the catalog: the number required was not stated in a heading. Check the catalog page.' }, 'count not confirmed') : null;
+  if (e.kind === 'group') {
+    // A concentration/track: its own requirements, nested.
+    const st: Status = r.ok ? (attained ? 'ok' : 'pl') : 'no';
+    const kids = r.children ?? [];
+    return h('li', { class: st }, mark(st), h('div', { class: 'slotb' },
+      h('b', null, r.req.label + (r.chosen ? ` — ${r.chosen}` : '')), unverified,
+      h('div', { class: 'muted small' }, `${kids.filter((c) => c.ok).length}/${kids.length} met`),
+      h('ul', { class: 'reqs nested' }, kids.map((c, i) => reqLine(c, att?.children?.[i], `${key}:${c.req.id}`, done))),
+      r.req.note ? h('div', { class: 'flag small' }, r.req.note) : null));
+  }
   let txt = '';
   if (r.ok) txt = '';
   else if (e.kind === 'oneOf') txt = 'Options: ' + e.options.map((o) => o.join(' + ')).join('  |  ');
@@ -488,7 +502,7 @@ function reqLine(r: ReqResult, attained: boolean, key: string, done: Set<string>
   else txt = 'Missing: ' + r.missing.join(', ');
   const st: Status = r.ok ? (attained ? 'ok' : 'pl') : 'no';
   return h('li', { class: st }, mark(st), h('div', { class: 'slotb' },
-    h('b', null, r.req.label + (r.chosen ? ` — ${r.chosen}` : '')), usedChips(r), txt ? h('div', { class: 'muted small' }, txt) : null,
+    h('b', null, r.req.label + (r.chosen ? ` — ${r.chosen}` : '')), unverified, usedChips(r), txt ? h('div', { class: 'muted small' }, txt) : null,
     addControl(r, key, done), r.req.note ? h('div', { class: 'flag small' }, r.req.note) : null));
 }
 
@@ -505,13 +519,17 @@ function reqTab(body: HTMLElement, ev: Evaluation, att: Evaluation) {
   if (!ev.programs.length) body.append(h('p', { class: 'welcome' }, 'No major or minor chosen — add one in the Plan tab.'));
   ev.programs.forEach((pr, k) => {
     const ap = att.programs[k];
-    const order = pr.results.map((r, i) => ({ r, a: ap.results[i].ok, i }))
-      .sort((x, y) => (x.r.ok ? (x.a ? 2 : 1) : 0) - (y.r.ok ? (y.a ? 2 : 1) : 0) || x.i - y.i);
+    const order = pr.results.map((r, i) => ({ r, a: ap.results[i], i }))
+      .sort((x, y) => (x.r.ok ? (x.a.ok ? 2 : 1) : 0) - (y.r.ok ? (y.a.ok ? 2 : 1) : 0) || x.i - y.i);
+    const prog = pr.program;
     const kind = pr.program.type === 'minor' ? ' minor' : '';
     body.append(h('details', { open: true },
       h('summary', null, `${pr.program.name}${kind}  (${ap.results.filter((r) => r.ok).length} attained · ${pr.results.filter((r) => r.ok).length} with plan / ${pr.results.length})`),
-      h('ul', { class: 'reqs' }, order.map(({ r, a }) => reqLine(r, a, `${pr.program.id}:${r.req.id}`, ev.done))),
-      (pr.program.notes ?? []).map((n) => h('p', { class: 'muted small' }, n))));
+      prog.status === 'draft' ? h('div', { class: 'warn ovr small' }, 'Generated automatically from the catalog and not yet reviewed — check it against ',
+        prog.source ? h('a', { href: prog.source, target: '_blank', rel: 'noopener' }, 'the catalog page') : 'the catalog', '.') : null,
+      h('ul', { class: 'reqs' }, order.map(({ r, a }) => reqLine(r, a, `${prog.id}:${r.req.id}`, ev.done))),
+      (prog.unchecked ?? []).map((n) => h('p', { class: 'flag small' }, n, prog.source ? [' ', h('a', { href: prog.source, target: '_blank', rel: 'noopener' }, 'See the catalog.')] : null)),
+      (prog.notes ?? []).map((n) => h('p', { class: 'muted small' }, n))));
   });
 
   if (ev.ud) {
@@ -582,7 +600,7 @@ function planTab(body: HTMLElement, ev: Evaluation) {
       h('button', { onclick: () => onClose() }, 'Close plan')),
     h('p', { class: 'muted small' }, 'Your plan is saved in this browser as you work. Export it to back it up or move it to another device. “Close plan” returns to the start screen, where you can continue this plan, start a new one, or open a file.')));
 
-  body.append(h('details', { open: true }, h('summary', null, 'Programs'), programPicker(cat, plan, mutate)));
+  body.append(h('details', { open: true }, h('summary', null, 'Programs'), programPicker(cat, plan, mutate, ui.programSearch, render)));
   if (cat.index.colleges?.length) body.append(h('details', { open: true }, h('summary', null, 'College'), collegePicker(cat, plan, mutate)));
 
   body.append(h('details', { open: true }, h('summary', null, 'Progress so far'),

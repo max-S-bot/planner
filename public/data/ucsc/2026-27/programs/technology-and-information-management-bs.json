@@ -1,0 +1,179 @@
+{
+ "id": "technology-and-information-management-bs",
+ "name": "Technology and Information Management B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/technology-and-information-management/technology-and-information-management-bs",
+ "division": "baskin-engineering",
+ "department": "technology-and-information-management",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Statistics",
+   "kind": "allOf",
+   "courses": [
+    "STAT 17",
+    "STAT 17L"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r2",
+   "label": "Mathematics",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19A",
+     "MATH 19B"
+    ],
+    [
+     "MATH 20A",
+     "MATH 20B"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Mathematics",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 30"
+    ],
+    [
+     "MATH 22"
+    ],
+    [
+     "MATH 23A"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Mathematics",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 10"
+    ],
+    [
+     "MATH 21"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Mathematics",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 20"
+    ],
+    [
+     "MATH 24"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Economics",
+   "kind": "allOf",
+   "courses": [
+    "ECON 1",
+    "ECON 2",
+    "ECON 10A"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Computer Science and Engineering",
+   "kind": "allOf",
+   "courses": [
+    "CSE 12",
+    "CSE 13S",
+    "CSE 16",
+    "CSE 20",
+    "CSE 30"
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Computer Science and Engineering",
+   "kind": "allOf",
+   "courses": [
+    "TIM 50",
+    "TIM 58"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r9",
+   "label": "Computer Science and Engineering",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CSE 150",
+    "TIM 170",
+    "TIM 172A",
+    "TIM 172B",
+    "TIM 172P",
+    "TIM 172Q",
+    "TIM 175",
+    "CSE 182"
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Economics",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 100A"
+    ],
+    [
+     "ECON 100M"
+    ]
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "Economics",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ECON 113"
+   ]
+  },
+  {
+   "id": "r12",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "TIM 175"
+    ]
+   ]
+  },
+  {
+   "id": "r13",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "TIM 172A",
+    "TIM 172B",
+    "TIM 172P",
+    "TIM 172Q",
+    "TIM 175"
+   ],
+   "unverified": true
+  }
+ ],
+ "unchecked": [
+  "Two 5-credit Baskin Engineering courses: Students select two upper-division Baskin Engineering electives on the basis of their particular interests. These electives may be any 5-credit upper-division or graduate Baskin Engineering courses numbered 100-189 or…",
+  "Plus one economics course: Students take one 5-credit, upper-division economics course numbered 100-189."
+ ],
+ "prose": "The Technology and Information Management B.S. consists of the following requirements. Some may be satisfied via exam credit .\nLower-Division Courses\nStatistics\nMathematics\nOne of the following options\nPlus one of the following\nPlus the following\nOne of these courses\nAnd one of these courses\nEconomics\nAll of the following\nComputer Science and Engineering\nAll of the following\nStudents with no prior programming will take CSE 20 before CSE 30 and CSE 12 . Students with a prior programming course, exam credit, or clearing the “Test-out” bar will start with CSE 30 and CSE 12 .\nPlus these courses\nUpper-Division Courses\nComputer Science and Engineering\nAll of the following:\nEconomics\nOne of the following courses\nPlus the following\nElectives\nTwo 5-credit Baskin Engineering courses\nStudents select two upper-division Baskin Engineering electives on the basis of their particular interests. These electives may be any 5-credit upper-division or graduate Baskin Engineering courses numbered 100-189 or 200-289. At most one of these could be replaced by a TIM independent or field study course ( TIM 193 , TIM 195 , TIM 198 , and TIM 199 ) with prior approval from the department.\nThe following limitations apply:\nStudents may take STAT 131 or CSE 107 , but not both;\nIn cases in which a course has an associated lab, both are required to satisfy one elective.\nClasses that can be repeated for credit can only be used once to satisfy an elective requirement.\nPlus one economics course\nStudents take one 5-credit, upper-division economics course numbered 100-189.\nA list of suggested economics courses can be found on the Technology and Information curriculum chart on the Baskin Engineering Undergraduate Advising Major Curriculum page .\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. The DC requirement in technology and information management is satisfied by completing TIM 175 .\nComprehensive Requirement\nStudents complete the comprehensive requirement in two areas, the management of technology and the technology of management. The comprehensive requirement in the management of technology consists of two five-credit courses, TIM 172A and TIM 172B , and two three-credit project courses, TIM 172P and TIM 172Q . TIM 172A and TIM 172P need to be taken concurrently, as do TIM 172B and TIM 172Q . The comprehensive requirement in the technology of management consists of a five-credit project-intensive course, TIM 175 .\nTIM 172A addresses strategic, engineering, marketing, and financial processes and tools for the management, development, and commercialization of high-tech products.\nTIM 172B addresses the development and application of processes and tools for the management, design, optimization, and operation of supply chain networks for high-tech products.\nTIM 172P is the first of a two-course project sequence in which students apply the knowledge and skills gained in TIM 172A to complete the first part of a major quarter-long comprehensive team project in the management of technology. In this course, taken concurrently with TIM 172A , the team project focus is on the management, design, and commercialization of a new product within a high-tech company. TIM 172A and TIM 172P together form the first part of the required management of technology comprehensive requirement for the TIM B.S. major.\nTIM 172Q is the second of a two-course project sequence in which students apply the knowledge and skills gained in TIM 172B to complete the second part of a major comprehensive team project in the management of technology. In this course, taken concurrently with TIM 172B , the team project focus is on the supply chain management for the new product developed in the project course TIM 172P . TIM 172B and TIM 172Q together form the second part of the required management of technology comprehensive requirement for the TIM B.S. major.\nTIM 175 requires that students understand and use a structured methodology to evaluate the competitive use of information systems within an enterprise. This is accomplished by a team project as well as by an individual project that involves researching and writing a comprehensive analytical term paper using a methodology taught as part of this course."
+}

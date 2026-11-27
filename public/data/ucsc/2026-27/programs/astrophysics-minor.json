@@ -1,0 +1,93 @@
+{
+ "id": "astrophysics-minor",
+ "name": "Astrophysics Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/astronomy-and-astrophysics/astrophysics-minor",
+ "division": "physical-and-biological-sciences-division",
+ "department": "astronomy-and-astrophysics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Calculus",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19A",
+     "MATH 19B"
+    ],
+    [
+     "MATH 20A",
+     "MATH 20B"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Advanced Calculus",
+   "kind": "allOf",
+   "courses": [
+    "MATH 23A"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Physics",
+   "kind": "oneOf",
+   "options": [
+    [
+     "PHYS 5A",
+     "PHYS 5L",
+     "PHYS 5B",
+     "PHYS 5M",
+     "PHYS 5C",
+     "PHYS 5N",
+     "PHYS 5D"
+    ],
+    [
+     "PHYS 6A",
+     "PHYS 6L",
+     "PHYS 6B",
+     "PHYS 6M",
+     "PHYS 6C",
+     "PHYS 6N",
+     "PHYS 5D"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Modern Physics",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "PHYS 102"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Four of the upper-division astronomy electives chosen from the following",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 1,
+   "pool": [
+    "ASTR 111",
+    "ASTR 112",
+    "ASTR 113",
+    "ASTR 117",
+    "ASTR 118",
+    "ASTR 119",
+    "PHYS 129",
+    "PHYS 133",
+    "ASTR 136",
+    "PHYS 171",
+    "EART 160",
+    "EART 162",
+    "EART 163",
+    "EART 164"
+   ],
+   "unverified": true
+  }
+ ],
+ "prose": "The following is required for the astrophysics minor. Some courses may be satisfied via exam credit . Courses may be taken for a letter grade or Pass/No Pass.\nLower-Division Courses\nCalculus:\nChoose one of the following options:\nAdvanced Calculus:\nPhysics:\nChoose one of the following options:\nPHYS 15A can substitute for PHYS 5A , and PHYS 15C for PHYS 5C .\nUpper-Division Courses\nModern Physics:\nFour of the upper-division astronomy electives chosen from the following:"
+}

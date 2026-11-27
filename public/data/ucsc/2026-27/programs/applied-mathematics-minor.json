@@ -1,0 +1,131 @@
+{
+ "id": "applied-mathematics-minor",
+ "name": "Applied Mathematics Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/applied-mathematics/applied-mathematics-minor",
+ "division": "baskin-engineering",
+ "department": "applied-mathematics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Basic calculus sequence",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19A",
+     "MATH 19B"
+    ],
+    [
+     "MATH 20A",
+     "MATH 20B"
+    ],
+    [
+     "MATH 23A",
+     "MATH 23B"
+    ],
+    [
+     "AM 30"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following sequences",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 10",
+     "AM 20"
+    ],
+    [
+     "MATH 21",
+     "MATH 24"
+    ],
+    [
+     "PHYS 116A"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Mathematical Methods: complete one course from each of the following categories",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 100"
+    ],
+    [
+     "AM 114"
+    ],
+    [
+     "AM 147"
+    ],
+    [
+     "PHYS 115"
+    ],
+    [
+     "MATH 148"
+    ],
+    [
+     "AM 112"
+    ],
+    [
+     "PHYS 116C"
+    ],
+    [
+     "MATH 107"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "One Applied Mathematics Elective from the Following List",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "CSE 107"
+    ],
+    [
+     "ECE 103"
+    ],
+    [
+     "ECE 115"
+    ],
+    [
+     "ECE 141"
+    ],
+    [
+     "MATH 103A"
+    ],
+    [
+     "MATH 117"
+    ],
+    [
+     "MATH 121A"
+    ],
+    [
+     "PHYS 105"
+    ],
+    [
+     "PHYS 139A"
+    ],
+    [
+     "PHYS 139B"
+    ],
+    [
+     "PHYS 171"
+    ],
+    [
+     "STAT 131"
+    ],
+    [
+     "STAT 132"
+    ]
+   ]
+  }
+ ],
+ "prose": "The applied math minor consists of the following requirements. Some courses may be satisfied via exam credit. Courses may be taken for a letter grade or Pass/No Pass.\nLower-Division Courses\nBasic calculus sequence:\nPlus one of the following sequences\nNote: The combination of AM 10 plus MATH 24 or the combination of MATH 21 plus AM 20 also fulfills the requirement. Students who complete MATH-21 \"> MATH 21 and MATH-24 \"> MATH 24 or PHYS-116A \"> PHYS 116A are strongly recommended to complete the MATLAB self-paced tutorial .\nUpper Division Courses\nComplete one course from each of the following categories\nMathematical Methods\nDynamical Systems\nIntroduction to Numerical Methods\nPartial Differential Equations\nPlus One Applied Mathematics Elective from the Following List\nAny 5-credit upper-division (100-199) or graduate (200-299) AM course that is not already listed in the categories above. Independent studies ( AM 198 ), AM 200 , 211, and the 280 series and above may not be used.\nStudents may also propose other electives which use applied mathematical methods, subject to approval by the department."
+}

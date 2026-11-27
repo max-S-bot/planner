@@ -91,34 +91,1047 @@
   "examsFile": "exams.json",
   "programs": [
     {
+      "id": "agroecology-ba",
+      "name": "Agroecology B.A.",
+      "type": "major",
+      "file": "programs/agroecology-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "environmental-studies"
+    },
+    {
+      "id": "ancient-studies-ba",
+      "name": "Ancient Studies B.A.",
+      "type": "major",
+      "file": "programs/ancient-studies-ba.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "history"
+    },
+    {
+      "id": "anthropology-ba",
+      "name": "Anthropology B.A.",
+      "type": "major",
+      "file": "programs/anthropology-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "anthropology"
+    },
+    {
+      "id": "applied-linguistics-and-multilingualism-ba",
+      "name": "Applied Linguistics and Multilingualism B.A.",
+      "type": "major",
+      "file": "programs/applied-linguistics-and-multilingualism-ba.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "languages-and-applied-linguistics"
+    },
+    {
       "id": "am-bs",
       "name": "Applied Mathematics B.S.",
       "type": "major",
-      "file": "programs/am-bs.json"
+      "file": "programs/am-bs.json",
+      "status": "reviewed",
+      "division": "baskin-engineering",
+      "department": "applied-mathematics"
     },
     {
-      "id": "stat-minor",
-      "name": "Statistics",
-      "type": "minor",
-      "file": "programs/stat-minor.json"
+      "id": "applied-physics-bs",
+      "name": "Applied Physics B.S.",
+      "type": "major",
+      "file": "programs/applied-physics-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "physics"
     },
     {
-      "id": "ee-minor",
-      "name": "Electrical Engineering",
+      "id": "art-design-games-playable-media-ba",
+      "name": "Art & Design: Games + Playable Media B.A.",
+      "type": "major",
+      "file": "programs/art-design-games-playable-media-ba.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "performance-play-and-design"
+    },
+    {
+      "id": "art-ba",
+      "name": "Art B.A.",
+      "type": "major",
+      "file": "programs/art-ba.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "art"
+    },
+    {
+      "id": "biochemistry-and-molecular-biology-bs",
+      "name": "Biochemistry and Molecular Biology B.S.",
+      "type": "major",
+      "file": "programs/biochemistry-and-molecular-biology-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "chemistry-and-biochemistry"
+    },
+    {
+      "id": "biology-ba",
+      "name": "Biology B.A.",
+      "type": "major",
+      "file": "programs/biology-ba.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "ecology-and-evolutionary-biology"
+    },
+    {
+      "id": "biology-bs",
+      "name": "Biology B.S.",
+      "type": "major",
+      "file": "programs/biology-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "molecular-cell-and-developmental-biology"
+    },
+    {
+      "id": "biomolecular-engineering-and-bioinformatics-bs",
+      "name": "Biomolecular Engineering and Bioinformatics B.S.",
+      "type": "major",
+      "file": "programs/biomolecular-engineering-and-bioinformatics-bs.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "biomolecular-engineering"
+    },
+    {
+      "id": "biotechnology-ba",
+      "name": "Biotechnology B.A.",
+      "type": "major",
+      "file": "programs/biotechnology-ba.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "biomolecular-engineering"
+    },
+    {
+      "id": "business-management-economics-ba",
+      "name": "Business Management Economics B.A.",
+      "type": "major",
+      "file": "programs/business-management-economics-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "economics"
+    },
+    {
+      "id": "chemistry-ba",
+      "name": "Chemistry B.A.",
+      "type": "major",
+      "file": "programs/chemistry-ba.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "chemistry-and-biochemistry"
+    },
+    {
+      "id": "chemistry-bs",
+      "name": "Chemistry B.S.",
+      "type": "major",
+      "file": "programs/chemistry-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "chemistry-and-biochemistry"
+    },
+    {
+      "id": "cognitive-science-bs",
+      "name": "Cognitive Science B.S.",
+      "type": "major",
+      "file": "programs/cognitive-science-bs.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "psychology"
+    },
+    {
+      "id": "community-studies-ba",
+      "name": "Community Studies B.A.",
+      "type": "major",
+      "file": "programs/community-studies-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "community-studies"
+    },
+    {
+      "id": "computer-engineering-bs",
+      "name": "Computer Engineering B.S.",
+      "type": "major",
+      "file": "programs/computer-engineering-bs.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "computer-science-and-engineering"
+    },
+    {
+      "id": "computer-science-ba",
+      "name": "Computer Science B.A.",
+      "type": "major",
+      "file": "programs/computer-science-ba.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "computer-science-and-engineering"
+    },
+    {
+      "id": "computer-science-bs",
+      "name": "Computer Science B.S.",
+      "type": "major",
+      "file": "programs/computer-science-bs.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "computer-science-and-engineering"
+    },
+    {
+      "id": "computer-science-computer-game-design-bs",
+      "name": "Computer Science: Computer Game Design B.S.",
+      "type": "major",
+      "file": "programs/computer-science-computer-game-design-bs.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "computational-media"
+    },
+    {
+      "id": "creative-technologies-ba",
+      "name": "Creative Technologies B.A.",
+      "type": "major",
+      "file": "programs/creative-technologies-ba.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "creative-technologies"
+    },
+    {
+      "id": "critical-race-and-ethnic-studies-ba",
+      "name": "Critical Race and Ethnic Studies B.A.",
+      "type": "major",
+      "file": "programs/critical-race-and-ethnic-studies-ba.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "critical-race-and-ethnic-studies"
+    },
+    {
+      "id": "earth-sciences-bs",
+      "name": "Earth Sciences B.S.",
+      "type": "major",
+      "file": "programs/earth-sciences-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "earth-and-planetary-sciences"
+    },
+    {
+      "id": "earth-sciencesanthropology-combined-major-ba",
+      "name": "Earth Sciences/Anthropology Combined Major B.A.",
+      "type": "major",
+      "file": "programs/earth-sciencesanthropology-combined-major-ba.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "earth-and-planetary-sciences"
+    },
+    {
+      "id": "ecology-and-evolution-bs",
+      "name": "Ecology and Evolution B.S.",
+      "type": "major",
+      "file": "programs/ecology-and-evolution-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "ecology-and-evolutionary-biology"
+    },
+    {
+      "id": "economics-ba",
+      "name": "Economics B.A.",
+      "type": "major",
+      "file": "programs/economics-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "economics"
+    },
+    {
+      "id": "economicsmathematics-combined-ba",
+      "name": "Economics/Mathematics Combined B.A.",
+      "type": "major",
+      "file": "programs/economicsmathematics-combined-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "economics"
+    },
+    {
+      "id": "education-democracy-and-justice-ba",
+      "name": "Education, Democracy, and Justice B.A.",
+      "type": "major",
+      "file": "programs/education-democracy-and-justice-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "education"
+    },
+    {
+      "id": "electrical-engineering-bs",
+      "name": "Electrical Engineering B.S.",
+      "type": "major",
+      "file": "programs/electrical-engineering-bs.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "electrical-and-computer-engineering"
+    },
+    {
+      "id": "environmental-sciences-bs",
+      "name": "Environmental Sciences B.S.",
+      "type": "major",
+      "file": "programs/environmental-sciences-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "earth-and-planetary-sciences"
+    },
+    {
+      "id": "environmental-studies-ba",
+      "name": "Environmental Studies B.A.",
+      "type": "major",
+      "file": "programs/environmental-studies-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "environmental-studies"
+    },
+    {
+      "id": "environmental-studiesbiology-combined-major-ba",
+      "name": "Environmental Studies/Biology Combined Major B.A.",
+      "type": "major",
+      "file": "programs/environmental-studiesbiology-combined-major-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "environmental-studies"
+    },
+    {
+      "id": "environmental-studiesearth-sciences-combined-major-ba",
+      "name": "Environmental Studies/Earth Sciences Combined Major B.A.",
+      "type": "major",
+      "file": "programs/environmental-studiesearth-sciences-combined-major-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "environmental-studies"
+    },
+    {
+      "id": "environmental-studieseconomics-combined-major-ba",
+      "name": "Environmental Studies/Economics Combined Major B.A.",
+      "type": "major",
+      "file": "programs/environmental-studieseconomics-combined-major-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "environmental-studies"
+    },
+    {
+      "id": "feminist-studies-ba",
+      "name": "Feminist Studies B.A.",
+      "type": "major",
+      "file": "programs/feminist-studies-ba.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "feminist-studies"
+    },
+    {
+      "id": "film-and-digital-media-ba",
+      "name": "Film and Digital Media B.A.",
+      "type": "major",
+      "file": "programs/film-and-digital-media-ba.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "film-and-digital-media"
+    },
+    {
+      "id": "global-and-community-health-ba",
+      "name": "Global and Community Health B.A.",
+      "type": "major",
+      "file": "programs/global-and-community-health-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "global-and-community-health-soc-sci"
+    },
+    {
+      "id": "global-and-community-health-bs",
+      "name": "Global and Community Health B.S.",
+      "type": "major",
+      "file": "programs/global-and-community-health-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "copy-of-global-and-community-health-bs-pbsci"
+    },
+    {
+      "id": "global-economics-ba",
+      "name": "Global Economics B.A.",
+      "type": "major",
+      "file": "programs/global-economics-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "economics"
+    },
+    {
+      "id": "history-ba",
+      "name": "History B.A.",
+      "type": "major",
+      "file": "programs/history-ba.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "history"
+    },
+    {
+      "id": "history-of-art-and-visual-culture-ba",
+      "name": "History of Art and Visual Culture B.A.",
+      "type": "major",
+      "file": "programs/history-of-art-and-visual-culture-ba.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "history-of-art-and-visual-culture"
+    },
+    {
+      "id": "jewish-studies-ba",
+      "name": "Jewish Studies B.A.",
+      "type": "major",
+      "file": "programs/jewish-studies-ba.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "history"
+    },
+    {
+      "id": "language-studies-ba",
+      "name": "Language Studies B.A.",
+      "type": "major",
+      "file": "programs/language-studies-ba.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "linguistics"
+    },
+    {
+      "id": "latin-american-and-latino-studies-ba",
+      "name": "Latin American and Latino Studies B.A.",
+      "type": "major",
+      "file": "programs/latin-american-and-latino-studies-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "latin-american-and-latino-studies"
+    },
+    {
+      "id": "latin-american-and-latino-studieseducation-democracy-and-justice-ba",
+      "name": "Latin American and Latino Studies/Education, Democracy, and Justice B.A.",
+      "type": "major",
+      "file": "programs/latin-american-and-latino-studieseducation-democracy-and-justice-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "latin-american-and-latino-studies"
+    },
+    {
+      "id": "latin-american-and-latino-studiespolitics-combined-ba",
+      "name": "Latin American and Latino Studies/Politics Combined B.A.",
+      "type": "major",
+      "file": "programs/latin-american-and-latino-studiespolitics-combined-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "latin-american-and-latino-studies"
+    },
+    {
+      "id": "latin-american-and-latino-studiessociology-combined-ba",
+      "name": "Latin American and Latino Studies/Sociology Combined B.A.",
+      "type": "major",
+      "file": "programs/latin-american-and-latino-studiessociology-combined-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "latin-american-and-latino-studies"
+    },
+    {
+      "id": "legal-studies-ba",
+      "name": "Legal Studies B.A.",
+      "type": "major",
+      "file": "programs/legal-studies-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "politics"
+    },
+    {
+      "id": "linguistics-ba",
+      "name": "Linguistics B.A.",
+      "type": "major",
+      "file": "programs/linguistics-ba.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "linguistics"
+    },
+    {
+      "id": "literature-ba",
+      "name": "Literature B.A.",
+      "type": "major",
+      "file": "programs/literature-ba.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "literature"
+    },
+    {
+      "id": "marine-biology-bs",
+      "name": "Marine Biology B.S.",
+      "type": "major",
+      "file": "programs/marine-biology-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "ecology-and-evolutionary-biology"
+    },
+    {
+      "id": "mathematics-ba",
+      "name": "Mathematics B.A.",
+      "type": "major",
+      "file": "programs/mathematics-ba.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "mathematics"
+    },
+    {
+      "id": "mathematics-bs",
+      "name": "Mathematics B.S.",
+      "type": "major",
+      "file": "programs/mathematics-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "mathematics"
+    },
+    {
+      "id": "mathematics-education-ba",
+      "name": "Mathematics Education B.A.",
+      "type": "major",
+      "file": "programs/mathematics-education-ba.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "mathematics"
+    },
+    {
+      "id": "mathematics-theory-and-computation-bs",
+      "name": "Mathematics Theory and Computation B.S.",
+      "type": "major",
+      "file": "programs/mathematics-theory-and-computation-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "mathematics"
+    },
+    {
+      "id": "microbiology-bs",
+      "name": "Microbiology B.S.",
+      "type": "major",
+      "file": "programs/microbiology-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "microbiology-and-environmental-toxicology"
+    },
+    {
+      "id": "molecular-cell-and-developmental-biology-bs",
+      "name": "Molecular, Cell, and Developmental Biology B.S.",
+      "type": "major",
+      "file": "programs/molecular-cell-and-developmental-biology-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "molecular-cell-and-developmental-biology"
+    },
+    {
+      "id": "music-ba",
+      "name": "Music B.A.",
+      "type": "major",
+      "file": "programs/music-ba.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "music"
+    },
+    {
+      "id": "music-bm",
+      "name": "Music B.M.",
+      "type": "major",
+      "file": "programs/music-bm.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "music"
+    },
+    {
+      "id": "network-and-digital-technology-ba",
+      "name": "Network and Digital Technology B.A.",
+      "type": "major",
+      "file": "programs/network-and-digital-technology-ba.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "computer-science-and-engineering"
+    },
+    {
+      "id": "neuroscience-bs",
+      "name": "Neuroscience B.S.",
+      "type": "major",
+      "file": "programs/neuroscience-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "molecular-cell-and-developmental-biology"
+    },
+    {
+      "id": "philosophy-ba",
+      "name": "Philosophy B.A.",
+      "type": "major",
+      "file": "programs/philosophy-ba.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "philosophy"
+    },
+    {
+      "id": "physics-astrophysics-bs",
+      "name": "Physics (Astrophysics) B.S.",
+      "type": "major",
+      "file": "programs/physics-astrophysics-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "physics"
+    },
+    {
+      "id": "physics-bs",
+      "name": "Physics B.S.",
+      "type": "major",
+      "file": "programs/physics-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "physics"
+    },
+    {
+      "id": "plant-sciences-bs",
+      "name": "Plant Sciences B.S.",
+      "type": "major",
+      "file": "programs/plant-sciences-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "ecology-and-evolutionary-biology"
+    },
+    {
+      "id": "politics-ba",
+      "name": "Politics B.A.",
+      "type": "major",
+      "file": "programs/politics-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "politics"
+    },
+    {
+      "id": "psychology-ba",
+      "name": "Psychology B.A.",
+      "type": "major",
+      "file": "programs/psychology-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "psychology"
+    },
+    {
+      "id": "robotics-engineering-bs",
+      "name": "Robotics Engineering B.S.",
+      "type": "major",
+      "file": "programs/robotics-engineering-bs.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "electrical-and-computer-engineering"
+    },
+    {
+      "id": "science-education-bs",
+      "name": "Science Education B.S.",
+      "type": "major",
+      "file": "programs/science-education-bs.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "physics"
+    },
+    {
+      "id": "sociology-ba",
+      "name": "Sociology B.A.",
+      "type": "major",
+      "file": "programs/sociology-ba.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "sociology"
+    },
+    {
+      "id": "spanish-studies-ba",
+      "name": "Spanish Studies B.A.",
+      "type": "major",
+      "file": "programs/spanish-studies-ba.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "languages-and-applied-linguistics"
+    },
+    {
+      "id": "technology-and-information-management-bs",
+      "name": "Technology and Information Management B.S.",
+      "type": "major",
+      "file": "programs/technology-and-information-management-bs.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "technology-and-information-management"
+    },
+    {
+      "id": "theater-arts-ba",
+      "name": "Theater Arts B.A.",
+      "type": "major",
+      "file": "programs/theater-arts-ba.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "performance-play-and-design"
+    },
+    {
+      "id": "classical-studies-minor",
+      "name": "Ancient Studies Minor",
       "type": "minor",
-      "file": "programs/ee-minor.json"
+      "file": "programs/classical-studies-minor.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "history"
+    },
+    {
+      "id": "anthropology-minor",
+      "name": "Anthropology Minor",
+      "type": "minor",
+      "file": "programs/anthropology-minor.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "anthropology"
+    },
+    {
+      "id": "applied-mathematics-minor",
+      "name": "Applied Mathematics Minor",
+      "type": "minor",
+      "file": "programs/applied-mathematics-minor.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "applied-mathematics"
+    },
+    {
+      "id": "assistive-technology-minor",
+      "name": "Assistive Technology Minor",
+      "type": "minor",
+      "file": "programs/assistive-technology-minor.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "electrical-and-computer-engineering"
+    },
+    {
+      "id": "astrophysics-minor",
+      "name": "Astrophysics Minor",
+      "type": "minor",
+      "file": "programs/astrophysics-minor.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "astronomy-and-astrophysics"
+    },
+    {
+      "id": "bioelectronics-and-biophotonics-minor",
+      "name": "Bioelectronics and Biophotonics Minor",
+      "type": "minor",
+      "file": "programs/bioelectronics-and-biophotonics-minor.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "electrical-and-computer-engineering"
+    },
+    {
+      "id": "bioinformatics-minor",
+      "name": "Bioinformatics Minor",
+      "type": "minor",
+      "file": "programs/bioinformatics-minor.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "biomolecular-engineering"
+    },
+    {
+      "id": "biology-minor",
+      "name": "Biology Minor",
+      "type": "minor",
+      "file": "programs/biology-minor.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "molecular-cell-and-developmental-biology"
+    },
+    {
+      "id": "black-studies-minor",
+      "name": "Black Studies Minor",
+      "type": "minor",
+      "file": "programs/black-studies-minor.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "critical-race-and-ethnic-studies"
+    },
+    {
+      "id": "chemistry-minor",
+      "name": "Chemistry Minor",
+      "type": "minor",
+      "file": "programs/chemistry-minor.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "chemistry-and-biochemistry"
+    },
+    {
+      "id": "computer-engineering-minor",
+      "name": "Computer Engineering Minor",
+      "type": "minor",
+      "file": "programs/computer-engineering-minor.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "computer-science-and-engineering"
     },
     {
       "id": "cs-minor",
       "name": "Computer Science",
       "type": "minor",
-      "file": "programs/cs-minor.json"
+      "file": "programs/cs-minor.json",
+      "status": "reviewed",
+      "division": "baskin-engineering",
+      "department": "computer-science-and-engineering"
+    },
+    {
+      "id": "dance-minor",
+      "name": "Dance Minor",
+      "type": "minor",
+      "file": "programs/dance-minor.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "performance-play-and-design"
+    },
+    {
+      "id": "earth-sciences-minor",
+      "name": "Earth Sciences Minor",
+      "type": "minor",
+      "file": "programs/earth-sciences-minor.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "earth-and-planetary-sciences"
+    },
+    {
+      "id": "east-asian-studies-minor",
+      "name": "East Asian Studies Minor",
+      "type": "minor",
+      "file": "programs/east-asian-studies-minor.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "history"
+    },
+    {
+      "id": "economics-minor",
+      "name": "Economics Minor",
+      "type": "minor",
+      "file": "programs/economics-minor.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "economics"
+    },
+    {
+      "id": "ee-minor",
+      "name": "Electrical Engineering",
+      "type": "minor",
+      "file": "programs/ee-minor.json",
+      "status": "reviewed",
+      "division": "baskin-engineering",
+      "department": "electrical-and-computer-engineering"
+    },
+    {
+      "id": "electronic-music-minor",
+      "name": "Electronic Music Minor",
+      "type": "minor",
+      "file": "programs/electronic-music-minor.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "music"
+    },
+    {
+      "id": "film-and-digital-media-minor",
+      "name": "Film and Digital Media Minor",
+      "type": "minor",
+      "file": "programs/film-and-digital-media-minor.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "film-and-digital-media"
+    },
+    {
+      "id": "history-minor",
+      "name": "History Minor",
+      "type": "minor",
+      "file": "programs/history-minor.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "history"
+    },
+    {
+      "id": "history-of-art-and-visual-culture-minor",
+      "name": "History of Art and Visual Culture Minor",
+      "type": "minor",
+      "file": "programs/history-of-art-and-visual-culture-minor.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "history-of-art-and-visual-culture"
+    },
+    {
+      "id": "history-of-consciousness-minor",
+      "name": "History of Consciousness Minor",
+      "type": "minor",
+      "file": "programs/history-of-consciousness-minor.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "history-of-consciousness"
+    },
+    {
+      "id": "italian-studies-minor",
+      "name": "Italian Studies Minor",
+      "type": "minor",
+      "file": "programs/italian-studies-minor.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "literature"
+    },
+    {
+      "id": "jazz-spontaneous-composition-and-improvisation-minor",
+      "name": "Jazz Spontaneous Composition and Improvisation Minor",
+      "type": "minor",
+      "file": "programs/jazz-spontaneous-composition-and-improvisation-minor.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "music"
+    },
+    {
+      "id": "jewish-studies-minor",
+      "name": "Jewish Studies Minor",
+      "type": "minor",
+      "file": "programs/jewish-studies-minor.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "history"
+    },
+    {
+      "id": "language-studies-minor",
+      "name": "Language Studies Minor",
+      "type": "minor",
+      "file": "programs/language-studies-minor.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "linguistics"
+    },
+    {
+      "id": "latin-american-and-latino-studies-minor",
+      "name": "Latin American and Latino Studies Minor",
+      "type": "minor",
+      "file": "programs/latin-american-and-latino-studies-minor.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "latin-american-and-latino-studies"
+    },
+    {
+      "id": "legal-studies-minor",
+      "name": "Legal Studies Minor",
+      "type": "minor",
+      "file": "programs/legal-studies-minor.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "politics"
+    },
+    {
+      "id": "linguistics-minor",
+      "name": "Linguistics Minor",
+      "type": "minor",
+      "file": "programs/linguistics-minor.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "linguistics"
+    },
+    {
+      "id": "literature-minor",
+      "name": "Literature Minor",
+      "type": "minor",
+      "file": "programs/literature-minor.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "literature"
+    },
+    {
+      "id": "mathematics-minor",
+      "name": "Mathematics Minor",
+      "type": "minor",
+      "file": "programs/mathematics-minor.json",
+      "status": "draft",
+      "division": "physical-and-biological-sciences-division",
+      "department": "mathematics"
+    },
+    {
+      "id": "middle-eastern-and-north-african-studies-menas-minor",
+      "name": "Middle Eastern and North African Studies MENAS Minor",
+      "type": "minor",
+      "file": "programs/middle-eastern-and-north-african-studies-menas-minor.json",
+      "status": "draft",
+      "division": "humanities-division"
+    },
+    {
+      "id": "philosophy-minor",
+      "name": "Philosophy Minor",
+      "type": "minor",
+      "file": "programs/philosophy-minor.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "philosophy"
     },
     {
       "id": "phys-minor",
       "name": "Physics",
       "type": "minor",
-      "file": "programs/phys-minor.json"
+      "file": "programs/phys-minor.json",
+      "status": "reviewed",
+      "division": "physical-and-biological-sciences-division",
+      "department": "physics"
+    },
+    {
+      "id": "politics-minor",
+      "name": "Politics Minor",
+      "type": "minor",
+      "file": "programs/politics-minor.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "politics"
+    },
+    {
+      "id": "science-technology-engineering-and-mathematics-stem-education-minor",
+      "name": "Science Technology Engineering and Mathematics STEM Education Minor",
+      "type": "minor",
+      "file": "programs/science-technology-engineering-and-mathematics-stem-education-minor.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "education"
+    },
+    {
+      "id": "spanish-studies-minor",
+      "name": "Spanish Studies Minor",
+      "type": "minor",
+      "file": "programs/spanish-studies-minor.json",
+      "status": "draft",
+      "division": "humanities-division",
+      "department": "languages-and-applied-linguistics"
+    },
+    {
+      "id": "stat-minor",
+      "name": "Statistics",
+      "type": "minor",
+      "file": "programs/stat-minor.json",
+      "status": "reviewed",
+      "division": "baskin-engineering",
+      "department": "statistics"
+    },
+    {
+      "id": "technology-and-information-management-minor",
+      "name": "Technology and Information Management Minor",
+      "type": "minor",
+      "file": "programs/technology-and-information-management-minor.json",
+      "status": "draft",
+      "division": "baskin-engineering",
+      "department": "technology-and-information-management"
+    },
+    {
+      "id": "theater-arts-minor",
+      "name": "Theater Arts Minor",
+      "type": "minor",
+      "file": "programs/theater-arts-minor.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "performance-play-and-design"
+    },
+    {
+      "id": "western-music-minor",
+      "name": "Western Music Minor",
+      "type": "minor",
+      "file": "programs/western-music-minor.json",
+      "status": "draft",
+      "division": "arts-division",
+      "department": "music"
     }
   ],
   "coursesFile": "courses.json",
@@ -197,5 +1210,6 @@
       "code": "CSE 40",
       "name": "CSE 40 test-out (machine learning basics)"
     }
-  ]
+  ],
+  "programsFile": "programs.json"
 }

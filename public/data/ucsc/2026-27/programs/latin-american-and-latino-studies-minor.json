@@ -1,0 +1,49 @@
+{
+ "id": "latin-american-and-latino-studies-minor",
+ "name": "Latin American and Latino Studies Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/latin-american-and-latino-studies/latin-american-and-latino-studies-minor",
+ "division": "social-sciences-division",
+ "department": "latin-american-and-latino-studies",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: one LALS introductory course",
+   "kind": "oneOf",
+   "options": [
+    [
+     "LALS 1"
+    ],
+    [
+     "LALS 5"
+    ],
+    [
+     "LALS 10"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Upper-Division Core Course",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LALS 100"
+    ],
+    [
+     "LALS 100A",
+     "LALS 100L"
+    ]
+   ]
+  }
+ ],
+ "unchecked": [
+  "Plus one lower-division elective: One 5-credit course chosen from LALS 1 -99 including additional LALS introductory courses ( LALS 1 , LALS 5 , or LALS 10 ). May also be satisfied with a score of 4+ on the AP Spanish Literature and Culture exam. Stude…",
+  "Four Upper-Division Electives: Four additional 5-credit upper-division electives chosen from LALS 100 -194. This can include an additional core course ( LALS 100 or 100A/ LALS 100L , whichever was not used above), or one or more senior seminars ( L…",
+  "Global Learning: The LALS Department encourages students to participate in Global Learning programs whenever possible. Find out more about the programs offered on the Global Learning website or visit their offices on campus, and speak…",
+  "Course Substitution Policy: Students may use up to two courses taken outside the LALS department at UC Santa Cruz toward minor requirements. This includes courses taken at UC Santa Cruz in non-LALS departments and all courses taken at other inst…"
+ ],
+ "prose": "Lower-Division Courses\nComplete the following requirements. Courses may be taken for a letter grade or Pass/No Pass.\nOne LALS introductory course\nPlus one lower-division elective\nOne 5-credit course chosen from LALS 1 -99 including additional LALS introductory courses ( LALS 1 , LALS 5 , or LALS 10 ). May also be satisfied with a score of 4+ on the AP Spanish Literature and Culture exam. Students may also review the list of pre-approved outside electives found in the Course Substitution Policy. A maximum of two courses taken outside of the LALS Department at UC Santa Cruz may be used toward minor requirements.\nUpper-Division Courses\nStudents choose one of the core courses, LALS 100 or LALS 100A (which is taken concurrently with LALS 100L , the research lab) and four upper-division electives.\nUpper-Division Core Course\nFour Upper-Division Electives\nFour additional 5-credit upper-division electives chosen from LALS 100 -194. This can include an additional core course ( LALS 100 or 100A/ LALS 100L , whichever was not used above), or one or more senior seminars ( LALS 194A -Z), space permitting. Students may also review the list of pre-approved outside electives found in the Course Substitution Policy. A maximum of two courses taken outside of the LALS Department at UC Santa Cruz may be used toward minor requirements.\nGlobal Learning\nThe LALS Department encourages students to participate in Global Learning programs whenever possible. Find out more about the programs offered on the Global Learning website or visit their offices on campus, and speak with the LALS undergraduate advisor to learn more about using global learning courses toward degree requirements.\nCourse Substitution Policy\nStudents may use up to two courses taken outside the LALS department at UC Santa Cruz toward minor requirements. This includes courses taken at UC Santa Cruz in non-LALS departments and all courses taken at other institutions, including through study abroad programs. Students may review a list of pre-approved substitutions that satisfy the lower- and upper-division elective requirements. Students may contact the undergraduate advisor to inquire about additional courses that may be approved to count as electives or if they plan to study abroad. Transfer students who have completed LALS-related work prior to transfer should contact the undergraduate advisor to ask about transfer credit."
+}

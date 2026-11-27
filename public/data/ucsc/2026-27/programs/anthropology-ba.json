@@ -1,0 +1,60 @@
+{
+ "id": "anthropology-ba",
+ "name": "Anthropology B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/anthropology/anthropology-ba",
+ "division": "social-sciences-division",
+ "department": "anthropology",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses",
+   "kind": "allOf",
+   "courses": [
+    "ANTH 1",
+    "ANTH 2",
+    "ANTH 3"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r2",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ANTH 195A",
+     "ANTH 195B",
+     "ANTH 195C"
+    ],
+    [
+     "ANTH 195S"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Senior Thesis",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ANTH 195S"
+    ],
+    [
+     "ANTH 195A",
+     "ANTH 195B",
+     "ANTH 195C"
+    ]
+   ]
+  }
+ ],
+ "unchecked": [
+  "Five core requirements: one course in anthropological theory",
+  "Four anthropology electives (any additional upper-division anthropology courses): Two-credit courses do not count toward the 10 upper-division courses required for the major. Only one 5-credit individual studies course ( ANTH 197 , ANTH 198 , or ANTH 199 ) may be counted toward the 10 required uppe…",
+  "Senior Seminar: Either a course in the ANTH 194 series or a course in the ANTH 196 series."
+ ],
+ "prose": "To graduate with an anthropology major, students must successfully complete the following courses:\nLower-Division Courses\nFor information on receiving credit for lower-division coursework taken at other institutions, see the section Transfer Credit Toward Major/Minor Requirements.\nUpper-Division Courses\nTen upper-division courses\nFive core requirements\none course in anthropological theory\none course in sociocultural anthropology\none course in regional specialization\none course in archaeology\none course in biological, medical or environmental anthropology\nFor course offerings, see the section Courses in Anthropology by Category . Students may not substitute coursework from another program or institution for core courses.\nFour anthropology electives (any additional upper-division anthropology courses)\nTwo-credit courses do not count toward the 10 upper-division courses required for the major. Only one 5-credit individual studies course ( ANTH 197 , ANTH 198 , or ANTH 199 ) may be counted toward the 10 required upper-division courses. Theory courses can only be counted toward the theory requirement or an upper-division elective. See the section on Transfer Credit Toward Major/Minor Requirements for information on receiving credit for upper-division coursework taken at other institutions to be applied toward electives.\nStudents who are given permission to take a graduate seminar in anthropology may use the course to satisfy an upper division elective.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. Anthropology’s DC requirement aims especially at cultivating high-level skills in critical and ethnographic writing.\nTo satisfy the DC requirement students must complete a senior seminar series course or complete an independent senior thesis following the guidelines below.\nSenior Seminar\nEither a course in the ANTH 194 series or a course in the ANTH 196 series.\nSenior Thesis\nStudents should only enroll in ANTH 195S during the quarter in which they intend to submit their thesis.\nComprehensive Requirement\nStudents can fulfill the senior comprehensive requirement in anthropology either by passing a senior seminar (ANTH 194/ANTH 196-series course) or by writing an acceptable independent senior thesis ( ANTH 195S or ANTH 195A , ANTH 195B and ANTH 195C ).\nSenior seminars are small, writing-intensive classes focusing on advanced topics in anthropology. The prerequisite for admission to a senior seminar is successful completion of courses ANTH 1 , ANTH 2 , and ANTH 3 ; senior seminars are restricted to senior anthropology majors.\nStudents considering an independent thesis must arrange for the sponsorship and support of a faculty member before beginning research. An independent senior thesis (not written within a senior seminar) should be based on original research and reflect the student’s understanding of fundamental theories and issues in anthropology. The thesis should be comparable in content, style, and length (generally 25–30 pages) to a professional journal article in its subfield. Students who wish to complete the senior comprehensive requirement through and independent thesis will enroll in a section of ANTH 195S supervised by their thesis sponsor or ANTH 195A , ANTH 195B and ANTH 195C series.\nThe senior comprehensive requirement can be satisfied in one of two ways:\nSenior Seminar\nEither a course in the ANTH 194 series or a course in the ANTH 196 series.\nSenior Thesis\nStudents who are interested in completing their senior comprehensive requirement by independent thesis, rather than seminar, must arrange for the sponsorship and support of a faculty member before beginning research. An independent senior thesis should be based on original research and reflect the student’s understanding of fundamental theories and issues in anthropology. The thesis should be comparable in content, style, and length (generally 25-30 pages) to a professional journal article in its subfield.\nStudents who plan to write an independent senior thesis must begin planning well in advance—typically three quarters before they plan to graduate. The senior thesis process usually takes about a full academic year and requires that students be highly self-motivated and committed to their thesis topic. Most students spend at least one quarter conducting research and one quarter writing the thesis.\nCourse enrollment options\nStudents who wish to complete the senior comprehensive requirement through an independent thesis will either enroll in a section of ANTH-195S \"> ANTH 195S supervised by their thesis sponsor or enroll in ANTH-195A \"> ANTH 195A , ANTH-195B \"> ANTH 195B , and ANTH-195C \"> ANTH 195C . Students interested in biological anthropology should reach out to faculty in this subfield to discuss their plans and see if enrollment in the series is an option.\nThesis topics and examples\nSenior theses have been based on independent ethnographic studies, life histories, and laboratory analyses of archaeological or osteological remains. Copies of past senior theses are available for review in the Ethnographic Library (328 Social Sciences 1) to give students a sense for the range of topics available for study and the appropriate structure, scope, and style of senior theses. These documents may not be removed from the library.\nSenior thesis process and submission\nSTEP 1: Choose a topic. This can be developed independently or with a faculty member. Students interested in biological anthropology topics should enroll in ANTH-195A \"> ANTH 195A for support.\nStudents can review examples of past senior theses in the Ethnographic Library (see details above).\nSTEP 2: Identify an Anthropology senate faculty member who will sponsor and advise you on your thesis. Arrange to meet during office hours with a faculty member with whom you have taken a course and who has research expertise related to your proposed topic.\nIf you intend to do ethnographic fieldwork, do not start research until after you have consulted with your thesis sponsor.\nSTEP 3: If the research for your thesis involves work with either human subjects or animals, then you must talk to your thesis sponsor regarding the Human Subjects or CARC applications.\nStudents must submit and gain approval on a Human Subjects or CARC application to present or publish any findings from thesis research.\nSTEP 4: Conduct your thesis research. You may elect to take one to two independent study courses ( ANTH 197 , 198, or 199) with your thesis adviser or take ANTH-195B \"> ANTH 195B so that you can receive units for your research.\nOnly one, 5-unit independent study course may be counted towards upper-division major requirements.\nSTEP 5: Enroll in ANTH 195S or ANTH-195C \"> ANTH 195C and write your thesis. For format, rules, and style information, talk to your thesis advisor and see the American Anthropological Association’s Style Guide .\nYour senior thesis must be submitted by the end of the quarter in which you are enrolled for ANTH 195S or ANTH 195C .\nSTEP 6: The final draft of your senior thesis must be submitted to the department so that the Anthropology Undergraduate Advisor can confirm completion of the senior comprehensive requirement when processing major checklists for graduation. *\nYou will submit your thesis using the Senior Thesis Submission and Evaluation Form (You must be logged into your UCSC Google account in your browser to access the form.)\n* After completing the senior thesis submission form, students will automatically be redirected to DocuSign, where they’ll be asked to confirm authorization to share the thesis by signing their initials on a form. This is required. Students will be prompted to upload a copy of the thesis again, which will be appended to the DocuSign form.\nHonors review\nIf your faculty sponsor determines that your completed thesis warrants review for honors, they will select another senate faculty member from the Department of Anthropology to review as a second reader. The second reader will confirm whether the thesis merits honors."
+}

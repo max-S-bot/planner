@@ -1,0 +1,91 @@
+{
+ "id": "latin-american-and-latino-studieseducation-democracy-and-justice-ba",
+ "name": "Latin American and Latino Studies/Education, Democracy, and Justice B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/latin-american-and-latino-studies/latin-american-and-latino-studieseducation-democracy-and-justice-ba",
+ "division": "social-sciences-division",
+ "department": "latin-american-and-latino-studies",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Requirements: take this course",
+   "kind": "allOf",
+   "courses": [
+    "EDUC 60"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Requirements: one course chosen from",
+   "kind": "oneOf",
+   "options": [
+    [
+     "LALS 1"
+    ],
+    [
+     "LALS 5"
+    ],
+    [
+     "LALS 10"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Upper-Division Requirements: take the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "LALS 100",
+    "LALS 100A",
+    "LALS 100L"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Upper-Division Requirements: one course chosen from",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "EDUC 110"
+    ],
+    [
+     "EDUC 180"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Elective Courses",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "LALS 135",
+    "LALS 157",
+    "LALS 183"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r6",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LALS 100A"
+    ],
+    [
+     "LALS 100L"
+    ]
+   ]
+  }
+ ],
+ "unchecked": [
+  "Three EDUC Courses: Three 5-credit EDUC courses from 102-187."
+ ],
+ "prose": "Combined LALS and EDJ majors are required to take 11 5-credit courses and two writing labs. One of the courses must be taught in Spanish.\nLower-Division Requirements\nTake this course:\nPlus one course chosen from:\nUpper-Division Requirements\nTake the following courses:\nPlus one course chosen from:\nUpper-Division Elective Courses\nUp to three elective substitutions are allowed (with department approval) if the student completes an education abroad program. Students must work with the undergraduate advisors on course substitution petitions. One elective course must be taught in Spanish.\nThree EDUC Courses\nThree 5-credit EDUC courses from 102-187.\nTwo LALS Courses\nTwo 5-credit LALS electives numbered 101-190.\nSpanish language LALS courses\nAt least one elective must be taught in Spanish. The following LALS courses are taught primarily in Spanish. Pre-approved outside electives and study abroad courses taught in Spanish may be approved to satisfy the Spanish-language elective requirement. Contact the LALS advisor for more information.\nComprehensive Requirement\nThe Comprehensive Requirement is fulfilled by completing one senior seminar (LALS 194 A-Z, excluding L) and a Writing Lab ( LALS 194L ).\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement for the combined LALS and EDJ B.A. is met by completing:"
+}

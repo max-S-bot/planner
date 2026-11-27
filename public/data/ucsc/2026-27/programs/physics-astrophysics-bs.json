@@ -1,0 +1,232 @@
+{
+ "id": "physics-astrophysics-bs",
+ "name": "Physics (Astrophysics) B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/physics/physics-astrophysics-bs",
+ "division": "physical-and-biological-sciences-division",
+ "department": "physics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: choose one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19A"
+    ],
+    [
+     "MATH 20A"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19B"
+    ],
+    [
+     "MATH 20B"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "PHYS 5A"
+    ],
+    [
+     "PHYS 15A"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "PHYS 5C"
+    ],
+    [
+     "PHYS 15C"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Lower-Division Courses: all of the following courses",
+   "kind": "allOf",
+   "courses": [
+    "PHYS 5B",
+    "PHYS 5L",
+    "PHYS 5M",
+    "PHYS 5N",
+    "PHYS 5D"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Lower-Division Courses: all of the following courses",
+   "kind": "allOf",
+   "courses": [
+    "MATH 23A",
+    "MATH 23B"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Lower-Division Courses: one of the following courses or equivalent",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ASTR 119"
+    ],
+    [
+     "CSE 20"
+    ],
+    [
+     "ASTR 19"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ASTR 21"
+    ],
+    [
+     "ASTR 9A",
+     "ASTR 9B"
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Upper-Division Courses: all of the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "PHYS 102",
+    "PHYS 116A",
+    "PHYS 116C",
+    "PHYS 105",
+    "PHYS 110A",
+    "PHYS 110B",
+    "PHYS 112",
+    "PHYS 133",
+    "PHYS 139A"
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Upper-Division Courses: one of the following options",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ASTR 136"
+    ],
+    [
+     "ASTR 136A"
+    ],
+    [
+     "ASTR 136B"
+    ],
+    [
+     "ASTR 136C"
+    ],
+    [
+     "ASTR 136D"
+    ],
+    [
+     "ASTR 136E"
+    ],
+    [
+     "ASTR 136G"
+    ],
+    [
+     "ASTR 136H"
+    ]
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "ASTR 111",
+    "ASTR 112",
+    "ASTR 113",
+    "ASTR 117",
+    "ASTR 118",
+    "PHYS 129",
+    "PHYS 137",
+    "PHYS 171",
+    "EART 160",
+    "EART 162",
+    "EART 163",
+    "EART 164"
+   ]
+  },
+  {
+   "id": "r12",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "PHYS 182"
+    ],
+    [
+     "PHYS 195A",
+     "PHYS 195B"
+    ]
+   ]
+  },
+  {
+   "id": "r13",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ASTR 136"
+    ],
+    [
+     "ASTR 136A"
+    ],
+    [
+     "ASTR 136B"
+    ],
+    [
+     "ASTR 136C"
+    ],
+    [
+     "ASTR 136D"
+    ],
+    [
+     "ASTR 136E"
+    ],
+    [
+     "ASTR 136G"
+    ],
+    [
+     "ASTR 136H"
+    ]
+   ]
+  }
+ ],
+ "prose": "Lower-Division Courses\nChoose one of the following courses:\nPlus one of the following courses:\nPlus one of the following courses:\nPlus one of the following courses:\nPlus all of the following courses:\nAt present, there is no Honors version of PHYS 5B .\nPlus all of the following courses:\nPlus one of the following courses or equivalent:\nASTR 119 is strongly recommended. A test-out option is available for CSE 20 .\nPlus one of the following options:\nUpper-Division Courses\nAll of the following courses:\nCompleting both MATH 21 and MATH 24 can substitute for PHYS 116A .\nPHYS 116C is waived for students who are pursuing a dual major in physics (astrophysics) and mathematics B.A. or B.S., and take MATH 107 in Fall 2017 or later.\nPlus one of the following options:\nCapacity in the lab courses is limited, and they should be taken as early as possible. PHYS 135A and PHYS 135B are not scheduled to be offered in the next few years.\nElectives\nComplete three courses chosen from the following:\nStudents who are interested in going to graduate school in physics or astrophysics are recommended to complete PHYS 139B in addition to the courses above.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy the upper-division disciplinary communication (DC) requirement. Students in the physics (astrophysics) major satisfy the DC requirement by completing one of the following options:\nStudents interested in doing a senior thesis should have found a faculty thesis adviser by the beginning of their senior year. They should contact physicsadvising@ucsc.edu or their faculty mentor if they need assistance.\nComprehensive Requirement\nThe comprehensive requirement is satisfied by completing one of the following options:"
+}

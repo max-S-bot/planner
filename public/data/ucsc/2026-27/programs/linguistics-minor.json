@@ -1,0 +1,40 @@
+{
+ "id": "linguistics-minor",
+ "name": "Linguistics Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/linguistics/linguistics-minor",
+ "division": "humanities-division",
+ "department": "linguistics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses",
+   "kind": "allOf",
+   "courses": [
+    "LING 50",
+    "LING 53"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r2",
+   "label": "Upper-Division Courses: take two of the following courses",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "LING 100",
+    "LING 101",
+    "LING 111",
+    "LING 112",
+    "LING 171"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Upper-Division Electives: The minor requires three 5-credit courses chosen from LING 100 -189 and/or LING 200-289.",
+  "Course Substitution Policy: Students may substitute up to two outside courses for the Upper-Division Electives requirement. These courses include independent study ( LING 199 ), courses from other UC Santa Cruz departments, and courses from othe…"
+ ],
+ "prose": "Complete the following requirements for the Linguistics Minor. Courses may be taken for a letter grade or Pass/No Pass.\nLower-Division Courses\nUpper-Division Courses\nTake two of the following courses:\nStudents may not apply both LING 111 and LING 112 toward the minor.\nUpper-Division Electives\nThe minor requires three 5-credit courses chosen from LING 100 -189 and/or LING 200-289.\nThe three courses may be any blend of these two options. As noted above, students may not apply both LING 111 and LING 112 toward the minor . See the Course Substitution Policy section for information about using pre-approved outside courses not listed above. Students must receive instructor permission to enroll in graduate level courses.\nCourse Substitution Policy\nStudents may substitute up to two outside courses for the Upper-Division Electives requirement. These courses include independent study ( LING 199 ), courses from other UC Santa Cruz departments, and courses from other institutions. Substitutions must be upper-division courses and fit into a coherent program of study. A list of pre-approved outside courses is available for reference. Students should contact the department to inquire about using courses not on this list. Students may apply no more than one quarter of LING 199 ."
+}

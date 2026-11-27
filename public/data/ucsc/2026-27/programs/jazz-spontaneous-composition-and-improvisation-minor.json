@@ -1,0 +1,143 @@
+{
+ "id": "jazz-spontaneous-composition-and-improvisation-minor",
+ "name": "Jazz Spontaneous Composition and Improvisation Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/arts-division/music/jazz-spontaneous-composition-and-improvisation-minor",
+ "division": "arts-division",
+ "department": "music",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division History",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MUSC 11B"
+    ],
+    [
+     "MUSC 11C"
+    ],
+    [
+     "MUSC 11E"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Musicianship",
+   "kind": "allOf",
+   "courses": [
+    "MUSC 31"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Theory and Improvisation: take one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MUSC 20C"
+    ],
+    [
+     "MUSC 74"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Theory and Improvisation: or two quarters of the following course",
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "MUSC 3"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Theory and Improvisation",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MUSC 150J"
+    ],
+    [
+     "MUSC 150K"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Upper-Division Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 1,
+   "pool": [
+    "MUSC 101C",
+    "MUSC 105A",
+    "MUSC 105C",
+    "MUSC 105H",
+    "MUSC 105I",
+    "MUSC 105V",
+    "MUSC 121A",
+    "MUSC 150D",
+    "MUSC 150I",
+    "MUSC 150K",
+    "MUSC 150J",
+    "MUSC 150P",
+    "MUSC 150S",
+    "MUSC 150Z",
+    "MUSC 203B",
+    "MUSC 203F",
+    "MUSC 203H"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r7",
+   "label": "Jazz Ensembles",
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "MUSC 3",
+    "MUSC 164"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r8",
+   "label": "Elective Ensembles",
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "MUSC 1C",
+    "MUSC 2",
+    "MUSC 3",
+    "MUSC 5A",
+    "MUSC 5B",
+    "MUSC 5C",
+    "MUSC 8A",
+    "MUSC 8B",
+    "MUSC 9",
+    "MUSC 10",
+    "MUSC 12",
+    "MUSC 53A",
+    "MUSC 55",
+    "MUSC 55A",
+    "MUSC 77",
+    "MUSC 102",
+    "MUSC 103",
+    "MUSC 129",
+    "MUSC 158",
+    "MUSC 163",
+    "MUSC 164",
+    "MUSC 165",
+    "MUSC 166",
+    "MUSC 168"
+   ]
+  }
+ ],
+ "prose": "The Jazz, Spontaneous Composition, and Improvisation minor focuses on the study of the history, theory, and performance of jazz and other improvised musics. In addition, students may be introduced to musical styles that have had profound influences on the uniquely American art form of jazz: folk and popular musics of Africa, Europe, South Asia and the United States and Western classical music.\nThe Jazz, Spontaneous Composition, and Improvisation minor is limited to students who have sufficient performance proficiency to pass auditions for entry into the jazz ensembles, MUSC 3 and MUSC 164 .\nAll upper-division courses attempted toward the minor must be taken for a letter grade. Lower-division courses can be taken for a letter grade or Pass/No Pass.\nLower-Division Courses\nLower-Division History\nTake one of the following courses\nLower-Division Theory\nWhile MUSC 14 , Beginning Western Theory and Musicianship, is the recommended starting place for students with only some prior music theory experience, students may test out of MUSC 14 by placing directly into MUSC 30A , Theory, Literature and Musicianship I, via the Music Theory Placement Exam. The Theory Placement Exam is offered twice per year-in fall quarter, the Tuesday before classes start; and in the beginning of either winter or spring quarter. See the Music Department website for exam details. If a student places into MUSC 30A via the exam, they are not required to take MUSC 14 .\nMUSC 60 , Fundamental Keyboard Skills, is recommended to be taken alongside Western theory courses.\nStudents that have passed theory/musicianship courses at California community colleges (CCC) with the following C-ID descriptors can have those courses articulated for certain Western theory courses at UCSC, including MUSC 14 , MUSC 30A , MUSC 30B , and MUSC 30C (and MUSC 31 : Ear Training).\nRelevant theory C-ID articulations:\nMUSC 110 -> MUSC 14\nMUSC 120 and MUSC 125 -> MUSC 30A and MUSC 31\nMUSC 130 and MUSC 135 -> MUSC 30B and MUSC 31\nMUSC 140 and MUSC 145 -> MUSC 30C and MUSC 31\nLower-Division Musicianship\nThe following course alongside MUSC 30A\nStudents who fail a section of MUSC 31 do not have to repeat the failed section, so long as they:\n1) have passed the associated section of MUSC 30;\n2) have passed their final quarter of MUSC 31 (i.e. fall 31, related to MUSC 30A );\n3) have passed at least half of their total required sections of 31 (i.e., one section for the jazz minor track)\nAny student who does need meet all three of the criteria above must re-take the failed section of MUSC 31 during its next offering.\nLower-Division Theory and Improvisation\nTake one of the following courses\nOr two quarters of the following course\nUpper-Division Courses\nUpper-Division Theory and Improvisation\nTake one of the following courses\nUpper-Division Electives\nTake three (3) of the courses from the following list.\nPerforming Ensembles\nStudents in the Jazz, Spontaneous Composition, and Improvisation minor are required to take six quarters of performing ensembles: at least three quarters of a jazz-focused ensemble ( MUSC 3 or MUSC 164 ), and three completely elective ensembles. Both MUSC 3 and MUSC 164 can be repeated for credit.\nJazz Ensembles\nTake three quarters of MUSC 3 and/or MUSC 164 . If a student elects to take two quarters of MUSC 3 instead of MUSC 74 or MUSC 20C , they are only required to do one additional quarter of a jazz ensemble, plus the three quarters of elective ensembles.\nContact the instructors of these ensembles directly for audition information.\nElective Ensembles\nIn addition to the three quarters of a jazz-focused ensemble, students pursuing this minor must take three elective ensembles. Students may repeat any of the ensembles listed below for credit.\nPlanner\nThe table below is for informational purposes and do not reflect all university, general education, and credit requirements. See Undergraduate Graduation Requirements for more information.\nTwo-Year Jazz Minor Plan\n~Satisfies lower-division history requirement; can be replaced with other courses from this list (see above).\n* May be satisfied by placing directly into MUSC 30A via the Theory Placement Exam.\n^Satisfies upper-division elective requirement; can be replaced with other courses from this list (see above).\nGeneral Education (GE) Codes\nMUSC 11B , MUSC 11C , and MUSC 11E all satisfy the ER GE code.\nMost, but not all, ensembles satisfy the PR-C or PR-E code GE requirement. Students should check to confirm which courses from the ensembles course list satisfy GE codes."
+}

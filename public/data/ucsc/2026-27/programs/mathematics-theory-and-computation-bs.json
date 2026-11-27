@@ -1,0 +1,337 @@
+{
+ "id": "mathematics-theory-and-computation-bs",
+ "name": "Mathematics Theory and Computation B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/mathematics/mathematics-theory-and-computation-bs",
+ "division": "physical-and-biological-sciences-division",
+ "department": "mathematics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19A"
+    ],
+    [
+     "MATH 20A"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19B"
+    ],
+    [
+     "MATH 20B"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 10"
+    ],
+    [
+     "MATH 21"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 23A",
+     "MATH 23B"
+    ],
+    [
+     "AM 30",
+     "AM 100"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 20"
+    ],
+    [
+     "MATH 24"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "The following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "MATH 100"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Coding Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 152"
+    ],
+    [
+     "ASTR 119"
+    ],
+    [
+     "EART 112"
+    ],
+    [
+     "EART 119A"
+    ],
+    [
+     "PHYS 115"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Analysis Theory Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 103A"
+    ],
+    [
+     "MATH 105A"
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Algebra Theory Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 110"
+    ],
+    [
+     "MATH 111A"
+    ],
+    [
+     "MATH 111T"
+    ],
+    [
+     "MATH 117"
+    ]
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Analysis Computation Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 145"
+    ],
+    [
+     "MATH 148"
+    ],
+    [
+     "AM 114"
+    ],
+    [
+     "AM 147"
+    ]
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "Algebra Computation Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 115"
+    ],
+    [
+     "MATH 116"
+    ],
+    [
+     "MATH 134"
+    ],
+    [
+     "MATH 140"
+    ],
+    [
+     "MATH 160"
+    ],
+    [
+     "MATH 162"
+    ]
+   ]
+  },
+  {
+   "id": "r12",
+   "label": "Electives",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 106"
+    ],
+    [
+     "MATH 107"
+    ],
+    [
+     "MATH 114"
+    ],
+    [
+     "MATH 118"
+    ],
+    [
+     "MATH 120"
+    ],
+    [
+     "MATH 124"
+    ],
+    [
+     "MATH 125"
+    ],
+    [
+     "MATH 139"
+    ],
+    [
+     "STAT 108"
+    ],
+    [
+     "STAT 131"
+    ],
+    [
+     "STAT 132"
+    ],
+    [
+     "AM 115"
+    ],
+    [
+     "AM 129"
+    ],
+    [
+     "AM 148"
+    ],
+    [
+     "ASTR 111"
+    ],
+    [
+     "BME 118"
+    ],
+    [
+     "EART 124"
+    ],
+    [
+     "EART 125"
+    ],
+    [
+     "EART 162"
+    ],
+    [
+     "ECE 103"
+    ],
+    [
+     "ECE 130"
+    ],
+    [
+     "ECE 135"
+    ],
+    [
+     "ECE 141"
+    ],
+    [
+     "ECE 151"
+    ],
+    [
+     "ECE 153"
+    ],
+    [
+     "ECON 104"
+    ],
+    [
+     "ECON 113"
+    ],
+    [
+     "ECON 114"
+    ],
+    [
+     "ECON 124"
+    ],
+    [
+     "PHYS 116C"
+    ],
+    [
+     "PHYS 139A"
+    ],
+    [
+     "PHYS 139B"
+    ],
+    [
+     "PHYS 171"
+    ]
+   ]
+  },
+  {
+   "id": "r13",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 194"
+    ],
+    [
+     "MATH 195"
+    ]
+   ]
+  },
+  {
+   "id": "r14",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 100"
+    ]
+   ]
+  },
+  {
+   "id": "r15",
+   "label": "Disciplinary Communication (DC) Requirement: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 194"
+    ],
+    [
+     "MATH 195"
+    ]
+   ]
+  }
+ ],
+ "prose": "The Mathematics Theory and Computation B.S. is intended to prepare students for technical careers in industry or government while providing a solid mathematical background. Some courses may be satisfied via exam credit .\nLower-Division Courses\nChoose one of the following courses:\nPlus one of the following courses:\nPlus one of the following courses:\nMATH 21 is preferred.\nPlus one of the following options:\nMATH 23A and MATH 23B are preferred.\nPlus one of the following courses:\nMath 24 is preferred.\nUpper-Division Courses\nThe following course:\nCoding Requirement\nPlus one of the following courses or equivalent:\nMATH 152 is preferred. ASTR 119 , EART 112 , EART 119A and PHYS 115 are intended for double major students.\nStudents who have taken a lower-division coding course can request a substitution for the coding requirement.\nStudents who are declared in the Computer Science B.S. and wish to double major in the Mathematics Theory and Computation B.S. may petition to use CSE courses toward the upper-division coding requirement and the three required upper-division electives for the Mathematics Theory and Computation B.S. major.\nAnalysis Theory Requirement\nPlus one of the following courses:\nAlgebra Theory Requirement\nPlus one of the following courses:\nAnalysis Computation Requirement\nPlus one of the following courses:\nStudents who take more than one course from the Analysis Computation Requirement may use the extra courses toward the three major electives requirement.\nAlgebra Computation Requirement\nPlus one of the following courses:\nStudents who take more than one course from the Algebra Computation Requirement may use the extra courses toward the three major electives requirement.\nElectives\nThree elective courses are required . If a student takes more than one course from the Analysis or Algebra Computation requirement lists, the extra course(s) can be counted toward the elective requirements. Other elective options are listed below. Courses from departments other than Mathematics, Statistics or Applied Math will have significant prerequisites and are intended for double major students.\nStudents who are declared in the Computer Science B.S. and wish to double major in the Mathematics Theory and Computation B.S. may petition to use CSE courses toward the upper-division coding requirement and the three required upper-division electives for the Mathematics Theory and Computation B.S. major.\nComprehensive Requirement\nThe comprehensive exit requirement in mathematics is satisfied by one of the following courses:\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement. The DC requirement in the mathematics B.S. is satisfied by:\nPlus one of the following courses:"
+}

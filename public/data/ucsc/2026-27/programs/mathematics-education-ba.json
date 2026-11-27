@@ -1,0 +1,195 @@
+{
+ "id": "mathematics-education-ba",
+ "name": "Mathematics Education B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/mathematics/mathematics-education-ba",
+ "division": "physical-and-biological-sciences-division",
+ "department": "mathematics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19A"
+    ],
+    [
+     "MATH 20A"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19B"
+    ],
+    [
+     "MATH 20B"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 21"
+    ],
+    [
+     "AM 10"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 23A",
+     "MATH 23B"
+    ],
+    [
+     "AM 30",
+     "AM 100"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "EDUC 50A"
+    ],
+    [
+     "EDUC 50B"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Lower-Division Courses: the following course",
+   "kind": "allOf",
+   "courses": [
+    "STAT 5"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Upper-Division Courses: all of the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "MATH 100",
+    "MATH 110",
+    "MATH 128A",
+    "MATH 181",
+    "STAT 131"
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Upper-Division Courses: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 103A"
+    ],
+    [
+     "MATH 105A"
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Upper-Division Courses: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 111A"
+    ],
+    [
+     "MATH 111T"
+    ]
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Upper-Division Courses: one the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "EDUC 100A"
+    ],
+    [
+     "EDUC 100B"
+    ]
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "Upper-Division Courses: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 194"
+    ],
+    [
+     "MATH 195"
+    ]
+   ]
+  },
+  {
+   "id": "r12",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 100"
+    ]
+   ]
+  },
+  {
+   "id": "r13",
+   "label": "Disciplinary Communication (DC) Requirement: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 194"
+    ],
+    [
+     "MATH 195"
+    ]
+   ]
+  },
+  {
+   "id": "r14",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 194"
+    ],
+    [
+     "MATH 195"
+    ]
+   ]
+  }
+ ],
+ "prose": "Lower-Division Courses\nOne of the following courses:\nPlus one of the following courses:\nPlus one of the following courses:\nMATH 21 is preferred.\nPlus one of the following options:\nMATH 23A and MATH 23B are preferred.\nEDUC 50B and EDUC 100B are Cal Teach courses. The first course in this sequence is offered in the fall and winter terms. Students must apply to enroll in these courses before the priority application deadlines in early May (for fall) and early November (for winter) See the Cal Teach website for details, or contact calteach@ucsc.edu . Students are strongly encouraged to complete EDUC 50B before deciding to declare this major.\nPlus one of the following courses:\nEDUC 50B preferred.\nPlus the following course:\nUpper-Division Courses\nAll of the following courses:\nPlus one of the following courses:\nPlus one of the following courses:\nPlus one the following courses:\nEDUC 100B preferred.\nPlus one of the following courses:\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement. The DC requirement in the Mathematics Education B.A. is satisfied by:\nPlus one of the following courses:\nComprehensive Requirement\nThe comprehensive exit requirement in mathematics is satisfied by one of the following courses:"
+}

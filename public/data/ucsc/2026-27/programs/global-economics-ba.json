@@ -1,0 +1,191 @@
+{
+ "id": "global-economics-ba",
+ "name": "Global Economics B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/economics/global-economics-ba",
+ "division": "social-sciences-division",
+ "department": "economics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: take the following courses",
+   "kind": "allOf",
+   "courses": [
+    "ECON 1",
+    "ECON 2"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following mathematics content options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 11A",
+     "AM 11B"
+    ],
+    [
+     "MATH 11A",
+     "MATH 11B",
+     "MATH 22"
+    ],
+    [
+     "MATH 19A",
+     "MATH 19B",
+     "MATH 23A"
+    ],
+    [
+     "MATH 19A",
+     "MATH 19B",
+     "AM 30"
+    ],
+    [
+     "MATH 11A",
+     "AM 11B"
+    ],
+    [
+     "MATH 19A",
+     "AM 11B"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: the following statistics courses",
+   "kind": "allOf",
+   "courses": [
+    "STAT 17",
+    "STAT 17L"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Upper-Division Courses: choose one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 100A"
+    ],
+    [
+     "ECON 100M"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Courses: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 100B"
+    ],
+    [
+     "ECON 100N"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Upper-Division Courses: the following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ECON 113"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "One of the following disciplinary communication (DC) courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 104"
+    ],
+    [
+     "ECON 197"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Upper-Division Courses: four electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "ECON 120",
+    "ECON 121",
+    "ECON 131",
+    "ECON 140",
+    "ECON 141",
+    "ECON 142",
+    "ECON 143",
+    "ECON 149",
+    "ECON 156",
+    "ECON 188"
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 104"
+    ],
+    [
+     "ECON 197"
+    ]
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Comprehensive Requirement: choose one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 100A"
+    ],
+    [
+     "ECON 100M"
+    ]
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "Comprehensive Requirement: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 100B"
+    ],
+    [
+     "ECON 100N"
+    ]
+   ]
+  },
+  {
+   "id": "r12",
+   "label": "Comprehensive Requirement: the following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ECON 113"
+   ]
+  }
+ ],
+ "unchecked": [
+  "ECON 1 and ECON 2 , AM 11A , AM 11B , ECON 100A (or ECON 100M ), ECON 100B (or ECON 100N ), ECON 113 , and STAT 17 & STAT 17L or equivalent courses are required for all economics majors and are prerequisites for most upper-division courses. Students are urg…",
+  "Foreign Language Study: The global economics major requires a foreign language since students who plan to work in the larger world must have fluency in a language other than English. This language should be relevant to their regional area of…",
+  "Area Study: The major requires students to take two additional courses selected from the offerings of departments other than economics in order to learn about the history, political economy, or culture of some other part of the w…",
+  "Study Abroad: All students are required to spend at least one term abroad in an approved course of study in their regional area of concentration; students may also choose a year-long program. Typically, a student will do this throu…"
+ ],
+ "prose": "ECON 1 and ECON 2 , AM 11A , AM 11B , ECON 100A (or ECON 100M ), ECON 100B (or ECON 100N ), ECON 113 , and STAT 17 & STAT 17L or equivalent courses are required for all economics majors and are prerequisites for most upper-division courses. Students are urged to complete these courses as soon as possible. Students who are committed to the major early in their academic career, should plan to complete at least ECON 1 , ECON 2 , AM 11A , AM 11B , STAT 17 & STAT 17L , and preferably ECON 100A , ECON 100B , and ECON 113 by the end of their sophomore year. Students are also encouraged to choose the letter grade option when taking these courses.\nStudents who major in global economics are required to take the following courses:\nLower-Division Courses\nTake the following courses:\nPlus one of the following mathematics content options:\nMATH 11A , MATH 11B , MATH 23A may be taken to satisfy the mathematics content only by by petition via the Mathematics Department.\nSuccessful completion of one of the mathematics calculus sequences from the list above is is required for all economics majors, and must be taken before enrollment in ECON 100A (or ECON 100M ), ECON 100B (or ECON 100N ), and ECON 113 . Students are advised to complete the mathematics courses as early as possible in their academic career.\nStudents planning to pursue graduate work in economics or business should seriously consider more intensive mathematical training; consult an advisor for guidance.\nPlus the following statistics courses:\nEnrollment in STAT 17 requires concurrent enrollment in STAT 17L (2-credit lab). Any transfer credit for STAT 17 and STAT 17L will be evaluated on a case-by-case basis. Students should contact the undergraduate advisors by emailing econ_ugrad_coor@ucsc.edu .\nForeign Language Study\nThe global economics major requires a foreign language since students who plan to work in the larger world must have fluency in a language other than English. This language should be relevant to their regional area of interest. Students can meet this requirement be completing level 6 of a language course offered at UC Santa Cruz or its equivalent. For languages not offered at UCSC, or languages not offered through level 6, contact the department.\nUpper-Division Courses\nChoose one of the following courses:\nPlus one of the following courses:\nPlus the following course:\nStudents are strongly recommended to complete courses ECON 100A (or ECON 100M ), ECON 100B (or ECON 100N ), and ECON 113 prior to study abroad and as early as they can. These courses are prerequisites for most electives. In addition, majors must have language study, area study, and overseas study, as described below\nPlus one of the following disciplinary communication (DC) courses:\nPlus four electives:\nStudents complete four additional upper-division electives as follows:\nStudents must take three from the following list:\nPlus one additional economics course:\nThe fourth elective may be any additional 5-credit economics elective course numbered 100-189 or CRWN 152 .\nNo course may satisfy more than one requirement. Either course ECON 195 or ECON 199 may be used to fill one of the four electives.\nArea Study\nThe major requires students to take two additional courses selected from the offerings of departments other than economics in order to learn about the history, political economy, or culture of some other part of the world. These can be lower- or upper-division courses; the courses must focus on the area of the student's language study and overseas study. The Economics Department provides a list of approved courses as a reference. The area studies course plan must be pre-approved by an economics advisor. Substitute courses are welcomed when they are part of the student's overseas program or from other UC Santa Cruz departments, but must be approved by an advisor for the global economics major.\nStudy Abroad\nAll students are required to spend at least one term abroad in an approved course of study in their regional area of concentration; students may also choose a year-long program. Typically, a student will do this through the UC Education Abroad Program (UCEAP). Numerous overseas study sites are available through UCEAP. Students desiring to fulfill their required study abroad through UCEAP must apply directly to the UCEAP office for the selected program and are subject to the admission requirements determined by UCEAP. In countries and at universities where UCEAP programs are not available, students may make their own arrangements for study with the permission of the director of the program. Students may use the time abroad to further their language study, to meet the area study course requirements, to meet some of the upper-division economics course requirements, or to take courses unrelated to the major. Students who are not accepted to an overseas program or who cannot meet the language or area course requirements are advised to complete the general economics major as an alternative.\nDisciplinary Communication (DC) Requirement\nAll undergraduate majors must satisfy the campus’ disciplinary communication (DC) requirement. The DC requirement in economics is satisfied by completing one of the following courses:\nComprehensive Requirement\nThe comprehensive requirement is satisfied by passing the following intermediate core courses with grades of C/P or better here at UC Santa Cruz:\nChoose one of the following courses:\nPlus one of the following courses:\nPlus the following course:\nStudents may elect to complete a senior thesis with consent of an instructor in addition to completing the intermediate core courses."
+}

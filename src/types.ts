@@ -46,6 +46,8 @@ interface RequirementBase {
   /** Courses used here count toward the program's upper-division credit total. */
   upperDivision?: boolean;
   note?: string;
+  /** Generated with a guessed detail (e.g. the number of electives); shown with a warning tag. */
+  unverified?: boolean;
 }
 
 /** Satisfied by completing every course in any one of the option lists. */
@@ -76,6 +78,12 @@ export interface AllOfRequirement extends RequirementBase {
   courses: string[];
 }
 
+/** All of the sub-requirements must be met (e.g. one concentration's requirements). */
+export interface GroupRequirement extends RequirementBase {
+  kind: 'group';
+  requirements: Requirement[];
+}
+
 /** The student chooses one option (a track/concentration); that option's requirement applies. */
 export interface ChoiceRequirement extends RequirementBase {
   kind: 'choice';
@@ -87,6 +95,7 @@ export type Requirement =
   | PickRequirement
   | CreditsRequirement
   | AllOfRequirement
+  | GroupRequirement
   | ChoiceRequirement;
 
 export interface Program {
@@ -97,6 +106,16 @@ export interface Program {
   /** Minimum upper-division credits that must be distinct to this program (sharing rules). */
   upperDivisionCredits?: number;
   notes?: string[];
+  /** "reviewed" = checked by hand; "draft" = generated from the catalog and not yet checked. */
+  status?: 'reviewed' | 'draft';
+  /** Catalog page the program was generated from. */
+  source?: string;
+  division?: string;
+  department?: string;
+  /** Rules the planner doesn't check (shown as a disclaimer). */
+  unchecked?: string[];
+  /** Raw requirement-section text, kept for later rule extraction. */
+  prose?: string;
 }
 
 export interface GeArea {
@@ -142,6 +161,9 @@ export interface ProgramRef {
   name: string;
   type: 'major' | 'minor';
   file: string;
+  status?: 'reviewed' | 'draft';
+  division?: string;
+  department?: string;
 }
 
 export interface College {
@@ -163,6 +185,8 @@ export interface CatalogIndex {
   examsFile: string;
   programs: ProgramRef[];
   colleges?: College[];
+  /** All programs in one file (keyed by id); when absent, each ProgramRef.file is loaded. */
+  programsFile?: string;
   /** Test-out exams offered, shown as one-click choices. */
   testOuts?: { code: string; name: string }[];
   coursesFile: string;

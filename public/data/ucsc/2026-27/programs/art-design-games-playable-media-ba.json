@@ -1,0 +1,405 @@
+{
+ "id": "art-design-games-playable-media-ba",
+ "name": "Art & Design: Games + Playable Media B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/arts-division/performance-play-and-design/art-design-games-playable-media-ba",
+ "division": "arts-division",
+ "department": "performance-play-and-design",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Foundational Courses",
+   "kind": "allOf",
+   "courses": [
+    "ARTG 10",
+    "ARTG 40",
+    "ARTG 50"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Foundational Courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ARTG 20"
+    ],
+    [
+     "ARTG 25"
+    ],
+    [
+     "ARTG 30"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Arts Elective",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ART 10D"
+    ],
+    [
+     "ART 10E"
+    ],
+    [
+     "ART 10F"
+    ],
+    [
+     "ART 20L"
+    ],
+    [
+     "ART 80T"
+    ],
+    [
+     "ARTG 91"
+    ],
+    [
+     "CMPM 25"
+    ],
+    [
+     "CMPM 26"
+    ],
+    [
+     "CMPM 80K"
+    ],
+    [
+     "FILM 80V"
+    ],
+    [
+     "MUSC 1C"
+    ],
+    [
+     "MUSC 2"
+    ],
+    [
+     "MUSC 3"
+    ],
+    [
+     "MUSC 5A"
+    ],
+    [
+     "MUSC 5B"
+    ],
+    [
+     "MUSC 5C"
+    ],
+    [
+     "MUSC 6"
+    ],
+    [
+     "MUSC 8A"
+    ],
+    [
+     "MUSC 8B"
+    ],
+    [
+     "MUSC 9"
+    ],
+    [
+     "MUSC 10"
+    ],
+    [
+     "MUSC 80L"
+    ],
+    [
+     "THEA 10"
+    ],
+    [
+     "THEA 14"
+    ],
+    [
+     "THEA 15"
+    ],
+    [
+     "THEA 17"
+    ],
+    [
+     "THEA 18C"
+    ],
+    [
+     "THEA 19"
+    ],
+    [
+     "THEA 20"
+    ],
+    [
+     "THEA 21"
+    ],
+    [
+     "THEA 22"
+    ],
+    [
+     "THEA 30"
+    ],
+    [
+     "THEA 31C"
+    ],
+    [
+     "THEA 33C"
+    ],
+    [
+     "THEA 36"
+    ],
+    [
+     "THEA 37"
+    ],
+    [
+     "THEA 40"
+    ],
+    [
+     "THEA 50"
+    ],
+    [
+     "THEA 80Z"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Craft Refinement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ARTG 118"
+    ],
+    [
+     "ARTG 120"
+    ],
+    [
+     "ARTG 131"
+    ],
+    [
+     "ARTG 132"
+    ],
+    [
+     "ARTG 136"
+    ],
+    [
+     "ARTG 137"
+    ],
+    [
+     "ARTG 140"
+    ],
+    [
+     "THEA 113"
+    ],
+    [
+     "THEA 115A"
+    ],
+    [
+     "THEA 116A"
+    ],
+    [
+     "THEA 124"
+    ],
+    [
+     "THEA 126"
+    ],
+    [
+     "THEA 139"
+    ],
+    [
+     "THEA 145R"
+    ],
+    [
+     "THEA 151"
+    ],
+    [
+     "THEA 151A"
+    ],
+    [
+     "THEA 157"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Social Interventions",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "THEA 100W"
+    ],
+    [
+     "THEA 104"
+    ],
+    [
+     "THEA 113"
+    ],
+    [
+     "THEA 116A"
+    ],
+    [
+     "THEA 161M"
+    ],
+    [
+     "THEA 161P"
+    ],
+    [
+     "THEA 161Q"
+    ],
+    [
+     "THEA 164"
+    ],
+    [
+     "THEA 165"
+    ],
+    [
+     "THEA 166"
+    ],
+    [
+     "THEA 167"
+    ],
+    [
+     "THEA 168"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Performance/Portfolio/Exhibition",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ARTG 134"
+    ],
+    [
+     "ARTG 170A"
+    ],
+    [
+     "ARTG 170B"
+    ],
+    [
+     "ARTG 171"
+    ],
+    [
+     "ARTG 172"
+    ],
+    [
+     "ARTG 180"
+    ],
+    [
+     "ARTG 181"
+    ],
+    [
+     "THEA 139"
+    ],
+    [
+     "THEA 151"
+    ],
+    [
+     "THEA 151A"
+    ],
+    [
+     "THEA 145R"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Disciplinary Communication Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ARTG 170A"
+    ],
+    [
+     "ARTG 170B"
+    ],
+    [
+     "ARTG 180"
+    ],
+    [
+     "ARTG 181"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Upper-Division Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 1,
+   "pool": [
+    "ART 101",
+    "ART 104",
+    "ART 106A",
+    "ART 106E",
+    "ART 106G",
+    "ART 106O",
+    "ART 108",
+    "ART 135",
+    "CMPM 125",
+    "CMPM 131",
+    "CMPM 146",
+    "CMPM 147",
+    "CMPM 148",
+    "CMPM 150",
+    "CMPM 151",
+    "CMPM 152",
+    "CMPM 163",
+    "CMPM 169",
+    "CMPM 176",
+    "CMPM 177",
+    "CMPM 178",
+    "CSE 118",
+    "CSE 183",
+    "DANM 146",
+    "DANM 148",
+    "DANM 219",
+    "DANM 220",
+    "GAME 231",
+    "GAME 280A",
+    "FILM 170A",
+    "FILM 171D",
+    "FILM 173",
+    "FILM 177",
+    "FILM 179A",
+    "FILM 179B",
+    "FILM 189",
+    "MUSC 123A",
+    "MUSC 123B",
+    "MUSC 123C",
+    "THEA 100W",
+    "THEA 104",
+    "THEA 113",
+    "THEA 114",
+    "THEA 115A",
+    "THEA 116A",
+    "THEA 124",
+    "THEA 126",
+    "THEA 131B",
+    "THEA 131C",
+    "THEA 135",
+    "THEA 136",
+    "THEA 139",
+    "THEA 141",
+    "THEA 145R",
+    "THEA 151",
+    "THEA 151A",
+    "THEA 157",
+    "THEA 159",
+    "THEA 161M",
+    "THEA 161P",
+    "THEA 161Q",
+    "THEA 164",
+    "THEA 165",
+    "THEA 166",
+    "THEA 167",
+    "THEA 168"
+   ],
+   "unverified": true
+  }
+ ],
+ "unchecked": [
+  "History of Art and Visual Culture Requirement: Complete any one 5-credit History of Art and Visual Culture (HAVC) course. This can be either a lower- or upper-division course."
+ ],
+ "prose": "Complete the following requirements. Some courses may be satisfied via exam credit .\nLower-Division Courses\nFoundational Courses\nComplete the following courses:\nPlus one of the following:\nLower-Division Arts Elective\nComplete one lower-division course from the following:\nCheck with departments and the General Catalog for restrictions or prerequisites.\nJunior transfers fulfill the lower-division arts elective requirement as part of the transfer screening requirements.\nHistory of Art and Visual Culture Requirement\nComplete any one 5-credit History of Art and Visual Culture (HAVC) course. This can be either a lower- or upper-division course.\nUpper-Division Courses\nThe upper-division curriculum consists of eight courses: One from each of the three topic areas (craft refinement, social interventions, and performance/portfolio/exhibition), one disciplinary communication (DC) course, and four upper-division electives.\nCraft Refinement\nComplete at least one course from the following list:\nSocial Interventions\nComplete at least one course from the following list:\nPerformance/Portfolio/Exhibition\nComplete at least one course from the following list:\nARTG 170A and ARTG 170B are equivalent courses; students cannot receive credit for both.\nDisciplinary Communication Requirement\nStudents satisfy the DC requirement by completing one additional course from the list below. This course may not satisfy another requirement of the major.\nSenior Comprehensive Requirement\nStudents satisfy the senior comprehensive requirement by completing the Performance/Portfolio/Exhibition requirement above.\nUpper-Division Electives\nComplete four-upper division electives. Electives may be chosen from ARTG 100-189 courses, additional courses from the topic areas above, or from the courses listed below."
+}

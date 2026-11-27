@@ -1,0 +1,116 @@
+{
+ "id": "jewish-studies-minor",
+ "name": "Jewish Studies Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/history/jewish-studies-minor",
+ "division": "humanities-division",
+ "department": "history",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "HIS 74"
+    ],
+    [
+     "HIS 74A"
+    ],
+    [
+     "HIS 74B"
+    ],
+    [
+     "HIS 75"
+    ],
+    [
+     "HIS 76"
+    ],
+    [
+     "LIT 61J"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Upper-Division Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "HIS 155",
+    "HIS 163B",
+    "HIS 172A",
+    "HIS 172B",
+    "HIS 178E",
+    "HIS 185C",
+    "HIS 185I",
+    "HIS 185J",
+    "HIS 185K",
+    "HIS 185L",
+    "HIS 185M",
+    "HIS 185O",
+    "HAVC 135E",
+    "LGST 114",
+    "LGST 115",
+    "LIT 118A",
+    "LIT 164A",
+    "LIT 164B",
+    "LIT 164C",
+    "LIT 164D",
+    "LIT 164G",
+    "LIT 164H",
+    "LIT 164J",
+    "LIT 181A",
+    "LIT 181B",
+    "PHIL 148"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 4,
+   "pool": [
+    "HEBR 1",
+    "HEBR 2",
+    "HEBR 3",
+    "HEBR 4",
+    "HIS 2A",
+    "HIS 2B",
+    "HIS 5C",
+    "HIS 70A",
+    "HIS 70B",
+    "HIS 78",
+    "HIS 167A",
+    "HIS 167B",
+    "HIS 169",
+    "HIS 172C",
+    "HIS 174",
+    "HIS 176",
+    "HIS 178A",
+    "HIS 178B",
+    "HIS 178C",
+    "HIS 184B",
+    "HIS 190G",
+    "HIS 196E",
+    "HIS 196S",
+    "JWST 199",
+    "LIT 112I",
+    "LIT 160U",
+    "MUSC 80I",
+    "MUSC 80T",
+    "MUSC 80Y",
+    "MUSC 81P",
+    "YIDD 1",
+    "YIDD 2",
+    "YIDD 3"
+   ]
+  }
+ ],
+ "unchecked": [
+  "The minor requires a minimum of eight courses. A minimum of five 5-credit upper-division courses must be completed within the Jewish studies minor course requirements. Students are allowed to complete up to two of their minor courses for pass/no pass grades…"
+ ],
+ "prose": "The minor requires a minimum of eight courses. A minimum of five 5-credit upper-division courses must be completed within the Jewish studies minor course requirements. Students are allowed to complete up to two of their minor courses for pass/no pass grades. In consultation with a faculty advis e or, students will plan a program of study to fulfill the following distribution of courses:\nLower-Division Courses\nOne of the following Jewish studies core courses:\nUpper-Division Courses\nThree 5-credit upper-division Jewish studies core courses:\nElectives\nFour courses chosen from the list below or any courses not already taken in the above lower- or upper-division core requirements. Two of the electives must be 5-credit upper-division courses."
+}

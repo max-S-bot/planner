@@ -1,0 +1,34 @@
+{
+ "id": "literature-minor",
+ "name": "Literature Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/literature/literature-minor",
+ "division": "humanities-division",
+ "department": "literature",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: take the following course",
+   "kind": "allOf",
+   "courses": [
+    "LIT 1"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Upper-Division Courses: take the following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "LIT 101"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Plus one of the following options:: One course from the LIT 60 or LIT 61-series, or",
+  "Upper-Division Literature Electives: Students take four 5-credit upper-division electives chosen from LIT 108-189, excluding LIT 179A or LIT 179B , which are only available to students who have been accepted to the creative writing concentration. Indepen…",
+  "Course Substitution Policy: Students may substitute up to three upper-division courses. A maximum of two combined courses may come from another University of California campus and/or a UC Education Abroad Program. A maximum of one course may com…"
+ ],
+ "prose": "The minor in literature requires seven courses. Courses may be taken for a letter grade or Pass/No Pass.\nLower-Division Courses\nTake the following course:\nThis is a writing-intensive course.\nPlus one of the following options:\nOne course from the LIT 60 or LIT 61-series, or\nOne course from the LIT 80 or LIT 81-series\nLIT 60/LIT 61-series courses focus on categories, methodologies, and problems of literary study.\nLIT 80/LIT 81-series courses focus on topical, thematic, and comparative studies of literary and filmic texts.\nLIT 60/LIT 61 and LIT 80/LIT 81 courses are also recommended for non-majors.\nUpper-Division Courses\nFive upper-division courses are required.\nTake the following course:\nUpper-Division Literature Electives\nStudents take four 5-credit upper-division electives chosen from LIT 108-189, excluding LIT 179A or LIT 179B , which are only available to students who have been accepted to the creative writing concentration. Independent studies and internships may count toward the electives with department approval. The literature minor does not require second-language proficiency or a senior seminar.\nCourse Substitution Policy\nStudents may substitute up to three upper-division courses. A maximum of two combined courses may come from another University of California campus and/or a UC Education Abroad Program. A maximum of one course may come from another UC Santa Cruz department. Courses taken at other four-year institutions will be handled on a case-by-case basis.\nIn order to petition for a course from another department to substitute for a literature elective, students should submit a current course syllabus to the literature undergraduate program coordinator by email ( litdept@ucsc.edu )."
+}

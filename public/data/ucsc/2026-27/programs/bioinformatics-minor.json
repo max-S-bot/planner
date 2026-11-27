@@ -1,0 +1,125 @@
+{
+ "id": "bioinformatics-minor",
+ "name": "Bioinformatics Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/biomolecular-engineering/bioinformatics-minor",
+ "division": "baskin-engineering",
+ "department": "biomolecular-engineering",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Biology",
+   "kind": "allOf",
+   "courses": [
+    "BIOL 20A"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Chemistry",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CHEM 3A"
+    ],
+    [
+     "CHEM 4A",
+     "CHEM 4AL"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Single-Variable Calculus",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19A",
+     "MATH 19B"
+    ],
+    [
+     "MATH 11A",
+     "MATH 11B"
+    ],
+    [
+     "MATH 20A",
+     "MATH 20B"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Genetics",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BME 105"
+    ],
+    [
+     "BIOL 105"
+    ],
+    [
+     "METX 140"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Programming",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "BME 160",
+    "BME 163"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r6",
+   "label": "Statistics",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "STAT 7",
+     "STAT 7L"
+    ],
+    [
+     "STAT 131"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Bioinformatics",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "BME 110"
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "BME 118",
+    "BME 122H",
+    "BME 130",
+    "BME 132",
+    "BME 140",
+    "BME 175",
+    "BME 205",
+    "BME 230A",
+    "BME 237",
+    "BME 273"
+   ],
+   "unverified": true
+  }
+ ],
+ "prose": "Lower-Division Courses\nBiology\nChemistry\nSingle-Variable Calculus\nMATH 19A , MATH 19B : preferred\nBioethics\nUpper-Division Courses\nGenetics\nChoose one of the following:\nBME 105 : strongly recommended\nProgramming\nStudents may substitute CSE 20 for BME 160 , although BME 160 is strongly recommended. CSE 20 has a test-out exam that will also be accepted.\nStatistics\nOne of the following:\nSTAT 131 : see prerequisites.\nBioinformatics\nElectives\nChoose two or more electives to meet the requirement of 25 credits of upper-division credits:"
+}

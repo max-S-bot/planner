@@ -1,0 +1,169 @@
+{
+ "id": "legal-studies-ba",
+ "name": "Legal Studies B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/politics/legal-studies-ba",
+ "division": "social-sciences-division",
+ "department": "politics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses",
+   "kind": "allOf",
+   "courses": [
+    "LGST 10"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: choose one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "PHIL 7"
+    ],
+    [
+     "PHIL 9"
+    ],
+    [
+     "PHIL 22"
+    ],
+    [
+     "PHIL 24"
+    ],
+    [
+     "PHIL 27"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Upper-Division Courses: complete one of the following \"Constitutional Law\" courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LGST 111C"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Thematic Core Course Requirement — 6 courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "POLI 103",
+    "LGST 107",
+    "LGST 109",
+    "LGST 146",
+    "LGST 155",
+    "LGST 157",
+    "ANTH 187",
+    "ART 172",
+    "ENVS 147",
+    "LIT 168A",
+    "PHIL 126",
+    "PHIL 143",
+    "PSYC 114",
+    "PSYC 140M"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Thematic Core Course Requirement — 6 courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "LGST 111C",
+    "LGST 115",
+    "LGST 124",
+    "LGST 125",
+    "LGST 131",
+    "LGST 137",
+    "LGST 139",
+    "LGST 152",
+    "LGST 153",
+    "LGST 155",
+    "LGST 156",
+    "LGST 159",
+    "GCH 186",
+    "SOCY 117E"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Thematic Core Course Requirement — 6 courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "LGST 108",
+    "LGST 113",
+    "LGST 114",
+    "LGST 117",
+    "LGST 118",
+    "LGST 130",
+    "LGST 150",
+    "LGST 153",
+    "LGST 154",
+    "LGST 161",
+    "ANTH 130C",
+    "ANTH 187",
+    "ANTH 187B",
+    "ART 175",
+    "ART 186",
+    "HIS 110B",
+    "HIS 110D",
+    "LIT 168A",
+    "LIT 168B",
+    "LIT 189A",
+    "PSYC 147A",
+    "PSYC 147B",
+    "SOCY 117E"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LGST 196"
+    ],
+    [
+     "LGST 195A"
+    ],
+    [
+     "LGST 195B"
+    ],
+    [
+     "LGST 195C"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Senior Capstone",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "LGST 196"
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Senior Thesis (2-3 quarters)",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "LGST 195A",
+    "LGST 195B",
+    "LGST 195C"
+   ],
+   "unverified": true
+  }
+ ],
+ "prose": "In addition to completing LGST 10 , legal studies majors are required to take a course in philosophical logic or ethics, a course on constitutional law, and a course on international or comparative law. They must also take courses in each of three broadly defined thematic areas: theory, public law and institutions, and law and society. Within the theory theme, students may take courses such as legal theory, jurisprudence, ethics, logic, and social and political thought; within the law and society theme, courses topics range from gender to race to psychology to economics; within the public law and institutions theme, courses range from environmental law to human rights law to criminal justice to public policy. To fulfill the senior exit requirement, students can take a senior capstone seminar, or they may opt to write a senior thesis.\nLower-Division Courses\nAll students are required to complete and pass LGST 10 prior to declaring the major. This course is normally taken the first year.\nChoose one of the following courses:\nAll legal studies majors are required to take one of these philosophy courses (transfer students are strongly encouraged to take a similar course prior to enrolling at UC Santa Cruz).\nUpper-Division Courses\nComplete one of the following \"Constitutional Law\" courses:\nPlus one of the following \"Global Law\" courses:\nThematic Core Course Requirement — 6 courses\nLegal studies majors are required to take six thematic core courses, with a minimum of one in each of the three thematic areas:\nA. Theory\nB. Public Law and Institutions\nC. Law and Society\nA. Theory Theme Courses\nTake any of the following courses:\nB. Public Law and Institutions Theme Courses\nTake any of the following courses:\nLGST 188A /OAKS 188A and OAKS 188B /LGST 188B must both be taken to count as one course.\nC. Law and Society Theme Courses\nTake any of the following courses:\nDisciplinary Communication (DC) Requirement\nStudents in every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in legal studies is satisfied by completing one of the following two options:\nSenior Seminar\nSenior Thesis (two or three quarters)\nComprehensive Requirement\nStudents can satisfy the senior comprehensive requirement in the legal studies major by successfully completing one of the following two options:\nSenior Capstone\nThe capstone is designed to provide an interdisciplinary integration of themes related to the study of law and includes a substantial writing requirement.\nSenior Thesis (2-3 quarters).\nCompletion of a senior thesis of a minimum of 50 pages with substantial research content, supervised by a legal studies faculty member or affiliate. A cumulative UC GPA of 3.6 is strongly recommended, though not required. In rare circumstances, exceptions can be made pending approval of the proposed professor."
+}

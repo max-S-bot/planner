@@ -1,0 +1,276 @@
+{
+ "id": "biochemistry-and-molecular-biology-bs",
+ "name": "Biochemistry and Molecular Biology B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/chemistry-and-biochemistry/biochemistry-and-molecular-biology-bs",
+ "division": "physical-and-biological-sciences-division",
+ "department": "chemistry-and-biochemistry",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "General Chemistry",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CHEM 3A",
+     "CHEM 3B",
+     "CHEM 3C"
+    ],
+    [
+     "CHEM 4A",
+     "CHEM 4B",
+     "CHEM 4AL",
+     "CHEM 4BL"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Calculus",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 11A",
+     "MATH 11B"
+    ],
+    [
+     "MATH 19A",
+     "MATH 19B"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Statistics",
+   "kind": "oneOf",
+   "options": [
+    [
+     "STAT 5"
+    ],
+    [
+     "STAT 7",
+     "STAT 7L"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Introductory Biology",
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOL 20A",
+     "BIOE 20B"
+    ],
+    [
+     "BIOL 20L",
+     "BIOL 102J",
+     "BIOL 107J",
+     "CHEM 160J",
+     "CHEM 161J"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Organic Chemistry",
+   "kind": "allOf",
+   "courses": [
+    "CHEM 8A",
+    "CHEM 8B",
+    "CHEM 8L",
+    "CHEM 8M"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r6",
+   "label": "Physics",
+   "kind": "oneOf",
+   "options": [
+    [
+     "PHYS 5A",
+     "PHYS 5B",
+     "PHYS 5C",
+     "PHYS 5L",
+     "PHYS 5M",
+     "PHYS 5N"
+    ],
+    [
+     "PHYS 6A",
+     "PHYS 6B",
+     "PHYS 6C",
+     "PHYS 6L",
+     "PHYS 6M",
+     "PHYS 6N"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Biochemistry and Molecular Biology",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "BIOC 100A",
+    "BIOC 100B",
+    "BIOC 100C"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r8",
+   "label": "Biochemistry and Molecular Biology",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOL 101L"
+    ],
+    [
+     "BIOL 102L"
+    ],
+    [
+     "BIOL 107L"
+    ],
+    [
+     "BIOL 122K"
+    ],
+    [
+     "CHEM 160K"
+    ],
+    [
+     "CHEM 161K"
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Genetics",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "BIOL 105"
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Eukaryotic Molecular Biology",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "BIOL 115"
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "Physical Chemistry",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CHEM 163A",
+    "CHEM 163B"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r12",
+   "label": "Elective",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOL 110"
+    ],
+    [
+     "BIOL 118"
+    ],
+    [
+     "BME 110"
+    ],
+    [
+     "BME 128"
+    ],
+    [
+     "BME 130"
+    ],
+    [
+     "BME 132"
+    ],
+    [
+     "BME 160"
+    ],
+    [
+     "CHEM 110"
+    ],
+    [
+     "CHEM 169"
+    ],
+    [
+     "CHEM 171"
+    ],
+    [
+     "STAT 131"
+    ]
+   ]
+  },
+  {
+   "id": "r13",
+   "label": "Senior Exit Lab",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOC 110L"
+    ],
+    [
+     "BIOL 100L"
+    ],
+    [
+     "BIOL 103L"
+    ],
+    [
+     "BIOL 104B"
+    ],
+    [
+     "BIOL 105B"
+    ],
+    [
+     "BIOL 105L"
+    ],
+    [
+     "BIOL 106L"
+    ],
+    [
+     "BIOL 108L"
+    ],
+    [
+     "BIOL 109L"
+    ],
+    [
+     "BIOL 115L"
+    ],
+    [
+     "BIOL 121L"
+    ],
+    [
+     "BIOL 122L"
+    ],
+    [
+     "BIOL 186L"
+    ],
+    [
+     "CHEM 160L"
+    ],
+    [
+     "CHEM 161L"
+    ],
+    [
+     "CHEM 186L"
+    ]
+   ]
+  }
+ ],
+ "prose": "The following is required to complete the Biochemistry and Molecular Biology B.S. Some courses may be satisfied via exam credit .\nLower-Division Courses\nGeneral Chemistry\nCHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nCalculus\nStudents may combine the MATH 11 and MATH 19 series in accordance with the Mathematics Department’s Calculus Series Transition Policy .\nStatistics\nIntroductory Biology\nOrganic Chemistry\nPhysics\nA student may combine the PHYS 5 series with the PHYS 6 series to complete this portion of the major requirement(s), but should contact a Chemistry & Biochemistry Department advisor to make sure the Physics Transition policies will be satisfied.\nUpper-Division Courses\nBiochemistry and Molecular Biology\nand one of these courses:\nGenetics\nEukaryotic Molecular Biology\nPhysical Chemistry\nStudents may substitute BIOC 163A and BIOC 163B for this requirement, when offered.\nElective\nComplete one course from the following list:\nSenior Exit Lab\nOne of the following laboratory courses (also satisfies the Disciplinary Communication (DC) and Senior Comprehensive Requirement for graduation):\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement. The DC requirement in biochemistry and molecular biology is satisfied by completing one of the Senior Exit Lab options.\nThe DC requirement must be satisfied at UC Santa Cruz and may not be transferred from another institution.\nComprehensive Requirement\nStudents must satisfy the senior comprehensive requirement by receiving a passing letter grade in any of the Senior Exit Lab options. In addition, students are encouraged to gain research experience by working in a faculty research lab."
+}

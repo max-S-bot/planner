@@ -1,0 +1,288 @@
+{
+ "id": "literature-ba",
+ "name": "Literature B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/literature/literature-ba",
+ "division": "humanities-division",
+ "department": "literature",
+ "requirements": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "kind": "choice",
+   "options": {
+    "General Literature Concentration": {
+     "id": "conc1",
+     "label": "General Literature Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c1-r1",
+       "label": "Lower-Division Requirements: the following course",
+       "kind": "allOf",
+       "courses": [
+        "LIT 1"
+       ]
+      },
+      {
+       "id": "c1-r2",
+       "label": "Upper-Division Requirements: take the following courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "LIT 101",
+        "LIT 102"
+       ]
+      },
+      {
+       "id": "c1-r3",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "LIT 101"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r4",
+       "label": "Senior Seminar",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "LIT 190U",
+        "LIT 190Y",
+        "LIT 190AA"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r5",
+       "label": "Independent Senior Thesis",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "LIT 195A"
+        ],
+        [
+         "LIT 195B"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r6",
+       "label": "Independent Senior Thesis",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "LIT 195A"
+        ],
+        [
+         "LIT 195B"
+        ]
+       ]
+      }
+     ]
+    },
+    "Language Literature Concentration": {
+     "id": "conc2",
+     "label": "Language Literature Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c2-r1",
+       "label": "Lower-Division Requirements: take the following course",
+       "kind": "allOf",
+       "courses": [
+        "LIT 1"
+       ]
+      },
+      {
+       "id": "c2-r2",
+       "label": "Upper-Division Requirements: take the following courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "LIT 101",
+        "LIT 102"
+       ]
+      },
+      {
+       "id": "c2-r3",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "LIT 101"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r4",
+       "label": "Senior Seminar",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "LIT 190U",
+        "LIT 190Y",
+        "LIT 190AA"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r5",
+       "label": "Independent Senior Thesis",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "LIT 195A"
+        ],
+        [
+         "LIT 195B"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r6",
+       "label": "Senior Thesis",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "LIT 195A"
+        ],
+        [
+         "LIT 195B"
+        ]
+       ]
+      }
+     ]
+    },
+    "Creative Writing Concentration": {
+     "id": "conc3",
+     "label": "Creative Writing Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c3-r1",
+       "label": "Lower-Division Requirements: the following course",
+       "kind": "allOf",
+       "courses": [
+        "LIT 1"
+       ]
+      },
+      {
+       "id": "c3-r2",
+       "label": "Lower-Division Requirements: at least one of the following",
+       "kind": "oneOf",
+       "options": [
+        [
+         "LIT 90"
+        ],
+        [
+         "LIT 90X"
+        ],
+        [
+         "LIT 91A"
+        ],
+        [
+         "LIT 91B"
+        ],
+        [
+         "LIT 92A"
+        ],
+        [
+         "LIT 92B"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r3",
+       "label": "Upper-Division Requirements: take the following courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "LIT 101",
+        "LIT 102"
+       ]
+      },
+      {
+       "id": "c3-r4",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "LIT 101"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r5",
+       "label": "Senior Seminar",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "LIT 190V",
+        "LIT 190W"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c3-r6",
+       "label": "Independent Senior Thesis",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "LIT 195C"
+       ]
+      },
+      {
+       "id": "c3-r7",
+       "label": "Senior Seminar",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "LIT 190V",
+        "LIT 190W"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c3-r8",
+       "label": "Independent Senior Essay",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "LIT 195C"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "unchecked": [
+  "General Literature Concentration: Language Proficiency: Students must demonstrate Level 3 reading proficiency in a non-English language. Information on how to satisfy this requirement, as well as exam options, are in the Language Proficiency and Exam Options section of the…",
+  "General Literature Concentration: Plus one of the following options:: One course from the LIT 60 or LIT 61-series, or",
+  "General Literature Concentration: Upper-Division Literature Electives: Students take seven 5-credit upper-division electives chosen from LIT 109-189, excluding courses LIT 179A and LIT 179B , which are only available to students who have been accepted to the creative writing concentratio…",
+  "General Literature Concentration: General Literature Intensive Option: Students wishing to complete the intensive option of the general Literature B.A. must take two additional upper-division electives, for a total of nine electives. These two courses must be in non-English literature, a…",
+  "General Literature Concentration: Senior Seminar: Students take one senior seminar within the LIT 190 series. The department offers these seminars across the academic year on a range of thematic topics. Extensive writing and a focus on the revision process are requir…",
+  "Language Literature Concentration: Language Proficiency: Students must demonstrate Level 3 reading proficiency in a non-English language. Information on how to satisfy this requirement, as well as exam options, are in the Language Proficiency and Exam Options section of the…",
+  "Language Literature Concentration: Plus one of the following options:: One course from the LIT 60 or LIT 61-series, or",
+  "Language Literature Concentration: Upper-Division Literature Electives: Students take seven 5-credit upper-division literature electives chosen from LIT 108-189, excluding LIT 179A or LIT 179B , which are only available to students who have been accepted to the creative writing concentrat…",
+  "Language Literature Concentration: Language Literature Intensive Option: Students wishing to complete the intensive option for the Language Literature concentration must take two additional upper-division electives, for a total of nine electives. Though these courses may be in the language…",
+  "Language Literature Concentration: Senior Seminar: Students take one senior seminar within the LIT 190 series. The department offers these seminars across the academic year on a range of thematic topics. Extensive writing and a focus on the revision process are requir…",
+  "Creative Writing Concentration: Language Proficiency: Students must demonstrate Level 3 reading proficiency in a non-English language. Information on how to satisfy this requirement, as well as exam options, are in the Language Proficiency and Exam Options section of the…",
+  "Creative Writing Concentration: Plus one of the following options:: One course from the LIT 60 or LIT 61-series, or",
+  "Creative Writing Concentration: Upper-Division Literature Electives: Students take seven 5-credit upper-division literature electives numbered 108-189. Independent studies and internships may also count toward this requirement with department approval. Among these seven courses, studen…",
+  "Creative Writing Concentration: Creative Writing Intensive Option: Students wishing to complete the intensive option of the [General or Creative Writing] concentration must take two additional upper-division electives, for a total of nine electives. These two courses must be in non-E…"
+ ],
+ "prose": "The general literature concentration of the Literature major requires: (1) basic proficiency in a second language; and (2) 12 courses in literature.\nBasic language proficiency: One year (three quarters or equivalent) of college-level study of a non-English language or demonstrated reading ability at this level.\nThe 12 required courses must include two lower-division and 10 upper-division courses.\nLower-Division Requirements\nLower-division courses are introductions to critical reading and writing. Students should complete their lower-division coursework before beginning upper-division work.\nLanguage Proficiency\nStudents must demonstrate Level 3 reading proficiency in a non-English language. Information on how to satisfy this requirement, as well as exam options, are in the Language Proficiency and Exam Options section of the Information and Policies.\nPlus the following course:\nLIT 1 is a writing-intensive course\nPlus one of the following options:\nOne course from the LIT 60 or LIT 61-series, or\nOne course from the LIT 80 or LIT 81-series\nLIT 60/LIT 61-series courses focus on categories, methodologies, and problems of literary study.\nLIT 80/LIT 81-series courses focus on topical, thematic, and comparative studies of literary and filmic texts.\nLIT 60/LIT 61 and LIT 80/LIT 81 courses are also recommended for non-majors.\nUpper-Division Requirements\nThe General Literature major consists of 10 upper-division courses; two required courses, seven electives, and the comprehensive requirement. Students pursuing the intensive option will take two additional upper-division electives, for a total of 12 courses. See the Intensive Option section below.\nTake the following courses:\nStudents must successfully complete the language proficiency requirement before enrolling in LIT 102 .\nStudents may substitute one upper-division non-English literature course (numbered LIT 182-189) studied in the original language for LIT 102 . Such a course may not fulfill any other major requirements.\nPlus the Comprehensive Requirement\nThe comprehensive requirement is satisfied by one senior seminar (LIT 190 series) or a senior thesis ( LIT 195A or 195B). See the Comprehensive Requirement section below for more details.\nUpper-Division Literature Electives\nStudents take seven 5-credit upper-division electives chosen from LIT 109-189, excluding courses LIT 179A and LIT 179B , which are only available to students who have been accepted to the creative writing concentration. Independent studies and internships may also count toward this requirement with department approval. Among these seven courses, students fulfill the Distribution Requirements specified below. One course may fulfill more than one requirement.\nUpper-division courses provide detailed treatment of literary and theoretical problems, themes, and periods. Students are strongly encouraged to take courses across chronological periods and national boundaries, and to balance small seminars with lecture courses.\nA list of annual course offerings indicating distribution codes for each course is available in the department office and on the Literature Department website .\nDistribution Requirements\nStudents should consult the Distribution Requirements Course List to find courses which satisfy one or more of the following requirements:\nTwo courses on literature written before 1750\nOne course on non-Western literature or literature from a global perspective\nOne course on poetry and poetics\nOne course introducing research tools and methodologies\nGeneral Literature Intensive Option\nStudents wishing to complete the intensive option of the general Literature B.A. must take two additional upper-division electives, for a total of nine electives. These two courses must be in non-English literature, and may be chosen from any of the following:\nAncient Literature (courses in the LIT 181 series)\nFrench Literature (courses in the LIT 182 series)\nGerman Literature (courses in the LIT 183 series)\nGreek Literature (courses in the LIT 184 series)\nItalian Literature (courses in the LIT 185 series)\nLatin Literature (courses in the LIT 186 series)\nSpanish/Latin American/Latino Literatures (courses in the LIT 188-LIT 189 series, LIT 190X )\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) requirement. The DC requirement in literature cultivates high-level skills in analytical and critical writing, as well as effective disciplinary communication in both academic and professional contexts. The DC is satisfied by completing LIT 101 and either a senior seminar or thesis. Together, these courses provide iterative writing instruction and substantial writing practice in literary and cultural analysis.\nSenior Seminar\nStudents take one senior seminar within the LIT 190 series, from the courses listed below. The department offers these seminars across the academic year on a range of thematic topics. Extensive writing and a focus on the revision process are required in all seminars.\nIndependent Senior Thesis\nStudents considering an independent thesis must arrange for the sponsorship and support of Senate Faculty appointed in the Department of Literature before beginning research in the form of one of the Senior Essay options below. An independent senior thesis (not written within a senior seminar) should be based on original research and reflect the student’s understanding of fundamental theories and issues in literature and/or cultural studies. The thesis should be comparable in content, style, and length (generally 25–30 pages) to a professional journal article in its subfield. It requires enrollment in one of the following options:\nComprehensive Requirement\nStudents must successfully complete LIT 101 before taking any comprehensive requirement.\nSeniors must select one of the following options to satisfy the campus exit requirement:\nSenior Seminar\nStudents take one senior seminar within the LIT 190 series. The department offers these seminars across the academic year on a range of thematic topics. Extensive writing and a focus on the revision process are required in all seminars.\nIndependent Senior Thesis\nStudents considering an independent thesis must arrange for the sponsorship and support of Senate Faculty appointed in the Department of Literature before beginning research in the form of one of the Senior Essay options below. An independent senior thesis (not written within a senior seminar) should be based on original research and reflect the student’s understanding of fundamental theories and issues in literature and/or cultural studies. The thesis should be comparable in content, style, and length (generally 25–30 pages) to a professional journal article in its subfield. Requires enrollment in one of the following options:\nThe language literature concentration of the literature major requires: (1) completion of two years of college-level language coursework, or the equivalent; and (2) 12 courses in literature.\nThe 12 required courses must include two lower-division and 10 upper-division courses.\nLower-Division Requirements\nLower-division courses are introductions to critical reading and writing. Students should complete their lower-division coursework before beginning upper-division work.\nLanguage Proficiency\nStudents must demonstrate Level 3 reading proficiency in a non-English language. Information on how to satisfy this requirement, as well as exam options, are in the Language Proficiency and Exam Options section of the Information and Policies.\nStudents pursuing the language literature concentration are encouraged to study a language through Level 6. At UCSC, languages taught through level 6 are Chinese, French, Italian, Japanese, and Spanish.\nTake the following course\nLIT 1 is a writing-intensive course.\nPlus one of the following options:\nOne course from the LIT 60 or LIT 61-series, or\nOne course from the LIT 80 or LIT 81-series\nLIT 60/LIT 61-series courses focus on categories, methodologies, and problems of literary study.\nLIT 80/LIT 81-series courses focus on topical, thematic, and comparative studies of literary and filmic texts.\nLIT 60/LIT 61 and LIT 80/LIT 81 courses are also recommended for non-majors.\nUpper-Division Requirements\nThe Language Literature concentration consists of 10 upper-division courses; two required courses, seven electives, and the comprehensive requirement. Students pursuing the intensive option will take two additional upper-division electives, for a total of 12 courses. See the Intensive Option section below.\nTake the following courses:\nStudents must successfully complete the language proficiency requirement before enrolling in LIT 102 .\nStudents may substitute one upper-division non-English literature course (numbered LIT 182-189) studied in the original language for LIT 102 . Such a course may not fulfill any other major requirements.\nPlus the Comprehensive Requirement\nThe comprehensive requirement is satisfied by one senior seminar (LIT 190 series) or a senior thesis ( LIT 195A or 195B). See the Comprehensive Requirement section below for more details.\nUpper-Division Literature Electives\nStudents take seven 5-credit upper-division literature electives chosen from LIT 108-189, excluding LIT 179A or LIT 179B , which are only available to students who have been accepted to the creative writing concentration.. Independent studies and internships may also count toward this requirement with department approval. Among these seven courses, students fulfill the Distribution Requirements and Language Literature Requirements specified below. One course may fulfill more than one requirement.\nUpper-division courses provide detailed treatment of literary and theoretical problems, themes, and periods. Students are strongly encouraged to take courses across chronological periods and national boundaries, and to balance small seminars with lecture courses.\nA list of annual course offerings indicating distribution codes for each course is available in the department office and on the Literature Department website .\nDistribution Requirements\nStudents should consult the Distribution Requirements Course List to find courses which satisfy one or more of the following requirements:\nTwo courses on literature written before 1750\nOne course on non-Western literature or literature from a global perspective\nOne course on poetry and poetics\nOne course introducing research tools and methodologies\nLanguage Requirements\nLanguage Literature Concentration students take five literature courses in their chosen language of concentration. These courses can overlap with one or more of the Distribution Requirements above. The course options below correspond to the languages of concentration:\nAncient Literature (courses in the LIT 181, LIT 184, and 186 series)\nThe study of the literature, languages, and cultural practices of ancient civilizations. Students take a minimum of three literature courses in the language they are using to satisfy the language requirement with the remaining two courses in another ancient language or languages. LIT 181 courses should be taken by students studying Arabic. LIT 184 courses should be taken by students studying Greek. LIT 186 courses should be taken by students studying Latin.\nFrench Literature (courses in the LIT 182 series)\nThe study of French and Francophone literatures, languages, and cultural practices of France, Africa, and the Caribbean.\nGerman Literature (courses in the LIT 183 series)\nThe study of the literature, language, and cultural practices of the German-speaking areas of central Europe including Germany, Austria, and Switzerland.\nGreek Literature (courses in the LIT 184 series)\nThe study of the literature, languages, and cultural practices of ancient Greece.\nItalian Literature (courses in the LIT 185 series)\nThe study of Italian literature, language, and cultural practices from the Middle Ages to the present.\nLatin Literature (courses in the LIT 186 series)\nThe study of the literature, languages, and cultural practices of ancient Rome.\nSpanish/Latin American/Latino Literatures (courses in the LIT 188-LIT 189 series, LIT 190X )\nThe study of literatures, language, and cultural practices of Spain, Latin America, and Latino populations in the United States.\nLanguage Literature Intensive Option\nStudents wishing to complete the intensive option for the Language Literature concentration must take two additional upper-division electives, for a total of nine electives. Though these courses may be in the language of concentration, students are highly encouraged to pursue additional electives outside the language of concentration, including English.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) requirement. The DC requirement in literature cultivates high-level skills in analytical and critical writing, as well as effective disciplinary communication in both academic and professional contexts. The DC is satisfied by completing LIT 101 and either a senior seminar or thesis. Together, these courses provide iterative writing instruction and substantial writing practice in literary and cultural analysis.\nSenior Seminar\nStudents take one senior seminar within the LIT 190 series, from the courses listed below. The department offers these seminars across the academic year on a range of thematic topics. Extensive writing and a focus on the revision process are required in all seminars.\nIndependent Senior Thesis\nStudents considering an independent thesis must arrange for the sponsorship and support of Senate Faculty appointed in the Department of Literature before beginning research in the form of one of the Senior Essay options below. An independent senior thesis (not written within a senior seminar) should be based on original research and reflect the student’s understanding of fundamental theories and issues in literature and/or cultural studies. The thesis should be comparable in content, style, and length (generally 25–30 pages) to a professional journal article in its subfield. It requires enrollment in one of the following options:\nComprehensive Requirement\nStudents must successfully complete LIT 101 before taking any comprehensive requirement.\nSeniors must select one of the following options to satisfy the campus exit requirement:\nSenior Seminar\nStudents take one senior seminar within the LIT 190 series. The department offers these seminars across the academic year on a range of thematic topics. Extensive writing and a focus on the revision process are required in all seminars.\nSenior Thesis\nStudents who wish to propose a senior thesis (25-30 pages) must apply to a Literature Department faculty sponsor at least two quarters before the projected date of graduation. The application must include a proposed subject, a brief outline, a bibliography, and a sample of previous written work. Only those students who have received written permission from the faculty supervisor may complete a thesis to satisfy the senior exit requirement. Students enroll in one of the following courses:\nLower-Division Requirements\nLower-division courses are introductions to critical reading and writing. Students should complete their lower-division coursework before beginning upper-division work.\nLanguage Proficiency\nStudents must demonstrate Level 3 reading proficiency in a non-English language. Information on how to satisfy this requirement, as well as exam options, are in the Language Proficiency and Exam Options section of the Information and Policies.\nPlus the following course:\nLIT 1 is a writing-intensive course\nPlus one of the following options:\nOne course from the LIT 60 or LIT 61-series, or\nOne course from the LIT 80 or LIT 81-series\nLIT 60/LIT 61-series courses focus on categories, methodologies, and problems of literary study.\nLIT 80/LIT 81-series courses focus on topical, thematic, and comparative studies of literary and filmic texts.\nLIT 60/LIT 61 and LIT 80/LIT 81 courses are also recommended for non-majors.\nPlus at least one of the following\nAn additional course from among LIT 90 , LIT 90X , LIT 91A , LIT 91B , LIT 92A , or LIT 92B is strongly encouraged.\nUpper-Division Requirements\nThe Creative Writing concentration consists of10 upper-division courses; two required courses, seven electives, and the comprehensive requirement. Students pursuing the intensive option will take two additional upper-division electives, for a total of 12 courses. See the Intensive Option section below.\nTake the following courses:\nStudents must successfully complete the language proficiency requirement before enrolling in LIT 102 .\nStudents may substitute one upper-division non-English literature course (numbered LIT 182-189) studied in the original language for LIT 102 . Such a course may not fulfill any other major requirements.\nPlus the Comprehensive requirement\nThe comprehensive requirement is satisfied by one creative project senior seminar ( LIT 190V or LIT 190W ) or a senior essay ( LIT 195C ). LIT 190V is strongly encouraged for students in the fiction/prose track, and LIT 190W is strongly encouraged for students in the poetry track. See the Comprehensive Requirement section below for more details.\nUpper-Division Literature Electives\nStudents take seven 5-credit upper-division literature electives numbered 108-189. Independent studies and internships may also count toward this requirement with department approval. Among these seven courses, students fulfill the Distribution Requirements and Advanced Creative Writing Workshops Requirement specified below. One course may fulfill more than one requirement.\nUpper-division courses provide detailed treatment of literary and theoretical problems, themes, and periods. Students are strongly encouraged to take courses across chronological periods and national boundaries, and to balance small seminars with lecture courses.\nA list of annual course offerings indicating distribution codes for each course is available in the department office and on the Literature Department website .\nDistribution Requirements\nStudents should consult the Distribution Requirements Course List to find courses which satisfy one or more of the following requirements:\nTwo courses on literature written before 1750\nOne course on non-Western literature or literature from a global perspective\nOne course on poetry and poetics\nOne course introducing research tools and methodologies\nAdvanced Creative Writing Workshop Requirements\nCreative Writing students take any three courses from the LIT 179 series. Though students may take any combination of these courses, fiction/prose students are encouraged to take at least one LIT 179A course, and poetry students are encouraged to take at least one LIT 179B course. Courses may be repeated.\nCreative Writing Intensive Option\nStudents wishing to complete the intensive option of the [General or Creative Writing] concentration must take two additional upper-division electives, for a total of nine electives. These two courses must be in non-English literature, and may be chosen from any of the following:\nAncient Literature (courses in the LIT 181 series)\nFrench Literature (courses in the LIT 182 series)\nGerman Literature (courses in the LIT 183 series)\nGreek Literature (courses in the LIT 184 series)\nItalian Literature (courses in the LIT 185 series)\nLatin Literature (courses in the LIT 186 series)\nSpanish/Latin American/Latino Literatures (courses in the LIT 188-LIT 189 series, LIT 190X )\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) requirement. The DC requirement in literature cultivates high-level skills in creative and creative critical writing, as well as effective disciplinary communication in both academic and professional contexts. The DC is satisfied by completing LIT 101 and either a senior seminar or thesis. Together, these courses provide iterative writing instruction and substantial writing practice in literary and cultural analysis.\nSenior Seminar\nStudents in the Creative Writing Concentration take one senior seminar course numbered LIT 190V or LIT 190W . Extensive writing is required in all seminars. Creative writing senior seminars are offered only during spring quarter.\nIndependent Senior Thesis\nStudents considering an independent senior essay must arrange for sponsorship and support of Senate Faculty appointed in the Department of Literature and affiliated with the Creative Writing Concentration before beginning writing and enrolling in LIT 195C . An independent senior essay (not written in a senior seminar) should be an original work of creative or creative-critical writing comparable length to a senior creative project or longer. Requires enrollment in:\nComprehensive Requirement\nStudents must successfully complete LIT 101 before taking any comprehensive requirement.\nSeniors must select one of the following options to satisfy the campus exit requirement:\nSenior Seminar\nStudents in the creative writing concentration take one senior seminar course numbered LIT 190V or LIT 190W . Extensive writing is required in all seminars. Creative writing senior seminars are offered only during spring quarter.\nIndependent Senior Essay\nStudents considering an independent senior essay must arrange for sponsorship and support of Senate Faculty appointed in the Department of Literature and affiliated with the Creative Writing Concentration before beginning writing and enrolling in LIT 195C . An independent senior essay (not written in a senior seminar) should be an original work of creative or creative-critical writing comparable length to a senior creative project or longer. It requires enrollment in:"
+}

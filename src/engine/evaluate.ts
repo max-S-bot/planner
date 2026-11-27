@@ -20,6 +20,8 @@ export interface ReqResult {
   have: string[];
   /** pick: number counted; credits: credits counted. */
   count: number;
+  /** group: results of the sub-requirements. */
+  children?: ReqResult[];
 }
 
 export interface ProgramResult {
@@ -58,6 +60,9 @@ export function chosenOption(plan: Plan, programId: string, req: ChoiceRequireme
 
 /** Codes eligible for a pick/credits requirement. */
 export function eligibleCodes(cat: Catalog, plan: Plan, req: Simple): string[] {
+  if (req.kind === 'group') {
+    return [...new Set(req.requirements.flatMap((r) => eligibleCodes(cat, plan, r.kind === 'choice' ? r.options[chosenOption(plan, '', r)] : r)))];
+  }
   if (req.kind === 'oneOf') return [...new Set(req.options.flat())];
   if (req.kind === 'allOf') return req.courses;
   const set = new Set(req.pool ?? []);
@@ -80,6 +85,10 @@ function evalRequirement(cat: Catalog, plan: Plan, programId: string, req: Requi
 
   const base = { req, effective, chosen, used: [] as string[], missing: [] as string[], have: [] as string[], count: 0 };
   switch (effective.kind) {
+    case 'group': {
+      const children = effective.requirements.map((r) => evalRequirement(cat, plan, programId, r, done, used));
+      return { ...base, ok: children.every((c) => c.ok), used: [...new Set(children.flatMap((c) => c.used))], children };
+    }
     case 'oneOf': {
       const hit = effective.options.find((o) => o.every((c) => done.has(c)));
       if (hit) { hit.forEach((c) => used.add(c)); return { ...base, ok: true, used: hit }; }
@@ -190,17 +199,18 @@ function upperDivisionCheck(cat: Catalog, plan: Plan, programs: ProgramResult[])
 export function requirementsFor(cat: Catalog, plan: Plan, code: string): string[] {
   const out: string[] = [];
   const info = courseInfo(cat, plan, code);
+  const visit = (p: Program, r: Requirement) => {
+    const eff = r.kind === 'choice' ? r.options[chosenOption(plan, p.id, r)] : r;
+    if (eff.kind === 'group') { eff.requirements.forEach((c) => visit(p, c)); return; }
+    let ok = false;
+    if (eff.kind === 'oneOf') ok = eff.options.some((o) => o.includes(code));
+    else if (eff.kind === 'allOf') ok = eff.courses.includes(code);
+    else ok = !!eff.pool?.includes(code) || !!eff.match?.some((m) => matches(m, info));
+    if (ok) out.push(`${p.name}: ${r.label}`);
+  };
   for (const pp of plan.programs) {
     const p = cat.programs[pp.id];
-    if (!p) continue;
-    for (const r of p.requirements) {
-      const eff = r.kind === 'choice' ? r.options[chosenOption(plan, p.id, r)] : r;
-      let ok = false;
-      if (eff.kind === 'oneOf') ok = eff.options.some((o) => o.includes(code));
-      else if (eff.kind === 'allOf') ok = eff.courses.includes(code);
-      else ok = !!eff.pool?.includes(code) || !!eff.match?.some((m) => matches(m, info));
-      if (ok) out.push(`${p.name}: ${r.label}`);
-    }
+    if (p) p.requirements.forEach((r) => visit(p, r));
   }
   return out;
 }

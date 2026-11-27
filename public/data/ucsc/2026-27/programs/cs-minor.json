@@ -157,5 +157,9 @@
         }
       ]
     }
-  ]
+  ],
+  "status": "reviewed",
+  "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/computer-science-and-engineering/computer-science-minor",
+  "division": "baskin-engineering",
+  "department": "computer-science-and-engineering"
 }

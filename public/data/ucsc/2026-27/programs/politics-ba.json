@@ -1,0 +1,31 @@
+{
+ "id": "politics-ba",
+ "name": "Politics B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/politics/politics-ba",
+ "division": "social-sciences-division",
+ "department": "politics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Upper-Division Courses: four upper-division politics core courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "POLI 140A",
+    "POLI 140C",
+    "POLI 140D",
+    "POLI 140E",
+    "POLI 160A",
+    "POLI 160C",
+    "POLI 160D"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Two lower-division politics courses: Students complete two courses numbered POLI 1 through POLI 70 , as a foundation for continued success in the politics major and as a requirement to declare the major. These courses are normally taken during the studen…",
+  "Four upper-division politics electives: Four additional courses selected from POLI 100 - POLI 189 ."
+ ],
+ "prose": "Lower-Division Courses\nTwo lower-division politics courses\nStudents complete two courses numbered POLI 1 through POLI 70 , as a foundation for continued success in the politics major and as a requirement to declare the major. These courses are normally taken during the student's first year.\nUpper-Division Courses\nFour upper-division politics core courses.\nThe following four groups of courses constitute the core of the politics major. Four courses are required: two courses from one group, one course from a second group, and one course from a third group. In general, upper-division courses are not recommended for frosh. This requirement also satisfies the disciplinary communication requirement.\nTheory\nU.S. Politics\nComparative\nGlobal Politics/International Relations\nFour upper-division politics electives\nFour additional courses selected from POLI 100 - POLI 189 .\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement. The DC requirement for politics majors is satisfied by completing any three of the four required core courses. The politics core course list is detailed above in the major requirements.\nComprehensive Requirement\nThe comprehensive requirement in the Politics Department can be satisfied in any of the following methods:\nSenior Seminar: Successful completion of a politics senior seminar (POLI 190 series) that includes the writing of an extensive paper (no less than 15 pages) with substantial research content. To enroll in a specific POLI 190 seminar, students must have successfully completed the prerequisite courses listed in the seminar's catalog course description.\nAdditional (Fifth and Sixth) Electives: Successful completion of two additional politics upper-division electives numbered POLI 100 -189, one of which includes a substantial writing component comparable to a paper for a senior seminar, either as part of the existing course requirements or added with the approval of the instructor. The student must receive prior approval from the instructor of the course with the substantial writing component, and must enroll in a two-credit independent study, POLI 199F , as part of this option. Generally, instructors with the title of lecturer are not available to supervise POLI 199F .\nGraduate Seminar: Successful completion of a politics graduate seminar (enrollment is contingent on the written recommendation of two politics faculty) that includes the writing of an extensive paper (no less than 15 pages) with substantial research content.\nThesis (2-3 quarters): Successful completion of a senior thesis ( POLI 195A , POLI 195B , POLI 195C ) of a minimum of 50 pages. This option is for students interested in working on original research and writing under the supervision of a politics faculty member."
+}

@@ -170,5 +170,9 @@
         "TIM 147"
       ]
     }
-  ]
+  ],
+  "status": "reviewed",
+  "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/statistics/statistics-minor",
+  "division": "baskin-engineering",
+  "department": "statistics"
 }

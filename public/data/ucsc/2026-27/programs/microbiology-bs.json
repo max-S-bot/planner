@@ -1,0 +1,131 @@
+{
+ "id": "microbiology-bs",
+ "name": "Microbiology B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/microbiology-and-environmental-toxicology/microbiology-bs",
+ "division": "physical-and-biological-sciences-division",
+ "department": "microbiology-and-environmental-toxicology",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CHEM 3A",
+     "CHEM 3B",
+     "CHEM 3C"
+    ],
+    [
+     "CHEM 4A",
+     "CHEM 4AL",
+     "CHEM 4B",
+     "CHEM 4BL"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "These courses",
+   "kind": "allOf",
+   "courses": [
+    "CHEM 8A",
+    "CHEM 8L",
+    "CHEM 8B",
+    "BIOL 20A",
+    "BIOL 20L",
+    "BIOE 20B",
+    "BIOE 20C",
+    "PHYS 6A",
+    "PHYS 6L",
+    "PHYS 6B",
+    "STAT 7",
+    "STAT 7L"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 11A",
+     "MATH 11B"
+    ],
+    [
+     "MATH 16A",
+     "MATH 16B"
+    ],
+    [
+     "MATH 19A",
+     "MATH 19B"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Upper-Division Courses: the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "BIOL 100",
+    "BIOL 101L",
+    "METX 100",
+    "METX 100L",
+    "METX 140",
+    "METX 150",
+    "BME 110"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 14,
+   "pool": [
+    "METX 108",
+    "METX 112",
+    "METX 115",
+    "METX 131",
+    "METX 133",
+    "METX 135L",
+    "METX 135",
+    "METX 141L",
+    "BME 105",
+    "BME 122H",
+    "BME 128",
+    "BME 132",
+    "BME 160",
+    "BME 163",
+    "BIOE 149",
+    "CHEM 171",
+    "OCEA 130",
+    "ENVS 163"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Disciplinary Communication DC Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "METX 100L"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "METX 100L"
+   ]
+  }
+ ],
+ "prose": "Complete the following courses or their equivalents. Some courses may be satisfied via exam credit .\nLower-Division Courses\nOne of the following\nCHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nAnd these courses\nNote: Students may take STAT 5 in place of STAT 7 / STAT 7L , although STAT 7 / STAT 7L is strongly encouraged.\nPlus one of the following options\nUpper-Division Courses\nThe following courses\nElectives\nStudents must complete three electives totaling a minimum of 14 credits from the following options:\nNote: Lecture/lab combinations count as one course.\nDisciplinary Communication DC Requirement\nThe DC requirement for the microbiology B.S. is satisfied by completing the following course:\nComprehensive Requirement\nThe comprehensive requirement is satisfied by completing the following course:"
+}

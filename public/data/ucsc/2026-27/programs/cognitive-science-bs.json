@@ -1,0 +1,247 @@
+{
+ "id": "cognitive-science-bs",
+ "name": "Cognitive Science B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/psychology/cognitive-science-bs",
+ "division": "social-sciences-division",
+ "department": "psychology",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Introduction to Cognition",
+   "kind": "allOf",
+   "courses": [
+    "PSYC 20"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Statistics",
+   "kind": "oneOf",
+   "options": [
+    [
+     "PSYC 2"
+    ],
+    [
+     "STAT 5"
+    ],
+    [
+     "STAT 7",
+     "STAT 7L"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Calculus",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 11A"
+    ],
+    [
+     "MATH 11A"
+    ],
+    [
+     "MATH 16A"
+    ],
+    [
+     "MATH 19A"
+    ],
+    [
+     "MATH 20A"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Computer Programming",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CSE 13S"
+    ],
+    [
+     "CSE 20"
+    ],
+    [
+     "CSE 30"
+    ],
+    [
+     "ECE 13"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Courses: take the following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "PSYC 100"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Upper-Division Courses: core Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "PSYC 121",
+    "PSYC 123",
+    "PSYC 125",
+    "PSYC 129"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "One Senior Seminar",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "PSYC 103",
+    "PSYC 104",
+    "PSYC 105",
+    "PSYC 109",
+    "PSYC 112",
+    "PSYC 116",
+    "PSYC 120",
+    "PSYC 120D",
+    "PSYC 121",
+    "PSYC 122",
+    "PSYC 123",
+    "PSYC 124",
+    "PSYC 125",
+    "PSYC 126",
+    "PSYC 129",
+    "PSYC 130",
+    "PSYC 133",
+    "PSYC 138",
+    "PSYC 138M",
+    "PSYC 140F",
+    "PSYC 147A",
+    "PSYC 160",
+    "PSYC 178",
+    "PSYC 181",
+    "PSYC 182",
+    "PSYC 193",
+    "PSYC 193I",
+    "PSYC 193S",
+    "PSYC 194A",
+    "PSYC 194B",
+    "PSYC 195A"
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Interdisciplinary Electives",
+   "kind": "pick",
+   "count": 4,
+   "pool": [
+    "ANTH 1",
+    "ANTH 100",
+    "ANTH 101",
+    "ANTH 104",
+    "ANTH 105",
+    "ANTH 106",
+    "ANTH 112",
+    "ANTH 139",
+    "ANTH 173",
+    "ANTH 174",
+    "ANTH 184",
+    "ANTH 194B",
+    "ANTH 194H",
+    "BIOE 20C",
+    "BIOE 109",
+    "BIOE 124",
+    "BIOE 124L",
+    "BIOE 129",
+    "BIOE 129L",
+    "BIOE 140",
+    "BIOE 141L",
+    "BIOE 147",
+    "BIOE 172",
+    "BIOL 105",
+    "BIOL 120",
+    "BIOL 125",
+    "METX 41",
+    "METX 135",
+    "PHIL 127",
+    "PHIL 190"
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Electives",
+   "kind": "pick",
+   "count": 7,
+   "pool": [
+    "ARTG 80G",
+    "ARTG 80H",
+    "CMPM 25",
+    "CMPM 26",
+    "CMPM 35",
+    "CMPM 80A",
+    "CMPM 80H",
+    "CMPM 80I",
+    "CMPM 80K",
+    "CMPM 125",
+    "CMPM 131",
+    "CMPM 146",
+    "CMPM 148",
+    "CMPM 177",
+    "CMPM 178",
+    "CSE 80A",
+    "CSE 107",
+    "ECE 8",
+    "ECE 9",
+    "ECE 167",
+    "MUSC 80L",
+    "STAT 131",
+    "ANTH 139",
+    "APLX 102",
+    "APLX 116",
+    "LING 50",
+    "LING 53",
+    "LING 80C",
+    "LING 80D",
+    "LING 80K",
+    "LING 101",
+    "LING 102",
+    "LING 105",
+    "LING 111",
+    "LING 112",
+    "LING 113",
+    "LING 116",
+    "LING 117",
+    "LING 124",
+    "LING 125",
+    "LING 140",
+    "LING 151",
+    "LING 152",
+    "LING 155",
+    "LING 171",
+    "LING 172",
+    "LING 174",
+    "PHIL 7",
+    "PHIL 9",
+    "PHIL 11",
+    "PHIL 23",
+    "PHIL 80S",
+    "PHIL 100B",
+    "PHIL 100C",
+    "PHIL 121",
+    "PHIL 123",
+    "PHIL 125",
+    "PHIL 127",
+    "PHIL 133",
+    "PHIL 135",
+    "PHIL 190"
+   ],
+   "unverified": true
+  }
+ ],
+ "prose": "The undergraduate degree program in cognitive science is a program offering a course of study leading to the bachelor of science (B.S.) degree. Fifteen courses (77 credits) are required. Because some courses have additional prerequisites, students should read the descriptions of courses carefully, noting the prerequisites for courses of interest to them. Some courses may be satisfied via exam credit .\nLower-Division Courses\nIntroduction to Cognition\nTake the following course:\nStatistics\nChoose one of the following courses:\nLecture and lab combinations count as a single course.\nCalculus\nChoose one of the following courses:\nComputer Programming\nChoose one of the following courses:\nSome of these courses have prerequisites. CSE 20 may be satisfied by successfully completing the CSE 20 Test Out Exam .\nUpper-Division Courses\nTake the following course:\nCore Courses\nStudents must complete a course from three of the four following areas:\nPerception\nNeuroscience\nLanguage\nMemory\nElectives\nStudents complete seven electives; three cognitive psychology electives, and four interdisciplinary electives.\nCognitive Psychology Electives\nStudents must complete three additional upper-division psychology courses as follows:\nStudents can access a full list of courses on the department’s website. Upper-division courses and their catalog descriptions are grouped within each of the subfields\nOne Senior Seminar:\nSeminar courses are psychology courses identified within the General Catalog by their course descriptions containing the phrase “satisfies seminar requirement.” These are any courses from the PSYC 119, PSYC 139, PSYC 159, or PSYC 179 series. Only one seminar will count toward fulfilling these elective requirements.\nPlus two additional courses from the following list:\nPSYC 193 , PSYC 193I , PSYC 193S *, PSYC 194A , PSYC 194B , and PSYC 195A may satisfy only one elective requirement .\nOne of these electives may be replaced by a core course that was not used to satisfy the core courses requirement. PSYC 204 - PSYC 252 , graduate cognitive courses, may be substituted by petition.\n*Revised: 8/6/26\nInterdisciplinary Electives\nComplete four interdisciplinary electives from the list of courses pre-approved by the Psychology Department, at least one of which should be upper-division. If four lower-division interdisciplinary electives are taken, students can use an additional upper-division PSYC course to count toward the upper-division requirement.\nStudents are responsible for planning their course of study to complete any necessary prerequisites for electives they wish to take. A list of possible interdisciplinary elective courses, including prerequisites, are given below.\n\n\n\n\nLecture and lab combinations count as a single course. For courses with a required concurrently enrolled lab, only successful completion of the lecture is required for the major. Successful completion of the lab may count toward total degree credits.\nThe upper-division School of Engineering courses in this section have additional prerequisites that are not listed here.\nLING 111 formerly LING 55\nLING 112 formerly LING 52\nPHIL 190 satisfies this requirement by petition only.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. The DC requirement in cognitive science is satisfied by completing PSYC 100 (Research Methods in Psychology) and one of the seminar courses offered by the department (listed above)\nComprehensive Requirement\nUC Santa Cruz requires that every student satisfy a senior exit/comprehensive requirement prior to graduation. Cognitive science students will satisfy this requirement by receiving a passing grade in a senior seminar, which is also part of the DC requirement (see above). To ensure that all students can meet the seminar requirement, students are encouraged to enroll in only one senior seminar. Students are only allowed to enroll in additional seminars after all other students who still need to fulfill their seminar requirement have enrolled."
+}

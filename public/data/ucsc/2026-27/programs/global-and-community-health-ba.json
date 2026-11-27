@@ -1,0 +1,297 @@
+{
+ "id": "global-and-community-health-ba",
+ "name": "Global and Community Health B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/global-and-community-health-soc-sci/global-and-community-health-ba",
+ "division": "social-sciences-division",
+ "department": "global-and-community-health-soc-sci",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: take the following course",
+   "kind": "allOf",
+   "courses": [
+    "GCH 1"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: four lower-division GCH electives",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ANTH 1"
+    ],
+    [
+     "BIOE 19"
+    ],
+    [
+     "BIOL 20A"
+    ],
+    [
+     "BIOL 80A"
+    ],
+    [
+     "BIOL 80J"
+    ],
+    [
+     "BIOL 86"
+    ],
+    [
+     "BME 5"
+    ],
+    [
+     "BME 18"
+    ],
+    [
+     "BME 80H"
+    ],
+    [
+     "CHEM 3A"
+    ],
+    [
+     "CHEM 4A"
+    ],
+    [
+     "CHEM 8A"
+    ],
+    [
+     "CSE 80A"
+    ],
+    [
+     "ENVS 24"
+    ],
+    [
+     "ENVS 25"
+    ],
+    [
+     "ENVS 80F"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: four lower-division GCH electives",
+   "kind": "pick",
+   "count": 4,
+   "pool": [
+    "ANTH 2",
+    "CMMU 10",
+    "ECON 1",
+    "ECON 20",
+    "FMST 10",
+    "FMST 30",
+    "FMST 31",
+    "FMST 41",
+    "GCH 10",
+    "HAVC 48",
+    "HIS 81",
+    "JRLC 60",
+    "LALS 5",
+    "LALS 45",
+    "LALS 54",
+    "LALS 55",
+    "LALS 56",
+    "LALS 57",
+    "LALS 80J",
+    "LALS 80S",
+    "LIT 80K",
+    "MERR 41",
+    "POLI 17",
+    "POLI 61",
+    "PSYC 1",
+    "SOCY 1",
+    "SOCY 10",
+    "SOCY 15",
+    "BIOE 80S",
+    "CMMU 30",
+    "LALS 15",
+    "STAT 5",
+    "STAT 7",
+    "STAT 7L",
+    "STAT 17",
+    "STAT 17L"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Upper-Division Courses: required Common Core Courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ANTH 134"
+    ],
+    [
+     "GCH 166"
+    ],
+    [
+     "METX 108"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Courses: required Common Core Courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "GCH 123"
+    ],
+    [
+     "GCH 186"
+    ],
+    [
+     "SOCY 146"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Six upper-division electives from the four GCH \"context\" areas",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "ANTH 104",
+    "ANTH 110F",
+    "ANTH 111",
+    "ANTH 112",
+    "ANTH 136",
+    "BIOE 118",
+    "BIOL 117",
+    "BIOL 188",
+    "CMMU 162",
+    "ENVS 135",
+    "ENVS 176",
+    "METX 100",
+    "METX 115",
+    "METX 133",
+    "PSYC 109"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Six upper-division electives from the four GCH \"context\" areas",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 6,
+   "pool": [
+    "ANTH 110M",
+    "ANTH 110T",
+    "ANTH 110Y",
+    "ANTH 129",
+    "ANTH 130Y",
+    "ANTH 134",
+    "ANTH 146",
+    "ANTH 161",
+    "ANTH 161S",
+    "CMMU 156",
+    "CMMU 160",
+    "CMMU 161",
+    "CMMU 163",
+    "CMMU 164",
+    "ECON 120",
+    "GCH 123",
+    "LALS 100",
+    "LALS 155",
+    "LALS 175",
+    "LALS 177",
+    "LALS 178",
+    "PSYC 140G",
+    "PSYC 140L",
+    "PSYC 144",
+    "PSYC 172",
+    "PSYC 178",
+    "SOCY 121",
+    "SOCY 121G",
+    "SOCY 127P",
+    "SOCY 143",
+    "SOCY 146",
+    "SOCY 147",
+    "SOCY 153",
+    "SOCY 154",
+    "SOCY 159",
+    "SOCY 161",
+    "ECON 156",
+    "ENVS 143",
+    "ENVS 147",
+    "ENVS 158",
+    "ENVS 172",
+    "GCH 186",
+    "HIS 151B",
+    "LGST 108",
+    "LGST 137",
+    "POLI 155",
+    "POLI 166",
+    "POLI 189",
+    "POLI 190S",
+    "SOCY 135",
+    "SOCY 185",
+    "AM 115",
+    "ANTH 107A",
+    "ECON 104",
+    "ENVS 104A",
+    "ENVS 104L",
+    "ENVS 133",
+    "FMST 124",
+    "FMST 133",
+    "HAVC 141N",
+    "HIS 101D",
+    "HIS 101F",
+    "HIS 151",
+    "HIS 151A",
+    "JRLC 136",
+    "LALS 126",
+    "LALS 143",
+    "LALS 151",
+    "LALS 152",
+    "LIT 121O",
+    "LIT 160C",
+    "LIT 167G",
+    "LIT 167I",
+    "POLI 187",
+    "SOCY 123",
+    "SOCY 132"
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Option 1",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "GCH 190",
+    "GCH 195"
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Option 2",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "GCH 195",
+    "GCH 199A"
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Option 3",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "GCH 195",
+    "GCH 199A",
+    "GCH 199B"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Upper-division Global and Community Health requirements: All students are required to complete and pass two common core courses: the first, a course in Community Analysis for Global and Community Health; the second, a course in Social Analysis for Global and Community Healt…"
+ ],
+ "prose": "Lower-Division Courses\nTake the following course:\nPlus four lower-division GCH electives\nAll students are required to take four lower-division electives from the four lists below:\nA) one from the natural science and bio-environmental competency list;\nB) one from the social science and political-cultural competency list;\nC) one from the quantitative competency list; and,\nD) one from the language competency list.\nThese courses are normally taken during the student's first year. All lecture/lab combinations count as one course. For courses with a required concurrently enrolled lab, only successful completion of the lecture is required for the major. Successful completion of the lab may count toward total degree credits.\nOne course required from each of the four lists.\nNatural science and bio-environmental competency for Global and Community Health\nSocial science and political-cultural competency for Global and Community Health\nQuantitative Competency for Global and Community Health\nLanguage competency for Global and Community Health\nStudents are expected to complete or test out of a first-year language series. For information on placement exams, go to Languages and Applied Linguistics Department Placement and Articulation Information page and click on the language of interest.\nUpper-Division Courses\nUpper-division Global and Community Health requirements\nAll students are required to complete and pass two common core courses: the first, a course in Community Analysis for Global and Community Health; the second, a course in Social Analysis for Global and Community Health. All upper-division major requirement electives must be satisfied by unique, single courses; no one course can be used to satisfy multiple requirements.\nRequired Common Core Courses\nRequirement 1: Community Analysis for Global and Community Health\nChoose one course:\nRequirement 2: Social Analysis for Global and Community Health\nChoose one course:\nSix upper-division electives from the four GCH \"context\" areas\nThe following four groups of context courses constitute the core upper-division courses of the GCH B.A. One course must be taken from each of the four GCH context areas, plus two additional electives from any of the areas. All lecture/lab combinations count as one course. For courses with a required concurrently enrolled lab, only successful completion of the lecture is required for the major. Successful completion of the lab may count toward total degree credits.\nArea I: Biological and environmental contexts\nArea II: Social, cultural and historical contexts\nArea III: Institutional and policy contexts\nArea IV: Methods, skills & humanities-informed analysis\nUCEAP study abroad courses focused on public and global health can be substituted for the upper-division electives listed in Area IV “Methods, skills & humanities-informed analysis” of the GCH B.A.\nA number of courses offered by UC Online are relevant to the GCH B.A. and have been approved for substitution of major requirements. Please see the GCH B.A. advisor for a current list of these courses.\nComprehensive Requirement\nThe comprehensive requirement for the GCH B.A. is satisfied by completing the same courses as those required for the Disciplinary Communication requirements.\nDisciplinary Communication (DC) Requirement\nStudents of every major at UC Santa Cruz must satisfy that major’s upper-division Disciplinary Communication (DC) requirement. The 7-credit DC requirement for the GCH B.A. is satisfied by completing one of the following course combination options:\nOption 1\nBoth of the following courses:\nOption 2\nBoth of the following courses:\nOption 3\nAll three of the following courses:"
+}

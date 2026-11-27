@@ -1,0 +1,58 @@
+{
+ "id": "latin-american-and-latino-studies-ba",
+ "name": "Latin American and Latino Studies B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/latin-american-and-latino-studies/latin-american-and-latino-studies-ba",
+ "division": "social-sciences-division",
+ "department": "latin-american-and-latino-studies",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Requirements: one LALS Introductory Course",
+   "kind": "oneOf",
+   "options": [
+    [
+     "LALS 1"
+    ],
+    [
+     "LALS 5"
+    ],
+    [
+     "LALS 10"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Upper-Division Requirements: lALS Core Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "LALS 100",
+    "LALS 100A",
+    "LALS 100L"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LALS 100A"
+    ],
+    [
+     "LALS 100L"
+    ]
+   ]
+  }
+ ],
+ "unchecked": [
+  "One Lower-Division LALS Elective: One 5-credit course from from LALS courses numbered 1-99, including additional LALS introductory courses ( LALS 1 , 5, or 10). May also be satisfied with a score of 4+ on the AP Spanish Literature and Culture exam. St…",
+  "Five Upper-Division LALS Electives: Students take five additional 5-credit electives chosen from LALS 101-194. Students may substitute up to two courses outside the LALS Department at UC Santa Cruz toward major requirements. See the Course Substitution …",
+  "Senior Seminar: All students complete one senior seminar (LALS 194 A-Z, excluding L) and seminar lab ( LALS 194L ). This requirement satisfies the Comprehensive Requirement."
+ ],
+ "prose": "The LALS major requires 10 courses with two labs.\nLower-Division Requirements\nOne LALS Introductory Course\nOne Lower-Division LALS Elective\nOne 5-credit course from from LALS courses numbered 1-99, including additional LALS introductory courses ( LALS 1 , 5, or 10). May also be satisfied with a score of 4+ on the AP Spanish Literature and Culture exam. Students may also review the list of pre-approved outside electives found in the Course Substitution Policy. A maximum of two courses taken outside of the LALS Department at UC Santa Cruz may be used toward major requirements.\nUpper-Division Requirements\nLALS Core Courses\nFive Upper-Division LALS Electives\nStudents take five additional 5-credit electives chosen from LALS 101-194. Students may substitute up to two courses outside the LALS Department at UC Santa Cruz toward major requirements. See the Course Substitution Policy in the Information and Policies section for more details. Students may review the list of pre-approved outside electives , which count toward this two-course limit. Students who wish to use an independent study course to satisfy an elective requirement should contact the undergraduate advisor.\nSenior Seminar\nAll students complete one senior seminar (LALS 194 A-Z, excluding L) and seminar lab ( LALS 194L ). This requirement satisfies the Comprehensive Requirement.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement for the Latin American and Latino Studies B.A. is met by completing:\nComprehensive Requirement\nThe Comprehensive Requirement is fulfilled by completing one senior seminar (LALS 194 A-Z, excluding L) and seminar lab ( LALS 194L )."
+}

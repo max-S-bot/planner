@@ -1,0 +1,113 @@
+{
+ "id": "mathematics-minor",
+ "name": "Mathematics Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/mathematics/mathematics-minor",
+ "division": "physical-and-biological-sciences-division",
+ "department": "mathematics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: choose one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19A"
+    ],
+    [
+     "MATH 20A"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19B"
+    ],
+    [
+     "MATH 20B"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 21"
+    ],
+    [
+     "AM 10"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: all of the following courses",
+   "kind": "allOf",
+   "courses": [
+    "MATH 23A",
+    "MATH 23B"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Courses: take the following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "MATH 100"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Upper-Division Courses: four upper-division electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 4,
+   "pool": [
+    "MATH 101",
+    "MATH 103A",
+    "MATH 105A",
+    "MATH 105B",
+    "MATH 106",
+    "MATH 107",
+    "MATH 110",
+    "MATH 111A",
+    "MATH 111B",
+    "MATH 111T",
+    "MATH 114",
+    "MATH 115",
+    "MATH 116",
+    "MATH 117",
+    "MATH 118",
+    "MATH 120",
+    "MATH 121A",
+    "MATH 124",
+    "MATH 125",
+    "MATH 128A",
+    "MATH 129",
+    "MATH 130",
+    "MATH 134",
+    "MATH 139",
+    "MATH 140",
+    "MATH 145",
+    "MATH 148",
+    "MATH 152",
+    "MATH 160",
+    "MATH 161",
+    "MATH 162",
+    "MATH 181"
+   ]
+  }
+ ],
+ "unchecked": [
+  "The minor is intended for students who are interested in mathematics and want a strong mathematical foundation for studying in areas that rely heavily on analytical skills. Students are required to complete at least 10 courses as follows. Courses may be tak…"
+ ],
+ "prose": "The minor is intended for students who are interested in mathematics and want a strong mathematical foundation for studying in areas that rely heavily on analytical skills. Students are required to complete at least 10 courses as follows. Courses may be taken for a letter grade or Pass/No Pass. Some courses may be satisfied via exam credit .\nLower-Division Courses\nChoose one of the following courses:\nPlus one of the following courses:\nPlus one of the following courses:\nMath 21 is preferred.\nPlus all of the following courses:\nUpper-Division Courses\nTake the following course:\nPlus four upper-division electives:\nThe remaining four courses are chosen from the list of MATH, AM, or STAT courses numbered 101-190. Courses must be 5 credits or more, and only one of the four courses can be from AM or STAT. Lecture and lab combinations count as a single course. For courses with a required concurrently enrolled lab, only successful completion of the lecture is required for the major. Successful completion of the lab may count toward total degree credits. Recommended courses for the minor are listed below."
+}

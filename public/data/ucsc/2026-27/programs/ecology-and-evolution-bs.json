@@ -1,0 +1,459 @@
+{
+ "id": "ecology-and-evolution-bs",
+ "name": "Ecology and Evolution B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/ecology-and-evolutionary-biology/ecology-and-evolution-bs",
+ "division": "physical-and-biological-sciences-division",
+ "department": "ecology-and-evolutionary-biology",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Introductory Biology",
+   "kind": "allOf",
+   "courses": [
+    "BIOL 20A",
+    "BIOE 20B",
+    "BIOE 20C"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r2",
+   "label": "General Chemistry",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CHEM 3A",
+     "CHEM 3B",
+     "CHEM 3C"
+    ],
+    [
+     "CHEM 4A",
+     "CHEM 4AL",
+     "CHEM 4B",
+     "CHEM 4BL"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Mathematics",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 16A",
+     "MATH 16B"
+    ],
+    [
+     "MATH 11A",
+     "MATH 11B"
+    ],
+    [
+     "MATH 19A",
+     "MATH 19B"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Biostatistics",
+   "kind": "allOf",
+   "courses": [
+    "STAT 7",
+    "STAT 7L"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r5",
+   "label": "Physics",
+   "kind": "oneOf",
+   "options": [
+    [
+     "PHYS 6A",
+     "PHYS 6L",
+     "PHYS 6B"
+    ],
+    [
+     "PHYS 6A",
+     "PHYS 6L",
+     "PHYS 6C"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Upper-Division Courses: three core courses",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "BIOE 106",
+    "BIOL 105",
+    "BIOE 107",
+    "BIOE 109"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Upper-Division Courses: one of the following physiology courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOE 131"
+    ],
+    [
+     "BIOE 131L"
+    ],
+    [
+     "BIOE 133"
+    ],
+    [
+     "BIOE 133L"
+    ],
+    [
+     "BIOE 134"
+    ],
+    [
+     "BIOE 134L"
+    ],
+    [
+     "BIOE 135"
+    ],
+    [
+     "BIOE 135L"
+    ],
+    [
+     "BIOE 136"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Upper-Division Courses: one of the following organism courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOE 112"
+    ],
+    [
+     "BIOE 112L"
+    ],
+    [
+     "BIOE 114"
+    ],
+    [
+     "BIOE 114L"
+    ],
+    [
+     "BIOE 117"
+    ],
+    [
+     "BIOE 117L"
+    ],
+    [
+     "BIOE 120"
+    ],
+    [
+     "BIOE 120L"
+    ],
+    [
+     "BIOE 122"
+    ],
+    [
+     "BIOE 122L"
+    ],
+    [
+     "BIOE 124"
+    ],
+    [
+     "BIOE 124L"
+    ],
+    [
+     "BIOE 127"
+    ],
+    [
+     "BIOE 127L"
+    ],
+    [
+     "BIOE 129"
+    ],
+    [
+     "BIOE 129L"
+    ],
+    [
+     "METX 100"
+    ],
+    [
+     "METX 100L"
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Electives: three topical electives chosen from the following",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "BIOE 108",
+    "BIOE 112",
+    "BIOE 112L",
+    "BIOE 114",
+    "BIOE 114L",
+    "BIOE 117",
+    "BIOE 117L",
+    "BIOE 118",
+    "BIOE 119L",
+    "BIOE 120",
+    "BIOE 120L",
+    "BIOE 121",
+    "BIOE 122",
+    "BIOE 122L",
+    "BIOE 124",
+    "BIOE 124L",
+    "BIOE 125",
+    "BIOE 126",
+    "BIOE 127",
+    "BIOE 127L",
+    "BIOE 128L",
+    "BIOE 129",
+    "BIOE 129L",
+    "BIOE 131",
+    "BIOE 131L",
+    "BIOE 133",
+    "BIOE 133L",
+    "BIOE 134",
+    "BIOE 134L",
+    "BIOE 135",
+    "BIOE 135L",
+    "BIOE 136",
+    "BIOE 137",
+    "BIOE 137L",
+    "BIOE 138",
+    "BIOE 139",
+    "BIOE 140",
+    "BIOE 141L",
+    "BIOE 142L",
+    "BIOE 145",
+    "BIOE 145L",
+    "BIOE 146",
+    "BIOE 147",
+    "BIOE 149",
+    "BIOE 150",
+    "BIOE 150L",
+    "BIOE 151A",
+    "BIOE 151B",
+    "BIOE 151C",
+    "BIOE 151D",
+    "BIOE 153A",
+    "BIOE 153B",
+    "BIOE 153C",
+    "BIOE 155",
+    "BIOE 155L",
+    "BIOE 158L",
+    "BIOE 159A",
+    "BIOE 159B",
+    "BIOE 159C",
+    "BIOE 159D",
+    "BIOE 159E",
+    "BIOE 159F",
+    "BIOE 161",
+    "BIOE 161L",
+    "BIOE 163",
+    "BIOE 163L",
+    "BIOE 165",
+    "BIOE 172",
+    "BIOE 173",
+    "BIOE 174",
+    "BIOE 175",
+    "BIOE 176",
+    "BIOL 100",
+    "BIOL 101",
+    "OCEA 118",
+    "METX 100L"
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Electives: three general electives chosen from the following",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "BIOL 100",
+    "BIOL 101",
+    "EART 100",
+    "EART 100L",
+    "EART 101",
+    "EART 101L",
+    "EART 102",
+    "EART 105",
+    "ENVS 104A",
+    "ENVS 104L",
+    "ENVS 107A",
+    "ENVS 107B",
+    "ENVS 107C",
+    "ENVS 108",
+    "ENVS 115A",
+    "ENVS 115L",
+    "ENVS 120",
+    "ENVS 122",
+    "ENVS 123",
+    "ENVS 130A",
+    "ENVS 130L",
+    "ENVS 131",
+    "ENVS 160",
+    "ENVS 161A",
+    "ENVS 162",
+    "ENVS 163",
+    "ENVS 167",
+    "ENVS 168",
+    "METX 100",
+    "METX 100L",
+    "METX 115",
+    "METX 133",
+    "METX 150",
+    "OCEA 118",
+    "OCEA 122",
+    "OCEA 130",
+    "PSYC 123"
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "Any 5 credits of undergraduate research from",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOE 183W"
+    ],
+    [
+     "BIOE 183L"
+    ],
+    [
+     "BIOE 193"
+    ],
+    [
+     "BIOE 193F"
+    ],
+    [
+     "BIOE 195"
+    ]
+   ]
+  },
+  {
+   "id": "r12",
+   "label": "Electives: three general electives chosen from the following",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "ENVS 183"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r13",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "BIOE 108",
+    "BIOE 114",
+    "BIOE 114L",
+    "BIOE 117",
+    "BIOE 120",
+    "BIOE 120L",
+    "BIOE 122",
+    "BIOE 122L",
+    "BIOE 125",
+    "BIOE 126",
+    "BIOE 127",
+    "BIOE 127L",
+    "BIOE 128L",
+    "BIOE 129",
+    "BIOE 129L",
+    "BIOE 137",
+    "BIOE 141L",
+    "BIOE 145",
+    "BIOE 145L",
+    "BIOE 150L",
+    "BIOE 151B",
+    "BIOE 153C",
+    "BIOE 157B",
+    "BIOE 158L",
+    "BIOE 159A",
+    "BIOE 161L",
+    "BIOE 171",
+    "BIOE 172",
+    "BIOE 174"
+   ]
+  },
+  {
+   "id": "r14",
+   "label": "Comprehensive courses offered by Ecology and Evolutionary Biology",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "BIOE 112L",
+    "BIOE 114L",
+    "BIOE 117L",
+    "BIOE 119L",
+    "BIOE 120L",
+    "BIOE 122L",
+    "BIOE 124L",
+    "BIOE 127L",
+    "BIOE 128L",
+    "BIOE 129L",
+    "BIOE 131L",
+    "BIOE 133L",
+    "BIOE 134L",
+    "BIOE 135L",
+    "BIOE 137L",
+    "BIOE 141L",
+    "BIOE 142L",
+    "BIOE 145L",
+    "BIOE 150L",
+    "BIOE 151A",
+    "BIOE 151B",
+    "BIOE 151C",
+    "BIOE 151D",
+    "BIOE 153A",
+    "BIOE 153B",
+    "BIOE 153C",
+    "BIOE 155L",
+    "BIOE 157A",
+    "BIOE 157B",
+    "BIOE 158L",
+    "BIOE 159A",
+    "BIOE 159B",
+    "BIOE 159C",
+    "BIOE 159D",
+    "BIOE 159E",
+    "BIOE 159F",
+    "BIOE 161L",
+    "BIOE 163L",
+    "BIOE 183W"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r15",
+   "label": "Other Comprehensive Course Options",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "METX 100L",
+    "CRSN 152"
+   ],
+   "unverified": true
+  }
+ ],
+ "prose": "Complete the following requirements. Some courses may be satisfied via exam credit .\nLower-Division Courses\nIntroductory Biology:\nGeneral Chemistry:\nCHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nStudents may choose to complete the Chemistry 3 or 4 series.\nMathematics:\nChoose one of the following options:\nNote: MATH 16A / MATH 16B is the recommended mathematics series for the following EEB majors, Ecology & Evolutionary Biology B.S., Marine Biology B.S., and Plant Sciences B.S.\nBiostatistics:\nPhysics:\nUpper-Division Courses\nA total of eleven (11) upper-division courses, including relevant electives; two must include laboratory or fieldwork; two must apply to the Disciplinary Communication requirement. Courses appearing in more than one requirement group can fulfill only one, but, if appropriate, may also fulfill a lab/field requirement and/or a DC. Consult with an EEB advisor for additional information.\nLecture/Lab Combination Notes:\nFor 5-credit lecture courses with required, concurrent 2-credit labs, successful completion of both the lab and lecture is required and counts as one course for major requirements. For 5-credit lectures with optional labs, only the lecture must be successfully completed to count as one course. However, for the DC requirement, the options are as specified in this program statement. Either a lecture course (e.g. BIOE 117 ), or both the lecture course and the associated lab (e.g. BIOE 129 and BIOE 129L ), may be needed for half the DC credit.\nThree core courses:\nNote: BIOE 106 , Principles of Genetics for EEB, is the recommended genetics course for students pursuing an EEB-sponsored major (Biology B.A., Ecology and Evolution B.S., Marine Biology B.S., and Plant Sciences B.S.).\nOne of the following physiology courses:\nNote: Lecture/lab combinations count as a single course. See note under \"Upper-Division Courses\" for more details.\nBIOE 131 / BIOE 131L : Laboratory optional to satisfy the requirement (concurrent enrollment not required).\nOne of the following organism courses:\nNote: Lecture/lab combinations count as a single course. See note under \"Upper-Division Courses\" for more details.\nBIOE 129 / BIOE 129L : Both lecture and lab are required to satisfy the Organism requirement.\nElectives\nThree topical electives chosen from the following:\nNote: Lecture/lab combinations count as a single course. See note under \"Upper-Division Courses\" for more details.\nBIOE 129 / BIOE 129L , and BIOE 131 / BIOE 131L : Laboratory optional (concurrent enrollment not required.\nPlease note that BIOE 129 can satisfy a topical elective without BIOE 129L , but to count as an Organism requirement or for one of two required DC courses, both the lecture and lab must be successfully completed.\nThree general electives chosen from the following:\nNote: Lecture/lab combinations count as a single course. See note under \"Upper-Division Courses\" for more details.\nBiological Sciences-EEB\nAny upper-division BIOE course numbered BIOE 100 - BIOE 179 of 5 or more credits that is not required to fulfill a different requirement group.\nBiological Sciences-MCDB\nEarth Sciences\nEconomics\nEnvironmental Studies (enrollment by permission of instructor)\nMicrobiology and Environmental Toxicology\nOcean Sciences\nPsychology\nSome of the electives may have prerequisites that do not satisfy major requirements, which may restrict enrollment in them. See an EEB advisor for more details.\nOne of the following may also be used as an upper-division general elective:\nBiological Sciences-EEB\nAny 5 credits of undergraduate research from:\nor\nEnvironmental Studies\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in ecology and evolution is satisfied by completing two of the following ecology and evolutionary biology courses:\nNOTE: Lecture and 2-credit lab combinations count as a single course.\nNote: Lecture and 2-credit lab combinations count as a single course. BIOE 117 and BIOE 137 require concurrent enrollment in 2-credit labs, BIOE 117L and BIOE 137L , respectively, but these are not part of the DC requirement.\nTo receive DC credit for BIOE 129 , BIOE 129L must be successfully completed. BIOE 129 without the lab may satisfy electives, as noted above, however.\nNRS/ BIOL 188 , California Ecology and Conservation course, taken spring 2023 or later, will satisfy 1/2 DC credit. For more information about this course contact an EEB undergraduate advisor or email eebadvising@ucsc.edu .\nComprehensive Requirement\nAll majors in the biological sciences require completion of a comprehensive requirement. This requirement can be satisfied in one of the following ways:\nreceiving a passing grade in an independent research course, or field/laboratory course listed below.\ncompleting a senior thesis.\nComprehensive courses offered by Ecology and Evolutionary Biology\nNOTE: Lab courses may have associated prerequisite or corequisite lecture courses.\nOther Comprehensive Course Options"
+}

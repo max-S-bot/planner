@@ -1,0 +1,206 @@
+{
+ "id": "computer-science-computer-game-design-bs",
+ "name": "Computer Science: Computer Game Design B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/computational-media/computer-science-computer-game-design-bs",
+ "division": "baskin-engineering",
+ "department": "computational-media",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Mathematics: choose one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19A",
+     "MATH 19B"
+    ],
+    [
+     "MATH 20A",
+     "MATH 20B"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Mathematics: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 21"
+    ],
+    [
+     "AM 10"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Mathematics: the following course",
+   "kind": "allOf",
+   "courses": [
+    "CSE 16"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Computational Foundations: choose one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECE 13"
+    ],
+    [
+     "CSE 13S"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Computational Foundations: all of the following courses",
+   "kind": "allOf",
+   "courses": [
+    "CSE 20",
+    "CSE 12",
+    "CSE 30",
+    "CSE 101"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Games and Playable Media Foundations",
+   "kind": "allOf",
+   "courses": [
+    "FILM 80V",
+    "CMPM 80J"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Game Design and Development",
+   "kind": "allOf",
+   "courses": [
+    "CMPM 80K",
+    "CMPM 120",
+    "CMPM 121",
+    "CMPM 130",
+    "CMPM 176"
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Computer Game Engineering",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 5,
+   "pool": [
+    "CMPM 110",
+    "CMPM 119",
+    "CMPM 122",
+    "CMPM 125",
+    "CMPM 131",
+    "CMPM 132",
+    "CMPM 146",
+    "CMPM 147",
+    "CMPM 148",
+    "CMPM 150",
+    "CMPM 151",
+    "CMPM 152",
+    "CMPM 163",
+    "CMPM 164",
+    "CMPM 169",
+    "CMPM 172",
+    "CMPM 123",
+    "CMPM 177",
+    "CMPM 178",
+    "CMPM 180",
+    "CSE 102",
+    "CSE 103",
+    "CSE 104",
+    "CSE 110A",
+    "CSE 110B",
+    "CSE 112",
+    "CSE 113",
+    "CSE 115A",
+    "CSE 115B",
+    "CSE 115C",
+    "CSE 117",
+    "CSE 118",
+    "CSE 119",
+    "CSE 120",
+    "CSE 130",
+    "CSE 132",
+    "CSE 138",
+    "CSE 140",
+    "CSE 142",
+    "CSE 144",
+    "CSE 145",
+    "CSE 146",
+    "CSE 150",
+    "CSE 156",
+    "CSE 157",
+    "CSE 160",
+    "CSE 161",
+    "CSE 162",
+    "CSE 163",
+    "CSE 164",
+    "CSE 165",
+    "CSE 167",
+    "CSE 168",
+    "CSE 180",
+    "CSE 181",
+    "CSE 183",
+    "CSE 186",
+    "CSE 187",
+    "CSE 184",
+    "ECE 118"
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "CMPM 130"
+    ]
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Game Design",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CMPM 170",
+    "CMPM 171"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r11",
+   "label": "Computational Media",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CMPM 173",
+    "CMPM 174"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r12",
+   "label": "Games for Impact",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CMPM 181",
+    "CMPM 182"
+   ],
+   "unverified": true
+  }
+ ],
+ "prose": "The Computer Science: Computer Game Design curriculum has 24-26 courses (depending on the core programming sequence taken). Thirteen of these courses are upper-division. Several of the required courses and electives are also general education courses. Some courses may be satisfied via exam credit . Please consult with the schedule of classes or the General Catalog for more information.\nCourse requirements are divided into five conceptual areas and may not be credited in more than one area:\nMathematics\nChoose one of the following options:\nCredit for one or both MATH 19A / MATH 19B may be granted with adequate performance on the CEEB calculus AB or BC Advanced Placement examinations.\nPlus one of the following courses:\nPlus the following course:\nComputational Foundations\nChoose one of the following options:\nCSE 12 is a prerequisite for these courses.\nPlus all of the following courses:\nStudents with no prior programming courses will take CSE 20 before CSE 30 and CSE 12 . Students with a prior programming course, AP credit, or clearing the “Test-out” bar will start with CSE 30 and CSE 12 .\nGames and Playable Media Foundations\nComplete all of the following courses:\nGame Design and Development\nComplete all of the following courses:\nComputer Game Engineering\nComplete five courses from the following list. The majority of these computer game engineering electives (CGEs) are technical practice electives that focus on the development and analysis of computational systems (i.e., the “programming” part of game creation).\nNo more than two of the five can be from CMPM 110 , CMPM 122 , CMPM 131 , CMPM 132 , CMPM 150 , CMPM 177 , CSE 103 , CSE 104 , or ECON 166A . (These seven courses focus on other skills useful in computer game development, such as design, production, and mathematical analysis.) CMPM 179 and CMPM 180 are repeatable for credit but may only count once each toward the elective requirement.\nNOTE : Lecture/lab combinations count as one course. Associated labs are required only when required by the lecture.\nNote that enrollment restrictions might apply to any of the CSE courses listed here, and it is unlikely Computer Science: Computer Game Design students will be able to enroll in enrollment-restricted courses.\nDisciplinary Communication (DC) Requirement\nStudents must satisfy the major's upper-division disciplinary communication (DC) requirement by completing the following course:\nComprehensive Requirement\nStudents satisfy the senior comprehensive requirement by receiving a passing grade for all of the courses in one of the following tracks:\nGame Design\nComputational Media\nGames for Impact\nNote: Not all tracks will be offered in all years."
+}

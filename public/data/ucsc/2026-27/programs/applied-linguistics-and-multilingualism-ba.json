@@ -1,0 +1,184 @@
+{
+ "id": "applied-linguistics-and-multilingualism-ba",
+ "name": "Applied Linguistics and Multilingualism B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/languages-and-applied-linguistics/applied-linguistics-and-multilingualism-ba",
+ "division": "humanities-division",
+ "department": "languages-and-applied-linguistics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: all of the following courses",
+   "kind": "allOf",
+   "courses": [
+    "APLX 80",
+    "LING 50"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: take one of the following Level 6 courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CHIN 6"
+    ],
+    [
+     "FREN 6"
+    ],
+    [
+     "ITAL 6"
+    ],
+    [
+     "JAPN 6"
+    ],
+    [
+     "SPAN 6"
+    ],
+    [
+     "SPHS 6"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Foundation Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "APLX 101",
+    "LING 100"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Foundation Courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LING 111"
+    ],
+    [
+     "LING 112"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Advanced Language Proficiency Courses",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "CHIN 103",
+    "CHIN 104",
+    "CHIN 105",
+    "CHIN 107",
+    "CHIN 108",
+    "FREN 105",
+    "FREN 108",
+    "FREN 111",
+    "FREN 114",
+    "FREN 115",
+    "FREN 120",
+    "FREN 121",
+    "FREN 125A",
+    "FREN 125B",
+    "FREN 130",
+    "FREN 136",
+    "FREN 131",
+    "ITAL 100",
+    "JAPN 103",
+    "JAPN 104",
+    "JAPN 105",
+    "JAPN 109",
+    "JAPN 111",
+    "LALS 171",
+    "SPAN 114",
+    "SPHS 115",
+    "SPAN 140",
+    "SPAN 141",
+    "SPAN 142",
+    "SPAN 150",
+    "SPAN 151",
+    "SPAN 152",
+    "SPAN 153",
+    "SPAN 154",
+    "SPAN 155",
+    "SPAN 156A",
+    "SPAN 156E",
+    "SPAN 156F",
+    "SPAN 156J",
+    "SPAN 156K",
+    "SPAN 156L",
+    "SPAN 157",
+    "SPAN 158"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 1,
+   "pool": [
+    "ANTH 139",
+    "ANTH 143",
+    "APLX 102",
+    "APLX 103",
+    "APLX 105",
+    "APLX 112",
+    "APLX 113",
+    "APLX 116",
+    "APLX 115",
+    "APLX 122",
+    "APLX 124",
+    "APLX 135",
+    "APLX 136",
+    "APLX 138",
+    "EDUC 141",
+    "LING 117",
+    "LING 154",
+    "LING 155",
+    "LING 171",
+    "LING 181",
+    "LING 183",
+    "LIT 101",
+    "LIT 102",
+    "SOCY 142",
+    "SPAN 140",
+    "SPAN 150",
+    "SPAN 151",
+    "SPAN 152",
+    "SPAN 153",
+    "SPAN 154",
+    "SPAN 156K",
+    "SPAN 156L"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r7",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "APLX 190"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "APLX 190"
+   ]
+  }
+ ],
+ "prose": "There are a total of 65 credits (50 upper-division and 15 lower-division) required for the applied linguistics and multilingualism major. See below for a breakdown of the credit requirements.\nLower-Division Courses\nAll of the following courses:\nTake one of the following Level 6 courses\nThese courses have Level 1 to Level 5 language prerequisites that have to be completed or satisfied through placement by assessment.\nUpper-Division Courses\nFoundation Courses\nTake the following courses:\nand one of the following courses:\nAdvanced Language Proficiency Courses\n(10 credits total)\nStudents must take a minimum of two courses from the following list in the student’s target language (Chinese, French, Italian, Japanese, or Spanish). The complete Advanced Language Proficiency course list is posted on the department’s web page. Courses used to fulfill the advanced language proficiency requirement cannot be counted toward the APLX electives. Students may petition to have other 5-credit, upper-division courses offered in the student’s target language count toward the advanced language proficiency requirement.\nElectives\n(20 credits total)\nFour upper-division (5-credit) electives from the following list are required, at least three of which must be APLX courses. Additional courses can be considered, pending approval by the APLX faculty director. Courses used to fulfill the advanced language proficiency requirement cannot be counted toward the APLX electives.\nDisciplinary Communication (DC) Requirement\nThe Disciplinary Communication requirement (DC) is satisfied by successfully completing:\nComprehensive Requirement\n(5 credits total)\nIn their senior year, applied linguistics and multilingualism majors must satisfy the senior exit requirement with:"
+}

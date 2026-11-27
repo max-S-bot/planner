@@ -1,0 +1,158 @@
+{
+ "id": "sociology-ba",
+ "name": "Sociology B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/sociology/sociology-ba",
+ "division": "social-sciences-division",
+ "department": "sociology",
+ "requirements": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "kind": "choice",
+   "options": {
+    "General Sociology Major": {
+     "id": "conc1",
+     "label": "General Sociology Major",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c1-r1",
+       "label": "Lower-Division Courses: lower-division core courses",
+       "kind": "allOf",
+       "courses": [
+        "SOCY 3A",
+        "SOCY 3B"
+       ]
+      },
+      {
+       "id": "c1-r2",
+       "label": "Upper-Division Courses: upper-division core courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "SOCY 105A",
+        "SOCY 105B"
+       ]
+      },
+      {
+       "id": "c1-r3",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "SOCY 105A",
+        "SOCY 105B"
+       ]
+      },
+      {
+       "id": "c1-r4",
+       "label": "Senior Seminar",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "SOCY 196S"
+       ]
+      },
+      {
+       "id": "c1-r5",
+       "label": "Senior thesis",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "SOCY 195A",
+        "SOCY 195B",
+        "SOCY 195C"
+       ],
+       "unverified": true
+      }
+     ]
+    },
+    "Sociology Major with Intensive Concentration in DJS": {
+     "id": "conc2",
+     "label": "Sociology Major with Intensive Concentration in DJS",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c2-r1",
+       "label": "Lower-Division Courses: lower-division core courses",
+       "kind": "allOf",
+       "courses": [
+        "SOCY 3A",
+        "SOCY 3B"
+       ]
+      },
+      {
+       "id": "c2-r2",
+       "label": "Upper-Division Courses: upper-division DJS core courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "SOCY 107A",
+        "SOCY 107B"
+       ]
+      },
+      {
+       "id": "c2-r3",
+       "label": "Upper-Division Courses: upper-division core courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "SOCY 105A",
+        "SOCY 105B"
+       ]
+      },
+      {
+       "id": "c2-r4",
+       "label": "Project Practicum",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "SOCY 196G"
+       ]
+      },
+      {
+       "id": "c2-r5",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "SOCY 105A",
+        "SOCY 105B"
+       ]
+      },
+      {
+       "id": "c2-r6",
+       "label": "Senior Seminar",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "SOCY 196S"
+       ]
+      },
+      {
+       "id": "c2-r7",
+       "label": "Senior thesis",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "SOCY 195A",
+        "SOCY 195B",
+        "SOCY 195C"
+       ],
+       "unverified": true
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "unchecked": [
+  "General Sociology Major: Upper-division advanced coursework:: Five sociology electives of 5 credits or more, numbered 110-189 are required. The Sociology Department offers electives that reflect a wide range of ideas within the discipline and the diversified research interests o…",
+  "General Sociology Major: Sociology Graduate Course: Students may satisfy the comprehensive requirement by successfully completing a 5-credit graduate-level sociology course, numbered SOCY 201- SOCY 294 . Enrollment into a graduate-level sociology course is by invitatio…",
+  "Sociology Major with Intensive Concentration in DJS: Upper-division advanced coursework: Five upper-division electives of 5 credits or more are required, selected from Sociology 110-189, or from the list of pre-approved courses . Students are strongly recommended to consult with the director of DJS before…",
+  "Sociology Major with Intensive Concentration in DJS: Sociology Graduate Course: Students may satisfy the comprehensive requirement by successfully completing a 5-credit graduate-level sociology course, numbered SOCY 201- SOCY 294 . Enrollment into a graduate-level sociology course is by invitatio…"
+ ],
+ "prose": "Sociology majors are required to take a total of 11 courses (two lower-division courses in preparation for the major, two prescribed lower-division core courses, two prescribed upper-division core courses, and five upper-division electives). In addition, they must successfully complete the comprehensive requirement prior to graduation.\nLower-Division Courses\nLower-division preparation:\nAll sociology majors are required to take two lower-division preparation courses, or their articulated equivalents.\nSelect two from the following three courses:\nLower-division core courses:\nThe following two sociology courses, or their articulated equivalents, are required as the foundation of statistical and research methods in the discipline.\nSociology majors who are pursuing a double major or minor in Latin American and Latino Studies (LALS) may substitute SOCY 3A with LALS 100A . Sociology majors who are double majoring in psychology or cognitive science, may substitute SOCY 3A with PSYC 100 . The opposite substitution does not apply; neither LALS 100A nor PSYC 100 can be substituted with SOCY 3A .\nSTAT 5 , STAT 7 , PSYC 2 , or their articulated equivalents, as well as an AP Statistics score of 4 or more, may substitute for SOCY 3B .\nUpper-Division Courses\nUpper-division core courses:\nThe following two sociology courses are required as the foundation of theoretical training in the discipline.\nUpper-division advanced coursework:\nFive sociology electives of 5 credits or more, numbered 110-189 are required. The Sociology Department offers electives that reflect a wide range of ideas within the discipline and the diversified research interests of the faculty. Up to two pre-approved outside courses can count toward the upper-division advanced coursework. See the Course Substitution Policy section for more details.\nThe annual course offerings can be viewed on the sociology webpage.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. The goal of the Sociology Department’s Disciplinary Communication requirement is to ensure that students acquire and develop the skills in writing and other forms of communication that will best serve them in their study of sociology, and as future learners. The following courses satisfy the Disciplinary Communication requirement for students in programs administered by the Sociology Department.\nComprehensive Requirement\nPrior to graduation, all sociology majors are required to complete one of the following comprehensive requirements.\nSenior Seminar\nSuccessful completion of a sociology senior seminar course. Seminars will vary in topic. Please consult the department website for a more detailed description of the seminar topics offered in an upcoming quarter.\nSociology Graduate Course\nStudents may satisfy the comprehensive requirement by successfully completing a 5-credit graduate-level sociology course, numbered SOCY 201- SOCY 294 . Enrollment into a graduate-level sociology course is by invitation or approval of the course instructor.\nSenior thesis\nThe prerequisite for the senior thesis is SOCY 3A and completion of the major’s Disciplinary Communications (DC) requirement. Students who would like to write a senior thesis must submit to their preferred faculty thesis sponsor a proposal that includes a working title, a description of the work to be undertaken, research question(s), methodology, a brief bibliography, a timeline to completion, at least three keywords describing the thesis topics, and materials from relevant courses that might help faculty determine their preparedness to complete the thesis. In addition, students must familiarize themselves with IRB protocols and include in their proposal whether their research includes human subjects, if the project is IRB exempt, or if an IRB application will be needed. The proposal must be submitted one quarter prior to the commencement of the thesis work. Students must enroll in a minimum of two quarters of thesis individual study courses, though three quarters is recommended. SOCY 195C is optional. One thesis individual study course may also count toward both the thesis requirement as well as one of the upper-division elective courses required for the major. Please consult the department website for additional information.\nLower-Division Courses\nLower-division preparation:\nStudents must take the following three courses or their articulated equivalents.\nAnd select two from the following three options:\nLower-division core courses:\nThe following two sociology courses, or their articulated equivalents, are required as the foundation of statistical and research methods in the discipline.\nSociology students who are pursuing a double major or minor in Latin American and Latino Studies (LALS) may substitute SOCY 3A with LALS 100A . Sociology students who are double majoring in psychology or cognitive science, may substitute SOCY 3A with PSYC 100 . The opposite substitution does not apply, LALS 100A nor PSYC 100 can be substituted with SOCY 3A .\nSTAT 5 , STAT 7 , PSYC 2 , or their articulated equivalents, as well as an AP Statistics score of 4 or more, may substitute for SOCY 3B .\nUpper-Division Courses\nUpper-division DJS core courses\nThe following two courses are required for the design and implementation of the DJS project.\nUpper-division core courses\nThe following two sociology courses are required as the foundation of theoretical training in the discipline.\nUpper-division advanced coursework\nFive upper-division electives of 5 credits or more are required, selected from Sociology 110-189, or from the list of pre-approved courses . Students are strongly recommended to consult with the director of DJS before choosing their electives to ensure their choices contribute to their selected project and/or their growth as a technology activist or technology linked social change advocate. Courses outside the list of approved courses may also be approved by the director of DJS. For more information on the process students must follow to have their courses approved, please visit the Sociology Department webpage .\nProject Practicum\nStudents must enroll in SOCY 196G , Project Practicum, and complete their DJS capstone project. SOCY 196G is offered every fall quarter. Students may review the Everett Program webpage , or contact the program director of DJS (everettprogram@ucsc.edu) for more detailed guidelines regarding the DJS capstone project. Prior to enrolling in SOCY 196G , students must have completed SOCY 107A and SOCY 107B , which prepares and supports students in completing a project that makes a contribution to advancing a solution to a problem associated with global social justice and/or sustainable development. To complete the final requirements for DJS, the integrated project practicum—narrative and digital deliverable—must be mounted on the appropriate web-enabled database managed by the Everett Program.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. The goal of the Sociology Department’s Disciplinary Communication requirement is to ensure that students acquire and develop the skills in writing and other forms of communication that will best serve them in their study of sociology, and as future learners. The following courses satisfy the Disciplinary Communication requirement for students in programs administered by the Sociology Department.\nComprehensive Requirement\nPrior to graduation, students are required to complete one of the following comprehensive requirements.\nSenior Seminar\nSuccessful completion of a sociology senior seminar course. Seminars will vary in topic. Please consult the department website for a more detailed description of the seminar topics offered in an upcoming quarter.\nSociology Graduate Course\nStudents may satisfy the comprehensive requirement by successfully completing a 5-credit graduate-level sociology course, numbered SOCY 201- SOCY 294 . Enrollment into a graduate-level sociology course is by invitation or approval of the course instructor.\nSenior thesis\nThe prerequisite for the senior thesis is SOCY 3A and completion of the major’s Disciplinary Communications (DC) requirement. Students who would like to write a senior thesis must submit to their preferred faculty thesis sponsor a proposal that includes a working title, a description of the work to be undertaken, research question(s), methodology, a brief bibliography, a timeline to completion, at least three keywords describing the thesis topics, and materials from relevant courses that might help faculty determine their preparedness to complete the thesis. In addition, students must familiarize themselves with IRB protocols and include in their proposal whether their research includes human subjects, if the project is IRB exempt, or if an IRB application will be needed. The proposal must be submitted one quarter prior to the commencement of the thesis work. Students must enroll in a minimum of two quarters of thesis individual study courses, though three quarters is recommended. SOCY 195C is optional. One thesis individual study course may also count toward both the thesis requirement as well as one of the upper-division elective courses required for the major. Please consult the department website for additional information."
+}

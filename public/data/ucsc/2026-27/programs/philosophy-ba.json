@@ -1,0 +1,96 @@
+{
+ "id": "philosophy-ba",
+ "name": "Philosophy B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/philosophy/philosophy-ba",
+ "division": "humanities-division",
+ "department": "philosophy",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "The following course",
+   "kind": "allOf",
+   "courses": [
+    "PHIL 9"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "History of philosophy",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "PHIL 100A",
+    "PHIL 100B",
+    "PHIL 100C"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Upper-Division Courses: six upper-division electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 6,
+   "pool": [
+    "PHIL 118",
+    "PHIL 142",
+    "PHIL 143",
+    "PHIL 148",
+    "PHIL 152",
+    "PHIL 106",
+    "PHIL 113",
+    "PHIL 114",
+    "PHIL 121",
+    "PHIL 122",
+    "PHIL 124",
+    "PHIL 125",
+    "PHIL 126",
+    "PHIL 127",
+    "PHIL 133",
+    "PHIL 135"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Senior Seminar",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "PHIL 190"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "PHIL 100A"
+    ],
+    [
+     "PHIL 100B"
+    ],
+    [
+     "PHIL 100C"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "PHIL 190"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Plus one lower-division elective:: One 5-credit course numbered PHIL 1-98, with the exception of PHIL 7 and PHIL 8 . Transfer students should check Assist.org for articulation agreements.",
+  "Elective: An 11th 5-credit course from any level (lower, upper, or graduate)."
+ ],
+ "prose": "Eleven courses are required: two at the lower-division level, two in the history of philosophy sequence ( PHIL 100A , PHIL 100B , PHIL 100C , PHIL 100D ), six additional upper-division courses (including one advanced seminar), and an elective course which may be from any level. These 11 courses must meet the following distribution requirements:\nLower-Division Courses\nThe following course:\nPlus one lower-division elective:\nOne 5-credit course numbered PHIL 1-98, with the exception of PHIL 7 and PHIL 8 . Transfer students should check Assist.org for articulation agreements.\nUpper-Division Courses\nHistory of philosophy\nTwo of the following courses:\nTaking any two from the sequence PHIL 100A , PHIL 100B , PHIL 100C , PHIL 100D will satisfy the Disciplinary Communication (DC) requirement.\nPlus six upper-division electives\nTake six 5-credit courses numbered PHIL 100A or above, excluding PHIL 195A , PHIL 195B , and PHIL 199 .\nAt least one must be in value theory and two in metaphysics and/or epistemology. See the lists below for approved courses.\nThe two courses satisfying the history of philosophy requirement cannot be counted toward the six upper-division electives. PHIL 100D may simultaneously satisfy both the history of philosophy and value theory requirement, however, six additional electives must still be completed.\nValue Theory Courses\nMetaphysics and Epistemology Courses\nSenior Seminar\nTake the following:\nElective\nAn 11th 5-credit course from any level (lower, upper, or graduate).\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. The DC requirement in philosophy is met by completing any two from the sequence:\nComprehensive Requirement\nIn the fourth year, students satisfy the comprehensive (exit) requirement by taking one course numbered 190. This advanced seminar meets the standards of the senior-year level of achievement in philosophy. Students who do superior work in an advanced seminar can be awarded a notation of Honors in the evaluation for that course."
+}

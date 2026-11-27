@@ -1,0 +1,118 @@
+{
+ "id": "italian-studies-minor",
+ "name": "Italian Studies Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/literature/italian-studies-minor",
+ "division": "humanities-division",
+ "department": "literature",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses",
+   "kind": "allOf",
+   "courses": [
+    "ITAL 1",
+    "ITAL 2",
+    "ITAL 3",
+    "ITAL 4",
+    "ITAL 5",
+    "ITAL 6"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r2",
+   "label": "Italian Culture",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ITAL 101"
+    ],
+    [
+     "ITAL 106"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Italian History",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "SOCY 117E"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Italian Literature",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "LIT 114A",
+    "LIT 114C",
+    "LIT 114E",
+    "LIT 114F",
+    "LIT 121G",
+    "LIT 130D",
+    "LIT 141A",
+    "LIT 155D",
+    "LIT 164G",
+    "LIT 166C",
+    "LIT 190A"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Italian History of Art and Visual Culture Courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "HAVC 154"
+    ],
+    [
+     "HAVC 155"
+    ],
+    [
+     "HAVC 157B"
+    ],
+    [
+     "HAVC 157C"
+    ],
+    [
+     "HAVC 157D"
+    ],
+    [
+     "HAVC 191N"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Courses Taught Substantially in Italian",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "ITAL 100",
+    "ITAL 106",
+    "LIT 184B",
+    "LIT 185H",
+    "LIT 185I",
+    "LIT 185J",
+    "LIT 185L",
+    "LIT 185M",
+    "LIT 185N",
+    "LIT 185O",
+    "LIT 185P",
+    "LIT 185Q",
+    "LIT 185S",
+    "LIT 185Z"
+   ]
+  }
+ ],
+ "prose": "Lower-Division Courses\nComplete the lower-division Italian language sequence ( ITAL 1 – ITAL 6 ), or equivalent.\nItalian has an accelerated language track of ITAL 1A and ITAL 1B . These two courses taken together equate to ITAL 1 - ITAL 3 .\nUpper-Division Courses\nStudents complete five upper-division courses: One in Italian culture, one in Italian history, two in Italian literature, and one in Italian art.\nThree of the five upper-division courses must be completed at UC Santa Cruz. A maximum of two courses may be transferred from a UC Education Abroad Program (EAP).\nTwo courses must have at least a discussion section in Italian. Consult the final section below for a list of possible courses. Additional courses may apply on a case-by-case basis. Contact the Literature advisor to review potential courses.\nLIT 102 can substitute for one of the Italian literature, history, or art history requirements after consulting with the Literature advisor. In some cases, LIT 102 can also count as a course taught substantially in Italian.\nStudents can consult Italian studies course offerings for each of the above categories.\nItalian Culture\nTake one of the following:\nItalian History\nTake the following:\nItalian Literature\nTake two courses from the LIT 185 series or the following list. Students should complete the lower-division Italian language sequence ( ITAL 1 - 6) prior to taking Italian literature courses.\nNote: All LIT 185-series courses count toward the two-course requirement for courses taught substantially in Italian.\nItalian History of Art and Visual Culture Courses\nTake one of the following:\nCourses Taught Substantially in Italian\nTake two courses that are taught substantially in Italian or have a discussion section taught in Italian.\nAll LIT 185 series courses count toward this requirement, and a list of current 185 series courses are listed below. In some cases, LIT 102 may count toward this requirement after consultation with the Literature advisor."
+}

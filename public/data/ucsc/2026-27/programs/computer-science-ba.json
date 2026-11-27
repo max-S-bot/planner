@@ -1,0 +1,251 @@
+{
+ "id": "computer-science-ba",
+ "name": "Computer Science B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/computer-science-and-engineering/computer-science-ba",
+ "division": "baskin-engineering",
+ "department": "computer-science-and-engineering",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Computer Science and Engineering",
+   "kind": "allOf",
+   "courses": [
+    "CSE 12",
+    "CSE 16",
+    "CSE 20",
+    "CSE 30",
+    "CSE 40"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Computer Science and Engineering",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19A",
+     "MATH 19B"
+    ],
+    [
+     "MATH 20A",
+     "MATH 20B"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Computer Science and Engineering",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 10"
+    ],
+    [
+     "MATH 21"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Upper-Division Courses: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "CSE 101P"
+    ],
+    [
+     "CSE 101"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Breadth courses not requiring CSE 101",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CSE 101M",
+    "CSE 102",
+    "CSE 103",
+    "CSE 112",
+    "CSE 114A",
+    "CSE 118",
+    "CSE 120",
+    "CSE 140",
+    "CSE 142",
+    "CSE 143",
+    "CSE 144",
+    "CSE 150",
+    "CSE 183",
+    "CSE 184"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r6",
+   "label": "Breadth courses requiring CSE 101",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CSE 110A",
+    "CSE 130",
+    "CSE 132",
+    "CSE 134",
+    "CSE 138",
+    "CSE 160",
+    "CSE 180",
+    "CSE 186"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r7",
+   "label": "Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "ARTG 118",
+    "EART 124",
+    "EART 125",
+    "ECON 100M",
+    "ECON 100N",
+    "ECON 101",
+    "ENVS 115A",
+    "ENVS 115L",
+    "FILM 170A",
+    "LING 112",
+    "LING 113",
+    "LING 118",
+    "LING 125",
+    "MATH 110",
+    "MATH 115",
+    "MATH 116",
+    "MATH 117",
+    "MATH 118",
+    "MATH 134",
+    "MATH 140",
+    "MATH 145",
+    "MATH 145L",
+    "MATH 148",
+    "MATH 160",
+    "MATH 161",
+    "MUSC 123A",
+    "MUSC 123B",
+    "MUSC 123C",
+    "PHYS 115"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r8",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "CSE 115A"
+    ],
+    [
+     "CSE 195"
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Capstone Courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "CSE 110A"
+    ],
+    [
+     "CSE 115C"
+    ],
+    [
+     "CSE 115D"
+    ],
+    [
+     "CSE 134"
+    ],
+    [
+     "CSE 138"
+    ],
+    [
+     "CSE 140"
+    ],
+    [
+     "CSE 143"
+    ],
+    [
+     "CSE 144"
+    ],
+    [
+     "CSE 145"
+    ],
+    [
+     "CSE 156"
+    ],
+    [
+     "CSE 156L"
+    ],
+    [
+     "CSE 157"
+    ],
+    [
+     "CSE 160"
+    ],
+    [
+     "CSE 161"
+    ],
+    [
+     "CSE 161L"
+    ],
+    [
+     "CSE 162"
+    ],
+    [
+     "CSE 162L"
+    ],
+    [
+     "CSE 163"
+    ],
+    [
+     "CSE 168"
+    ],
+    [
+     "CSE 181"
+    ],
+    [
+     "CSE 183"
+    ],
+    [
+     "CSE 184"
+    ],
+    [
+     "CSE 187"
+    ],
+    [
+     "CMPM 172"
+    ]
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Senior Thesis",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CSE 195"
+   ]
+  }
+ ],
+ "unchecked": [
+  "The aim of this program is to expose students to a rigorous curriculum in computer science while maintaining sufficient flexibility so that students can take courses outside computer science, pursue a minor in another discipline, or complete a double major.…"
+ ],
+ "prose": "The aim of this program is to expose students to a rigorous curriculum in computer science while maintaining sufficient flexibility so that students can take courses outside computer science, pursue a minor in another discipline, or complete a double major. Every student must complete a minimum of 16 courses—eight lower-division and eight upper-division. Out of these, the eight lower-division courses and the first upper-division course are required preparatory courses for every student. Once these preparatory courses are completed, students tailor their own program by choosing seven upper-division elective courses. Some courses may be satisfied via exam credit .\nLower-Division Courses\nComputer Science and Engineering\nAll of the following\nStudents with no prior programming will take CSE 20 before CSE 30 , and CSE 12 . Students with a prior programming course, AP credit, or clearing the CSE 20 “ Test-out ” bar will start with CSE 30 , and CSE 12 .\nCSE 40 has a test-out option that can satisfy this requirement.\nPlus one of the following options\nPlus one of the following\nUpper-Division Courses\nOne of the following courses\nBreadth Courses\nThree courses from either Breadth List below. Courses in the second Breadth List require CSE 101 .\nBreadth courses not requiring CSE 101\nBreadth courses requiring CSE 101\nElectives\nThree courses from the list of B.A. electives below, including at least one upper-division CSE course(s) numbered between 100 and 189, or CSE 195 .\nFor other courses, computational media, and applied mathematics and statistics courses are strongly recommended.\nList of BA electives\nAny 5-credit or more upper-division course with a number between 100 and 189 offered by Baskin Engineering, except for the DC courses CSE 115A and CSE 185E /CSE 185S.\nAny 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses.\nCSE 195 (if not used to satisfy the DC requirement).\nAny course from the following list:\nLecture/lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be passed to count for this requirement.\nAdditional courses may be accepted by petition.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement.\nThe DC requirement for the computer science B.A. is satisfied by completing one of the following additional courses:\nThe course used for the DC requirement cannot also be used as an upper-division elective.\nComprehensive Requirement\nIn addition to the above B.A. requirements, students in the computer science majors must satisfy one of the following two exit requirements:\nPass one of the capstone courses (see Capstone Courses below); A passed capstone course also counts toward satisfying the minimum number of upper-division electives requirement.\nSuccessfully complete a senior thesis as described below. CSE 195 can count toward satisfying the minimum number of upper-division electives requirement or completing the DC requirement, but not both.\nCapstone Courses\nStudents may choose from one of the following capstone courses to satisfy their exit requirement (lecture/lab combinations count as one course.):\nCSE 110A , CSE 115C , CSE 115D , CSE 134 , CSE 138 , CSE 156 / CSE 156L , CSE 157 , CSE 160 , CSE 161 , CSE 162 , CSE 168 , and CSE 181 require CSE 101 .\nStudents taking one of the capstone courses will enroll normally. Students need to pass the capstone course to pass the exit requirement. No course may be attempted more than twice without prior approval from the chair of the department offering the course. Withdrawals count as an attempted class for this purpose.\nSenior Thesis\nThe senior thesis consists of a self-contained project within the broad scope of computer science, but one that is not available in the regular course offerings. A student wishing to complete a senior thesis must successfully complete a minimum of 5 credits in CSE 195 , Senior Thesis Research. The supervision of a senior thesis student is always at the discretion of the faculty member.\nThe student first submits a written thesis proposal and obtains approval of a faculty sponsor. Then the student submits a written draft and makes an oral presentation to a faculty examining committee. After receiving feedback from the examining committee, the student submits one or more additional drafts, until the final draft is approved by the examining committee. The total amount of writing shall be consistent with the campus Disciplinary Communication requirement. A passing grade in CSE 195 is earned when the final thesis is approved."
+}

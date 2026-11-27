@@ -1,0 +1,23 @@
+{
+ "id": "history-of-consciousness-minor",
+ "name": "History of Consciousness Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/history-of-consciousness/history-of-consciousness-minor",
+ "division": "humanities-division",
+ "department": "history-of-consciousness",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses",
+   "kind": "allOf",
+   "courses": [
+    "HISC 1"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Upper-Division Courses: Students are required to take five 5-credit, upper-division history of consciousness courses numbered HISC 100-199."
+ ],
+ "prose": "Lower-Division Courses\nStudents are required to take HISC 1 , Introduction to History of Consciousness. Students may petition for approval of an alternative lower-division course.\nUpper-Division Courses\nStudents are required to take five 5-credit, upper-division history of consciousness courses numbered HISC 100-199.\nStudents may, with permission of the instructor, petition the department to substitute a 5-credit graduate seminar for one of the required upper-division courses. In addition, students may petition to substitute an upper-division course offered by affiliated faculty in other departments.\nStudents must complete all requirements for the minor with a grade of P, C (2.0), or better."
+}

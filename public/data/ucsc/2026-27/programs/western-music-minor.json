@@ -1,0 +1,130 @@
+{
+ "id": "western-music-minor",
+ "name": "Western Music Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/arts-division/music/western-music-minor",
+ "division": "arts-division",
+ "department": "music",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division History",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MUSC 11A"
+    ],
+    [
+     "MUSC 11B"
+    ],
+    [
+     "MUSC 11D"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Keyboard and Musicianship",
+   "kind": "allOf",
+   "courses": [
+    "MUSC 31",
+    "MUSC 60"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Applied Lessons",
+   "kind": "allOf",
+   "courses": [
+    "MUSC 61",
+    "MUSC 62",
+    "MUSC 63"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Performing Ensembles",
+   "kind": "allOf",
+   "courses": [
+    "MUSC 1C",
+    "MUSC 2",
+    "MUSC 3",
+    "MUSC 5A",
+    "MUSC 5B",
+    "MUSC 5C",
+    "MUSC 8A",
+    "MUSC 8B",
+    "MUSC 9",
+    "MUSC 12"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Performing Ensembles",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "MUSC 102",
+    "MUSC 103",
+    "MUSC 158",
+    "MUSC 160",
+    "MUSC 163",
+    "MUSC 164",
+    "MUSC 165",
+    "MUSC 166",
+    "MUSC 168"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r6",
+   "label": "Upper-Division Applied Lessons",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "MUSC 161",
+    "MUSC 161A",
+    "MUSC 161B",
+    "MUSC 162"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r7",
+   "label": "Upper-Division Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 1,
+   "pool": [
+    "MUSC 101A",
+    "MUSC 101B",
+    "MUSC 101C",
+    "MUSC 101E",
+    "MUSC 101F",
+    "MUSC 101G",
+    "MUSC 101H",
+    "MUSC 105A",
+    "MUSC 105C",
+    "MUSC 105E",
+    "MUSC 105M",
+    "MUSC 105O",
+    "MUSC 105P",
+    "MUSC 105Q",
+    "MUSC 105R",
+    "MUSC 105T",
+    "MUSC 150A",
+    "MUSC 150B",
+    "MUSC 150C",
+    "MUSC 150H",
+    "MUSC 150I",
+    "MUSC 150T",
+    "MUSC 150X"
+   ],
+   "unverified": true
+  }
+ ],
+ "prose": "Complete the following requirements. All upper-division courses attempted toward the minor must be taken for a letter grade. Lower-division courses can be taken for a letter grade or Pass/No Pass.\nLower-Division Courses\nLower-Division History\nTake one of the following courses\nLower-Division Theory\nTake all of the following courses. Students are accepted to MUSC 30A if they have taken MUSC 14 at UCSC and received an \"A-\" or above, or have tested in via the Theory Placement Exam. See the Music Department website for more information on the TPE.\nStudents that have passed theory/musicianship courses at California community colleges (CCC) with the following C-ID descriptors can have those courses articulated for certain Western theory courses at UCSC, including MUSC 14 , MUSC 30A , MUSC 30B , and MUSC 30C (and MUSC 31 : Ear Training).\nRelevant theory C-ID articulations:\nMUSC 110 -> MUSC 14\nMUSC 120 and 125 -> MUSC 30A and 31\nMUSC 130 and 135 -> MUSC 30B and 31\nMUSC 140 and 145 -> MUSC 30C and 31\nLower-Division Keyboard and Musicianship\nThe following courses should be taken alongside MUSC 30 series classes.\nMUSC 60 enrollment may be waived by instructor approval, or if the student is taking piano lessons from a UC Santa Cruz instructor.\nStudents who fail a section of MUSC 31 do not have to repeat the failed section, so long as they:\n1) have passed the associated section of MUSC 30;\n2) have passed their final quarter of MUSC 31 (i.e. spring 31, related to MUSC 30C );\n3) have passed at least half of their total required sections of 31 (i.e. at least two sections for the WM minor)\nAny student who does need meet all three of the criteria above must retake the failed section of MUSC 31 during its next offering.\nLower-Division Applied Lessons\nTake three quarters of applied lessons from any course type on this list, on your primary instrument or voice.\nLower-Division Performing Ensembles\nTake three quarters of performing ensembles from any course on this list, on your primary instrument or voice. All courses may be repeated for credit.\nStudents who are taking applied piano lessons with UCSC faculty members can participate in ensembles on an instrument other than piano.\nUpper-Division Courses\nUpper-Division Performing Ensembles\nTake three quarters of performing ensembles from any course on this list, on your primary instrument or voice. All courses may be repeated for credit.\nStudents who are taking applied piano lessons with UCSC faculty members can participate in ensembles on an instrument other than piano.\nIf no upper-division ensembles are available for your instrument/voice type, you can petition additional quarters of lower-division ensembles. Contact the Music Department for more information.\nStudents can petition to take additional lower-division ensembles, if there are no upper-division ensembles available for their instrument/voice. Petitions can be sent to music@ucsc.edu .\nUpper-Division Applied Lessons\nTake three quarters of applied lessons from any course type on this list, on your primary instrument or voice.\nUpper-Division Electives\nTake two (2) courses from the following list\nPlanner\nThe table below is for informational purposes and do not reflect all university, general education, and credit requirements. See Undergraduate Graduation Requirements for more information.\nTwo-Year Western Music Minor Plan\n*Satisfies the lower-division history requirement; can be replaced with MUSC 11B or MUSC 11D .\n^Satisfies upper-division elective requirement; can be replaced with other courses from the elective list.\nGeneral Education (GE) Codes\nMUSC 11A satisfies the IM GE code, MUSC 11B satisfies the ER GE code, and MUSC 11D satisfies the CC GE code.\nMost, but not all, ensembles satisfy the PR-C or PR-E code GE requirement. Students should check to confirm which courses from the ensembles course list satisfy GE codes."
+}

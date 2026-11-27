@@ -1,0 +1,95 @@
+{
+ "id": "classical-studies-minor",
+ "name": "Ancient Studies Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/history/classical-studies-minor",
+ "division": "humanities-division",
+ "department": "history",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "GREE 1",
+     "GREE 2"
+    ],
+    [
+     "LATN 1",
+     "LATN 2"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Upper-Division Courses: choose one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LIT 184A"
+    ],
+    [
+     "LIT 186A"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Any four of the upper-division courses listed below",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "HIS 147A",
+    "HIS 150A",
+    "HIS 159A",
+    "HIS 159B",
+    "HIS 159C",
+    "HIS 159D",
+    "HIS 160A",
+    "HIS 160C",
+    "HIS 161B",
+    "HIS 163B",
+    "HIS 194S",
+    "HIS 196S",
+    "HAVC 135F",
+    "HAVC 151",
+    "HAVC 152",
+    "HAVC 154",
+    "HAVC 155",
+    "HAVC 190C",
+    "LIT 116C",
+    "LIT 116I",
+    "LIT 117A",
+    "LIT 118A",
+    "LIT 121A",
+    "LIT 125A",
+    "LIT 130A",
+    "LIT 154B",
+    "LIT 181A",
+    "LIT 181B",
+    "LIT 181D",
+    "LIT 181E",
+    "LIT 181F",
+    "LIT 184A",
+    "LIT 184B",
+    "LIT 184C",
+    "LIT 184D",
+    "LIT 184E",
+    "LIT 186A",
+    "LIT 186B",
+    "LIT 186C",
+    "LIT 186D",
+    "PHIL 100A",
+    "PHIL 118"
+   ],
+   "unverified": true
+  }
+ ],
+ "unchecked": [
+  "The ancient studies minor requires a minimum of seven courses: two lower-division ancient Greek or Latin language courses (or equivalent), and five 5-credit upper-division courses (minimum of 25 upper-division credits). Students are allowed to complete up t…"
+ ],
+ "prose": "The ancient studies minor requires a minimum of seven courses: two lower-division ancient Greek or Latin language courses (or equivalent), and five 5-credit upper-division courses (minimum of 25 upper-division credits). Students are allowed to complete up to two of their minor courses for pass/no pass grades.\nLower-Division Courses\nA minor in ancient studies requires the lower-division sequence in elementary Greek or Latin language (or equivalent):\nStudents with prior knowledge of ancient Greek or Latin are advised to consult with the ancient studies faculty to determine if they have satisfied any of the elementary language course requirements.\nUpper-Division Courses\nChoose one of the following courses:\nReading proficiency in ancient Greek or Latin required for these courses. LIT 184A should be taken after GREE 2 , and LIT 186A should be taken after LATN 2 .\nPlus any four of the upper-division courses listed below"
+}

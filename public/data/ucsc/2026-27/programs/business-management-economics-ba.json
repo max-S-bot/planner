@@ -1,0 +1,590 @@
+{
+ "id": "business-management-economics-ba",
+ "name": "Business Management Economics B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/economics/business-management-economics-ba",
+ "division": "social-sciences-division",
+ "department": "economics",
+ "requirements": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "kind": "choice",
+   "options": {
+    "General Business Management Economics Major": {
+     "id": "conc1",
+     "label": "General Business Management Economics Major",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c1-r1",
+       "label": "Lower-Division Courses: all of the following courses",
+       "kind": "allOf",
+       "courses": [
+        "ECON 1",
+        "ECON 2",
+        "ECON 10A",
+        "ECON 10B"
+       ]
+      },
+      {
+       "id": "c1-r2",
+       "label": "Lower-Division Courses: one of the following mathematics content options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 11A",
+         "AM 11B"
+        ],
+        [
+         "MATH 11A",
+         "MATH 11B",
+         "MATH 22"
+        ],
+        [
+         "MATH 19A",
+         "MATH 19B",
+         "MATH 23A"
+        ],
+        [
+         "MATH 19A",
+         "MATH 19B",
+         "AM 30"
+        ],
+        [
+         "MATH 11A",
+         "AM 11B"
+        ],
+        [
+         "MATH 19A",
+         "AM 11B"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r3",
+       "label": "Lower-Division Courses: the following statistics courses",
+       "kind": "allOf",
+       "courses": [
+        "STAT 17",
+        "STAT 17L"
+       ]
+      },
+      {
+       "id": "c1-r4",
+       "label": "Computer literacy requirement",
+       "kind": "pick",
+       "count": 2,
+       "pool": [
+        "CSE 5J",
+        "CSE 10",
+        "CSE 12",
+        "CSE 13S",
+        "CSE 20",
+        "CSE 30",
+        "CSE 80N",
+        "ECE 13",
+        "ECON 22P",
+        "TIM 50",
+        "TIM 58"
+       ]
+      },
+      {
+       "id": "c1-r5",
+       "label": "Upper-Division Courses: choose one of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 100A"
+        ],
+        [
+         "ECON 100M"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r6",
+       "label": "Upper-Division Courses: one of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 100B"
+        ],
+        [
+         "ECON 100N"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r7",
+       "label": "Upper-Division Courses: the following course",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "ECON 113"
+       ]
+      },
+      {
+       "id": "c1-r8",
+       "label": "One of the following disciplinary communication (DC) courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 104"
+        ],
+        [
+         "ECON 197"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r9",
+       "label": "Upper-division electives",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 101"
+        ],
+        [
+         "ECON 133"
+        ],
+        [
+         "ECON 135"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r10",
+       "label": "Upper-division electives",
+       "upperDivision": true,
+       "kind": "pick",
+       "count": 5,
+       "pool": [
+        "ECON 101",
+        "ECON 110",
+        "ECON 111A",
+        "ECON 111B",
+        "ECON 111C",
+        "ECON 112",
+        "ECON 115",
+        "ECON 117A",
+        "ECON 117B",
+        "ECON 119",
+        "ECON 124",
+        "ECON 130",
+        "ECON 131",
+        "ECON 133",
+        "ECON 135",
+        "ECON 136",
+        "ECON 138",
+        "ECON 139A",
+        "ECON 139B",
+        "ECON 159",
+        "ECON 160B",
+        "ECON 161A",
+        "ECON 161B",
+        "ECON 164",
+        "ECON 188",
+        "ECON 194",
+        "CRWN 152",
+        "ECON 105",
+        "ECON 114",
+        "ECON 120",
+        "ECON 121",
+        "ECON 125",
+        "ECON 140",
+        "ECON 141",
+        "ECON 142",
+        "ECON 143",
+        "ECON 149",
+        "ECON 150",
+        "ECON 156",
+        "ECON 165",
+        "ECON 170",
+        "ECON 171",
+        "ECON 175",
+        "ECON 180",
+        "ECON 182",
+        "ECON 190"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r11",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 104"
+        ],
+        [
+         "ECON 197"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r12",
+       "label": "Comprehensive Requirement: choose one of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 100A"
+        ],
+        [
+         "ECON 100M"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r13",
+       "label": "Comprehensive Requirement: one of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 100B"
+        ],
+        [
+         "ECON 100N"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r14",
+       "label": "Comprehensive Requirement: the following course",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "ECON 113"
+       ]
+      }
+     ]
+    },
+    "Business Management with Accounting Concentration": {
+     "id": "conc2",
+     "label": "Business Management with Accounting Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c2-r1",
+       "label": "Lower-Division Courses: all of the following courses",
+       "kind": "allOf",
+       "courses": [
+        "ECON 1",
+        "ECON 2",
+        "ECON 10A",
+        "ECON 10B"
+       ]
+      },
+      {
+       "id": "c2-r2",
+       "label": "Lower-Division Courses: one of the following mathematics options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 11A",
+         "AM 11B"
+        ],
+        [
+         "MATH 11A",
+         "MATH 11B",
+         "MATH 22"
+        ],
+        [
+         "MATH 19A",
+         "MATH 19B",
+         "MATH 23A"
+        ],
+        [
+         "MATH 19A",
+         "MATH 19B",
+         "AM 30"
+        ],
+        [
+         "MATH 11A",
+         "AM 11B"
+        ],
+        [
+         "MATH 19A",
+         "AM 11B"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r3",
+       "label": "Lower-Division Courses: the following statistics courses",
+       "kind": "allOf",
+       "courses": [
+        "STAT 17",
+        "STAT 17L"
+       ]
+      },
+      {
+       "id": "c2-r4",
+       "label": "Computer literacy requirement",
+       "kind": "oneOf",
+       "options": [
+        [
+         "CSE 5J"
+        ],
+        [
+         "CSE 10"
+        ],
+        [
+         "CSE 12"
+        ],
+        [
+         "CSE 13S"
+        ],
+        [
+         "CSE 20"
+        ],
+        [
+         "CSE 30"
+        ],
+        [
+         "CSE 80N"
+        ],
+        [
+         "ECE 13"
+        ],
+        [
+         "ECON 22P"
+        ],
+        [
+         "TIM 50"
+        ],
+        [
+         "TIM 58"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r5",
+       "label": "Upper-Division Courses: choose one of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 100A"
+        ],
+        [
+         "ECON 100M"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r6",
+       "label": "Upper-Division Courses: one of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 100B"
+        ],
+        [
+         "ECON 100N"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r7",
+       "label": "Upper-Division Courses: the following course",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "ECON 113"
+       ]
+      },
+      {
+       "id": "c2-r8",
+       "label": "One of the following disciplinary communication (DC) courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 104"
+        ],
+        [
+         "ECON 197"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r9",
+       "label": "Upper-Division Courses: one of the following finance courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 101"
+        ],
+        [
+         "ECON 133"
+        ],
+        [
+         "ECON 135"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r10",
+       "label": "Upper-Division Courses: the following accounting courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "ECON 110",
+        "ECON 111A",
+        "ECON 111B",
+        "ECON 111C",
+        "ECON 112",
+        "ECON 116",
+        "ECON 117A",
+        "ECON 117B"
+       ]
+      },
+      {
+       "id": "c2-r11",
+       "label": "Upper-Division Courses: one economics elective from the following",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 105"
+        ],
+        [
+         "ECON 114"
+        ],
+        [
+         "ECON 120"
+        ],
+        [
+         "ECON 121"
+        ],
+        [
+         "ECON 125"
+        ],
+        [
+         "ECON 130"
+        ],
+        [
+         "ECON 140"
+        ],
+        [
+         "ECON 141"
+        ],
+        [
+         "ECON 142"
+        ],
+        [
+         "ECON 143"
+        ],
+        [
+         "ECON 149"
+        ],
+        [
+         "ECON 150"
+        ],
+        [
+         "ECON 156"
+        ],
+        [
+         "ECON 159"
+        ],
+        [
+         "ECON 160B"
+        ],
+        [
+         "ECON 165"
+        ],
+        [
+         "ECON 170"
+        ],
+        [
+         "ECON 171"
+        ],
+        [
+         "ECON 175"
+        ],
+        [
+         "ECON 180"
+        ],
+        [
+         "ECON 182"
+        ],
+        [
+         "ECON 188"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r12",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 104"
+        ],
+        [
+         "ECON 197"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r13",
+       "label": "Comprehensive Requirement: choose one of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 100A"
+        ],
+        [
+         "ECON 100M"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r14",
+       "label": "Comprehensive Requirement: one of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ECON 100B"
+        ],
+        [
+         "ECON 100N"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r15",
+       "label": "Comprehensive Requirement: the following course",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "ECON 113"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "unchecked": [
+  "General Business Management Economics Major: ECON 1 and ECON 2 , ECON 10A , ECON 10B , AM 11A , AM 11B , STAT 17 and STAT 17L , ECON 100A (or ECON 100M ), ECON 100B (or ECON 100N ), ECON 113 or equivalent courses are required for all business management economics majors and are prerequisites for most …",
+  "General Business Management Economics Major: Field-study: One quarter of field study is strongly recommended. Participation and credit for course ECON 193 are arranged through the economics field-study coordinator. See above under field-study program description.",
+  "Business Management with Accounting Concentration: ECON 1 and ECON 2 , ECON 10A , ECON 10B , AM 11A , AM 11B , ECON 100A (or ECON 100M ), ECON 100B (or ECON 100N ), ECON 113 , and STAT 17 & STAT 17L or equivalent courses are required for all business management economics majors and are prerequisites for mos…",
+  "Business Management with Accounting Concentration: Field Study: One quarter of field study is strongly recommended. Participation and credit for course ECON 193 are arranged through the economics field study coordinator. See above under field study program description. ECON 193 al…"
+ ],
+ "prose": "ECON 1 and ECON 2 , ECON 10A , ECON 10B , AM 11A , AM 11B , STAT 17 and STAT 17L , ECON 100A (or ECON 100M ), ECON 100B (or ECON 100N ), ECON 113 or equivalent courses are required for all business management economics majors and are prerequisites for most upper-division courses. Students are urged to complete these courses as soon as possible. Students who are committed to the major early in their academic career, should plan to complete at least ECON 1 , ECON 2 , AM 11A , AM 11B , STAT 17 and STAT 17L and preferably ECON 100A , ECON 100B , and ECON 113 by the end of their sophomore year. Students are also encouraged to choose the letter grade option when taking these courses.\nStudents who major in business management economics are required to take the following courses:\nLower-Division Courses\nAll of the following courses:\nPlus one of the following mathematics content options:\nMATH 11A , MATH 11B , MATH 23A may be taken to satisfy the mathematics content only by petition via the Mathematics Department.\nSuccessful completion of one of the mathematics calculus sequences from the list above is required for all economics majors, and must be taken before enrollment in ECON 100A (or ECON 100M ), ECON 100B (or ECON 100N ), and ECON 113 . Students are advised to complete the mathematics courses as early as possible in their academic career.\nStudents planning to pursue graduate work in economics or business should seriously consider more intensive mathematical training; consult an advisor for guidance.\nPlus the following statistics courses:\nEnrollment in STAT 17 requires concurrent enrollment in STAT 17L (2-credit lab). Any transfer credit for STAT 17 and STAT 17L will be evaluated on a case-by-case basis. Students should contact the undergraduate advisors by emailing econ_ugrad_coor@ucsc.edu .\nComputer literacy requirement\nStudents in the general major complete two courses from the following list:\nNote: Lecture/lab combinations count as one course.\nStudents with no prior programming experience are encouraged to take CSE 5J , CSE 10 or CSE 20 . With department approval, a student may substitute other computing courses.\n( CSE 10 is not offered regularly.)\nCSE 20 has a test out option which counts as one of the two required courses.\nUpper-Division Courses\nChoose one of the following courses:\nPlus one of the following courses:\nPlus the following course:\nPlus one of the following disciplinary communication (DC) courses:\nUpper-division electives\nStudents are required to take five additional courses: one in finance, three in business management and one other economics elective. See the lists below for options.\nStudents may only use one of ECON 130 , ECON 159 , ECON 160A , ECON 160B , or ECON 188 . No course may satisfy both an elective and another requirement of the major.\nFinance Electives (choose one)\nBusiness Management Electives (choose three)\nEconomics Electives (choose one)\nCourses ECON 191 , ECON 192 , ECON 193 , ECON 193F may not be used to meet major requirements. Either course ECON 195 or ECON 199 may be used to fill one of the five elective upper-division major requirements.\nField-study\nOne quarter of field study is strongly recommended. Participation and credit for course ECON 193 are arranged through the economics field-study coordinator. See above under field-study program description.\nDisciplinary Communication (DC) Requirement\nAll undergraduate majors must satisfy the campus’ disciplinary communication (DC) requirement. The DC requirement in economics is satisfied by completing one of the following courses:\nComprehensive Requirement\nThe comprehensive requirement is satisfied by passing the following intermediate core courses with grades of C/P or better here at UC Santa Cruz:\nChoose one of the following courses:\nPlus one of the following courses:\nPlus the following course:\nStudents may elect to complete a senior thesis with consent of an instructor in addition to completing the intermediate core courses.\nECON 1 and ECON 2 , ECON 10A , ECON 10B , AM 11A , AM 11B , ECON 100A (or ECON 100M ), ECON 100B (or ECON 100N ), ECON 113 , and STAT 17 & STAT 17L or equivalent courses are required for all business management economics majors and are prerequisites for most upper-division courses. Students are urged to complete these courses as soon as possible. Students who are committed to the major early in their academic career, should plan to complete at least ECON 1 , ECON 2 , AM 11A , AM 11B , and preferably ECON 100A , ECON 100B , and ECON 113 by the end of their sophomore year. Those students interested in the accounting concentration should also complete ECON 10A and ECON 10B by the end of their sophomore year. Students are also encouraged to choose the letter grade option when taking these courses.\nStudents who major in business management economics with the accounting concentration are required to take the following courses:\nLower-Division Courses\nAll of the following courses:\nPlus one of the following mathematics options:\nMATH 11A , MATH 11B , MATH 23A may be taken to satisfy the mathematics content only by petition via the Mathematics Department.\nSuccessful completion of one of the mathematics calculus sequences from the list above is required for all economics majors, and must be taken before enrollment in ECON 100A (or ECON 100M ), ECON 100B (or ECON 100N ), and ECON 113 . Students are advised to complete the mathematics courses as early as possible in their academic career.\nStudents planning to pursue graduate work in economics or business should seriously consider more intensive mathematical training; consult an advisor for guidance.\nPlus the following statistics courses:\nEnrollment in STAT 17 requires concurrent enrollment in STAT 17L (2-credit lab). Any transfer credit for STAT 17 and STAT 17L will be evaluated on a case-by-case basis. Students should contact the undergraduate advisors by emailing econ_ugrad_coor@ucsc.edu .\nComputer literacy requirement\nStudents in the accounting concentration complete one course from the following list:\nNote: Lecture/lab combinations count as one course.\nStudents with no prior programming experience are encouraged to take CSE 5J , CSE 10 or CSE 20 . With department approval, a student may substitute other computing courses.\n( CSE 10 is not offered regularly.)\nCSE 20 has a test out option which may count as the required course.\nUpper-Division Courses\nChoose one of the following courses:\nPlus one of the following courses:\nPlus the following course:\nPlus one of the following disciplinary communication (DC) courses:\nPlus one of the following finance courses:\nPlus the following accounting courses:\nPlus one economics elective from the following:\nCourses ECON 191 , ECON 192 , ECON 193 , ECON 193F may not be used to meet major requirements. Either course ECON 195 or ECON 199 may be used to fill the upper-division economics elective.\nField Study\nOne quarter of field study is strongly recommended. Participation and credit for course ECON 193 are arranged through the economics field study coordinator. See above under field study program description. ECON 193 also fulfills the PR general education requirement.\nDisciplinary Communication (DC) Requirement\nAll undergraduate majors must satisfy the campus’ Disciplinary Communication (DC) requirement. The DC requirement in economics is satisfied by completing one of the following courses:\nComprehensive Requirement\nThe comprehensive requirement is satisfied by passing the following intermediate core courses with grades of C/P or better at UC Santa Cruz:\nChoose one of the following courses:\nPlus one of the following courses:\nPlus the following course:\nStudents may elect to complete a senior thesis with consent of an instructor in addition to completing the intermediate core courses."
+}

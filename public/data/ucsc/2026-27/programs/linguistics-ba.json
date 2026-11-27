@@ -1,0 +1,136 @@
+{
+ "id": "linguistics-ba",
+ "name": "Linguistics B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/linguistics/linguistics-ba",
+ "division": "humanities-division",
+ "department": "linguistics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: take the following courses",
+   "kind": "allOf",
+   "courses": [
+    "LING 50",
+    "LING 53"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Foreign Language/Mathematics/Computer Science Requirement",
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "CSE 5J",
+    "CSE 10",
+    "CSE 12",
+    "CSE 13S",
+    "CSE 16",
+    "CSE 20",
+    "CSE 30",
+    "CSE 140",
+    "ECON 22P",
+    "MATH 100",
+    "MATH 160",
+    "MATH 161",
+    "PHIL 9",
+    "PHIL 108",
+    "PHIL 123",
+    "PSYC 100",
+    "STAT 5",
+    "STAT 7",
+    "STAT 131"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Upper-Division Courses: take the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "LING 100",
+    "LING 101",
+    "LING 171"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Upper-Division Courses: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LING 111"
+    ],
+    [
+     "LING 112"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Courses: three of the following courses",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "LING 102",
+    "LING 113",
+    "LING 116",
+    "LING 151",
+    "LING 172"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LING 101"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Disciplinary Communication (DC) Requirement: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LING 111"
+    ],
+    [
+     "LING 112"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Option 1: Capstone course",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 1,
+   "pool": [
+    "LING 190"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r9",
+   "label": "Students must enroll in the following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "LING 195"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Electives: The major requires three five-credit courses chosen from LING 102 -189 (excluding LING 111 , LING 112 , and LING 171 ) and/or LING 200-289 (one of which could satisfy the Senior Comprehensive). The three electives may…",
+  "Option 3: Graduate-level course: By exception, students in their senior year may enroll in a graduate-level class , by permission of instructor. This option is for students who have performed exceptionally in the available undergraduate courses in a …"
+ ],
+ "prose": "Lower-Division Courses\nTake the following courses\nForeign Language/Mathematics/Computer Science Requirement\nLinguistics majors are required to demonstrate competency in either foreign language or mathematics/computer science. Choose one of the following options:\nForeign Language\nStudents opting to complete this requirement using foreign language may do so in one of the following three ways:\nDemonstrate level 5 proficiency of a single language by completing one of the following courses or its equivalent: CHIN 5 , FREN 5 , ITAL 5 , JAPN 5 , SPAN 5 , SPHS 5 . Each of these courses has prerequisites of levels 1-4 or their equivalent.\nFor languages at UCSC which are not offered through level 5 (Arabic, Hebrew, Punjabi, or Yiddish), demonstrate level 3 proficiency by completing one of the following courses (or equivalent): ARBC 3 , HEBR 3 , PUNJ 3 , YIDD 3 . In addition, students must complete level 3 of a second language. Level 3 of any language mentioned in options 1 or 2 are allowable for the second language. Each of these courses has prerequisites of levels 1 and 2 or their equivalent.\nDemonstrate proficiency in Greek or Latin by completing either GREE 1 , GREE 2 , and one course from the LIT 184 series OR LATN 1 , LATN 2 , and one course from the LIT 186 series\nMathematics/Computer Science\nStudents with a strong formal background can choose to satisfy the mathematics/computer science competency requirement by demonstrating sufficient preparation in mathematics for advanced formal work in linguistics. This requirement is satisfied by passing two courses chosen from the following list:\nCSE 20 has a test-out option which will be accepted for one of the two required courses.\nSTAT 7 has a required lab, STAT 7L . The linguistics major requires successful completion of the lecture, STAT 7 . Successful completion of the lab, STAT 7L will count as credits toward total degree requirements.\nAny course which has one of the courses listed above as a prerequisite may also be used toward the mathematics/computer science competency requirement.\nPSYC 2 or SOCY 3B may substitute for STAT 5 in this requirement. These courses, however, are typically only available to majors and minors in those departments.\nUpper-Division Courses\nStudents in the linguistics major are required to complete a minimum of 10 upper-division courses (50 upper-division credits) in linguistics and related disciplines, including seven named courses in linguistics:\nTake the following courses:\nPlus one of the following courses:\nAnd three of the following courses:\nElectives\nThe major requires three five-credit courses chosen from LING 102 -189 (excluding LING 111 , LING 112 , and LING 171 ) and/or LING 200-289 (one of which could satisfy the Senior Comprehensive). The three electives may be any combination of these two options. Students choosing to complete their senior comprehensive with a senior thesis may be able to apply up to two quarters of LING 195 toward their electives. See the Course Substitution Policy in the Information and Policies section for information on this and about using pre-approved outside courses not listed above. Students must receive instructor permission to enroll in graduate level courses.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement. The DC requirement in linguistics is satisfied by completing:\nPlus one of the following courses:\nComprehensive Requirement\nIn their senior year, and after completing the Disciplinary Communication requirement, linguistics majors must satisfy the senior comprehensive requirement in one of three ways:\nOption 1: Capstone course\nStudents complete a 2-credit senior research course, LING 190 . Each instance of LING 190 is taught concurrently with one of the upper-division electives offered in that quarter. Students must enroll in both an instance of LING 190 (the senior research course ) and its associated upper-division elective (the capstone course ). This capstone course can also serve as one of the three linguistics electives required for the major.\nStudents must enroll concurrently in an upper-division elective and in the corresponding instance of the following course:\nOption 2: Senior thesis\nThe senior thesis is supervised by a faculty member. The proposal for a senior thesis must be submitted for approval by the department faculty at least three quarters prior to the quarter of graduation.\nStudents must enroll in the following course:\nOption 3: Graduate-level course\nBy exception, students in their senior year may enroll in a graduate-level class , by permission of instructor. This option is for students who have performed exceptionally in the available undergraduate courses in a particular sub-discipline of the field. Under these conditions, a graduate-level course may satisfy the senior exit requirement."
+}

@@ -1,0 +1,823 @@
+{
+ "id": "music-ba",
+ "name": "Music B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/arts-division/music/music-ba",
+ "division": "arts-division",
+ "department": "music",
+ "requirements": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "kind": "choice",
+   "options": {
+    "Compositional Practices Concentration": {
+     "id": "conc1",
+     "label": "Compositional Practices Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c1-r1",
+       "label": "Lower-division musicianship",
+       "kind": "allOf",
+       "courses": [
+        "MUSC 31"
+       ]
+      },
+      {
+       "id": "c1-r2",
+       "label": "Upper-division Composition",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "MUSC 120"
+       ]
+      },
+      {
+       "id": "c1-r3",
+       "label": "Upper-division Composition/Analysis",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "MUSC 120"
+        ],
+        [
+         "MUSC 121A"
+        ],
+        [
+         "MUSC 121B"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r4",
+       "label": "Upper-Division History",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "MUSC 101C"
+       ]
+      },
+      {
+       "id": "c1-r5",
+       "label": "History/Culture Elective",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "MUSC 101A"
+        ],
+        [
+         "MUSC 101B"
+        ],
+        [
+         "MUSC 101E"
+        ],
+        [
+         "MUSC 101F"
+        ],
+        [
+         "MUSC 101G"
+        ],
+        [
+         "MUSC 101H"
+        ],
+        [
+         "MUSC 105A"
+        ],
+        [
+         "MUSC 105C"
+        ],
+        [
+         "MUSC 105E"
+        ],
+        [
+         "MUSC 105H"
+        ],
+        [
+         "MUSC 105I"
+        ],
+        [
+         "MUSC 105L"
+        ],
+        [
+         "MUSC 105M"
+        ],
+        [
+         "MUSC 105O"
+        ],
+        [
+         "MUSC 105P"
+        ],
+        [
+         "MUSC 105Q"
+        ],
+        [
+         "MUSC 105R"
+        ],
+        [
+         "MUSC 105T"
+        ],
+        [
+         "MUSC 105V"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r6",
+       "label": "Elective Ensembles/Performance Practice Workshops",
+       "kind": "pick",
+       "count": 1,
+       "pool": [
+        "MUSC 1C",
+        "MUSC 2",
+        "MUSC 3",
+        "MUSC 5A",
+        "MUSC 5B",
+        "MUSC 5C",
+        "MUSC 8B",
+        "MUSC 8A",
+        "MUSC 9",
+        "MUSC 10",
+        "MUSC 12",
+        "MUSC 12B",
+        "MUSC 20C",
+        "MUSC 53A",
+        "MUSC 55",
+        "MUSC 55A",
+        "MUSC 58",
+        "MUSC 61",
+        "MUSC 62",
+        "MUSC 70",
+        "MUSC 71",
+        "MUSC 72",
+        "MUSC 73",
+        "MUSC 74",
+        "MUSC 77",
+        "MUSC 78",
+        "MUSC 102",
+        "MUSC 103",
+        "MUSC 129",
+        "MUSC 158",
+        "MUSC 161",
+        "MUSC 161A",
+        "MUSC 163",
+        "MUSC 164",
+        "MUSC 165",
+        "MUSC 166",
+        "MUSC 167",
+        "MUSC 167R",
+        "MUSC 168"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r7",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "MUSC 101A"
+        ],
+        [
+         "MUSC 101B"
+        ],
+        [
+         "MUSC 101C"
+        ],
+        [
+         "MUSC 101F"
+        ],
+        [
+         "MUSC 101G"
+        ],
+        [
+         "MUSC 105A"
+        ],
+        [
+         "MUSC 105C"
+        ],
+        [
+         "MUSC 105M"
+        ],
+        [
+         "MUSC 105Q"
+        ],
+        [
+         "MUSC 105T"
+        ],
+        [
+         "MUSC 150D"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r8",
+       "label": "Comprehensive Requirement",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "MUSC 196A"
+       ]
+      }
+     ]
+    },
+    "Global Musics Concentration": {
+     "id": "conc2",
+     "label": "Global Musics Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c2-r1",
+       "label": "Electives",
+       "upperDivision": true,
+       "kind": "pick",
+       "count": 1,
+       "pool": [
+        "MUSC 101A",
+        "MUSC 101B",
+        "MUSC 101C",
+        "MUSC 101E",
+        "MUSC 101F",
+        "MUSC 101G",
+        "MUSC 101H",
+        "MUSC 105A",
+        "MUSC 105C",
+        "MUSC 105E",
+        "MUSC 105H",
+        "MUSC 105I",
+        "MUSC 105L",
+        "MUSC 105M",
+        "MUSC 105O",
+        "MUSC 105P",
+        "MUSC 105Q",
+        "MUSC 105R",
+        "MUSC 105T",
+        "MUSC 105V",
+        "MUSC 120",
+        "MUSC 121A",
+        "MUSC 121B",
+        "MUSC 122",
+        "MUSC 150A",
+        "MUSC 150B",
+        "MUSC 150C",
+        "MUSC 150D",
+        "MUSC 150H",
+        "MUSC 150I",
+        "MUSC 150J",
+        "MUSC 150K",
+        "MUSC 150N",
+        "MUSC 150P",
+        "MUSC 150S",
+        "MUSC 150T",
+        "MUSC 150X",
+        "MUSC 150Z",
+        "MUSC 203F",
+        "MUSC 203H"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r2",
+       "label": "Elective Ensembles/Performance Practice Workshops",
+       "kind": "pick",
+       "count": 1,
+       "pool": [
+        "MUSC 1C",
+        "MUSC 2",
+        "MUSC 3",
+        "MUSC 5A",
+        "MUSC 5B",
+        "MUSC 5C",
+        "MUSC 8B",
+        "MUSC 8A",
+        "MUSC 9",
+        "MUSC 10",
+        "MUSC 12",
+        "MUSC 12B",
+        "MUSC 20C",
+        "MUSC 53A",
+        "MUSC 55",
+        "MUSC 55A",
+        "MUSC 58",
+        "MUSC 61",
+        "MUSC 62",
+        "MUSC 70",
+        "MUSC 71",
+        "MUSC 72",
+        "MUSC 73",
+        "MUSC 74",
+        "MUSC 77",
+        "MUSC 78",
+        "MUSC 102",
+        "MUSC 103",
+        "MUSC 129",
+        "MUSC 158",
+        "MUSC 161",
+        "MUSC 161A",
+        "MUSC 163",
+        "MUSC 164",
+        "MUSC 165",
+        "MUSC 166",
+        "MUSC 167",
+        "MUSC 167R",
+        "MUSC 168",
+        "MUSC 267"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r3",
+       "label": "Graduate-Level Research Requirement",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "MUSC 200",
+        "MUSC 203G",
+        "MUSC 253A",
+        "MUSC 253B",
+        "MUSC 253C",
+        "MUSC 253D",
+        "MUSC 253S"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r4",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "MUSC 101A"
+        ],
+        [
+         "MUSC 101B"
+        ],
+        [
+         "MUSC 101C"
+        ],
+        [
+         "MUSC 101F"
+        ],
+        [
+         "MUSC 101G"
+        ],
+        [
+         "MUSC 105A"
+        ],
+        [
+         "MUSC 105C"
+        ],
+        [
+         "MUSC 105M"
+        ],
+        [
+         "MUSC 105Q"
+        ],
+        [
+         "MUSC 105T"
+        ],
+        [
+         "MUSC 150D"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r5",
+       "label": "Research Project",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "MUSC 101E"
+        ],
+        [
+         "MUSC 101F"
+        ],
+        [
+         "MUSC 101G"
+        ],
+        [
+         "MUSC 101H"
+        ],
+        [
+         "MUSC 105A"
+        ],
+        [
+         "MUSC 105C"
+        ],
+        [
+         "MUSC 105E"
+        ],
+        [
+         "MUSC 105H"
+        ],
+        [
+         "MUSC 105I"
+        ],
+        [
+         "MUSC 105L"
+        ],
+        [
+         "MUSC 105M"
+        ],
+        [
+         "MUSC 105O"
+        ],
+        [
+         "MUSC 105P"
+        ],
+        [
+         "MUSC 105Q"
+        ],
+        [
+         "MUSC 105R"
+        ],
+        [
+         "MUSC 105T"
+        ],
+        [
+         "MUSC 105V"
+        ],
+        [
+         "MUSC 199"
+        ],
+        [
+         "MUSC 200"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r6",
+       "label": "Research Project",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "MUSC 195A"
+       ]
+      },
+      {
+       "id": "c2-r7",
+       "label": "Creative Portfolio Project",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "MUSC 120"
+        ],
+        [
+         "MUSC 150A"
+        ],
+        [
+         "MUSC 150B"
+        ],
+        [
+         "MUSC 150C"
+        ],
+        [
+         "MUSC 150D"
+        ],
+        [
+         "MUSC 150I"
+        ],
+        [
+         "MUSC 150J"
+        ],
+        [
+         "MUSC 150K"
+        ],
+        [
+         "MUSC 150N"
+        ],
+        [
+         "MUSC 150P"
+        ],
+        [
+         "MUSC 150R"
+        ],
+        [
+         "MUSC 150S"
+        ],
+        [
+         "MUSC 150T"
+        ],
+        [
+         "MUSC 150X"
+        ],
+        [
+         "MUSC 150Z"
+        ],
+        [
+         "MUSC 199"
+        ],
+        [
+         "MUSC 203H"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r8",
+       "label": "Creative Portfolio Project",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "MUSC 196A"
+       ]
+      }
+     ]
+    },
+    "Western Music Concentration": {
+     "id": "conc3",
+     "label": "Western Music Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c3-r1",
+       "label": "Lower-Division Theory",
+       "kind": "allOf",
+       "courses": [
+        "MUSC 31",
+        "MUSC 60"
+       ]
+      },
+      {
+       "id": "c3-r2",
+       "label": "Core Upper-Division History/Culture",
+       "upperDivision": true,
+       "kind": "pick",
+       "count": 2,
+       "pool": [
+        "MUSC 101A",
+        "MUSC 101B",
+        "MUSC 101C"
+       ]
+      },
+      {
+       "id": "c3-r3",
+       "label": "Core Upper-Division History/Culture",
+       "upperDivision": true,
+       "kind": "pick",
+       "count": 2,
+       "pool": [
+        "MUSC 101A",
+        "MUSC 101B",
+        "MUSC 101C",
+        "MUSC 101E",
+        "MUSC 101F",
+        "MUSC 101G",
+        "MUSC 101H"
+       ]
+      },
+      {
+       "id": "c3-r4",
+       "label": "Core Upper-Division History/Culture",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "MUSC 105A"
+        ],
+        [
+         "MUSC 105C"
+        ],
+        [
+         "MUSC 105E"
+        ],
+        [
+         "MUSC 105H"
+        ],
+        [
+         "MUSC 105I"
+        ],
+        [
+         "MUSC 105L"
+        ],
+        [
+         "MUSC 105M"
+        ],
+        [
+         "MUSC 105O"
+        ],
+        [
+         "MUSC 105P"
+        ],
+        [
+         "MUSC 105Q"
+        ],
+        [
+         "MUSC 105R"
+        ],
+        [
+         "MUSC 105T"
+        ],
+        [
+         "MUSC 105V"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r5",
+       "label": "Upper-Division Theory",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "MUSC 150A"
+        ],
+        [
+         "MUSC 150B"
+        ],
+        [
+         "MUSC 150C"
+        ],
+        [
+         "MUSC 150H"
+        ],
+        [
+         "MUSC 150K"
+        ],
+        [
+         "MUSC 150T"
+        ],
+        [
+         "MUSC 150X"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r6",
+       "label": "Upper-Division Theory",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "MUSC 150A"
+        ],
+        [
+         "MUSC 150B"
+        ],
+        [
+         "MUSC 150C"
+        ],
+        [
+         "MUSC 150D"
+        ],
+        [
+         "MUSC 150H"
+        ],
+        [
+         "MUSC 150I"
+        ],
+        [
+         "MUSC 150J"
+        ],
+        [
+         "MUSC 150K"
+        ],
+        [
+         "MUSC 150N"
+        ],
+        [
+         "MUSC 150P"
+        ],
+        [
+         "MUSC 150R"
+        ],
+        [
+         "MUSC 150S"
+        ],
+        [
+         "MUSC 150T"
+        ],
+        [
+         "MUSC 150X"
+        ],
+        [
+         "MUSC 150Z"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r7",
+       "label": "Students can fulfill their final upper-division elective by taking",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "MUSC 121B"
+        ],
+        [
+         "MUSC 122"
+        ],
+        [
+         "MUSC 123B"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r8",
+       "label": "Performing Ensembles",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "MUSC 1C",
+        "MUSC 2",
+        "MUSC 3",
+        "MUSC 5A",
+        "MUSC 5B",
+        "MUSC 5C",
+        "MUSC 8A",
+        "MUSC 8B",
+        "MUSC 9",
+        "MUSC 10",
+        "MUSC 12",
+        "MUSC 102",
+        "MUSC 103",
+        "MUSC 158",
+        "MUSC 160",
+        "MUSC 163",
+        "MUSC 164",
+        "MUSC 165",
+        "MUSC 166",
+        "MUSC 168"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c3-r9",
+       "label": "Individual Applied Lessons",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "MUSC 61",
+        "MUSC 62",
+        "MUSC 161",
+        "MUSC 161A",
+        "MUSC 162",
+        "MUSC 196B"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c3-r10",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "MUSC 101A"
+        ],
+        [
+         "MUSC 101B"
+        ],
+        [
+         "MUSC 101C"
+        ],
+        [
+         "MUSC 101F"
+        ],
+        [
+         "MUSC 101G"
+        ],
+        [
+         "MUSC 105A"
+        ],
+        [
+         "MUSC 105C"
+        ],
+        [
+         "MUSC 105M"
+        ],
+        [
+         "MUSC 105Q"
+        ],
+        [
+         "MUSC 105T"
+        ],
+        [
+         "MUSC 150D"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r11",
+       "label": "Comprehensive Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "MUSC 120"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "prose": "In addition to the core course work and electives listed below, students pursuing the Compositional Practices concentration are required to complete three modules, relating to cross-cultural themes and genres:\nModule 1\nModule 2\nModule 3\nThe following course list outlines the general concentration requirements. See the list of approved courses relevant to each module.\nLower-Division Theory\nMUSC 14 is meant for students with some experience with Western music theory. Students can bypass MUSC 14 by placing directly into MUSC 30A via the Theory Placement Exam. Students may also place into MUSC 30A by receiving a final grade of \"A-\" or above in MUSC 14 .\nThe Theory Placement Exam is offered twice per year: in fall quarter, the Tuesday before classes start; and in the beginning of winter quarter. See the Music Department website for exam details.\nStudents that have passed theory/musicianship courses at California community colleges (CCC) with the following C-ID descriptors can have those courses articulated for certain Western theory courses at UCSC, including MUSC 14 , MUSC 30A , MUSC 30B , and MUSC 30C (and MUSC 31 : Ear Training).\nRelevant theory C-ID articulations:\nMUSC 110 -> MUSC 14\nMUSC 120 and 125 -> MUSC 30A and 31\nMUSC 130 and 135 -> MUSC 30B and 31\nMUSC 140 and 145 -> MUSC 30C and 31\nLower-division musicianship\nThe following course should be taken alongside MUSC 30-series classes\nStudents who fail a section of MUSC 31 do not have to repeat the failed section, so long as they:\n1) have passed the associated section of MUSC 30;\n2) have passed their final quarter of MUSC 31 (i.e. winter 31, related to MUSC 30B );\n3) have passed at least half of their total required sections of 31 (i.e. at least one section for the BA-CP track).\nAny student who does need meet all three of the criteria above must re-take the failed section of MUSC 31 during its next offering.\nUpper-Division Requirements\nUpper-division Composition\nStudents must take MUSC 120 at least twice, with different instructors when possible.\nUpper-division Composition/Analysis\nChoose one of the courses below to take. If choosing MUSC 120 , it must be taken with a different instructor as your previous two times, if possible.\nUpper-Division History\nMUSC 101C is typically offered in the spring quarter.\nModular Requirements\nEach module consists of:\na lower-division MUSC 11, MUSC 80, or MUSC 81-series course specific to each module (three total)\nan upper-division MUSC 150 or equivalent (theory/composition-based) course specific to each module (three total)\ntwo quarters of performing ensembles or performance practice workshops specific to each module (six total)\nSee the list of approved courses relevant to each module.\nElectives\nHistory/Culture Elective\nStudents must take one course from the MUSC 101, Foundational History/Culture, or MUSC 105, Topical History, series to fulfill their upper-division elective.\nCourses may not be repeated for credit, and courses that cannot be repeated for credit cannot be double-counted toward major requirements.\nStudents may also elect to take a graduate-level seminar in place of their final elective. All graduate courses require instructor and/or department permission to add.\nElective Ensembles/Performance Practice Workshops\nTake three quarters of any of the following courses. All courses except MUSC 20C , MUSC 71 , MUSC 74 , and MUSC 167R may be repeated for credit, and can count toward multiple elective requirements if repeated.\nThese courses cannot double-count with modular ensemble/workshop requirements. However, you can take repeatable courses enough times to count for both modular and elective requirements.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) requirement.\nThe DC requirement for the Compositional Practices concentration of the music B.A. degree is satisfied by completing one of the following courses. Some courses may already be core or elective requirements for the major track, meaning students would satisfy the DC requirement through the natural progression of their degree.\nComprehensive Requirement\nFor their Senior Capstone project, students in the Compositional Practices concentration must present a senior composition recital or portfolio.\nStudents should consult their faculty advisor (chosen when you declare the major) and department advisor when planning their recital/portfolio.\nIn addition to the core course work and electives listed below, students pursuing the Global Musics concentration are required to complete three modules, relating to geographical areas, themes, and genres:\nAfrica and Las Americas\nAfrican-American Musics\nAsia\nContemporary/Experimental\nCross-Cultural Musics\nEurope\nPopular Music\nThe following course list outlines the general concentration requirements. See the list of approved courses relevant to each module.\nLower-Division Theory\nMUSC 14 is meant for students with some Western music theory experience. Students can bypass this requirement by placing directly into MUSC 30A via the Theory Placement Exam.\nThe Theory Placement Exam is offered twice per year: in fall quarter, the Tuesday before classes start; and in the beginning of winter quarter. See the Music Department website for exam details.\nStudents that have passed theory/musicianship courses at California community colleges (CCC) with the following C-ID descriptors can have those courses articulated for certain Western theory courses at UCSC, including MUSC 14 , MUSC 30A , MUSC 30B , and MUSC 30C (and MUSC 31 : Ear Training).\nRelevant theory C-ID articulations:\nMUSC 110 -> MUSC 14\nMUSC 120 and 125 -> MUSC 30A and 31\nMUSC 130 and 135 -> MUSC 30B and 31\nMUSC 140 and 145 -> MUSC 30C and 31\nModular Requirements\nEach modules consists of:\na lower-division MUSC 11, MUSC 80, or MUSC 81-series course specific to each module (three total)\nan upper-division MUSC 101, MUSC 105, MUSC 120 , or MUSC 150 course specific to each module (three total)\ntwo quarters of performing ensemble or performance practice workshop specific to each module (six total)\nSee the list of approved courses relevant to each module.\nElectives\nTake three (3) lectures or seminars from the upper-division music catalog. These elective courses cannot double count with modular courses, unless the course is repeatable for credit and is taken more than once with a different instructor.\nElective Upper-Division Lectures/Seminars\nElective Ensembles/Performance Practice Workshops\nTake three quarters of any of the following courses. All courses except MUSC 74 , MUSC 20C , MUSC 71 , and MUSC 167R may be repeated for credit, and can count toward multiple elective requirements if repeated.\nThese courses cannot double-count with modular ensemble/workshop requirements. However, you can take repeatable courses enough times to count for both modular and elective requirements.\nGraduate-Level Research Requirement\nStudents in the Global Musics concentration are also required to take one graduate-level course. Students may select from a range of courses focused on developing research skills, or seminars providing cross-cultural foundations in social and music theory.\nMUSC 200 cannot be double counted if taken to satisfy the Research Project option within the Comprehensive Requirement.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) requirement.\nThe DC requirement for the global musics concentration of the music B.A. degree is satisfied by completing one of the following courses. Some courses may already be core or elective requirements for the major track, meaning students would satisfy the DC requirement through the natural progression of their degree.\nComprehensive Requirement\nThe senior comprehensive requirement (capstone) is a two-part requirement that is satisfied by 1) enrollment in one of the course listed below, and 2) an independent study course with your faculty advisor. The options for senior capstones focus in two areas: A) research project, or B) creative portfolio project .\nA) The research project option requires a 15-25 page research paper, which is accomplished by taking the independent study course MUSC 195A (Senior Thesis) with their faculty advisor, concurrently with one of the listed research courses.\nB) The creative portfolio option typically requires either a senior composition project or composition recital, both accompanied by a 7-10 page short thesis. If a student chooses to do the creative portfolio options, they must concurrently enroll in the independent study course MUSC 196A (Global Musics Capstone) with their faculty advisor.\nResearch Project\nChoose one of the following courses. Cannot double count with modular or upper-division electives.\nMUSC 200 cannot be double counted if taken to satisfy the Graduate-Level Research Requirement.\nTake concurrently with selected course above\nStudents that select the research option for their capstone must also enroll in:\nCreative Portfolio Project\nChoose one of the following courses. This course cannot double count with modular electives, unless the course is repeatable for credit and is taken more than once.\nTake concurrently with selected course above\nStudents that select the creative portfolio option for their capstone must also enroll in:\nLower-Division Courses\nLower-Division Theory\nTake all of the following courses. Students are accepted to MUSC 30A if they have taken MUSC 14 at UCSC and received an \"A-\" or above, or have tested in via the Theory Placement Exam. See the music department for more information on the Theory Placement Exam .\nStudents that have passed theory/musicianship courses at California community colleges (CCC) with the following C-ID descriptors can have those courses articulated for certain Western theory courses at UCSC, including MUSC 14 , MUSC 30A , MUSC 30B , and MUSC 30C (and MUSC 31 : Ear Training).\nRelevant theory C-ID articulations:\nMUSC 110 -> MUSC 14\nMUSC 120 and 125 -> MUSC 30A and 31\nMUSC 130 and 135 -> MUSC 30B and 31\nMUSC 140 and 145 -> MUSC 30C and 31\nLower-Division Keyboard and Musicianship\nThe following courses should be taken alongside MUSC 30-series classes.\nMUSC 60 enrollment may be waived by instructor approval, or if the student is taking piano lessons from a UC Santa Cruz instructor.\nStudents who fail a section of MUSC 31 do not have to repeat the failed section, so long as they:\n1) have passed the associated section of MUSC 30;\n2) have passed their final quarter of MUSC 31 (i.e. spring MUSC 31 , related to MUSC 30C );\n3) have passed at least half of their total required sections of MUSC 31 (i.e. at least two sections for the BA-WM track).\nAny student who does need meet all three of the criteria above must re-take the failed section of MUSC 31 during its next offering.\nUpper-Division Courses\nCore Upper-Division History/Culture\nTake two of these courses\nPlus two of these courses\nStudents may not double count courses between the MUSC 101A -C list and MUSC 101A -H list.\nElective Upper-Division History\nTake one of these courses\nUpper-Division Theory\nElective Theory 1\nTake one of the following courses (cannot double count with other electives):\nElective Theory 2\nTake one of the following courses (cannot double count with other electives):\nFinal Upper-Division Elective\nStudents can fulfill their final upper-division elective by taking:\nOne additional class from the MUSC 150 series, not already taken;\nOne additional class from the MUSC 101 series, not already taken; OR\nOne of the courses listed below:\nPerforming Ensembles\nMusic B.A. (Western Music) students are expected to complete six quarters of performing ensembles on their primary instrument or voice.\nAll ensembles are 2 credits each and may be repeated for credit.\nA maximum of one ensemble per quarter can be counted toward fulfillment of the total six quarter requirement. If two ensembles in one quarter need to be taken to meet time to degree plans approval can be requested to the department Curriculum Committee by email to music@ucsc.edu .\nIndividual Applied Lessons\nMusic B.A. (Western Music) students are expected to complete six quarters of applied lessons on their primary instrument or voice.\nStudents can contact the applied instrument instructor of their primary instrument to arrange an audition prior to the start of the quarter. Applied instrument instructor emails are listed on the Music Department website .\nStudents should work with the applied instructor of their primary instrument to determine which of the courses listed would be appropriate.\nThe lessons carry an additional course fee. Concurrent enrollment in an appropriate ensemble is required. Consult the Music Student Handbook for more details.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) requirement.\nThe DC requirement for the western art music concentration of the music B.A. degree is satisfied by completing one of the following courses. Some courses may already be core or elective requirements for the major track, meaning students would satisfy the DC requirement through the natural progression of their degree.\nComprehensive Requirement\nTo fulfill the the comprehensive requirement, students may either take an additional MUSC 105-series course, not already taken, or the following course:"
+}

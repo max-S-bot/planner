@@ -1,0 +1,104 @@
+{
+ "id": "economics-minor",
+ "name": "Economics Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/economics/economics-minor",
+ "division": "social-sciences-division",
+ "department": "economics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: take these courses",
+   "kind": "allOf",
+   "courses": [
+    "ECON 1",
+    "ECON 2"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 11A",
+     "AM 11B"
+    ],
+    [
+     "MATH 11A",
+     "MATH 11B",
+     "MATH 22"
+    ],
+    [
+     "MATH 19A",
+     "MATH 19B",
+     "MATH 23A"
+    ],
+    [
+     "MATH 19A",
+     "MATH 19B",
+     "AM 30"
+    ],
+    [
+     "MATH 11A",
+     "AM 11B"
+    ],
+    [
+     "MATH 19A",
+     "AM 11B"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: the following statistics courses",
+   "kind": "allOf",
+   "courses": [
+    "STAT 17",
+    "STAT 17L"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Upper-Division Courses: choose one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 100A"
+    ],
+    [
+     "ECON 100M"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Courses: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 100B"
+    ],
+    [
+     "ECON 100N"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Upper-Division Courses: the following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ECON 113"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Plus three economics electives: Students complete three additional 5-credit electives chosen from ECON 100-189, excluding ECON 104 . No course may satisfy more than one requirement of the minor."
+ ],
+ "prose": "Students earn a minor in economics by completing the following requirements. Courses may be taken for a letter grade or pass/no pass, but any courses taken pass/no pass cannot later be used toward an economics major since majors require letter grades. For that reason, taking courses for a letter grade is encouraged, but not required.\nLower-Division Courses\nTake these courses\nPlus one of the following options\nPlus the following statistics courses:\nEnrollment in STAT 17 requires concurrent enrollment in STAT 17L (2-credit lab). Any transfer credit for STAT 17 and STAT 17L will be evaluated on a case-by-case basis. Students should contact the undergraduate advisors by emailing econ_ugrad_coor@ucsc.edu .\nUpper-Division Courses\nChoose one of the following courses:\nPlus one of the following courses:\nPlus the following course:\nPlus three economics electives\nStudents complete three additional 5-credit electives chosen from ECON 100-189, excluding ECON 104 . No course may satisfy more than one requirement of the minor."
+}

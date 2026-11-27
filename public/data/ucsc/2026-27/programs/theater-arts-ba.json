@@ -1,0 +1,244 @@
+{
+ "id": "theater-arts-ba",
+ "name": "Theater Arts B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/arts-division/performance-play-and-design/theater-arts-ba",
+ "division": "arts-division",
+ "department": "performance-play-and-design",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "THEA 20"
+    ],
+    [
+     "THEA 21"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: all of the following courses",
+   "kind": "allOf",
+   "courses": [
+    "THEA 10",
+    "THEA 61A",
+    "THEA 61B",
+    "THEA 61C"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: one of the following practice-based dance courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "THEA 30"
+    ],
+    [
+     "THEA 31A"
+    ],
+    [
+     "THEA 31B"
+    ],
+    [
+     "THEA 31C"
+    ],
+    [
+     "THEA 31L"
+    ],
+    [
+     "THEA 31M"
+    ],
+    [
+     "THEA 37"
+    ],
+    [
+     "THEA 36"
+    ],
+    [
+     "THEA 80Z"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "The following production fundamentals course (three times)",
+   "kind": "allOf",
+   "courses": [
+    "THEA 50"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "The following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "THEA 160"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Upper-Division Courses: two studio courses chosen from",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "THEA 114",
+    "THEA 115A",
+    "THEA 115B",
+    "THEA 117A",
+    "THEA 118",
+    "THEA 119",
+    "THEA 120",
+    "THEA 121",
+    "THEA 123",
+    "THEA 124",
+    "THEA 126",
+    "THEA 126M",
+    "THEA 131A",
+    "THEA 131B",
+    "THEA 131C",
+    "THEA 131L",
+    "THEA 135",
+    "THEA 136",
+    "THEA 141",
+    "THEA 142",
+    "THEA 145R",
+    "THEA 152",
+    "THEA 157",
+    "THEA 158",
+    "THEA 159",
+    "ARTG 118",
+    "ARTG 134",
+    "ARTG 137",
+    "ARTG 140",
+    "ARTG 180"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Two history/theory/critical studies courses, chosen from",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "THEA 100A",
+    "THEA 100B",
+    "THEA 100C",
+    "THEA 100W",
+    "THEA 104",
+    "THEA 108",
+    "THEA 113",
+    "THEA 116A",
+    "THEA 122",
+    "THEA 161",
+    "THEA 161B",
+    "THEA 161C",
+    "THEA 161D",
+    "THEA 161H",
+    "THEA 161M",
+    "THEA 161P",
+    "THEA 161Q",
+    "THEA 161S",
+    "THEA 161T",
+    "THEA 161U",
+    "THEA 163A",
+    "THEA 163E",
+    "THEA 163G",
+    "THEA 163H",
+    "THEA 163K",
+    "THEA 164",
+    "THEA 165",
+    "THEA 166",
+    "THEA 167",
+    "THEA 168"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r8",
+   "label": "Production Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "THEA 55A"
+    ],
+    [
+     "THEA 56R"
+    ],
+    [
+     "THEA 137"
+    ],
+    [
+     "THEA 137A"
+    ],
+    [
+     "THEA 139"
+    ],
+    [
+     "THEA 151"
+    ],
+    [
+     "THEA 151A"
+    ],
+    [
+     "THEA 151I"
+    ],
+    [
+     "THEA 155"
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "This comprehensive requirement course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "THEA 185"
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "The following courses DO NOT satisfy theater arts major requirements",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "THEA 55B",
+    "THEA 190",
+    "THEA 198",
+    "THEA 199"
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "THEA 160",
+    "THEA 185"
+   ]
+  },
+  {
+   "id": "r12",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "THEA 185"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Plus one lower-division elective course: Students take one additional 5-credit THEA course numbered 1-99. One of the two lower-division production courses, THEA 55A or THEA 56R , may be used to satisfy both this requirement and the Production Requirement.",
+  "Plus two upper-division elective courses:: One or both classes used to fulfill the upper-division elective requirements may be chosen from any of the courses listed in the upper-division studio section, the upper-division history/theory/critical studies sectio…"
+ ],
+ "prose": "The theater arts major requires 41 lower-division credits comprised of eight courses, including six credits of course THEA 50 . The major also requires 40 upper-division credits comprised of eight courses (inclusive of a senior seminar course, THEA 185 ). One course must be taken to fulfill the Production Requirement. Majors may organize their studies around areas of interest in accordance with the requirements outlined below.\nCredits earned via the UC Education Abroad Program (EAP), or other off-campus programs are considered on a case-by-case basis by the department chair. Students should consult with their major/minor and college advisors as early as possible before planning studies outside of UC Santa Cruz. Please read more about study abroad opportunities on the Global Learning website .\nLower-Division Courses\nOne of the following courses:\nPlus all of the following courses:\nOne of the following practice-based dance courses:\nPlus the following production fundamentals course (three times):\nNote: This 2-credit course must be taken three times for a total of six credits. Students are highly encouraged to complete all six required credits of THEA 50 before their last two quarters, and to contact the theater arts advisor early to learn about the unique enrollment process for the class. This requirement is separate from the major's Production Requirement.\nPlus one lower-division elective course\nStudents take one additional 5-credit THEA course numbered 1-99. One of the two lower-division production courses, THEA 55A or THEA 56R , may be used to satisfy both this requirement and the Production Requirement.\nUpper-Division Courses\nEight upper-division courses must be taken as part of the major, as specified here:\nThe following course:\nPlus two studio courses chosen from:\nPlus two history/theory/critical studies courses, chosen from:\nPlus two upper-division elective courses:\nOne or both classes used to fulfill the upper-division elective requirements may be chosen from any of the courses listed in the upper-division studio section, the upper-division history/theory/critical studies section, or the Production Requirement section (excluding the lower-division THEA 55A and THEA 56R ) as long as they are not being used to fulfill another requirement (unless they are repeatable for credit, in which case they may be used more than once).\nProduction Requirement\nTheater arts majors must take one of the following classes to fulfill the major's Production Requirement. The two lower-division production courses, THEA 55A or THEA 56R , may fulfill both both production requirement and the lower-division elective requirement. The upper-division production courses listed (numbered 100 and above) may fulfill the production requirement and one of the two upper-division electives.\nThe Production Requirement is separate from the three required enrollments in the 2-credit class THEA 50 , Fundamentals of Theater Production. Enrollment in production classes is by audition or interview process; therefore, it is important that students begin trying to fulfill the requirement as early as possible as it cannot be predicted when they will be cast or chosen to participate. Contact the theater arts advisor for information. Details can also be found in the Theater Arts Undergraduate Handbook .\nPlus this comprehensive requirement course:\nThe following courses DO NOT satisfy theater arts major requirements:\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division Disciplinary Communication (DC) Requirement. The DC Requirement in Theater Arts B.A. is met by completion of the required courses:\nComprehensive Requirement"
+}

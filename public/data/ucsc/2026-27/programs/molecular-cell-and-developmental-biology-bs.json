@@ -1,0 +1,353 @@
+{
+ "id": "molecular-cell-and-developmental-biology-bs",
+ "name": "Molecular, Cell, and Developmental Biology B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/molecular-cell-and-developmental-biology/molecular-cell-and-developmental-biology-bs",
+ "division": "physical-and-biological-sciences-division",
+ "department": "molecular-cell-and-developmental-biology",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: all of the following",
+   "kind": "allOf",
+   "courses": [
+    "BIOL 20A",
+    "BIOL 20L",
+    "BIOE 20B",
+    "BIOE 20C",
+    "CHEM 8A",
+    "CHEM 8B",
+    "CHEM 8L"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CHEM 3A",
+     "CHEM 3B",
+     "CHEM 3C"
+    ],
+    [
+     "CHEM 4A",
+     "CHEM 4AL",
+     "CHEM 4B",
+     "CHEM 4BL"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 11A",
+     "MATH 11B"
+    ],
+    [
+     "MATH 16A",
+     "MATH 16B"
+    ],
+    [
+     "MATH 19A",
+     "MATH 19B"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: all of the following",
+   "kind": "allOf",
+   "courses": [
+    "STAT 7",
+    "STAT 7L"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Lower-Division Courses: all of the following",
+   "kind": "allOf",
+   "courses": [
+    "PHYS 6A",
+    "PHYS 6B",
+    "PHYS 6C"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "PHYS 6L"
+    ],
+    [
+     "PHYS 6M"
+    ],
+    [
+     "PHYS 6N"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Upper-Division Courses: all of the following",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "BIOL 100",
+    "BIOL 101",
+    "BIOL 105",
+    "BIOL 110"
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Upper-Division Courses: one of the following",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOL 120"
+    ],
+    [
+     "BIOL 128"
+    ],
+    [
+     "BME 178"
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Upper-Division Courses: one of the following",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOL 104A"
+    ],
+    [
+     "BIOL 104L"
+    ],
+    [
+     "BME 110"
+    ]
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Upper-Division Courses: one of the following",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOL 101L"
+    ],
+    [
+     "BIOL 102L"
+    ],
+    [
+     "BIOL 107L"
+    ],
+    [
+     "BIOL 122K"
+    ],
+    [
+     "CHEM 160K"
+    ],
+    [
+     "CHEM 161K"
+    ]
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "Electives: take two of the following",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "BIOL 111A",
+    "BIOL 111B",
+    "BIOL 112",
+    "BIOL 114",
+    "BIOL 115",
+    "BIOL 117",
+    "BIOL 118",
+    "BIOL 124",
+    "BIOL 125",
+    "BIOL 127",
+    "BIOL 130",
+    "BIOE 109",
+    "BME 130",
+    "BME 160",
+    "PHYS 180"
+   ]
+  },
+  {
+   "id": "r12",
+   "label": "Electives: one of the following laboratory courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOL 100L"
+    ],
+    [
+     "BIOL 105L"
+    ],
+    [
+     "BIOL 103L"
+    ],
+    [
+     "BIOL 104B"
+    ],
+    [
+     "BIOL 106L"
+    ],
+    [
+     "BIOL 108L"
+    ],
+    [
+     "BIOL 109L"
+    ],
+    [
+     "BIOL 115L"
+    ],
+    [
+     "BIOL 120L"
+    ],
+    [
+     "BIOL 121L"
+    ],
+    [
+     "BIOL 122L"
+    ],
+    [
+     "BIOL 129L"
+    ],
+    [
+     "BIOL 186L"
+    ],
+    [
+     "CHEM 160L"
+    ],
+    [
+     "CHEM 161L"
+    ]
+   ]
+  },
+  {
+   "id": "r13",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOL 100L"
+    ],
+    [
+     "BIOL 103L"
+    ],
+    [
+     "BIOL 104B"
+    ],
+    [
+     "BIOL 105L"
+    ],
+    [
+     "BIOL 106L"
+    ],
+    [
+     "BIOL 108L"
+    ],
+    [
+     "BIOL 109L"
+    ],
+    [
+     "BIOL 115L"
+    ],
+    [
+     "BIOL 120L"
+    ],
+    [
+     "BIOL 121L"
+    ],
+    [
+     "BIOL 122L"
+    ],
+    [
+     "BIOL 129L"
+    ],
+    [
+     "BIOL 186L"
+    ],
+    [
+     "CHEM 160L"
+    ],
+    [
+     "CHEM 161L"
+    ]
+   ]
+  },
+  {
+   "id": "r14",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOL 100L"
+    ],
+    [
+     "BIOL 103L"
+    ],
+    [
+     "BIOL 104B"
+    ],
+    [
+     "BIOL 105L"
+    ],
+    [
+     "BIOL 106L"
+    ],
+    [
+     "BIOL 108L"
+    ],
+    [
+     "BIOL 109L"
+    ],
+    [
+     "BIOL 115L"
+    ],
+    [
+     "BIOL 120L"
+    ],
+    [
+     "BIOL 122L"
+    ],
+    [
+     "BIOL 121L"
+    ],
+    [
+     "BIOL 129L"
+    ],
+    [
+     "BIOL 186L"
+    ],
+    [
+     "CHEM 160L"
+    ],
+    [
+     "CHEM 161L"
+    ]
+   ]
+  }
+ ],
+ "prose": "Complete the following requirements. Some courses may be satisfied via exam credit.\nLower-Division Courses\nAll of the following:\nPlus one of the following:\nCHEM 3B and 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nPlus one of the following:\nStudents may transition between the MATH 11 and MATH 19 series per the Calculus Series Transition Policy .\nPlus all of the following:\nIf, prior to enrolling at UCSC, a student takes a course articulated to STAT 5 , they will have this requirement waived if they contact an advisor for the major.\nPlus all of the following:\nPlus one of the following:\nUpper-Division Courses\nAll of the following:\nPlus one of the following:\nPlus one of the following:\nPlus one of the following:\nElectives\nStudents take two electives, plus a lab course.\nTake two of the following:\nAt least one course must be a BIOL course.\nOne of the following laboratory courses:\nThis course will satisfy the disciplinary communication (DC) and comprehensive requirement.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in molecular, cell, and developmental biology is satisfied by completing one of the following courses:\nComprehensive Requirement\nAll majors have a comprehensive requirement. For the MCD Biology B.S., this requirement can be satisfied by receiving a passing grade in an independent research laboratory:\nChoose one of the following courses:"
+}

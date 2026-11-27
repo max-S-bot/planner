@@ -1,0 +1,242 @@
+{
+ "id": "spanish-studies-minor",
+ "name": "Spanish Studies Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/languages-and-applied-linguistics/spanish-studies-minor",
+ "division": "humanities-division",
+ "department": "languages-and-applied-linguistics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: either six courses in the regular track",
+   "kind": "oneOf",
+   "options": [
+    [
+     "SPAN 1"
+    ],
+    [
+     "SPAN 2"
+    ],
+    [
+     "SPAN 3"
+    ],
+    [
+     "SPAN 4"
+    ],
+    [
+     "SPAN 5"
+    ],
+    [
+     "SPAN 6"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Or three courses in the Spanish for Heritage Speakers (SPHS) track",
+   "kind": "allOf",
+   "courses": [
+    "SPHS 4",
+    "SPHS 5",
+    "SPHS 6"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: the following course",
+   "kind": "allOf",
+   "courses": [
+    "LING 50"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Literature (5 credits)",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LIT 189A"
+    ],
+    [
+     "LIT 189B"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Linguistics (5 credits)",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "SPAN 150"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Spanish Language (5 credits)",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "SPAN 114"
+    ],
+    [
+     "SPHS 115"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Spanish Elective (5 credits)",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "LIT 188A"
+    ],
+    [
+     "LIT 188B"
+    ],
+    [
+     "LIT 188E"
+    ],
+    [
+     "LIT 188F"
+    ],
+    [
+     "LIT 188G"
+    ],
+    [
+     "LIT 188H"
+    ],
+    [
+     "LIT 188I"
+    ],
+    [
+     "LIT 188L"
+    ],
+    [
+     "LIT 188M"
+    ],
+    [
+     "LIT 188R"
+    ],
+    [
+     "LIT 188Z"
+    ],
+    [
+     "LIT 189D"
+    ],
+    [
+     "LIT 189E"
+    ],
+    [
+     "LIT 189F"
+    ],
+    [
+     "LIT 189G"
+    ],
+    [
+     "LIT 189H"
+    ],
+    [
+     "LIT 189I"
+    ],
+    [
+     "LIT 189K"
+    ],
+    [
+     "LIT 189L"
+    ],
+    [
+     "LIT 189M"
+    ],
+    [
+     "LIT 189N"
+    ],
+    [
+     "LIT 189O"
+    ],
+    [
+     "LIT 189P"
+    ],
+    [
+     "LIT 189Q"
+    ],
+    [
+     "LIT 189R"
+    ],
+    [
+     "LIT 189S"
+    ],
+    [
+     "LIT 189T"
+    ],
+    [
+     "LIT 189U"
+    ],
+    [
+     "LIT 189V"
+    ],
+    [
+     "LIT 189X"
+    ],
+    [
+     "LIT 189Z"
+    ],
+    [
+     "SPAN 156A"
+    ],
+    [
+     "SPAN 156E"
+    ],
+    [
+     "SPAN 156F"
+    ],
+    [
+     "SPAN 156J"
+    ],
+    [
+     "SPAN 156K"
+    ],
+    [
+     "SPAN 156L"
+    ],
+    [
+     "SPAN 156M"
+    ],
+    [
+     "SPAN 157"
+    ],
+    [
+     "SPAN 158"
+    ],
+    [
+     "SPAN 140"
+    ],
+    [
+     "SPAN 141"
+    ],
+    [
+     "SPAN 151"
+    ],
+    [
+     "SPAN 152"
+    ],
+    [
+     "SPAN 153"
+    ],
+    [
+     "SPAN 154"
+    ],
+    [
+     "SPAN 155"
+    ]
+   ]
+  }
+ ],
+ "prose": "Complete the following courses. Courses may be taken for a letter grade or Pass/No Pass.\nLower-Division Courses\nEither six courses in the regular track\nOr equivalent proficiency. SPAN 5M may substitute for SPAN 5 .\nOr three courses in the Spanish for Heritage Speakers (SPHS) track\nor equivalent proficiency\nPlus the following course\nUpper-Division Courses\nThere are a total of 25 upper-division credits required for the Spanish studies minor. Four required Spanish studies core courses (20 credits total), in addition to one upper-division Spanish studies elective course (5 credits total):\nLiterature (5 credits)\nChoose one of the following courses:\nSpanish Studies (5 credits)\nLinguistics (5 credits)\nSpanish Language (5 credits)\nChoose one of the following courses:\nSpanish Elective (5 credits)\nChoose one of the following courses:"
+}

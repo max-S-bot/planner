@@ -77,6 +77,7 @@ export function allCodes(cat: Catalog, plan: Plan): string[] {
     if (r.kind === 'oneOf') r.options.flat().forEach((c) => s.add(c));
     else if (r.kind === 'allOf') r.courses.forEach((c) => s.add(c));
     else if (r.kind === 'choice') Object.values(r.options).forEach(addReq);
+    else if (r.kind === 'group') r.requirements.forEach(addReq);
     else r.pool?.forEach((c) => s.add(c));
   };
   Object.values(cat.programs).forEach((p) => p.requirements.forEach(addReq));

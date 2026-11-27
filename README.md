@@ -59,3 +59,23 @@ Rules: anything ambiguous is left unparsed (prerequisites unchecked, catalog tex
 that includes something the planner can't check (placement score, "graduate standing") is dropped
 so it never produces false warnings; "or qualifying exam" keeps the course group because exam credit
 is modeled. The run writes a report of unparsed courses to `.cache/catalog/<segment>/report.txt`.
+
+## Refreshing majors and minors
+
+    node scripts/scrape-ucsc-programs.mjs                # uses cached pages in .cache/ if present
+    node scripts/scrape-ucsc-programs.mjs --refresh      # re-download (~300 requests, 1 per second)
+
+Crawls academic units → departments → undergraduate program pages (`-ba`, `-bs`, `-bm`, `-bfa`,
+`-minor`) and parses each page's requirement tables (`scripts/lib/ucsc-program-parser.mjs`, tests in
+`test/program-parser.test.ts`). Output: `public/data/ucsc/<year>/programs/<id>.json` (with the raw
+requirement `prose`, kept for later rule extraction), a `programs.json` bundle the app loads (without
+prose), and the `programs` list in `index.json`.
+
+- Generated programs have `status: "draft"`; the app labels them and links the catalog page.
+  Programs with `status: "reviewed"` are never overwritten (AM B.S. and the Statistics, EE, CS and
+  Physics minors were checked by hand).
+- Requirements whose count or meaning was guessed carry `unverified: true` ("count not confirmed").
+- Rules stated only in prose (e.g. "no more than four lower-division courses") are listed per
+  program under `unchecked` and are not enforced.
+- The report (`.cache/catalog/<segment>/programs-report.txt`) lists every flag per program and
+  compares the generated versions of the hand-reviewed programs with the reviewed ones.

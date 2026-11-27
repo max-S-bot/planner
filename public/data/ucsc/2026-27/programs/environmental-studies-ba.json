@@ -1,0 +1,1096 @@
+{
+ "id": "environmental-studies-ba",
+ "name": "Environmental Studies B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/environmental-studies/environmental-studies-ba",
+ "division": "social-sciences-division",
+ "department": "environmental-studies",
+ "requirements": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "kind": "choice",
+   "options": {
+    "General Major": {
+     "id": "conc1",
+     "label": "General Major",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c1-r1",
+       "label": "Lower-Division Courses: one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 23"
+        ],
+        [
+         "CHEM 3A",
+         "CHEM 3B"
+        ],
+        [
+         "CHEM 4A",
+         "CHEM 4AL",
+         "CHEM 4B",
+         "CHEM 4BL"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r2",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 24"
+        ],
+        [
+         "BIOE 20C"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r3",
+       "label": "Lower-Division Courses: the following course",
+       "kind": "allOf",
+       "courses": [
+        "ENVS 25"
+       ]
+      },
+      {
+       "id": "c1-r4",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 3"
+        ],
+        [
+         "AM 11A"
+        ],
+        [
+         "AM 11B"
+        ],
+        [
+         "MATH 3"
+        ],
+        [
+         "MATH 11A"
+        ],
+        [
+         "MATH 16A"
+        ],
+        [
+         "MATH 19A"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r5",
+       "label": "Lower-Division Courses: one of these statistics series",
+       "kind": "oneOf",
+       "options": [
+        [
+         "STAT 7",
+         "STAT 7L"
+        ],
+        [
+         "STAT 17",
+         "STAT 17L"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r6",
+       "label": "Lower-Division Courses: one of the following",
+       "kind": "oneOf",
+       "options": [
+        [
+         "ANTH 2"
+        ],
+        [
+         "ENVS 26"
+        ],
+        [
+         "SOCY 1"
+        ],
+        [
+         "SOCY 10"
+        ],
+        [
+         "SOCY 15"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r7",
+       "label": "Upper-Division Courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "ENVS 100",
+        "ENVS 100L"
+       ]
+      },
+      {
+       "id": "c1-r8",
+       "label": "Electives",
+       "upperDivision": true,
+       "kind": "pick",
+       "count": 1,
+       "pool": [
+        "ENVS 104A",
+        "ENVS 104L",
+        "ENVS 106A",
+        "ENVS 107A",
+        "ENVS 107B",
+        "ENVS 107C",
+        "ENVS 108",
+        "ENVS 108L",
+        "BIOE 151A",
+        "BIOE 151B",
+        "BIOE 151C",
+        "BIOE 151D",
+        "ENVS 120",
+        "ENVS 122",
+        "ENVS 123",
+        "ENVS 130A",
+        "ENVS 130L",
+        "ENVS 130C",
+        "ENVS 131",
+        "ENVS 133",
+        "ENVS 135",
+        "ENVS 142",
+        "ENVS 160",
+        "ENVS 161A",
+        "ENVS 162",
+        "ENVS 162L",
+        "ENVS 163",
+        "ENVS 163L",
+        "ENVS 164",
+        "ENVS 166",
+        "ENVS 167",
+        "ENVS 167L",
+        "ENVS 168",
+        "ENVS 169",
+        "ENVS 170",
+        "ENVS 110",
+        "ENVS 141",
+        "ENVS 143",
+        "ENVS 145",
+        "ENVS 147",
+        "ENVS 154",
+        "ENVS 158",
+        "ENVS 172",
+        "ENVS 173",
+        "ENVS 174",
+        "ENVS 176",
+        "ENVS 178"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r9",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 100"
+        ],
+        [
+         "ENVS 100L"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r10",
+       "label": "Disciplinary Communication (DC) Requirement: one of the following",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "BIOE 151B"
+        ],
+        [
+         "ENVS 183B"
+        ],
+        [
+         "ENVS 190"
+        ],
+        [
+         "ENVS 195B"
+        ],
+        [
+         "ENVS 196"
+        ],
+        [
+         "ENVS 196G"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r11",
+       "label": "Comprehensive Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "BIOE 151B"
+        ],
+        [
+         "ENVS 183A",
+         "ENVS 183B"
+        ],
+        [
+         "ENVS 190"
+        ],
+        [
+         "ENVS 195A",
+         "ENVS 195B"
+        ],
+        [
+         "ENVS 196"
+        ],
+        [
+         "ENVS 196G"
+        ]
+       ]
+      }
+     ]
+    },
+    "Geographic Information Systems Concentration": {
+     "id": "conc2",
+     "label": "Geographic Information Systems Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c2-r1",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 23"
+        ],
+        [
+         "CHEM 3A",
+         "CHEM 3B"
+        ],
+        [
+         "CHEM 4A",
+         "CHEM 4AL",
+         "CHEM 4B",
+         "CHEM 4BL"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r2",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 24"
+        ],
+        [
+         "BIOE 20C"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r3",
+       "label": "Lower-Division Courses: the following course",
+       "kind": "allOf",
+       "courses": [
+        "ENVS 25"
+       ]
+      },
+      {
+       "id": "c2-r4",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 3"
+        ],
+        [
+         "AM 11A"
+        ],
+        [
+         "AM 11B"
+        ],
+        [
+         "MATH 3"
+        ],
+        [
+         "MATH 11A"
+        ],
+        [
+         "MATH 16A"
+        ],
+        [
+         "MATH 19A"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r5",
+       "label": "Lower-Division Courses: one of the following statistics series",
+       "kind": "oneOf",
+       "options": [
+        [
+         "STAT 7",
+         "STAT 7L"
+        ],
+        [
+         "STAT 17",
+         "STAT 17L"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r6",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "ANTH 2"
+        ],
+        [
+         "ENVS 26"
+        ],
+        [
+         "SOCY 1"
+        ],
+        [
+         "SOCY 10"
+        ],
+        [
+         "SOCY 15"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r7",
+       "label": "Upper-Division Courses: all of the following",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "ENVS 100",
+        "ENVS 100L"
+       ]
+      },
+      {
+       "id": "c2-r8",
+       "label": "Upper-Division Courses: all of the following",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "ENVS 115A",
+        "ENVS 115L",
+        "ENVS 115B",
+        "ENVS 115C"
+       ]
+      },
+      {
+       "id": "c2-r9",
+       "label": "Electives",
+       "upperDivision": true,
+       "kind": "pick",
+       "count": 1,
+       "pool": [
+        "ENVS 104A",
+        "ENVS 104L",
+        "ENVS 106A",
+        "ENVS 107A",
+        "ENVS 107B",
+        "ENVS 107C",
+        "ENVS 108",
+        "ENVS 108L",
+        "BIOE 151A",
+        "BIOE 151B",
+        "BIOE 151C",
+        "BIOE 151D",
+        "ENVS 120",
+        "ENVS 122",
+        "ENVS 123",
+        "ENVS 130A",
+        "ENVS 130L",
+        "ENVS 130C",
+        "ENVS 131",
+        "ENVS 133",
+        "ENVS 135",
+        "ENVS 142",
+        "ENVS 160",
+        "ENVS 161A",
+        "ENVS 162",
+        "ENVS 162L",
+        "ENVS 163",
+        "ENVS 163L",
+        "ENVS 164",
+        "ENVS 166",
+        "ENVS 167",
+        "ENVS 167L",
+        "ENVS 168",
+        "ENVS 169",
+        "ENVS 170",
+        "ENVS 110",
+        "ENVS 141",
+        "ENVS 143",
+        "ENVS 145",
+        "ENVS 147",
+        "ENVS 154",
+        "ENVS 158",
+        "ENVS 172",
+        "ENVS 173",
+        "ENVS 174",
+        "ENVS 176",
+        "ENVS 178"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r10",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 100"
+        ],
+        [
+         "ENVS 100L"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r11",
+       "label": "Disciplinary Communication (DC) Requirement: one of the following",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 183B"
+        ],
+        [
+         "ENVS 195B"
+        ],
+        [
+         "ENVS 196G"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r12",
+       "label": "Comprehensive Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 183A",
+         "ENVS 183B"
+        ],
+        [
+         "ENVS 195A",
+         "ENVS 195B"
+        ],
+        [
+         "ENVS 196G"
+        ]
+       ]
+      }
+     ]
+    },
+    "Global Environmental Justice Concentration": {
+     "id": "conc3",
+     "label": "Global Environmental Justice Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c3-r1",
+       "label": "Lower-Division Courses: one of the following",
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 23"
+        ],
+        [
+         "CHEM 3A",
+         "CHEM 3B"
+        ],
+        [
+         "CHEM 4A",
+         "CHEM 4AL",
+         "CHEM 4B",
+         "CHEM 4BL"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r2",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 24"
+        ],
+        [
+         "BIOE 20C"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r3",
+       "label": "Lower-Division Courses: the following course",
+       "kind": "allOf",
+       "courses": [
+        "ENVS 25"
+       ]
+      },
+      {
+       "id": "c3-r4",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 3"
+        ],
+        [
+         "AM 11A"
+        ],
+        [
+         "AM 11B"
+        ],
+        [
+         "MATH 3"
+        ],
+        [
+         "MATH 11A"
+        ],
+        [
+         "MATH 16A"
+        ],
+        [
+         "MATH 19A"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r5",
+       "label": "Lower-Division Courses: one of these statistics series",
+       "kind": "oneOf",
+       "options": [
+        [
+         "STAT 7",
+         "STAT 7L"
+        ],
+        [
+         "STAT 17",
+         "STAT 17L"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r6",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "ANTH 2"
+        ],
+        [
+         "ENVS 26"
+        ],
+        [
+         "SOCY 1"
+        ],
+        [
+         "SOCY 10"
+        ],
+        [
+         "SOCY 15"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r7",
+       "label": "Upper-Division Courses: both of the following courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "ENVS 100",
+        "ENVS 100L"
+       ]
+      },
+      {
+       "id": "c3-r8",
+       "label": "Upper-Division Courses: four of the following environmental justice electives",
+       "upperDivision": true,
+       "kind": "pick",
+       "count": 4,
+       "pool": [
+        "ENVS 143",
+        "ENVS 147",
+        "ENVS 154",
+        "ENVS 158",
+        "ENVS 172",
+        "ENVS 173",
+        "ENVS 174",
+        "ENVS 176",
+        "ENVS 178",
+        "JRLC 135",
+        "SOCY 185"
+       ]
+      },
+      {
+       "id": "c3-r9",
+       "label": "Natural sciences",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "ENVS 104A",
+        "ENVS 104L",
+        "ENVS 106A",
+        "ENVS 107A",
+        "ENVS 107B",
+        "ENVS 107C",
+        "ENVS 108",
+        "ENVS 108L",
+        "BIOE 151A",
+        "BIOE 151B",
+        "BIOE 151C",
+        "BIOE 151D",
+        "ENVS 120",
+        "ENVS 122",
+        "ENVS 123",
+        "ENVS 130A",
+        "ENVS 130L",
+        "ENVS 130C",
+        "ENVS 131",
+        "ENVS 135",
+        "ENVS 133",
+        "ENVS 142",
+        "ENVS 160",
+        "ENVS 161A",
+        "ENVS 162",
+        "ENVS 162L",
+        "ENVS 163L",
+        "ENVS 163",
+        "ENVS 164",
+        "ENVS 166",
+        "ENVS 167",
+        "ENVS 167L",
+        "ENVS 168",
+        "ENVS 169",
+        "ENVS 170"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c3-r10",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 100"
+        ],
+        [
+         "ENVS 100L"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r11",
+       "label": "Disciplinary Communication (DC) Requirement: one of the following",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 183B"
+        ],
+        [
+         "ENVS 190"
+        ],
+        [
+         "ENVS 195B"
+        ],
+        [
+         "ENVS 196"
+        ],
+        [
+         "ENVS 196G"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r12",
+       "label": "Comprehensive Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 183A",
+         "ENVS 183B"
+        ],
+        [
+         "ENVS 190"
+        ],
+        [
+         "ENVS 195A",
+         "ENVS 195B"
+        ],
+        [
+         "ENVS 196"
+        ],
+        [
+         "ENVS 196G"
+        ]
+       ]
+      }
+     ]
+    },
+    "Conservation Science and Policy Concentration": {
+     "id": "conc4",
+     "label": "Conservation Science and Policy Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c4-r1",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 23"
+        ],
+        [
+         "CHEM 3A",
+         "CHEM 3B"
+        ],
+        [
+         "CHEM 4A",
+         "CHEM 4AL",
+         "CHEM 4B",
+         "CHEM 4BL"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r2",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 24"
+        ],
+        [
+         "BIOE 20C"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r3",
+       "label": "Lower-Division Courses: the following course",
+       "kind": "allOf",
+       "courses": [
+        "ENVS 25"
+       ]
+      },
+      {
+       "id": "c4-r4",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 3"
+        ],
+        [
+         "AM 11A"
+        ],
+        [
+         "AM 11B"
+        ],
+        [
+         "MATH 3"
+        ],
+        [
+         "MATH 11A"
+        ],
+        [
+         "MATH 16A"
+        ],
+        [
+         "MATH 19A"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r5",
+       "label": "Lower-Division Courses: one of these statistics series",
+       "kind": "oneOf",
+       "options": [
+        [
+         "STAT 7",
+         "STAT 7L"
+        ],
+        [
+         "STAT 17",
+         "STAT 17L"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r6",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "ANTH 2"
+        ],
+        [
+         "ENVS 26"
+        ],
+        [
+         "SOCY 1"
+        ],
+        [
+         "SOCY 10"
+        ],
+        [
+         "SOCY 15"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r7",
+       "label": "Upper-Division Courses: both of the following",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "ENVS 100",
+        "ENVS 100L"
+       ]
+      },
+      {
+       "id": "c4-r8",
+       "label": "Upper-Division Courses: one of the following",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 120"
+        ],
+        [
+         "ENVS 160"
+        ],
+        [
+         "BIOE 165"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r9",
+       "label": "Upper-Division Courses: two of the following CSP electives",
+       "upperDivision": true,
+       "kind": "pick",
+       "count": 2,
+       "pool": [
+        "ENVS 110",
+        "ENVS 115A",
+        "ENVS 115L",
+        "ENVS 115B",
+        "ENVS 120",
+        "ENVS 122",
+        "ENVS 123",
+        "ENVS 141",
+        "ENVS 160",
+        "ENVS 167",
+        "ENVS 106A",
+        "ENVS 108",
+        "ENVS 154"
+       ]
+      },
+      {
+       "id": "c4-r10",
+       "label": "Field course",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 104A"
+        ],
+        [
+         "ENVS 104L"
+        ],
+        [
+         "ENVS 106A"
+        ],
+        [
+         "ENVS 106M"
+        ],
+        [
+         "ENVS 107A"
+        ],
+        [
+         "ENVS 107B"
+        ],
+        [
+         "ENVS 107C"
+        ],
+        [
+         "ENVS 108"
+        ],
+        [
+         "ENVS 108L"
+        ],
+        [
+         "ENVS 167"
+        ],
+        [
+         "ENVS 167L"
+        ],
+        [
+         "BIOE 151A"
+        ],
+        [
+         "BIOE 151B"
+        ],
+        [
+         "BIOE 151C"
+        ],
+        [
+         "BIOE 151D"
+        ],
+        [
+         "BIOE 112"
+        ],
+        [
+         "BIOE 112L"
+        ],
+        [
+         "BIOE 114"
+        ],
+        [
+         "BIOE 114L"
+        ],
+        [
+         "BIOE 117"
+        ],
+        [
+         "BIOE 117L"
+        ],
+        [
+         "BIOE 124"
+        ],
+        [
+         "BIOE 124L"
+        ],
+        [
+         "BIOE 128L"
+        ],
+        [
+         "BIOE 141L"
+        ],
+        [
+         "BIOE 150"
+        ],
+        [
+         "BIOE 150L"
+        ],
+        [
+         "BIOE 161"
+        ],
+        [
+         "BIOE 161L"
+        ],
+        [
+         "EART 189A"
+        ],
+        [
+         "BIOE 163"
+        ],
+        [
+         "BIOE 163L"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r11",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ENVS 100"
+        ],
+        [
+         "ENVS 100L"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r12",
+       "label": "Disciplinary Communication (DC) Requirement: one of the following",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "BIOE 151B"
+        ],
+        [
+         "ENVS 183B"
+        ],
+        [
+         "ENVS 190"
+        ],
+        [
+         "ENVS 195B"
+        ],
+        [
+         "ENVS 196"
+        ],
+        [
+         "ENVS 196G"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r13",
+       "label": "Comprehensive Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "BIOE 151B"
+        ],
+        [
+         "ENVS 183A",
+         "ENVS 183B"
+        ],
+        [
+         "ENVS 190"
+        ],
+        [
+         "ENVS 195A",
+         "ENVS 195B"
+        ],
+        [
+         "ENVS 196"
+        ],
+        [
+         "ENVS 196G"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "unchecked": [
+  "Global Environmental Justice Concentration: Plus three additional upper-division electives:: Students take three, 5-credit or more upper-division electives from ENVS 101-179, ENVS 183A , ENVS 195A . Students cannot take both ENVS 183A and ENVS 195A . Lecture/lab combinations count as one course. Associated la…",
+  "Conservation Science and Policy Concentration: Electives: Students take two, 5-credit or more upper-division electives from ENVS 101-179, ENVS 183A , and ENVS 195A . Students cannot take both ENVS 183A and ENVS 195A . Lecture/lNab combinations count as one course. Associated…"
+ ],
+ "prose": "Continuing students must complete all lower-division course requirements before taking ENVS 100 and ENVS 100L . Some courses may be satisfied via exam credit .\nLower-Division Courses\nOne of the following options:\nCHEM 3B taken fall 2026 or later will satisfy this requirement as it is inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL .\nPlus one of the following courses:\nPlus the following course:\nPlus one of the following courses:\nMay also be satisfied with a score of 3 or higher on the AP Calculus exam or a score of 300 or higher on the ALEKS Math Placement Exam.\nPlus one of these statistics series:\nPlus one of the following:\nUpper-Division Courses\nStudents are required to complete the following upper-division courses:\nENVS 100 and ENVS 100L are offered twice yearly, during the winter and spring quarters.\nElectives\nStudents take seven, 5-credit or more upper-division electives from ENVS 101-179, ENVS 183A , and ENVS 195A . Students cannot take both ENVS 183A and ENVS 195A . Lecture/lLab combinations count as one course. Associated labs are required only when required by the lecture. Among those seven courses:\nAt least one course must be from the list below of courses based in the natural sciences\nAt least one course must be from the list below of courses based in the social sciences\nA list of all courses offered by the Environmental Studies Department is available in the courses section of the catalog . A list of which upper-division courses offered in the current year by the Environmental Studies Department are based in the natural sciences and which in the social sciences is available on the department website .\nEnvironmental studies electives based in natural sciences:\nLecture/Lab combinations count as one course. Associated labs are required only when required by the lecture.\nEnvironmental studies electives based in the social sciences:\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. A primary goal of the environmental studies major is to train students who are able to critically analyze interdisciplinary environmental problems, justify their position on an issue, and communicate that position to a range of audiences verbally and in writing.\nThe DC requirement in environmental studies is satisfied by completing\nPlus one of the following:\nENVS 183B is taken after successfully completing ENVS 183A , and ENVS 195B is taken after successfully completing ENVS 195A .\nNRS/ENVS 188 or NRS/ BIOL 188 (California Ecology and Conservation course), taken spring 2023 or later, will satisfy 1/2 DC credit. For more information about this course contact an ENVS undergraduate advisor or email envsadvi@ucsc.edu .\nComprehensive Requirement\nThe senior comprehensive may be satisfied by completing one of the options listed below. All courses used to satisfy the senior comprehensive requirement must be taken for a letter grade.\nBefore enrolling in the senior thesis or senior internship option, students must formally apply to work with a particular faculty mentor very early in their thesis or project preparation. The senior thesis and senior internship option require careful planning, additional independent research, and at least a two-quarter commitment.\nStudents with advanced skills in one of the graduate focal areas may also take a graduate seminar by invitation from the instructor.\nENVS 190 is offered in the spring and summer.\nContinuing students must complete all lower-division courses before taking ENVS 100 andENVS 100L. Some courses may be satisfied via exam credit .\nLower-Division Courses\nOne of the following courses:\nCHEM 3B taken fall 2026 or later will satisfy this requirement as it is inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL .\nPlus one of the following courses:\nPlus the following course:\nPlus one of the following courses:\nMay also be satisfied with a score of 3 or higher on the AP Calculus exam or a score of 300 or higher on the ALEKS Math Placement Exam.\nPlus one of the following statistics series:\nPlus one of the following courses:\nUpper-Division Courses\nStudents are required to complete the following upper-division courses:\nAll of the following\nENVS 100 and 100L are offered twice yearly during the winter and spring quarters.\nPlus all of the following:\nElectives\nStudents take four, 5-credit or more upper-division electives from ENVS 101-179, ENVS 183A , and ENVS 195A . Students cannot take both ENVS 183A and ENVS 195A . Lecture/lab combinations count as one course. Associated labs are required only when required by the lecture. Among those seven courses:\nAt least one course must be from the list below of courses based in the natural sciences\nAt least one course must be from the list below of courses based in the social sciences\nA list of all courses offered by the Environmental Studies Department is available in the courses section of the catalog . A list of which upper-division courses offered in the current year by the Environmental Studies Department are based in the natural sciences and which in the social sciences is available on the department website .\nIn addition to coursework, it is strongly recommended that students complete at least one internship related to GIS applications environmental problem-solving (either upper- or lower-division).\nEnvironmental studies electives based on natural sciences:\nLecture/Lab combinations count as one course. Associated labs are required only when required by the lecture.\nEnvironmental studies electives based on the social sciences:\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. A primary goal of the environmental studies major is to train students who are able to critically analyze interdisciplinary environmental problems, justify their position on an issue, and communicate that position to a range of audiences verbally and in writing.\nThe DC requirement in environmental studies is satisfied by completing\nPlus one of the following:\nENVS 183B is taken after successfully completing ENVS 183A , and ENVS 195B is taken after successfully completing ENVS 195A .\nNRS/ENVS 188 or NRS/ BIOL 188 (California Ecology and Conservation course), taken spring 2023 or later, will satisfy 1/2 DC credit. For more information about this course contact an ENVS undergraduate advisor or email envsadvi@ucsc.edu .\nComprehensive Requirement\nThe senior comprehensive may be satisfied by completing one of the options listed below. All courses used to satisfy the senior comprehensive requirement must be taken for a letter grade. The topic engaged in the senior comprehensive courses must be relevant to the field of Geographic Information Systems. The relevance of the topic will be reviewed by the instructor of the senior comprehensive course.\nBefore enrolling in the senior thesis or senior internship option, students must formally apply to work with a particular faculty mentor very early in their thesis or project preparation. The senior thesis and senior internship options require careful planning, additional independent research, and at least a two-quarter commitment.\nContinuing students must complete all lower-division courses before taking ENVS 100 and ENVS 100L . Some courses may be satisfied via exam credit .\nLower-Division Courses\nOne of the following:\nCHEM 3B taken fall 2026 or later will satisfy this requirement as it is inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL .\nPlus one of the following courses:\nPlus the following course:\nPlus one of the following courses:\nThe math requirement may be satisfied by taking one of the classes below, or by testing out via AP score or ALEKS math placement.\nMay also be satisfied with a score of 3 or higher on the AP Calculus exam or a score of 300 or higher on the ALEKS Math Placement Exam.\nPlus one of these statistics series:\nPlus one of the following courses:\nUpper-Division Courses\nStudents are required to complete the following upper-division courses:\nBoth of the following courses:\nENVS 100 and ENVS 100L are offered twice yearly during the winter and spring quarters.\nPlus four of the following environmental justice electives:\nPlus three additional upper-division electives:\nStudents take three, 5-credit or more upper-division electives from ENVS 101-179, ENVS 183A , ENVS 195A . Students cannot take both ENVS 183A and ENVS 195A . Lecture/lab combinations count as one course. Associated labs are required only when required by the lecture. Among those four courses, at least one course must be from the list below of courses based in the natural sciences.\nA list of all courses offered by the Environmental Studies Department is available in the courses section of the catalog . A list of which upper-division courses offered in the current year by the Environmental Studies Department are based in the natural sciences and which in the social sciences is available on the department website .\nNatural sciences\nLecture/Lab combinations count as one course. Associated labs are required only when required by the lecture.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. A primary goal of the environmental studies major is to train students who are able to critically analyze interdisciplinary environmental problems, justify their position on an issue, and communicate that position to a range of audiences verbally and in writing.\nThe DC requirement in environmental studies is satisfied by completing\nPlus one of the following:\nENVS 183B is taken after successfully completing ENVS 183A , and ENVS 195B is taken after successfully completing ENVS 195A .\nNRS/ENVS 188 or NRS/ BIOL 188 (California Ecology and Conservation course), taken spring 2023 or later, will satisfy 1/2 DC credit. For more information about this course contact an ENVS undergraduate advisor or email envsadvi@ucsc.edu .\nComprehensive Requirement\nThe senior comprehensive may be satisfied by completing one of the options listed below. All courses used to satisfy the senior comprehensive requirement must be taken for a letter grade. The topic engaged in the senior comprehensive courses must be relevant to the field of global environmental justice.\nBefore enrolling in the senior thesis or senior internship option, students must formally apply to work with a particular faculty mentor very early in their thesis or project preparation. The senior thesis and senior internship options require careful planning, additional independent research, and at least a two-quarter commitment.\nContinuing students are required to complete all six lower-division courses before taking ENVS 100 and ENVS 100L . See the course descriptions for more specific information. Some courses may be satisfied via exam credit .\nLower-Division Courses\nOne of the following courses:\nCHEM 3B taken fall 2026 or later will satisfy this requirement as it is inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL .\nPlus one of the following courses:\nPlus the following course:\nPlus one of the following courses:\nMay also be satisfied with a score of 3 or higher on the AP Calculus exam or a score of 300 or higher on the ALEKS Math Placement Exam.\nPlus one of these statistics series:\nPlus one of the following courses:\nUpper-Division Courses\nStudents are required to complete the following upper-division courses:\nBoth of the following:\nENVS 100 and 100L are offered twice yearly, during the winter and spring quarters.\nPlus one of the following:\nPlus one of the following:\nPlus two of the following CSP electives:\nNo duplicate courses from lists above.\nLecture/lab combinations count as a single course.\nField course\nOne of the following options:\nLecture/Lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be taken to count for this requirement.\nOne of the following field courses:\nOr the CEC field course\nOr the California Ecology and Conservation (CEC) field course through the University of California Natural Reserve System (XENV 188).\nElectives\nStudents take two, 5-credit or more upper-division electives from ENVS 101-179, ENVS 183A , and ENVS 195A . Students cannot take both ENVS 183A and ENVS 195A . Lecture/lNab combinations count as one course. Associated labs are required only when required by the lecture.\nA list of all courses offered by the Environmental Studies Department is available in the courses section of the catalog .\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. A primary goal of the environmental studies major is to train students who are able to critically analyze interdisciplinary environmental problems, justify their position on an issue, and communicate that position to a range of audiences verbally and in writing.\nThe DC requirement in environmental studies is satisfied by completing\nPlus one of the following:\nENVS 183B is taken after successfully completing ENVS 183A , and ENVS 195B is taken after successfully completing ENVS 195A .\nNRS/ENVS 188 or NRS/ BIOL 188 (California Ecology and Conservation course), taken spring 2023 or later, will satisfy 1/2 DC credit. For more information about this course contact an ENVS undergraduate advisor or email envsadvi@ucsc.edu .\nComprehensive Requirement\nThe senior comprehensive may be satisfied by completing one of the options listed below. All courses used to satisfy the senior comprehensive requirement must be taken for a letter grade. The topic engaged in senior comprehensive courses must be relevant to the field of conservation science and policy. The relevance of the topic will be reviewed by the instructor of the senior comprehensive course.\nBefore enrolling in the senior thesis or senior internship option, students must formally apply to work with a particular faculty mentor very early in their thesis or project preparation. These courses require careful planning, additional independent research, and at least a two-quarter commitment."
+}

@@ -1,0 +1,214 @@
+{
+ "id": "network-and-digital-technology-ba",
+ "name": "Network and Digital Technology B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/computer-science-and-engineering/network-and-digital-technology-ba",
+ "division": "baskin-engineering",
+ "department": "computer-science-and-engineering",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 10"
+    ],
+    [
+     "MATH 21"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 20"
+    ],
+    [
+     "MATH 24"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 30"
+    ],
+    [
+     "MATH 23A"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: all of the following",
+   "kind": "allOf",
+   "courses": [
+    "CSE 12",
+    "CSE 16",
+    "CSE 20",
+    "CSE 30",
+    "MATH 19A",
+    "MATH 19B"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CSE 13S"
+    ],
+    [
+     "ECE 13"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Lower-Division Courses: one of the following lecture/lab combinations",
+   "kind": "oneOf",
+   "options": [
+    [
+     "PHYS 5A",
+     "PHYS 5L"
+    ],
+    [
+     "PHYS 6A",
+     "PHYS 6L"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Lower-Division Courses: one of the following lecture/lab combinations",
+   "kind": "oneOf",
+   "options": [
+    [
+     "PHYS 5C",
+     "PHYS 5N"
+    ],
+    [
+     "PHYS 6C",
+     "PHYS 6N"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Upper-Division Courses: one of the following",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "CSE 101"
+    ],
+    [
+     "ECE 101"
+    ],
+    [
+     "ECE 101L"
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Upper-Division Courses: all of the following",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CSE 150"
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Five additional upper-division or graduate electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 5,
+   "pool": [
+    "CSE 118",
+    "CSE 151",
+    "CSE 151L",
+    "CSE 156",
+    "CSE 156L",
+    "CSE 157",
+    "CSE 167",
+    "CSE 183",
+    "CSE 115A",
+    "CSE 117",
+    "CSE 119",
+    "CSE 130",
+    "CSE 165",
+    "CSE 180",
+    "CSE 181",
+    "CSE 182",
+    "CSE 186",
+    "CSE 187"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r11",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "CSE 115A"
+    ],
+    [
+     "CSE 156"
+    ],
+    [
+     "CSE 156L"
+    ],
+    [
+     "CSE 157"
+    ],
+    [
+     "CSE 181"
+    ],
+    [
+     "CSE 183"
+    ],
+    [
+     "CSE 187"
+    ],
+    [
+     "ECE 121"
+    ],
+    [
+     "ECE 141"
+    ],
+    [
+     "ECE 157"
+    ],
+    [
+     "ECE 157L"
+    ],
+    [
+     "ECE 167"
+    ],
+    [
+     "ECE 171"
+    ],
+    [
+     "ECE 171L"
+    ],
+    [
+     "ECE 173"
+    ]
+   ]
+  }
+ ],
+ "prose": "All students in the network and digital technology major must take the following courses. The comprehensive requirement is satisfied by completion of the capstone course. Some courses may be satisfied via exam credit .\nLower-Division Courses\nStudents who may have originally pursued another major should discuss with the Baskin Engineering undergraduate advising office whether or not already completed coursework may be substituted for one or more lower division-requirements.\nOne of the following\nPlus one of the following\nPlus one of the following\nPlus all of the following\nStudents with no prior programming will take CSE 20 before CSE 30 and CSE 12 . Students with a prior programming course, AP credit, or clearing the “ Test-out ” bar will start with CSE 30 and CSE 12 .\nPlus one of the following\nPlus one of the following lecture/lab combinations\nPlus one of the following lecture/lab combinations\nPHYS 15A can be used as a substitute for PHYS 5A , and PHYS 15C as a substitute for PHYS 5C . These are honors courses and should only be taken by students who wish to take physics courses that are more challenging than PHYS 5A and PHYS 5C .\nUpper-Division Courses\nOne of the following\nLecture-lab combinations count as one course.\nAll of the following\nFive additional upper-division or graduate electives\nFive additional 5-credit or more, upper-division electives, and associated laboratories are required. One of these five courses should also be used to satisfy the comprehensive requirement below. See comprehensive requirement below for courses which satisfy that requirement. Students are encouraged to discuss their interests and elective choices with their faculty advisors. Students may use the following lists to focus their studies in a particular area.\nAny 5-credit or more CSE course with a number between 100 and 189, except for the DC courses CSE 115A and CSE 185E /CSE 185S. Note: some courses may have enrollment restrictions.\nAny 5-credit or more CSE course with a number between 201 and 279. Approval for courses with numbers 290 and above may be requested by submitting a course substitution petition to the BE Undergraduate Advising Office. Courses with numbers 280-289 are not eligible. Undergraduate students require permission from the instructor to enroll in graduate courses.\nCSE 195 (if not used to satisfy the DC).\nAny course from the additional approved electives list .\nDigital Technology for Networking Focus\nStudents wishing to focus on digital technology for networking should consider including among their courses the following (lecture-lab combinations are counted as one course):\nCSE 157 has additional prerequisites.\nInternet Software Technology Focus\nStudents wishing to focus on Internet software technology should consider including among their courses the following:\nCSE 115A , CSE 117 , CSE 157 , and CSE 181 have additional prerequisites. Students may not receive credit for both CSE 180 and CSE 182 .\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in network and digital technology is satisfied by completing CSE 185E , Technical Writing for Computer Engineers.\nComprehensive Requirement\nOne of the following courses must be completed. This course can count as one of the five required electives.\nLecture-lab combinations count as one course. Students may petition to request approval to satisfy the comprehensive requirement with another engineering course having a substantial technology based project."
+}

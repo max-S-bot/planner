@@ -1,0 +1,219 @@
+{
+ "id": "community-studies-ba",
+ "name": "Community Studies B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/community-studies/community-studies-ba",
+ "division": "social-sciences-division",
+ "department": "community-studies",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CMMU 10"
+    ],
+    [
+     "CMMU 20"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Upper-Division Courses: core Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CMMU 100",
+    "CMMU 101",
+    "CMMU 105A",
+    "CMMU 105B",
+    "CMMU 105C",
+    "CMMU 107"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Topical Courses",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "CMMU 130",
+    "CMMU 132",
+    "CMMU 133",
+    "CMMU 134",
+    "CMMU 137",
+    "CMMU 141",
+    "CMMU 143",
+    "CMMU 145",
+    "CMMU 148",
+    "CMMU 149",
+    "CMMU 151",
+    "CMMU 156",
+    "CMMU 157",
+    "CMMU 160",
+    "CMMU 161",
+    "CMMU 162",
+    "CMMU 163",
+    "CMMU 164",
+    "CMMU 167",
+    "CMMU 186"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Topical Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ANTH 134",
+    "ANTH 136",
+    "ANTH 153",
+    "ANTH 194P"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r5",
+   "label": "Topical Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "EDUC 135",
+    "EDUC 173",
+    "EDUC 181"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r6",
+   "label": "Topical Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ENVS 158"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Topical Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "HAVC 141K",
+    "HAVC 141O",
+    "HAVC 142"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r8",
+   "label": "Topical Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "HIS 123"
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Topical Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "LALS 175"
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Topical Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "OAKS 153"
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "Topical Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "POLI 122",
+    "POLI 124",
+    "GCH 186"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r12",
+   "label": "Topical Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "PSYC 147A",
+    "PSYC 147B",
+    "PSYC 149",
+    "PSYC 153",
+    "PSYC 155",
+    "PSYC 159H"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r13",
+   "label": "Topical Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "SOCY 131",
+    "SOCY 176A",
+    "SOCY 177",
+    "SOCY 177E",
+    "SOCY 177G"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r14",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "CMMU 100"
+    ],
+    [
+     "CMMU 107"
+    ]
+   ]
+  },
+  {
+   "id": "r15",
+   "label": "Capstone Analytic Essay",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CMMU 107"
+   ]
+  },
+  {
+   "id": "r16",
+   "label": "Senior Thesis",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CMMU 195A",
+    "CMMU 195B",
+    "CMMU 195C"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Student-Directed Seminar (SDS): The SDS capstone option is reserved for exceptional students with a clear vision of a unique lower-division course they would like to offer other UC Santa Cruz students. Under the direction of a faculty adviser, the s…"
+ ],
+ "prose": "Community studies majors are required to take a total of 11 courses (one lower-division course in preparation for the major; seven upper-division core classes, two of which are 15 credits each; and three topical classes). In addition, they must successfully complete the senior capstone prior to graduation.\nLower-Division Courses\nTake one of the following:\nStudents are advised to complete this course as early as possible. CMMU 10 is offered in fall and CMMU 20 is offered in winter.\nUpper-Division Courses\nStudents complete the core curriculum and three topical courses. Topical courses must be completed prior to the full-time field study courses ( CMMU 105A , CMMU 105B , and CMMU 105C ).\nThe community studies core courses follow a sequential pattern and are only offered during specific academic quarters. It is very important to develop an academic plan as early as possible that takes the core curriculum sequence into account.\nCore Courses\nComplete all of the following courses:\nTopical Courses\nTake three courses from the lists below. Courses are separated by academic area. All three topical courses must be completed before a student begins full-time field study ( CMMU 105A - CMMU 105B - CMMU 105C ).\nTopical courses are an essential component of the community studies major because they help define the focus of students’ overall academic plan and their work on full-time field study. The topical courses also permit students to work across academic disciplines by taking courses from community studies affiliate faculty. Note that not all topical courses are offered every academic year.\nCommunity Studies\nAnthropology\nEducation\nEnvironmental Studies\nHistory of Art and Visual Culture\nHistory\nLatin American and Latino Studies\nOakes College\nPolitics\nPsychology\nSociology\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division DC requirement. The community studies program’s model of experiential pedagogy relies heavily on writing instruction to develop students’ analytical, reflexive, and communication skills. Although students in the major develop disciplinary writing skills throughout the core curriculum, they fulfill the DC requirement by completing these two courses:\nComprehensive Requirement\nSenior Capstone Requirement\nIn addition to the full-time field study, another distinctive feature of the major is the emphasis placed on the capstone. Each student must fulfill this requirement whether through a Capstone Analytic Essay, a senior thesis, or a student-directed seminar. For a thesis or student-directed seminar, the student must work directly with a faculty adviser.\nCapstone Analytic Essay\nAll students complete a Capstone Analytic Essay that incorporates field study observations and contextualizes their findings historically and theoretically. The minimum length is 25 pages, plus bibliography. The Capstone Analytic Essay is completed entirely in the following course:\nSenior Thesis\nOutstanding students may choose to complete a senior thesis, which is comprised of field-study observations, historical and theoretical contextualizations of the field study, and deeper analysis of the social justice issues and histories at the heart of the field study. The thesis also involves post-field-study research; typical length is 40–50 pages, including bibliography. The Capstone Analytic Essay completed during CMMU 107 will become the foundation for the thesis, whether as a template to be elaborated or as one or more chapters of the completed thesis. Students electing to write a senior thesis must have a faculty thesis adviser and under direction of the adviser, may enroll in the following courses for variable units in order to complete the thesis.\nStudent-Directed Seminar (SDS)\nThe SDS capstone option is reserved for exceptional students with a clear vision of a unique lower-division course they would like to offer other UC Santa Cruz students. Under the direction of a faculty adviser, the student develops and teaches a CMMU 42 course related to the student’s field study and academic coursework and submits a seminar completion report. Student-directed seminars required considerable advance planning; a proposal for the SDS must be completed before beginning the field study, i.e., a full year before the seminar would be offered. All proposed SDS courses must be reviewed and approved by the campus Academic Senate's Committee on Courses of Instruction."
+}

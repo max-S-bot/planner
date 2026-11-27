@@ -1,0 +1,594 @@
+{
+ "id": "biomolecular-engineering-and-bioinformatics-bs",
+ "name": "Biomolecular Engineering and Bioinformatics B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/biomolecular-engineering/biomolecular-engineering-and-bioinformatics-bs",
+ "division": "baskin-engineering",
+ "department": "biomolecular-engineering",
+ "requirements": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "kind": "choice",
+   "options": {
+    "Biomolecular Engineering Concentration": {
+     "id": "conc1",
+     "label": "Biomolecular Engineering Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c1-r1",
+       "label": "Biology",
+       "kind": "allOf",
+       "courses": [
+        "BIOL 20A"
+       ]
+      },
+      {
+       "id": "c1-r2",
+       "label": "General Chemistry",
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 3A",
+         "CHEM 3B",
+         "CHEM 3C"
+        ],
+        [
+         "CHEM 4A",
+         "CHEM 4AL",
+         "CHEM 4B",
+         "CHEM 4BL"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r3",
+       "label": "Organic Chemistry",
+       "kind": "allOf",
+       "courses": [
+        "CHEM 8A",
+        "CHEM 8B"
+       ]
+      },
+      {
+       "id": "c1-r4",
+       "label": "Laboratory Training",
+       "kind": "allOf",
+       "courses": [
+        "BME 21L",
+        "BME 22L"
+       ]
+      },
+      {
+       "id": "c1-r5",
+       "label": "Mathematics and Statistics",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 19A",
+         "MATH 19B"
+        ],
+        [
+         "MATH 20A",
+         "MATH 20B"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r6",
+       "label": "Mathematics and Statistics",
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 10"
+        ],
+        [
+         "MATH 21"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r7",
+       "label": "Mathematics and Statistics",
+       "kind": "oneOf",
+       "options": [
+        [
+         "STAT 7",
+         "STAT 7L"
+        ],
+        [
+         "STAT 131"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r8",
+       "label": "Physics",
+       "kind": "allOf",
+       "courses": [
+        "PHYS 5A",
+        "PHYS 15A",
+        "PHYS 5L",
+        "PHYS 5B",
+        "PHYS 5M"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r9",
+       "label": "Biochemistry and Molecular Biology",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "BIOC 100A",
+         "BIOC 100B"
+        ],
+        [
+         "BME 101",
+         "CHEM 103"
+        ],
+        [
+         "BME 101",
+         "BIOL 100"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r10",
+       "label": "Biomolecular Engineering",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BME 105",
+        "BME 110",
+        "BME 160",
+        "BME 163"
+       ]
+      },
+      {
+       "id": "c1-r11",
+       "label": "Biomolecular Engineering",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "BME 128",
+         "BME 128L"
+        ],
+        [
+         "BME 177",
+         "BME 177L"
+        ],
+        [
+         "BME 130",
+         "BME 123L"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r12",
+       "label": "Technical Writing",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BME 185"
+       ]
+      },
+      {
+       "id": "c1-r13",
+       "label": "Elective",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 115"
+        ],
+        [
+         "METX 100"
+        ],
+        [
+         "METX 140"
+        ],
+        [
+         "BIOC 100C"
+        ],
+        [
+         "BIOL 115"
+        ],
+        [
+         "BME 118"
+        ],
+        [
+         "BME 122H"
+        ],
+        [
+         "BME 123L"
+        ],
+        [
+         "AM 147"
+        ],
+        [
+         "BME 128"
+        ],
+        [
+         "BME 128L"
+        ],
+        [
+         "BME 130"
+        ],
+        [
+         "BME 132"
+        ],
+        [
+         "BME 140"
+        ],
+        [
+         "BME 175"
+        ],
+        [
+         "BME 177"
+        ],
+        [
+         "BME 177L"
+        ],
+        [
+         "BME 178"
+        ],
+        [
+         "ECE 104"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r14",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "BME 185"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r15",
+       "label": "Option 1: BME Team Design",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BME 129A",
+        "BME 129B",
+        "BME 129C"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r16",
+       "label": "Option 2: iGEM",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BME 180",
+        "BME 188A",
+        "BME 188B",
+        "BME 188C"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r17",
+       "label": "Option 3: Bioinformatics Capstone",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BME 205",
+        "BME 230A",
+        "BME 129C"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r18",
+       "label": "Option 4: Senior Thesis",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BME 195"
+       ]
+      }
+     ]
+    },
+    "Bioinformatics Concentration": {
+     "id": "conc2",
+     "label": "Bioinformatics Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c2-r1",
+       "label": "Biology",
+       "kind": "allOf",
+       "courses": [
+        "BIOL 20A"
+       ]
+      },
+      {
+       "id": "c2-r2",
+       "label": "General Chemistry",
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 3A",
+         "CHEM 3B",
+         "CHEM 3C"
+        ],
+        [
+         "CHEM 4A",
+         "CHEM 4B",
+         "CHEM 4AL",
+         "CHEM 4BL"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r3",
+       "label": "Organic Chemistry",
+       "kind": "allOf",
+       "courses": [
+        "CHEM 8A"
+       ]
+      },
+      {
+       "id": "c2-r4",
+       "label": "Computer Science and Engineering",
+       "kind": "allOf",
+       "courses": [
+        "CSE 16",
+        "CSE 30"
+       ]
+      },
+      {
+       "id": "c2-r5",
+       "label": "Mathematics",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 19A",
+         "MATH 19B"
+        ],
+        [
+         "MATH 20A",
+         "MATH 20B"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r6",
+       "label": "Mathematics",
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 10"
+        ],
+        [
+         "MATH 21"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r7",
+       "label": "Mathematics",
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 30"
+        ],
+        [
+         "MATH 22"
+        ],
+        [
+         "MATH 23A",
+         "MATH 23B"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r8",
+       "label": "Statistics",
+       "kind": "oneOf",
+       "options": [
+        [
+         "CSE 40"
+        ],
+        [
+         "STAT 132"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r9",
+       "label": "Data Structures and Algorithms",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "CSE 101"
+        ],
+        [
+         "CSE 101P"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r10",
+       "label": "Biochemistry and Molecular Biology",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "BIOC 100A"
+        ],
+        [
+         "BIOL 100"
+        ],
+        [
+         "BME 101"
+        ],
+        [
+         "CHEM 103"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r11",
+       "label": "Biomolecular Engineering",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BME 105",
+        "BME 110",
+        "BME 160",
+        "BME 163"
+       ]
+      },
+      {
+       "id": "c2-r12",
+       "label": "Statistics",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "STAT 131"
+       ]
+      },
+      {
+       "id": "c2-r13",
+       "label": "Modeling and Design",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "CSE 142"
+        ],
+        [
+         "CSE 144"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r14",
+       "label": "Technical Writing",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BME 185"
+       ]
+      },
+      {
+       "id": "c2-r15",
+       "label": "Elective",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 115"
+        ],
+        [
+         "AM 147"
+        ],
+        [
+         "BME 118"
+        ],
+        [
+         "BME 122H"
+        ],
+        [
+         "BME 123L"
+        ],
+        [
+         "BME 128"
+        ],
+        [
+         "BME 128L"
+        ],
+        [
+         "BME 130"
+        ],
+        [
+         "BME 132"
+        ],
+        [
+         "BME 140"
+        ],
+        [
+         "BME 175"
+        ],
+        [
+         "BME 177"
+        ],
+        [
+         "BME 177L"
+        ],
+        [
+         "BME 178"
+        ],
+        [
+         "BIOC 100B"
+        ],
+        [
+         "CSE 142"
+        ],
+        [
+         "CSE 144"
+        ],
+        [
+         "CSE 182"
+        ],
+        [
+         "METX 100"
+        ],
+        [
+         "METX 140"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r16",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "BME 185"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r17",
+       "label": "Option 1: Bioinformatics Capstone",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BME 205",
+        "BME 230A",
+        "BME 129C"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r18",
+       "label": "Option 2: Senior Thesis",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BME 195"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "prose": "Biomolecular engineering concentration majors must complete the following courses. Some courses may be satisfied via exam credit .\nLower-Division Courses\nBiology\nBioethics\nGeneral Chemistry\nCHEM 3B and 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nOrganic Chemistry\nAll of the following courses:\nCHEM 8B is a prerequisite for BIOC 100A , BIOL 100 , and CHEM 103 .\nBoth CHEM 8A and CHEM 8B are required for all biomolecular concentration students.\nLaboratory Training\nAll of the following courses:\nMathematics and Statistics\nOne of the following options:\nPlus one of the following:\nPlus one of these options:\nSTAT 131 : see prerequisites.\nPhysics\nUpper-Division Courses\nBiochemistry and Molecular Biology\nChoose one of the following options:\nCHEM 8B is a prerequisite for BIOC 100A , BIOL 100 , and CHEM 103 .\nBIOE 20B is a prerequisite for BIOL 100 .\nBIOC 100A and BIOC 100B are strongly preferred for students who plan to pursue research in protein engineering, genetics, molecular biology, or biochemistry-related fields.\nBiomolecular Engineering\nAll of these courses:\nStudents may substitute BIOL 105 for BME 105 , although BME 105 is strongly recommended.\nStudents may substitute CSE 20 for BME 160 , although BME 160 is strongly recommended. CSE 20 has a test-out exam that will also be accepted.\nPlus one of the following Modeling/Design sequences:\nTechnical Writing\nThis also satisfies the Disciplinary Communication (DC) requirement.\nElective\nOne of the following:\nGraduate courses must be numbered BME 201 -279.\nThis course cannot satisfy other requirements of the major.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. Biomolecular engineering and bioinformatics majors satisfy the DC requirement by completing the following course:\nComprehensive Requirement\nAll biomolecular engineering concentration students must complete a senior capstone project as a group project, as a series of Advanced Bioinformatics courses, or as an individual senior thesis doing research in a faculty laboratory.\nNote that the Technical Writing requirement is a prerequisite for all the capstone options, including the senior thesis. Students pursuing the senior thesis option must write a two-page thesis proposal and seek approval of their project from the undergraduate director in the quarter preceding the independent study courses, typically spring quarter of the third year. Students are responsible for ensuring that they meet the prerequisites for whichever capstone they choose.\nTo complete the senior capstone requirement, biomolecular engineering concentration students must complete one of the following options:\nOption 1: BME Team Design\nOption 2: iGEM\nPermission code required for enrollment in BME 188A , BME 188B , and BME 188C . Only students who have interviewed and been selected for the iGEM team in fall of their junior year may register for these courses.\nOption 3: Bioinformatics Capstone\nFor students pursuing this capstone, we recommend taking an additional programming course such as CSE 30 .\nOption 4: Senior Thesis\nThe thesis option consists of three quarters of BME 195 , where students conduct research in biomolecular engineering or related field such as chemistry, biology, or biochemistry. Students pursuing the senior thesis option must write a two-page thesis proposal and seek approval of their project from the undergraduate director in the quarter preceding the first quarter of BME 195 . Students typically complete 15 credits of BME 195 during their senior year as follows: 5 credits per quarter fall/winter/spring.\nPermission code required for enrollment in BME 195 . Permission code will be provided after student submits proposal (prior to first quarter of BME 195 ) or progress report (prior to second and third quarters of BME 195 ).\nExit Requirements\nStudents are required to submit a portfolio, exit survey, and attend an exit interview.\nThe portfolios must be turned in electronically as PDF files by the last day of the quarter of graduation, and will be reviewed quarterly by the undergraduate director.\nPortfolios must contain the following:\nA substantial written report on a modeling/design project. This is typically satisfied by a senior thesis, or a written capstone project report.\nSlides from a substantial verbal presentation. This is typically satisfied by a capstone design presentation, Stem Cell Engineering, or other design courses.\nA research poster. This is typically satisfied by a senior thesis poster or a capstone design project poster, presented at the undergraduate poster symposium.\nThe three parts of the portfolio should represent at least two different design projects. If a senior thesis is completed, it must be provided as the written report. If a capstone project is completed, it must be provided as one (or more) of the three submissions.\nExit interviews are scheduled during the last week of the quarter by Baskin Engineering advising office, generally as small group interviews.\nBioinformatics concentration majors must complete the following courses. Some courses may be satisfied via exam credit .\nLower-Division Courses\nBiology\nBioethics\nGeneral Chemistry\nCHEM 3B and 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nOrganic Chemistry\nComputer Science and Engineering\nAll of the following courses:\nMathematics\nOne of the following options:\nPlus one of the following:\nPlus one of the following:\nStatistics\nOne of the following:\nCSE 40 has a test-out option which can satisfy this requirement.\nUpper-Division Courses\nData Structures and Algorithms\nOne of the following courses:\nCSE 101 has an additional prerequisite of CSE 13S .\nBiochemistry and Molecular Biology\nOne of the following courses:\nCHEM 8B is a prerequisite for BIOC 100A , BIOL 100 , and CHEM 103 .\nBIOE 20B is a prerequisite for BIOL 100 .\nBME 101 is preferred.\nBiomolecular Engineering\nAll of these courses:\nStudents may substitute BIOL 105 for BME 105 , although BME 105 is strongly recommended.\nStudents may substitute CSE 20 for BME 160 , although BME 160 is strongly recommended. CSE 20 has a test-out exam that will also be accepted.\nStatistics\nModeling and Design\nOne of the following:\nTechnical Writing\nAlso satisfies the Disciplinary Communication (DC) requirement.\nElective\nOne of the following:\nGraduate courses must be numbered BME 201 -279.\nCourses satisfying an elective cannot be used to satisfy other requirements of the major.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. BMEB majors satisfy the DC requirement by completing the following course.\nComprehensive Requirement\nAll bioinformatics concentration students must complete a senior capstone project through one of the following options.\nNote that the Technical Writing requirement BME 185 is a prerequisite for all capstone options. Students are responsible for ensuring that they meet the prerequisites for whichever capstone they choose.\nOption 1: Bioinformatics Capstone\nOption 2: Senior Thesis\nThe thesis option consists of three quarters of BME 195 , where students conduct research in biomolecular engineering or related field such as chemistry, biology, or biochemistry. Students pursuing the senior thesis option must write a two-page thesis proposal and seek approval of their project from the undergraduate director in the quarter preceding the first quarter of BME 195 . Students typically complete 15 credits of BME 195 during their senior year as follows: 5 credits per quarter fall/winter/spring.\nPermission code required for enrollment in BME 195 . Permission code will be provided after student submits proposal (prior to first quarter of BME 195 ) or progress report (prior to second and third quarters of BME 195 ).\nExit Requirements\nStudents are required to submit a portfolio, exit survey, and attend an exit interview.\nThe portfolios must be turned in electronically as PDF files by the last day of the quarter of graduation, and will be reviewed quarterly by the undergraduate director.\nPortfolios must contain the following:\nA substantial written report on a modeling/design project. This is typically satisfied by a written capstone project report.\nSlides from a substantial verbal presentation. This is typically satisfied by a capstone design presentation, Stem Cell Engineering, or other design courses.\nA research poster. This is typically satisfied by a capstone design project poster, presented at the undergraduate poster symposium.\nThe three parts of the portfolio should represent at least two different design projects. If a senior thesis is completed, it must be provided as the written report. If a capstone project is completed, it must be provided as one (or more) of the three submissions.\nExit interviews are scheduled during the last week of the quarter by the Baskin Engineering advising office, generally as small group interviews."
+}

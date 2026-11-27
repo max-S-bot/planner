@@ -1,0 +1,479 @@
+{
+ "id": "chemistry-bs",
+ "name": "Chemistry B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/chemistry-and-biochemistry/chemistry-bs",
+ "division": "physical-and-biological-sciences-division",
+ "department": "chemistry-and-biochemistry",
+ "requirements": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "kind": "choice",
+   "options": {
+    "General Major": {
+     "id": "conc1",
+     "label": "General Major",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c1-r1",
+       "label": "General Chemistry",
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 3A",
+         "CHEM 3B",
+         "CHEM 3C"
+        ],
+        [
+         "CHEM 4BL",
+         "CHEM 4A",
+         "CHEM 4B",
+         "CHEM 4AL"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r2",
+       "label": "Calculus",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 11A",
+         "MATH 11B"
+        ],
+        [
+         "MATH 19A",
+         "MATH 19B"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r3",
+       "label": "Multivariable Calculus",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 22"
+        ],
+        [
+         "MATH 23A",
+         "MATH 23B"
+        ],
+        [
+         "AM 30"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r4",
+       "label": "Advanced Mathematics",
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 10"
+        ],
+        [
+         "MATH 21"
+        ],
+        [
+         "MATH 24"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r5",
+       "label": "Physics",
+       "kind": "oneOf",
+       "options": [
+        [
+         "PHYS 5A",
+         "PHYS 5B",
+         "PHYS 5C",
+         "PHYS 5L",
+         "PHYS 5M",
+         "PHYS 5N"
+        ],
+        [
+         "PHYS 6A",
+         "PHYS 6B",
+         "PHYS 6C",
+         "PHYS 6L",
+         "PHYS 6M",
+         "PHYS 6N"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r6",
+       "label": "Organic Chemistry",
+       "kind": "allOf",
+       "courses": [
+        "CHEM 8A",
+        "CHEM 8B",
+        "CHEM 8L",
+        "CHEM 8M"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r7",
+       "label": "Intermediate Organic Chemistry",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "CHEM 110",
+        "CHEM 110L"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r8",
+       "label": "Inorganic Chemistry",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "CHEM 151A",
+        "CHEM 151L"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r9",
+       "label": "Biochemistry",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "CHEM 103"
+       ]
+      },
+      {
+       "id": "c1-r10",
+       "label": "Physical Chemistry",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "CHEM 163A",
+        "CHEM 163B",
+        "CHEM 163C",
+        "CHEM 164"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r11",
+       "label": "Electives",
+       "upperDivision": true,
+       "kind": "pick",
+       "count": 2,
+       "pool": [
+        "BIOC 100C",
+        "CHEM 122",
+        "CHEM 124",
+        "CHEM 143",
+        "CHEM 144",
+        "CHEM 151B",
+        "CHEM 156C",
+        "CHEM 169",
+        "CHEM 171",
+        "METX 101",
+        "OCEA 120",
+        "OCEA 121",
+        "PHYS 156",
+        "PHYS 161",
+        "PHYS 180"
+       ]
+      },
+      {
+       "id": "c1-r12",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 151L"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r13",
+       "label": "Disciplinary Communication (DC) Requirement: one of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 124"
+        ],
+        [
+         "CHEM 146A"
+        ],
+        [
+         "CHEM 146B"
+        ],
+        [
+         "CHEM 146C"
+        ],
+        [
+         "CHEM 160L"
+        ],
+        [
+         "CHEM 161L"
+        ],
+        [
+         "CHEM 186L"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r14",
+       "label": "Comprehensive Requirement",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "CHEM 151L"
+       ]
+      },
+      {
+       "id": "c1-r15",
+       "label": "Comprehensive Requirement: one of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 124"
+        ],
+        [
+         "CHEM 146A"
+        ],
+        [
+         "CHEM 146B"
+        ],
+        [
+         "CHEM 146C"
+        ],
+        [
+         "CHEM 160L"
+        ],
+        [
+         "CHEM 161L"
+        ],
+        [
+         "CHEM 186L"
+        ]
+       ]
+      }
+     ]
+    },
+    "Biochemistry Concentration": {
+     "id": "conc2",
+     "label": "Biochemistry Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c2-r1",
+       "label": "General Chemistry",
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 3A",
+         "CHEM 3B",
+         "CHEM 3C"
+        ],
+        [
+         "CHEM 4A",
+         "CHEM 4B",
+         "CHEM 4AL",
+         "CHEM 4BL"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r2",
+       "label": "Calculus",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 11A",
+         "MATH 11B"
+        ],
+        [
+         "MATH 19A",
+         "MATH 19B"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r3",
+       "label": "Multivariable Calculus",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 22"
+        ],
+        [
+         "MATH 23A",
+         "MATH 23B"
+        ],
+        [
+         "AM 30"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r4",
+       "label": "Advanced Mathematics",
+       "kind": "oneOf",
+       "options": [
+        [
+         "AM 10"
+        ],
+        [
+         "MATH 21"
+        ],
+        [
+         "MATH 24"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r5",
+       "label": "Introductory Biology",
+       "kind": "allOf",
+       "courses": [
+        "BIOL 20A",
+        "BIOE 20B"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r6",
+       "label": "Physics",
+       "kind": "oneOf",
+       "options": [
+        [
+         "PHYS 5A",
+         "PHYS 5B",
+         "PHYS 5C",
+         "PHYS 5L",
+         "PHYS 5M",
+         "PHYS 5N"
+        ],
+        [
+         "PHYS 6A",
+         "PHYS 6B",
+         "PHYS 6C",
+         "PHYS 6L",
+         "PHYS 6M",
+         "PHYS 6N"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r7",
+       "label": "Organic Chemistry",
+       "kind": "allOf",
+       "courses": [
+        "CHEM 8A",
+        "CHEM 8B",
+        "CHEM 8L",
+        "CHEM 8M"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r8",
+       "label": "Intermediate Organic Chemistry",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "CHEM 110",
+        "CHEM 110L"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r9",
+       "label": "Inorganic Chemistry",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "CHEM 151A",
+        "CHEM 151L"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r10",
+       "label": "Biochemistry",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "BIOC 100A",
+        "BIOC 100B",
+        "BIOC 100C"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r11",
+       "label": "Physical Chemistry",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "CHEM 163A",
+        "CHEM 163B",
+        "CHEM 163C"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r12",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 151L"
+        ],
+        [
+         "BIOC 110L",
+         "CHEM 124",
+         "CHEM 146A",
+         "CHEM 146B",
+         "CHEM 146C",
+         "CHEM 160L",
+         "CHEM 161L",
+         "CHEM 186L"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r13",
+       "label": "Comprehensive Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 151L"
+        ],
+        [
+         "BIOC 110L",
+         "CHEM 124",
+         "CHEM 146A",
+         "CHEM 146B",
+         "CHEM 146C",
+         "CHEM 160L",
+         "CHEM 161L",
+         "CHEM 186L"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "prose": "The bachelor of science (B.S.) major program is designed for students who intend to pursue a professional career in chemistry. It is rigorous and broadly based. The course requirements for the B.S. major are as follows; please refer to each course description for a detailed listing of prerequisites. Some courses may be satisfied via exam credit.\nLower-Division Courses\nGeneral Chemistry:\nCHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nCalculus:\nChoose one of the following options:\nA student may combine the MATH 11 and MATH 19 series in accordance with the Mathematics Department’s Calculus Series Transition Policy.\nMultivariable Calculus:\nChoose one of the following options:\nAdvanced Mathematics:\nChoose one of the following courses:\nPhysics:\nChoose one of the following options:\nA student may combine the PHYS 5 series with the PHYS 6 series to complete this portion of the major requirement(s) but should contact a Chemistry & Biochemistry Department advisor to make sure the Physics Transition policies will be satisfied.\nOrganic Chemistry:\nBy permission and invitation of the instructor, students may substitute CHEM 8M with CHEM 8N , Honors Organic Chemistry Lab. This course is designed to introduce the exceptional student to many of the techniques associated with organic chemistry while taking part in an active organic chemistry research experience.\nUpper-Division Courses\nIntermediate Organic Chemistry:\nBy permission and invitation of the instructor, students may substitute CHEM 110L with CHEM-110N \" style=\"text-decoration: none\"> CHEM 110N , Honors Organic Chemistry Lab. This course is designed to introduce the exceptional student to many of the techniques associated with organic chemistry while taking part in an active organic chemistry research experience.\nInorganic Chemistry:\nSatisfies part of the Disciplinary Communication (DC) and Comprehensive requirements.\nBiochemistry:\nStudents who plan to do advanced work in biochemistry and molecular biology should take the biochemistry and molecular biology (BIOC) 100ABC series. Completing the series will fulfill the requirement of CHEM-103 \"> CHEM 103 (Biochemistry) plus fulfill one elective. Students who have finished CHEM-103 \"> CHEM 103 can, with instructor permission, enroll in BIOC-100C \"> BIOC 100C without taking BIOC-100A \"> BIOC 100A and BIOC-100B \"> BIOC 100B .\nPhysical Chemistry:\nElectives\nAt least two from the following list:\nTo receive certification from the American Chemical Society, students must complete CHEM 122 .\nStudents may also satisfy the elective requirement by completing a chemistry graduate course with permission from the instructor and department. Please consult with chemistry & biochemistry major advising before enrolling.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division Disciplinary Communication (DC) Requirement. The DC Requirement for the bachelor of science (B.S.) degree in chemistry is satisfied by completing:\nPlus one of the following courses:\nNote: CHEM 160L requires completion of CHEM 160J and CHEM 160K as prerequisites, and CHEM 161L requires CHEM 161J and CHEM 161K as prerequisites.\nComprehensive Requirement\nThe comprehensive requirement is a part of all UCSC degrees. For the chemistry B.S., this requirement can be satisfied by receiving a passing grade in the upper-division labs listed below. These courses provide modern, individualized training in the discipline thus serving as relevant capstone experiences.\nPlus one of the following courses:\nNote: CHEM 160L requires completion of CHEM 160J and CHEM 160K as prerequisites, and CHEM 161L requires CHEM 161J and CHEM 161K as prerequisites.\nLower-Division Courses\nGeneral Chemistry:\nCHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nCalculus:\nChoose one of the following options:\nStudents may combine the MATH 11 and MATH 19 series in accordance with the Mathematics Department’s Calculus Series Transition Policy .\nMultivariable Calculus:\nAdvanced Mathematics:\nChoose one of the following courses:\nIntroductory Biology:\nPhysics:\nChoose one of the following options:\nA student may combine the PHYS 5 series with the PHYS 6 series to complete this portion of the major requirement(s) but should contact a Chemistry & Biochemistry Department advisor to make sure the Physics Transition policies will be satisfied.\nOrganic Chemistry:\nBy permission and invitation of the instructor, students may substitute CHEM-8M \" style=\"text-decoration: none\"> CHEM 8M with CHEM-8N \" style=\"text-decoration: none\"> CHEM 8N , Honors Organic Chemistry Lab. This course is designed to introduce the exceptional student to many of the techniques associated with organic chemistry while taking part in an active organic chemistry research experience.\nUpper-Division Courses\nIntermediate Organic Chemistry:\nBy permission and invitation of the instructor, students may substitute CHEM-110L \" style=\"text-decoration: none\"> CHEM 110L with CHEM 110N , Honors Organic Chemistry Lab. This course is designed to introduce the exceptional student to many of the techniques associated with organic chemistry while taking part in an active organic chemistry research experience.\nInorganic Chemistry:\nSatisfies part of the Disciplinary Communication (DC) and Comprehensive requirements.\nBiochemistry:\nSatisfies part of the the Disciplinary Communication (DC) and Comprehensive requirements.\nNote: CHEM 160L requires completion of CHEM 160J and CHEM 160K as prerequisites, and CHEM 161L requires completion of CHEM 161J and CHEM 161K as prerequisites.\nPhysical Chemistry:\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division Disciplinary Communication (DC) Requirement. The DC Requirement in chemistry with a biochemistry concentration is satisfied by completing the following. This also satisfies the Comprehensive Requirement.\nNote: CHEM 160L requires completion of CHEM 160J and CHEM 160K as prerequisites, and CHEM 161L requires completion of CHEM 161J and CHEM 161K as prerequisites.\nComprehensive Requirement\nThe comprehensive requirement is a part of all UC Santa Cruz degrees. For the chemistry B.S with a biochemistry concentration, this requirement can be satisfied by receiving a passing grade in the upper-division labs listed below. These courses provide modern, individualized training in the discipline thus serving as relevant capstone experiences. This also satisfies the Disciplinary Communication (DC) requirement.\nNote: CHEM 160L requires completion of CHEM 160J and CHEM 160K as prerequisites, and CHEM 161L requires completion of CHEM 161J and CHEM 161K as prerequisites."
+}

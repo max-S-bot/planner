@@ -1,0 +1,244 @@
+{
+ "id": "economicsmathematics-combined-ba",
+ "name": "Economics/Mathematics Combined B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/economics/economicsmathematics-combined-ba",
+ "division": "social-sciences-division",
+ "department": "economics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: economics Required Courses",
+   "kind": "allOf",
+   "courses": [
+    "ECON 1",
+    "ECON 2"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: mathematics Required Courses",
+   "kind": "allOf",
+   "courses": [
+    "MATH 19A",
+    "MATH 19B",
+    "MATH 21"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: mathematics Required Courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 22"
+    ],
+    [
+     "MATH 23A",
+     "MATH 23B"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: the following statistics courses",
+   "kind": "allOf",
+   "courses": [
+    "STAT 17",
+    "STAT 17L"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Courses: economics Required Courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 100A"
+    ],
+    [
+     "ECON 100M"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Upper-Division Courses: economics Required Courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 100B"
+    ],
+    [
+     "ECON 100N"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Upper-Division Courses: economics Required Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ECON 113"
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Upper-Division Courses: mathematics Required Courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "MATH 100",
+    "MATH 105A"
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Economics Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "ECON 101",
+    "ECON 114",
+    "ECON 115",
+    "ECON 120",
+    "ECON 121",
+    "ECON 124",
+    "ECON 125",
+    "ECON 130",
+    "ECON 131",
+    "ECON 133",
+    "ECON 135",
+    "ECON 136",
+    "ECON 138",
+    "ECON 139A",
+    "ECON 139B",
+    "ECON 140",
+    "ECON 141",
+    "ECON 142",
+    "ECON 149",
+    "ECON 150",
+    "ECON 156",
+    "ECON 159",
+    "ECON 160B",
+    "ECON 161A",
+    "ECON 164",
+    "ECON 165",
+    "ECON 170",
+    "ECON 171",
+    "ECON 175",
+    "ECON 180",
+    "ECON 182",
+    "ECON 188"
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Mathematics Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "AM 114",
+    "AM 147",
+    "MATH 105B",
+    "MATH 106",
+    "MATH 107",
+    "MATH 114",
+    "MATH 115",
+    "MATH 116",
+    "MATH 117",
+    "MATH 124",
+    "MATH 134",
+    "MATH 140",
+    "MATH 145",
+    "MATH 145L",
+    "MATH 148",
+    "MATH 148L",
+    "MATH 152",
+    "STAT 131",
+    "STAT 132"
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "Option 1: Economics",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 104"
+    ],
+    [
+     "ECON 197"
+    ]
+   ]
+  },
+  {
+   "id": "r12",
+   "label": "Option 2: Mathematics",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "MATH 100"
+   ]
+  },
+  {
+   "id": "r13",
+   "label": "Option 2: Mathematics",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 194"
+    ],
+    [
+     "MATH 195"
+    ]
+   ]
+  },
+  {
+   "id": "r14",
+   "label": "Comprehensive Requirement: choose one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 100A"
+    ],
+    [
+     "ECON 100M"
+    ]
+   ]
+  },
+  {
+   "id": "r15",
+   "label": "Comprehensive Requirement: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 100B"
+    ],
+    [
+     "ECON 100N"
+    ]
+   ]
+  },
+  {
+   "id": "r16",
+   "label": "Comprehensive Requirement: the following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ECON 113"
+   ]
+  }
+ ],
+ "prose": "Lower-Division Courses\nEconomics Required Courses\nTake the following courses:\nMathematics Required Courses\nTake the following courses:\nPlus one of the following options:\nMATH 11A , MATH 11B , MATH 23A may be taken to satisfy the mathematics content only by petition via the Mathematics Department.\nPlus the following statistics courses:\nEnrollment in STAT 17 requires concurrent enrollment in STAT 17L (2-credit lab). Any transfer credit for STAT 17 and STAT 17L will be evaluated on a case-by-case basis. Students should contact the undergraduate advisors by emailing econ_ugrad_coor@ucsc.edu .\nSuccessful completion of one of the mathematics calculus sequences from the list above is required for all economics majors, and must be taken before enrollment in ECON 100A (or ECON 100M ), ECON 100B (or ECON 100N ), and ECON 113 . Students are advised to complete the mathematics courses as early as possible in their academic career.\nTransfer students interested in the combined economics/mathematics major are encouraged to complete as many lower-division mathematics and statistics courses as they can prior to transferring. The courses need to be equivalent to MATH 19A , MATH 19B , MATH 21 and MATH 22 or MATH 23A and MATH 23B .\nUpper-Division Courses\nEconomics Required Courses\nChoose one of the following courses:\nPlus one of the following courses:\nPlus the following course:\nMathematics Required Courses\nTake both of these courses:\nElectives\nStudents complete five electives. Two courses in economics and three in mathematics, as follows:\nEconomics Electives\nChoose two from the following:\nMathematics Electives\nChoose three from the following:\nNote: Lecture/lab combinations (i.e., MATH 145 and MATH 145L , MATH 148 and MATH 148L ) count as one course.\nDisciplinary Communication (DC) Requirement\nAll undergraduate majors must satisfy the campus’ Disciplinary Communication (DC) requirement. The DC requirement in the economics/mathematics combined major is satisfied by completing one of the following options:\nOption 1: Economics\nTake one of the following:\nOption 2: Mathematics\nTake this course\nPlus one of the following courses:\nComprehensive Requirement\nThe comprehensive requirement is satisfied by passing the following intermediate core courses with grades of C/P or better here at UC Santa Cruz:\nChoose one of the following courses:\nPlus one of the following courses:\nPlus the following course:\nStudents may elect to complete a senior thesis with consent of an instructor in addition to completing the intermediate core courses."
+}

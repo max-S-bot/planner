@@ -100,6 +100,9 @@ const index = {
 };
 
 fs.mkdirSync(path.join(outDir, 'programs'), { recursive: true });
+// The program list is maintained by scripts/scrape-ucsc-programs.mjs once it has run: keep it.
+const existingIndex = fs.existsSync(path.join(outDir, 'index.json')) ? JSON.parse(fs.readFileSync(path.join(outDir, 'index.json'), 'utf8')) : null;
+if (existingIndex?.programsFile) { index.programs = existingIndex.programs; index.programsFile = existingIndex.programsFile; }
 const write = (f, v) => fs.writeFileSync(path.join(outDir, f), JSON.stringify(v, null, 2) + '\n');
 write('index.json', index);
 write('courses.json', courses);

@@ -26,6 +26,13 @@ function choose(select: HTMLSelectElement, value: string) {
   select.value = value;
   select.dispatchEvent(new Event('change'));
 }
+function addProgram(query: string, name: string) {
+  const input = document.querySelector<HTMLInputElement>('input[aria-label="Search programs"]')!;
+  input.value = query;
+  input.dispatchEvent(new Event('input'));
+  const row = [...document.querySelectorAll('.bank .bi')].find((li) => li.querySelector('b')?.textContent === name)!;
+  row.querySelector<HTMLButtonElement>('button')!.click();
+}
 function check(label: string) {
   const input = byText<HTMLLabelElement>('label', label).querySelector('input')!;
   input.checked = !input.checked;
@@ -40,7 +47,7 @@ describe('start screen', () => {
     const create = byText<HTMLButtonElement>('button', 'Create plan');
     expect(create.disabled).toBe(true);
 
-    check('Applied Mathematics B.S.');
+    addProgram('applied math', 'Applied Mathematics B.S.');
     choose(document.querySelector<HTMLSelectElement>('select[aria-label="College"]')!, 'crown');
     expect(document.getElementById('welcome')!.textContent).toContain('Adds CRWN 1A (summer before you start) and CRWN 1');
     choose(document.querySelector<HTMLSelectElement>('select[aria-label="Exam to add"]')!, 'ap-mathematics-calculus-bc');
@@ -97,7 +104,7 @@ describe('planner', () => {
     expect(JSON.parse(localStorage.getItem('degree-planner:plan')!).placements).toEqual({});
 
     byText<HTMLButtonElement>('button', 'Plan').click();
-    check('Statistics');
+    addProgram('statistics minor', 'Statistics');
     expect(plan.programs.map((p) => p.id)).toEqual(['am-bs', 'stat-minor']);
     byText<HTMLButtonElement>('button', 'Close plan').click();
     expect(closed).toBe(true);
@@ -214,5 +221,29 @@ describe('planner', () => {
     expect(document.getElementById('panel')!.textContent).toContain('You tested out of this course.');
     byText<HTMLButtonElement>('#panel button', 'Undo test-out').click();
     expect(plan.testOuts).toEqual([]);
+  });
+
+  it('searches programs, shows draft status, and renders a concentration choice', () => {
+    const plan = basePlan();
+    plan.programs = [];
+    showPlanner(cat, plan, () => {});
+    byText<HTMLButtonElement>('#panel .tabs button', 'Plan').click();
+    const input = document.querySelector<HTMLInputElement>('input[aria-label="Search programs"]')!;
+    input.value = 'computer engineering';
+    input.dispatchEvent(new Event('input'));
+    const results = [...document.querySelectorAll('#panel .bank .bi b')].map((b) => b.textContent);
+    expect(results).toContain('Computer Engineering B.S.');
+    addProgram('computer engineering', 'Computer Engineering B.S.');
+    expect(plan.programs.map((p) => p.id)).toEqual(['computer-engineering-bs']);
+    // Its concentration choice appears with the program.
+    const conc = document.querySelector<HTMLSelectElement>('#panel .choice select')!;
+    expect([...conc.options].map((o) => o.value)).toContain('Networks');
+    choose(conc, 'Networks');
+    expect(plan.programs[0].choices.concentration).toBe('Networks');
+
+    byText<HTMLButtonElement>('#panel .tabs button', 'Requirements').click();
+    const panel = document.getElementById('panel')!.textContent!;
+    expect(panel).toContain('Generated automatically from the catalog and not yet reviewed');
+    expect(panel).toContain('Concentration — Networks');
   });
 });

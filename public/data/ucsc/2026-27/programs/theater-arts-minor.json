@@ -1,0 +1,181 @@
+{
+ "id": "theater-arts-minor",
+ "name": "Theater Arts Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/arts-division/performance-play-and-design/theater-arts-minor",
+ "division": "arts-division",
+ "department": "performance-play-and-design",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: complete one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "THEA 61A"
+    ],
+    [
+     "THEA 61B"
+    ],
+    [
+     "THEA 61C"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "THEA 10"
+    ],
+    [
+     "THEA 20"
+    ],
+    [
+     "THEA 21"
+    ],
+    [
+     "THEA 30"
+    ],
+    [
+     "THEA 31A"
+    ],
+    [
+     "THEA 31B"
+    ],
+    [
+     "THEA 31C"
+    ],
+    [
+     "THEA 31L"
+    ],
+    [
+     "THEA 31M"
+    ],
+    [
+     "THEA 33C"
+    ],
+    [
+     "THEA 36"
+    ],
+    [
+     "THEA 37"
+    ],
+    [
+     "THEA 40"
+    ],
+    [
+     "THEA 80Z"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: the following production fundamentals course",
+   "kind": "allOf",
+   "courses": [
+    "THEA 50"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "History/theory/critical studies courses",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "THEA 100A",
+    "THEA 100B",
+    "THEA 100C",
+    "THEA 100W",
+    "THEA 104",
+    "THEA 108",
+    "THEA 113",
+    "THEA 116A",
+    "THEA 122",
+    "THEA 160",
+    "THEA 161",
+    "THEA 161B",
+    "THEA 161C",
+    "THEA 161D",
+    "THEA 161H",
+    "THEA 161M",
+    "THEA 161P",
+    "THEA 161Q",
+    "THEA 161S",
+    "THEA 161T",
+    "THEA 161U",
+    "THEA 163A",
+    "THEA 163E",
+    "THEA 163G",
+    "THEA 163H",
+    "THEA 163K",
+    "THEA 164",
+    "THEA 165",
+    "THEA 166",
+    "THEA 167",
+    "THEA 168",
+    "LIT 111D"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Studio Courses",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "THEA 114",
+    "THEA 115A",
+    "THEA 115B",
+    "THEA 117A",
+    "THEA 118",
+    "THEA 119",
+    "THEA 120",
+    "THEA 121",
+    "THEA 123",
+    "THEA 124",
+    "THEA 126",
+    "THEA 126M",
+    "THEA 131A",
+    "THEA 131B",
+    "THEA 131C",
+    "THEA 131L",
+    "THEA 135",
+    "THEA 136",
+    "THEA 137",
+    "THEA 137A",
+    "THEA 141",
+    "THEA 142",
+    "THEA 145R",
+    "THEA 139",
+    "THEA 151",
+    "THEA 151A",
+    "THEA 151I",
+    "THEA 152",
+    "THEA 155",
+    "THEA 157",
+    "THEA 158",
+    "THEA 159"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "The following DO NOT satisfy theater arts minor requirements",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "THEA 55A",
+    "THEA 55B",
+    "THEA 190",
+    "THEA 198",
+    "THEA 199"
+   ],
+   "unverified": true
+  }
+ ],
+ "prose": "Complete the following requirements. This program does not have a letter grade policy aside from the university's Pass/No Pass limit and minimum grade requirement (more information is available on the university's Pass/No Pass web page)\nLower-Division Courses\nComplete one of the following:\nPlus one of the following:\nStudents should choose a course within their area of focus.\nPlus the following production fundamentals course:\nStudents are highly encouraged to contact the department advisor early to learn about the unique enrollment process for THEA 50 , as well as to complete this course as early as possible, before their last year on campus.\nUpper-Division Courses\nHistory/theory/critical studies courses\nChoose three of the following:\nStudio Courses\nChoose two of the following courses. Only one of THEA 137 , THEA 137A , THEA 139 , THEA 151 , THEA 151A , THEA 151I , or THEA 155 may count toward this requirement.\nThe following DO NOT satisfy theater arts minor requirements:"
+}

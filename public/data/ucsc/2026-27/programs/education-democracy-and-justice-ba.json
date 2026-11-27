@@ -1,0 +1,116 @@
+{
+ "id": "education-democracy-and-justice-ba",
+ "name": "Education, Democracy, and Justice B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/education/education-democracy-and-justice-ba",
+ "division": "social-sciences-division",
+ "department": "education",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: both of the following",
+   "kind": "allOf",
+   "courses": [
+    "EDUC 10",
+    "EDUC 60"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Upper-Division Courses: one of the following",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "EDUC 110"
+    ],
+    [
+     "EDUC 180"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Upper-Division Courses: the following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "EDUC 190"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "EDUC 194",
+    "ENVS 177",
+    "PSYC 108",
+    "SOCY 148",
+    "EDUC 102",
+    "EDUC 128",
+    "EDUC 135",
+    "EDUC 141",
+    "EDUC 164",
+    "EDUC 166",
+    "EDUC 160",
+    "EDUC 173",
+    "EDUC 174",
+    "EDUC 181",
+    "EDUC 104",
+    "EDUC 115",
+    "EDUC 120",
+    "EDUC 125",
+    "EDUC 126",
+    "EDUC 140",
+    "EDUC 177",
+    "EDUC 187",
+    "EDUC 183",
+    "EDUC 182",
+    "EDUC 185B",
+    "EDUC 185C"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r5",
+   "label": "Disciplinary Communication (DC) Requirement: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "EDUC 110"
+    ],
+    [
+     "EDUC 180"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "EDUC 190"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "EDUC 190"
+    ]
+   ]
+  }
+ ],
+ "prose": "Education, Democracy, and Justice (EDJ) majors are required to take 10 5-credit courses for a total of 50 credits:\nLower-Division Courses\nBoth of the following\nUpper-Division Courses\nThe upper-division requirements consist of two foundational courses which satisfy the disciplinary communication and comprehensive requirements, and six electives.\nOne of the following:\nStudents may take both EDUC 110 and EDUC 180 . One course will count as the required upper-division course and the other will count toward the six upper-division electives.\nEDUC 110 explores principles of popular education that have emerged from social movements and that can guide future efforts to embody forms of education that are practices of freedom, justice, and democracy. EDUC 110 is recommended for students interested in the emphasis on Social Contexts and Foundations of Education.\nEDUC 180 has a field component through which students reflect on how theories of learning and teaching become manifest in sociocultural and linguistic practices. EDUC 180 is recommended for students interested in the emphasis on Learning and Teaching.\nPlus the following course:\nEDUC 190 will satisfy the senior capstone requirement with a focus on advanced topics in education, emphasizing at least one of the following: critical and analytical thinking, field research, advanced research methods (qualitative or quantitative), or advanced theory.\nElectives\nBeyond the two foundational required courses above, students take six, 5-credit electives from EDUC 102 –187. The course lists below separate these education courses by topic area. The Outside Electives list includes courses which may count as electives with department approval, and count toward the program's course substitution policy, outlined in the Information and Policies section.\nOutside Electives\nThe following courses may also be counted toward the six electives:\nEDUC 194 can only count once toward the six electives\nSocial Contexts and Educational Foundations\nEDUC 110 is required\nLearning and Teaching\nEDUC 180 is required\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division disciplinary communication (DC) requirement. The DC requirement in Education, Democracy, and Justice B.A. is satisfied by completing EDUC 110 or EDUC 180 , and EDUC 190 .\nOne of the following courses\nPlus\nComprehensive Requirement\nEDUC 190 (5 credits) will satisfy the senior capstone requirement with a focus on advanced topics in education, emphasizing at least one of the following: critical and analytical thinking, field research, advanced research methods (qualitative or quantitative), or advanced theory."
+}

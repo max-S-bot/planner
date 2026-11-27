@@ -1,0 +1,301 @@
+{
+ "id": "physics-bs",
+ "name": "Physics B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/physics/physics-bs",
+ "division": "physical-and-biological-sciences-division",
+ "department": "physics",
+ "requirements": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "kind": "choice",
+   "options": {
+    "General Major": {
+     "id": "conc1",
+     "label": "General Major",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c1-r1",
+       "label": "Lower-Division Courses: choose one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 19A"
+        ],
+        [
+         "MATH 20A"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r2",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 19B"
+        ],
+        [
+         "MATH 20B"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r3",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "PHYS 5A"
+        ],
+        [
+         "PHYS 15A"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r4",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "PHYS 5C"
+        ],
+        [
+         "PHYS 15C"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r5",
+       "label": "Lower-Division Courses: all of the following courses",
+       "kind": "allOf",
+       "courses": [
+        "PHYS 5L",
+        "PHYS 5M",
+        "PHYS 5B",
+        "PHYS 5N",
+        "PHYS 5D"
+       ]
+      },
+      {
+       "id": "c1-r6",
+       "label": "Lower-Division Courses: all of the following courses",
+       "kind": "allOf",
+       "courses": [
+        "MATH 23A",
+        "MATH 23B"
+       ]
+      },
+      {
+       "id": "c1-r7",
+       "label": "Lower-Division Courses: one of the following courses or equivalent",
+       "kind": "oneOf",
+       "options": [
+        [
+         "ASTR 119"
+        ],
+        [
+         "CSE 20"
+        ],
+        [
+         "ASTR 19"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r8",
+       "label": "Upper-Division Courses: all of the following courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "PHYS 102",
+        "PHYS 116A",
+        "PHYS 116C",
+        "PHYS 105",
+        "PHYS 110A",
+        "PHYS 112",
+        "PHYS 133",
+        "PHYS 134",
+        "PHYS 139A"
+       ]
+      },
+      {
+       "id": "c1-r9",
+       "label": "Upper-Division Courses: all of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "PHYS 110B"
+        ],
+        [
+         "PHYS 139B"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r10",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "PHYS 182"
+        ],
+        [
+         "PHYS 195A",
+         "PHYS 195B"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r11",
+       "label": "Comprehensive Requirement",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "PHYS 134"
+       ]
+      }
+     ]
+    },
+    "Quantum Information Science Concentration": {
+     "id": "conc2",
+     "label": "Quantum Information Science Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c2-r1",
+       "label": "Lower-Division Courses: choose one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 19A"
+        ],
+        [
+         "MATH 20A"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r2",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 19B"
+        ],
+        [
+         "MATH 20B"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r3",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "PHYS 5A"
+        ],
+        [
+         "PHYS 15A"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r4",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "PHYS 5C"
+        ],
+        [
+         "PHYS 15C"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r5",
+       "label": "Lower-Division Courses: all of the following courses",
+       "kind": "allOf",
+       "courses": [
+        "PHYS 5L",
+        "PHYS 5M",
+        "PHYS 5B",
+        "PHYS 5N",
+        "PHYS 5D"
+       ]
+      },
+      {
+       "id": "c2-r6",
+       "label": "Lower-Division Courses: all of the following courses",
+       "kind": "allOf",
+       "courses": [
+        "MATH 23A",
+        "MATH 23B"
+       ]
+      },
+      {
+       "id": "c2-r7",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "CSE 20"
+        ],
+        [
+         "ASTR 19"
+        ],
+        [
+         "ASTR 119"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r8",
+       "label": "Upper-Division Courses: all of the following courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "PHYS 102",
+        "PHYS 133",
+        "PHYS 116A",
+        "PHYS 116C",
+        "PHYS 105",
+        "PHYS 110A",
+        "PHYS 112",
+        "PHYS 139A",
+        "PHYS 139B",
+        "PHYS 138"
+       ]
+      },
+      {
+       "id": "c2-r9",
+       "label": "Upper-Division Courses: one of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "PHYS 156"
+        ],
+        [
+         "PHYS 157"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "unchecked": [
+  "General Major: Electives: Three additional 5-credit courses chosen from PHYS 100 - PHYS 180 or ASTR 111 - ASTR 118 . In some cases, with the approval of the department, one of the elective requirements may be satisfied by an upper-division sci…"
+ ],
+ "prose": "Lower-Division Courses\nChoose one of the following courses:\nPlus one of the following courses:\nPlus one of the following courses:\nPlus one of the following courses:\nPlus all of the following courses:\nAt present, there is no Honors version of PHYS 5B .\nPlus all of the following courses:\nPlus one of the following courses or equivalent:\nASTR 119 is strongly recommended. A test-out option is available for CSE 20 .\nUpper-Division Courses\nAll of the following courses:\nCapacity in the lab courses PHYS 133 and PHYS 134 is limited, and they should be taken as early as possible.\nCompleting both MATH 21 and MATH 24 can substitute for PHYS 116A .\nPHYS 116C is waived for students who are pursuing a dual major in physics and a mathematics B.A. or B.S., and take MATH 107 in fall 2017 or later.\nAnd one of these two courses:\nElectives\nThree additional 5-credit courses chosen from PHYS 100 - PHYS 180 or ASTR 111 - ASTR 118 . In some cases, with the approval of the department, one of the elective requirements may be satisfied by an upper-division science or engineering course.\nStudents who wish to go to graduate school in physics after the Physics B.S. are recommended to complete both PHYS 110B and PHYS 139B instead of one of them.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy the upper-division disciplinary communication (DC) requirement. Students in the physics major satisfy the DC requirement by completing one of the following options:\nStudents interested in doing a senior thesis should have found a faculty thesis advisor by the beginning of their senior year. They should contact physicsadvising@ucsc.edu or their faculty mentor if they need assistance.\nComprehensive Requirement\nThe comprehensive requirement is satisfied by completing the following course:\nLower-Division Courses\nChoose one of the following courses:\nPlus one of the following courses:\nPlus one of the following courses:\nPlus one of the following courses:\nPlus all of the following courses:\nAt present, there is no Honors version of PHYS 5B .\nPlus all of the following courses:\nPlus one of the following courses:\nA test-out option is available for CSE 20 . ASTR 119 is recommended.\nUpper-Division Courses\nAll of the following courses\nCompleting both MATH 21 and MATH 24 can substitute for PHYS 116A .\nPHYS 116C is waived for students who are pursuing a dual major in applied physics and a mathematics B.A. or B.S. and take MATH 107 in the year 2017 or later.\nPlus one of the following courses:"
+}

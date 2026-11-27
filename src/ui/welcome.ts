@@ -7,6 +7,7 @@ interface WelcomeState {
   mode: 'choose' | 'new';
   draft: Plan;
   pendingExam: { exam: string; score: number | '' };
+  programSearch: { q: string };
   error: string;
 }
 
@@ -15,7 +16,7 @@ interface WelcomeState {
  * (programs, start term, exam scores), or open an exported plan file.
  */
 export function showWelcome(root: HTMLElement, cat: Catalog, stored: Plan | null, open: (plan: Plan, message?: string) => void) {
-  const st: WelcomeState = { mode: 'choose', draft: defaultPlan(cat.index), pendingExam: { exam: '', score: '' }, error: '' };
+  const st: WelcomeState = { mode: 'choose', draft: defaultPlan(cat.index), pendingExam: { exam: '', score: '' }, programSearch: { q: '' }, error: '' };
 
   const render = () => {
     const y = window.scrollY;
@@ -71,7 +72,7 @@ export function showWelcome(root: HTMLElement, cat: Catalog, stored: Plan | null
     },
       h('h2', null, 'Start a new plan'),
       h('h3', null, '1. Your programs'),
-      programPicker(cat, d, change),
+      programPicker(cat, d, change, st.programSearch, render),
       h('h3', null, '2. Your college'),
       collegePicker(cat, d, change),
       h('h3', null, '3. When you start'),

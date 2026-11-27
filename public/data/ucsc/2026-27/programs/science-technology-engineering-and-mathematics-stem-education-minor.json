@@ -1,0 +1,97 @@
+{
+ "id": "science-technology-engineering-and-mathematics-stem-education-minor",
+ "name": "Science Technology Engineering and Mathematics STEM Education Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/education/science-technology-engineering-and-mathematics-stem-education-minor",
+ "division": "social-sciences-division",
+ "department": "education",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: choose one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "EDUC 50A"
+    ],
+    [
+     "EDUC 50B"
+    ],
+    [
+     "EDUC 50C"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: the following course",
+   "kind": "allOf",
+   "courses": [
+    "EDUC 60"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Upper-Division Courses: choose one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "EDUC 100A"
+    ],
+    [
+     "EDUC 100B"
+    ],
+    [
+     "EDUC 100C"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Upper-Division Courses: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "EDUC 185B"
+    ],
+    [
+     "EDUC 185C"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Courses: the following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "EDUC 185L"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "One cultural and linguistic diversity course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "EDUC 125",
+    "EDUC 128",
+    "EDUC 135",
+    "EDUC 140",
+    "EDUC 141",
+    "EDUC 164",
+    "EDUC 177",
+    "EDUC 181",
+    "EDUC 110"
+   ],
+   "unverified": true
+  }
+ ],
+ "unchecked": [
+  "Plus two electives:: Students take two additional 5-credit courses numbered EDUC 102 - EDUC 187 . Please refer to the Education Department’s website for a list of approved upper-division courses being offered during the current academic y…"
+ ],
+ "prose": "Lower-Division Courses\nChoose one of the following courses\nPlus the following course\nUpper-Division Courses\nChoose one of the following courses:\nPlus one of the following courses:\nPlus the following course:\nPlus one cultural and linguistic diversity course:\nPlus two electives:\nStudents take two additional 5-credit courses numbered EDUC 102 - EDUC 187 . Please refer to the Education Department’s website for a list of approved upper-division courses being offered during the current academic year."
+}

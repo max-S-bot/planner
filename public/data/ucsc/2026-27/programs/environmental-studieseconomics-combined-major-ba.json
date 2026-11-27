@@ -1,0 +1,264 @@
+{
+ "id": "environmental-studieseconomics-combined-major-ba",
+ "name": "Environmental Studies/Economics Combined Major B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/environmental-studies/environmental-studieseconomics-combined-major-ba",
+ "division": "social-sciences-division",
+ "department": "environmental-studies",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: all of the following courses",
+   "kind": "allOf",
+   "courses": [
+    "ECON 1",
+    "ECON 2",
+    "ENVS 25",
+    "STAT 17",
+    "STAT 17L"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ENVS 23"
+    ],
+    [
+     "CHEM 3A",
+     "CHEM 3B"
+    ],
+    [
+     "CHEM 4A",
+     "CHEM 4AL",
+     "CHEM 4B",
+     "CHEM 4BL"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ENVS 24"
+    ],
+    [
+     "BIOE 20C"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: one of the following calculus series",
+   "kind": "oneOf",
+   "options": [
+    [
+     "AM 11A",
+     "AM 11B"
+    ],
+    [
+     "MATH 11A",
+     "AM 11B"
+    ],
+    [
+     "MATH 19A",
+     "MATH 19B",
+     "MATH 23A"
+    ],
+    [
+     "MATH 11A",
+     "MATH 11B",
+     "MATH 22"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ANTH 2"
+    ],
+    [
+     "ENVS 26"
+    ],
+    [
+     "SOCY 1"
+    ],
+    [
+     "SOCY 10"
+    ],
+    [
+     "SOCY 15"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Upper-Division Courses: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ECON 100A"
+    ],
+    [
+     "ECON 100M"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Upper-Division Courses: all of the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ECON 113",
+    "ENVS 100",
+    "ENVS 100L"
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 6,
+   "pool": [
+    "ECON 100B",
+    "ECON 100N",
+    "ECON 101",
+    "ECON 114",
+    "ECON 115",
+    "ECON 120",
+    "ECON 130",
+    "ECON 131",
+    "ECON 133",
+    "ECON 135",
+    "ECON 136",
+    "ECON 138",
+    "ECON 139A",
+    "ECON 139B",
+    "ECON 140",
+    "ECON 141",
+    "ECON 142",
+    "ECON 150",
+    "ECON 156",
+    "ECON 159",
+    "ECON 160B",
+    "ECON 161A",
+    "ECON 165",
+    "ECON 170",
+    "ECON 175",
+    "ECON 180",
+    "ENVS 104A",
+    "ENVS 104L",
+    "ENVS 106A",
+    "ENVS 107A",
+    "ENVS 107B",
+    "ENVS 107C",
+    "ENVS 108",
+    "ENVS 108L",
+    "BIOE 151A",
+    "BIOE 151C",
+    "BIOE 151B",
+    "BIOE 151D",
+    "ENVS 120",
+    "ENVS 122",
+    "ENVS 123",
+    "ENVS 130A",
+    "ENVS 130L",
+    "ENVS 130C",
+    "ENVS 131",
+    "ENVS 133",
+    "ENVS 135",
+    "ENVS 142",
+    "ENVS 160",
+    "ENVS 161A",
+    "ENVS 162",
+    "ENVS 162L",
+    "ENVS 163",
+    "ENVS 164",
+    "ENVS 163L",
+    "ENVS 166",
+    "ENVS 167",
+    "ENVS 167L",
+    "ENVS 168",
+    "ENVS 169",
+    "ENVS 170"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r9",
+   "label": "Disciplinary Communication (DC) Requirement: the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ENVS 100",
+    "ENVS 100L"
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Disciplinary Communication (DC) Requirement: one of the following",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOE 151B"
+    ],
+    [
+     "ENVS 183B"
+    ],
+    [
+     "ENVS 190"
+    ],
+    [
+     "ENVS 195B"
+    ],
+    [
+     "ENVS 196"
+    ],
+    [
+     "ENVS 196G"
+    ]
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOE 151B"
+    ],
+    [
+     "ENVS 183A",
+     "ENVS 183B"
+    ],
+    [
+     "ENVS 190"
+    ],
+    [
+     "ENVS 195A",
+     "ENVS 195B"
+    ],
+    [
+     "ENVS 196"
+    ],
+    [
+     "ENVS 196G"
+    ]
+   ]
+  }
+ ],
+ "prose": "Complete the following requirements. Some courses may be satisfied via exam credit .\nLower-Division Courses\nAll of the following courses:\nPlus one of the following courses:\nCHEM 3B taken fall 2026 or later will satisfy this requirement as it is inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL .\nPlus one of the following courses:\nPlus one of the following calculus series:\nAM 11A / AM 11B is encouraged for this program.\nPlus one of the following courses:\nUpper-Division Courses\nOne of the following courses:\nPlus all of the following courses:\nElectives\nSix upper-division elective courses as follows:\nThree courses from the Economics Electives list below\nThree courses from ENVS 101-179. At least one course must be from the list of environmental studies electives in the natural sciences list below.\nLecture/lab combinations count as one course. Associated labs are required only when required by the lecture.\nEconomics Electives\nEnvironmental studies electives in the natural sciences\nLecture/lab combinations count as one course. Associated labs are required only when required by the lecture.\nNone of the three environmental studies upper-division courses can be an environmental studies internship, individual study or substitution course.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major's upper-division Disciplinary Communication (DC) requirement. The DC requirement for the environmental studies/economics combined major is satisfied by completing:\nThe following courses:\nPlus one of the following:\nENVS 183B is taken after successfully completing ENVS 183A , and ENVS 195B is taken after successfully completing ENVS 195A .\nComprehensive Requirement\nStudents in ENVS/ECON satisfy the senior comprehensive requirement by completing both of the following:\nOne of the senior exit options for environmental studies B.A. (see options below). All courses used to satisfy the senior comprehensive requirement must be taken for a letter grade.\nPass those portions of the economics comprehensive examination administered in ECON 100A and ECON 113 .\nBefore enrolling in the senior thesis or senior internship option, students must formally apply to work with a particular faculty mentor very early in their thesis or project preparation. The senior thesis and senior internship option require careful planning, additional independent research, and at least a two-quarter commitment."
+}

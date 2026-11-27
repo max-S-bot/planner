@@ -1,0 +1,360 @@
+{
+ "id": "biology-bs",
+ "name": "Biology B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/molecular-cell-and-developmental-biology/biology-bs",
+ "division": "physical-and-biological-sciences-division",
+ "department": "molecular-cell-and-developmental-biology",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: all of the following",
+   "kind": "allOf",
+   "courses": [
+    "BIOL 20A",
+    "BIOL 20L",
+    "BIOE 20B",
+    "BIOE 20C"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CHEM 3A",
+     "CHEM 3B",
+     "CHEM 3C"
+    ],
+    [
+     "CHEM 4A",
+     "CHEM 4AL",
+     "CHEM 4B",
+     "CHEM 4BL"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: all of the following",
+   "kind": "allOf",
+   "courses": [
+    "CHEM 8A",
+    "CHEM 8L",
+    "CHEM 8B"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 11A",
+     "MATH 11B"
+    ],
+    [
+     "MATH 16A",
+     "MATH 16B"
+    ],
+    [
+     "MATH 19A",
+     "MATH 19B"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Lower-Division Courses: all of the following",
+   "kind": "allOf",
+   "courses": [
+    "STAT 7",
+    "STAT 7L"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Lower-Division Courses: all of the following",
+   "kind": "allOf",
+   "courses": [
+    "PHYS 6A",
+    "PHYS 6B",
+    "PHYS 6C"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Lower-Division Courses: one of the following",
+   "kind": "oneOf",
+   "options": [
+    [
+     "PHYS 6L"
+    ],
+    [
+     "PHYS 6M"
+    ],
+    [
+     "PHYS 6N"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Upper-Division Courses: all of the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "BIOL 100",
+    "BIOL 101",
+    "BIOL 105",
+    "BIOE 107",
+    "BIOE 109"
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Upper-Division Courses: one of the following laboratory courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOL 101L"
+    ],
+    [
+     "BIOL 102L"
+    ],
+    [
+     "BIOL 107L"
+    ],
+    [
+     "BIOL 122K"
+    ],
+    [
+     "CHEM 160K"
+    ],
+    [
+     "CHEM 161K"
+    ],
+    [
+     "METX 100L"
+    ]
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "BIOL 110",
+    "BIOL 111A",
+    "BIOL 111B",
+    "BIOL 112",
+    "BIOL 114",
+    "BIOL 115",
+    "BIOL 118",
+    "BIOL 120",
+    "BIOL 125",
+    "BIOL 130",
+    "BIOE 108",
+    "BIOE 112",
+    "BIOE 112L",
+    "BIOE 114",
+    "BIOE 114L",
+    "BIOE 117",
+    "BIOE 117L",
+    "BIOE 120",
+    "BIOE 120L",
+    "BIOE 122",
+    "BIOE 122L",
+    "BIOE 124",
+    "BIOE 124L",
+    "BIOE 125",
+    "BIOE 126",
+    "BIOE 127",
+    "BIOE 127L",
+    "BIOE 129",
+    "BIOE 131",
+    "BIOE 133",
+    "BIOE 133L",
+    "BIOE 134",
+    "BIOE 134L",
+    "BIOE 135",
+    "BIOE 135L",
+    "BIOE 137",
+    "BIOE 137L",
+    "BIOE 139",
+    "BIOE 140",
+    "BIOE 141L",
+    "BIOE 142L",
+    "BIOE 145",
+    "BIOE 147",
+    "BIOE 149",
+    "BIOE 155",
+    "BIOE 157A",
+    "BIOE 157B",
+    "BIOE 161",
+    "BIOE 163",
+    "BIOE 163L",
+    "BIOE 165",
+    "BIOE 172",
+    "BIOE 173",
+    "BIOE 174",
+    "BIOE 175",
+    "METX 100",
+    "METX 133",
+    "METX 135",
+    "METX 135L",
+    "METX 140",
+    "METX 150"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r11",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOE 108"
+    ],
+    [
+     "BIOE 114"
+    ],
+    [
+     "BIOE 114L"
+    ],
+    [
+     "BIOE 117"
+    ],
+    [
+     "BIOE 120"
+    ],
+    [
+     "BIOE 120L"
+    ],
+    [
+     "BIOE 122"
+    ],
+    [
+     "BIOE 122L"
+    ],
+    [
+     "BIOE 127"
+    ],
+    [
+     "BIOE 127L"
+    ],
+    [
+     "BIOE 128L"
+    ],
+    [
+     "BIOE 129"
+    ],
+    [
+     "BIOE 129L"
+    ],
+    [
+     "BIOE 137"
+    ],
+    [
+     "BIOE 141L"
+    ],
+    [
+     "BIOE 145"
+    ],
+    [
+     "BIOE 145L"
+    ],
+    [
+     "BIOE 150L"
+    ],
+    [
+     "BIOE 151B"
+    ],
+    [
+     "BIOE 153C"
+    ],
+    [
+     "BIOE 158L"
+    ],
+    [
+     "BIOE 159A"
+    ],
+    [
+     "BIOE 161L"
+    ],
+    [
+     "BIOE 171"
+    ],
+    [
+     "BIOE 172"
+    ],
+    [
+     "BIOE 174"
+    ]
+   ]
+  },
+  {
+   "id": "r12",
+   "label": "Disciplinary Communication (DC) Requirement: for the BIOL option, choose one course from this group",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BIOL 103L"
+    ],
+    [
+     "BIOL 104B"
+    ],
+    [
+     "BIOL 105L"
+    ],
+    [
+     "BIOL 106L"
+    ],
+    [
+     "BIOL 108L"
+    ],
+    [
+     "BIOL 109L"
+    ],
+    [
+     "BIOL 115L"
+    ],
+    [
+     "BIOL 120L"
+    ],
+    [
+     "BIOL 121L"
+    ],
+    [
+     "BIOL 122L"
+    ],
+    [
+     "BIOL 129L"
+    ],
+    [
+     "BIOL 186L"
+    ],
+    [
+     "CHEM 160L"
+    ],
+    [
+     "CHEM 161L"
+    ],
+    [
+     "METX 100L"
+    ]
+   ]
+  }
+ ],
+ "unchecked": [
+  "Plus one additional laboratory or field course:: Students choose one upper-division BIOE or BIOL course identified with an \"L\" (i.e. BIOL 103L , BIOE 128L , etc) or BIOL 104B , CHEM 160L or CHEM 161L ."
+ ],
+ "prose": "Lower-Division Courses\nAll of the following:\nPlus one of the following:\nCHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nPlus all of the following:\nPlus one of the following:\nStudents may transition between the MATH 11 and MATH 19 series per the Calculus Series Transition Policy .\nPlus all of the following:\nIf, prior to enrolling at UCSC, a student takes a course articulated to STAT 5 , they will have this requirement waived if they contact an advisor for the major.\nPlus all of the following:\nPlus one of the following:\nUpper-Division Courses\nAll of the following courses:\nPlus one of the following laboratory courses:\nPlus one additional laboratory or field course:\nStudents choose one upper-division BIOE or BIOL course identified with an \"L\" (i.e. BIOL 103L , BIOE 128L , etc) or BIOL 104B , CHEM 160L or CHEM 161L .\nThe disciplinary communication requirement can be fulfilled if a student chooses BIOL 103L , BIOL 104B , BIOL 105L , BIOL 106L , BIOL 108L , BIOL 109L , BIOL 115L , BIOL 120L , BIOL 121L , BIOL 122L , BIOL 186L , CHEM 160L or CHEM 161L for the additional laboratory/field course.\nElectives\nThree additional upper-division electives\nStudents must complete three additional upper-division electives (5-7 credits each) chosen from the list below. Some of the following courses fulfill the disciplinary communication (DC) requirement.\nNote: Lecture/lab combinations count as one course. Students must pass both the lecture and associated lab if the lab follows the lecture in the list below.\nDisciplinary Communication (DC) Requirement\nThe DC requirement in the biology B.S. degree can be satisfied either by completing two BIOE courses or by completing one 5-credit BIOL lab.\nFor the BIOE option, choose two Ecology and Evolutionary Biology courses from this group:\nNote: Lecture/lab combinations count as one course.\nFor 2-credit BIOE lab courses listed above that are taken concurrently with 5-credit lectures, both courses must be passed to receive one half of the DC requirement. BIOE 117 and BIOE 137 require concurrent enrollment in 2-credit labs, BIOE 117L and BIOE 137L , but these are not part of the DC requirement.\nFor the BIOL option, choose one course from this group:\nComprehensive Requirement\nAll majors have a comprehensive requirement. For the Biology B.S., this requirement is satisfied via the completion of the above laboratory or field course requirement."
+}

@@ -1,0 +1,267 @@
+{
+ "id": "science-education-bs",
+ "name": "Science Education B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/physics/science-education-bs",
+ "division": "physical-and-biological-sciences-division",
+ "department": "physics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: choose one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19A"
+    ],
+    [
+     "MATH 11A"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 19B"
+    ],
+    [
+     "MATH 11B"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: the following course",
+   "kind": "allOf",
+   "courses": [
+    "MATH 22"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "PHYS 5A",
+     "PHYS 5L",
+     "PHYS 5B",
+     "PHYS 5M",
+     "PHYS 5C",
+     "PHYS 5N"
+    ],
+    [
+     "PHYS 6A",
+     "PHYS 6L",
+     "PHYS 6B",
+     "PHYS 6M",
+     "PHYS 6C",
+     "PHYS 6N"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CHEM 3A",
+     "CHEM 3B",
+     "CHEM 3C"
+    ],
+    [
+     "CHEM 4A",
+     "CHEM 4AL",
+     "CHEM 4B",
+     "CHEM 4BL"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "EART 5",
+     "EART 5L"
+    ],
+    [
+     "EART 10",
+     "EART 10L"
+    ],
+    [
+     "EART 20",
+     "EART 20L"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Lower-Division Courses: all of the following courses",
+   "kind": "allOf",
+   "courses": [
+    "BIOL 20A",
+    "BIOE 20B",
+    "BIOE 20C"
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "ASTR 1"
+    ],
+    [
+     "ASTR 2"
+    ],
+    [
+     "ASTR 5"
+    ],
+    [
+     "ASTR 10"
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "STAT 5"
+    ],
+    [
+     "STAT 7",
+     "STAT 7L"
+    ],
+    [
+     "ASTR 119"
+    ]
+   ]
+  },
+  {
+   "id": "r10",
+   "label": "Lower-Division Courses: the following course",
+   "kind": "allOf",
+   "courses": [
+    "EDUC 50C"
+   ]
+  },
+  {
+   "id": "r11",
+   "label": "The following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "EART 110A"
+   ]
+  },
+  {
+   "id": "r12",
+   "label": "Upper-Division Courses: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "EDUC 100A"
+    ],
+    [
+     "EDUC 100C"
+    ]
+   ]
+  },
+  {
+   "id": "r13",
+   "label": "Upper-Division Courses: all of the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "EDUC 185L",
+    "EDUC 185C"
+   ]
+  },
+  {
+   "id": "r14",
+   "label": "Upper-Division Courses: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "EDUC 177"
+    ],
+    [
+     "EDUC 128"
+    ],
+    [
+     "EDUC 140"
+    ],
+    [
+     "EDUC 181"
+    ]
+   ]
+  },
+  {
+   "id": "r15",
+   "label": "Electives",
+   "kind": "pick",
+   "count": 1,
+   "pool": [
+    "PHYS 5D",
+    "PHYS 102",
+    "PHYS 133",
+    "CHEM 8A",
+    "CHEM 8L",
+    "CHEM 8B",
+    "CHEM 8M",
+    "BIOL 105",
+    "BIOE 107",
+    "BIOE 109",
+    "EART 110B",
+    "EART 110M",
+    "OCEA 90"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r16",
+   "label": "Disciplinary Communication (DC) Requirement: choose one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "EDUC 100A"
+    ],
+    [
+     "EDUC 100C"
+    ]
+   ]
+  },
+  {
+   "id": "r17",
+   "label": "Disciplinary Communication (DC) Requirement: the following course",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "EDUC 185L"
+   ]
+  },
+  {
+   "id": "r18",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "EDUC 185C"
+   ]
+  }
+ ],
+ "prose": "Lower-Division Courses\nChoose one of the following courses:\nPlus one of the following courses:\nPlus the following course:\nMATH 22 is waived for a student who chooses their electives from chemistry and biology or from Earth sciences and biology.\nPlus one of the following options:\nPlus one of the following options:\nCHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nPlus one of the following options:\nPlus all of the following courses:\nPlus one of the following courses:\nPlus one of the following options:\nASTR 119 should be taken by students who select physics as one of their fields of specialization (see the Electives section below), to enable them to take the required course PHYS 133 .\nPlus the following course:\nEDUC 50C , EDUC 100A , EDUC 100C and EDUC 185L are Cal Teach internship courses (see \"Program Description\"). The first course in this sequence is offered in the fall and winter terms. Students must apply to enroll in these courses before the priority application deadlines in early May (for fall) and early November (for winter). See the application website for details, or contact calteach@ucsc.edu Students are strongly encouraged to complete EDUC 50C before deciding to declare this major.\nScience Education B.S. students meet the Subject Matter Requirement for a California Preliminary Single Subject Teaching Credential in Foundational-Level General Science by virtue of their degree, and will not need to pass the California Subject Examination (CSET): Science Subtest I. After completion of a Teacher Education Program, students with a Single Subject Teaching Credential in Foundational-Level General Science may teach general, introductory and integrated science (integrated science through Grade 8 only).\nStudents who wish to teach subject-specific science (physics, biology, chemistry or geoscience) must meet the Subject Matter Requirement in the fields they want to teach. Completing the Science Education B.S. and passing the CSET Science Subtest II in the chosen field(s) will satisfy this requirement. A Science Education B.S. student who enrolls in the UC Santa Cruz Education M.A. & Credential Program can meet the Science Subtest II part of the Subject Matter Requirement in the two fields in which they have completed the coursework required for the Science Education B.S., verified through state-required coursework evaluation with the UCSC credential analyst.\nConversely, a student who has passed the California Subject Examinations for Teachers (CSET) General Science Examination will have the lower-division courses in the two fields that they are not specializing in (see the sections on “Electives” below) waived, except for EART 5 or EART 10 or EART 20 and the associated lab, which is a prerequisite for EART 110A . (If the lower-division courses in chemistry are waived, the student will still need to take CHEM 3A or CHEM 4A as the prerequisite to BIOL 20A , unless the lower-division courses in biology are also waived.)\nUpper-Division Courses\nThe following course:\nPlus one of the following courses:\nPlus all of the following courses:\nPlus one of the following courses:\nElectives\nAll the courses from any two of the following fields must be completed:\nField 1: Physics\nField 2: Chemistry\nAnd one additional 5-credit, upper-division chemistry course numbered CHEM 100 - CHEM 180. CHEM 163B is strongly recommended for students in chemistry/physics; CHEM 103 for students in chemistry/biology; CHEM 163A for students in chemistry/Earth sciences.\nField 3: Biology\nField 4: Earth Sciences\nAnd one additional 5-credit, upper-division EART course numbered EART 100 - EART 189.\nDisciplinary Communication (DC) Requirement\nThe disciplinary communication requirement for this major is fulfilled by completing:\nChoose one of the following courses:\nPlus the following course:\nComprehensive Requirement\nThe senior capstone requirement for this major is fulfilled by completing:"
+}

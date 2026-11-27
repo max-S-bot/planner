@@ -1,0 +1,87 @@
+{
+ "id": "film-and-digital-media-minor",
+ "name": "Film and Digital Media Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/arts-division/film-and-digital-media/film-and-digital-media-minor",
+ "division": "arts-division",
+ "department": "film-and-digital-media",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: complete the following course",
+   "kind": "allOf",
+   "courses": [
+    "FILM 20A"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following courses",
+   "kind": "oneOf",
+   "options": [
+    [
+     "FILM 20B"
+    ],
+    [
+     "FILM 20C"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Upper-Division Courses: choose one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "FILM 130"
+    ],
+    [
+     "FILM 132A"
+    ],
+    [
+     "FILM 132B"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Upper-Division Courses: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "FILM 134A"
+    ],
+    [
+     "FILM 134B"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Courses: one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "FILM 136A"
+    ],
+    [
+     "FILM 136B"
+    ],
+    [
+     "FILM 136C"
+    ],
+    [
+     "FILM 136D"
+    ]
+   ]
+  }
+ ],
+ "unchecked": [
+  "And three electives: Students take three additional 5-credit, upper-division film and digital media critical studies courses numbered FILM 100-149, FILM 152 -169, FILM 180 -189, or from the FILM 194 series. Production studio courses ( FIL…"
+ ],
+ "prose": "Lower-Division Courses\nComplete the following course:\nPlus one of the following courses:\nUpper-Division Courses\nStudents in the minor must complete the following upper-division core curriculum.\nOne course from each of the following three groups:\nChoose one of the following courses:\nPlus one of the following courses:\nPlus one of the following courses:\nAnd three electives\nStudents take three additional 5-credit, upper-division film and digital media critical studies courses numbered FILM 100-149, FILM 152 -169, FILM 180 -189, or from the FILM 194 series. Production studio courses ( FILM 150 , FILM 151 , and FILM 170A through FILM 179B ) may not be used to satisfy this requirement.\nCourses used to satisfy other requirements of the minor may not count toward the electives. One of the electives may be substituted from another department or institution. Course substitutions must be approved by the Film and Digital Media Department. For transfer students, FILM 20 equivalents completed at another institution do not count toward the one course maximum."
+}

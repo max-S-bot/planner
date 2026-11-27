@@ -1,0 +1,185 @@
+{
+ "id": "history-ba",
+ "name": "History B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/humanities-division/history/history-ba",
+ "division": "humanities-division",
+ "department": "history",
+ "requirements": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "kind": "choice",
+   "options": {
+    "General History Major": {
+     "id": "conc1",
+     "label": "General History Major",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c1-r1",
+       "label": "Lower-Division Survey (1 Course)",
+       "kind": "oneOf",
+       "options": [
+        [
+         "HIS 10A"
+        ],
+        [
+         "HIS 10B"
+        ],
+        [
+         "HIS 11A"
+        ],
+        [
+         "HIS 11B"
+        ],
+        [
+         "HIS 12"
+        ],
+        [
+         "HIS 31A"
+        ],
+        [
+         "HIS 40A"
+        ],
+        [
+         "HIS 40B"
+        ],
+        [
+         "HIS 44"
+        ],
+        [
+         "HIS 41"
+        ],
+        [
+         "HIS 58"
+        ],
+        [
+         "HIS 65B"
+        ],
+        [
+         "HIS 70A"
+        ],
+        [
+         "HIS 70B"
+        ],
+        [
+         "HIS 74"
+        ],
+        [
+         "HIS 74A"
+        ],
+        [
+         "HIS 74B"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r2",
+       "label": "Historical Skills and Methods (1 Course)",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "HIS 100"
+        ]
+       ]
+      }
+     ]
+    },
+    "Intensive History Major": {
+     "id": "conc2",
+     "label": "Intensive History Major",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c2-r1",
+       "label": "Lower-Division Survey (1 Course)",
+       "kind": "oneOf",
+       "options": [
+        [
+         "HIS 10A"
+        ],
+        [
+         "HIS 10B"
+        ],
+        [
+         "HIS 11A"
+        ],
+        [
+         "HIS 11B"
+        ],
+        [
+         "HIS 12"
+        ],
+        [
+         "HIS 31A"
+        ],
+        [
+         "HIS 40A"
+        ],
+        [
+         "HIS 40B"
+        ],
+        [
+         "HIS 44"
+        ],
+        [
+         "HIS 41"
+        ],
+        [
+         "HIS 58"
+        ],
+        [
+         "HIS 65B"
+        ],
+        [
+         "HIS 70A"
+        ],
+        [
+         "HIS 70B"
+        ],
+        [
+         "HIS 74"
+        ],
+        [
+         "HIS 74A"
+        ],
+        [
+         "HIS 74B"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r2",
+       "label": "Historical Skills and Methods (1 Course)",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "HIS 100"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "unchecked": [
+  "General History Major: Distribution requirements. Among the 12 courses required for the major, at least two must be set in periods prior to the year 1800 CE in order to meet the chronological distribution requirement.",
+  "General History Major: A minimum of 12 unique courses are required for the major, of which no more than four may be lower-division. At least eight of the 12 courses must be 5-credit upper-division courses, including the comprehensive requirement.",
+  "General History Major: Additional Concentration Courses (4 Courses): Four additional courses in the region of concentration, at least three of which must be 5-credit upper-division courses.",
+  "General History Major: Breadth Requirements (4 Courses): Two courses from each of the remaining two regions of concentration.",
+  "General History Major: Elective (1 Course): One 5-credit upper-division history course from any of the three regions of concentration.",
+  "Intensive History Major: Distribution requirements. Among the 12 courses required for the major, at least two must be set in periods prior to the year 1800 CE in order to meet the chronological distribution requirement.",
+  "Intensive History Major: A minimum of 15 unique courses are required for the intensive history major, of which no more than four may be lower-division. At least 11 of the 15 courses must be 5-credit upper-division courses, including the comprehensive requirement. The intensive majo…",
+  "Intensive History Major: Additional Concentration Courses (4 Courses): Four additional courses in the region of concentration, at least three of which must be 5-credit upper-division courses.",
+  "Intensive History Major: Breadth Requirements (4 Courses): Two courses from each of the remaining two regions of concentration.",
+  "Intensive History Major: Electives (4 Courses): Four 5-credit upper-division history courses from any of the three regions of concentration.",
+  "Intensive History Major: Advanced Research Requirement: Three of the 15 courses required for the intensive major must require advanced historical research. Advanced research seminars (HIS 190 series, HIS 194 series, or HIS 196 series), the senior thesis ( HIS 195A and HIS …",
+  "Intensive History Major: Language Requirement: Intensive majors must pursue training in a second language by completing three quarters of college-level language study (or equivalent) in a single, non-English modern or ancient language (e.g. SPAN 1 – SPAN 3 , ITAL …"
+ ],
+ "prose": "A minimum of 12 unique courses are required for the major, of which no more than four may be lower-division. At least eight of the 12 courses must be 5-credit upper-division courses, including the comprehensive requirement.\nDistribution requirements. Among the 12 courses required for the major, at least two must be set in periods prior to the year 1800 CE in order to meet the chronological distribution requirement.\nStudents are encouraged to reference the History Course List to determine how history courses may apply to the different geographic regions of concentration and the chronological distribution requirement. Students can also consult the department’s website for a similar version of this information.\nRegion of Concentration (5 Courses, Plus 1 Comprehensive Requirement)\nEach history major identifies one of three geographic regions of concentration as their primary area of focus:\nThe Americas and Africa\nAsia and the Pacific\nEurope and the Mediterranean World\nLower-Division Survey (1 Course)\nAt least one lower-division survey course within their chosen region of concentration. The survey course is one of the four allowed lower-divisions.\nAmericas/Africa\nAsia/Pacific\nEurope/Mediterranean World\nTransfer coursework may or may not apply toward the survey course requirement; consult with the history undergraduate program coordinator .\nAdditional Concentration Courses (4 Courses)\nFour additional courses in the region of concentration, at least three of which must be 5-credit upper-division courses.\nComprehensive Requirement\nOne comprehensive requirement: All students must complete either a research seminar (HIS 190 series, HIS 194 series, or HIS 196 series), or a senior thesis ( HIS 195A and HIS 195B ) in their area of concentration. Detailed information on the comprehensive requirement can be found below.\nBreadth Requirements (4 Courses)\nTwo courses from each of the remaining two regions of concentration.\nAt least one of the four breadth courses must be a 5-credit upper-division course. If two lower-division courses (including the survey) are applied to the region of concentration, then at least two of the four breadth courses must be 5-credit upper-division courses.\nHistorical Skills and Methods (1 Course)\nStudents who enter UC Santa Cruz as frosh are expected to complete HIS 100 by the end of their second year. Transfer students are expected to complete HIS 100 no later than their second term at UC Santa Cruz. HIS 100 is a prerequisite for all history research seminars (HIS 190 series, HIS 194 series, and HIS 196 series).\nElective (1 Course)\nOne 5-credit upper-division history course from any of the three regions of concentration.\nLanguage Recommendation\nProficiency in a foreign language is strongly recommended for all history students and is essential for those who plan to pursue graduate studies in history. Many Ph.D. programs in history require applicants to read one or two languages besides English. The University of California Education Abroad Program (EAP) is appropriate for history majors as a means to both enhance language skills and take history courses elsewhere.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) requirement. History students fulfill the upper-division disciplinary communication (DC) requirement by completing a comprehensive requirement in their region of concentration. Students may complete a research seminar (one quarter: HIS 190 series, HIS 194 series, or HIS 196 series) or a thesis (two quarters: courses HIS 195A and HIS 195B ). Please consult the department website for a more detailed description of these courses and refer to the updated DC information in the disciplinary communication chart .\nComprehensive Requirement\nHistory majors may satisfy the UC Santa Cruz comprehensive requirement in one of two ways:\nResearch Seminar (one quarter: 190 series, 194 series, or 196 series)\nIn courses designated as History 190, 194, or 196, students participate in a small discussion-based senior research seminar, which provides an opportunity to acquire experience in practical research skills while developing a research project culminating in the writing of a substantial research paper. Students must complete HIS 100 before taking a research seminar. Seminars require submission of written work totaling approximately 25 pages and satisfy the disciplinary communication (DC) general education requirement. Seminars must be taken in the student's chosen area of concentration to qualify as their comprehensive requirement.\nThesis (Two Quarters: HIS 195A , Thesis Research and HIS 195B , Thesis Writing)\nBefore undertaking an independent thesis, students must complete one research seminar in their region of concentration. In extraordinary circumstances, students may petition the History Department for an exception to this requirement. The successful completion of both HIS 195A and HIS 195B will satisfy the comprehensive and disciplinary communication (DC) requirements for students who are granted an exception to the seminar requirement.\nStudents who want to write a thesis need to begin planning well in advance. Students must first find a faculty thesis adviser and a second reader to sponsor and advise on the thesis project. Once a thesis adviser and a second reader have been secured and a topic defined, students must submit a thesis proposal to the department for consideration. Proposals are due at least one quarter before the start of the research quarter. Completed theses must be at least 40 pages in length and are due on the last day of the writing quarter.\nPlease consult the department website for more information about the thesis option.\nA minimum of 15 unique courses are required for the intensive history major, of which no more than four may be lower-division. At least 11 of the 15 courses must be 5-credit upper-division courses, including the comprehensive requirement. The intensive major also requires one year or equivalent of language study (see below).\nDistribution requirements. Among the 12 courses required for the major, at least two must be set in periods prior to the year 1800 CE in order to meet the chronological distribution requirement.\nStudents are encouraged to reference the History Course List to determine how history courses may apply to the different geographic regions of concentration and the chronological distribution requirement. Students can also consult the department’s website for a similar version of this information.\nRegion of Concentration (5 Courses, Plus 1 Comprehensive Requirement)\nEach history major identifies one of three geographic regions of concentration as their primary area of focus:\nThe Americas and Africa\nAsia and the Pacific\nEurope and the Mediterranean World\nLower-Division Survey (1 Course)\nAt least one lower-division survey course within their chosen region of concentration. The survey course is one of the four allowed lower-divisions.\nAmericas Africa\nAsia Pacific\nEurope Mediterranean\nTransfer coursework may or may not apply toward the survey course requirement; consult the history undergraduate program coordinator .\nAdditional Concentration Courses (4 Courses)\nFour additional courses in the region of concentration, at least three of which must be 5-credit upper-division courses.\nComprehensive Requirement\nOne comprehensive requirement: All students must complete either a research seminar (HIS 190 series, HIS 194 series, or HIS 196 series), or a senior thesis ( HIS 195A and HIS 195B ) in their area of concentration. Detailed information on the comprehensive requirement can be found below.\nBreadth Requirements (4 Courses)\nTwo courses from each of the remaining two regions of concentration.\nAt least one of the four breadth courses must be a 5-credit upper-division course. If two lower-division courses (including the survey) are applied to the region of concentration, then at least two of the four breadth courses must be 5-credit upper-division courses.\nHistorical Skills and Methods (1 Course)\nStudents who enter UC Santa Cruz as frosh are expected to complete HIS 100 by the end of their second year. Transfer students are expected to complete HIS 100 no later than their second term at UC Santa Cruz. HIS 100 is a prerequisite for all history research seminars (HIS 190 series, HIS 194 series, and HIS 196 series).\nElectives (4 Courses)\nFour 5-credit upper-division history courses from any of the three regions of concentration.\nAdvanced Research Requirement\nThree of the 15 courses required for the intensive major must require advanced historical research. Advanced research seminars (HIS 190 series, HIS 194 series, or HIS 196 series), the senior thesis ( HIS 195A and HIS 195B ) and/or independent studies ( HIS 199 ) conducted under faculty supervisor may satisfy this requirement. At least one seminar or senior thesis must be completed in the student’s chosen region of concentration to ensure the UC Santa Cruz comprehensive and disciplinary communication (DC) requirements are satisfied.\nLanguage Requirement\nIntensive majors must pursue training in a second language by completing three quarters of college-level language study (or equivalent) in a single, non-English modern or ancient language (e.g. SPAN 1 – SPAN 3 , ITAL 2 – ITAL 4 , etc.). Students with prior training in a second language are advised to complete a language placement exam to determine the appropriate level of language course instruction. With prior approval by the undergraduate director, the language training requirement may be satisfied by at least one quarter study abroad with foreign language instruction. Students do not necessarily need to pursue a language related to their region of concentration, but are encouraged to do so when possible. After consultation with the undergraduate director, students can petition for alternative ways by which to satisfy this requirement.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) requirement. History students fulfill the upper-division disciplinary communication (DC) requirement by completing a comprehensive requirement in their region of concentration. Students may complete a research seminar (one quarter: HIS 190 series, HIS 194 series, or HIS 196 series) or a thesis (two quarters: courses HIS 195A and HIS 195B ). Please consult the department website for a more detailed description of these courses and refer to the updated DC information in the disciplinary communication chart .\nComprehensive Requirement\nHistory majors may satisfy the UC Santa Cruz comprehensive requirement in one of two ways:\nResearch Seminar (one quarter: 190 series, 194 series, or 196 series)\nIn courses designated as History 190, 194, or 196, students participate in a small discussion-based Senior Research Seminar, which provides an opportunity to acquire experience in practical research skills while developing a research project culminating in the writing of a substantial research paper. Students must complete HIS 100 before taking a research seminar. Seminars require submission of written work totaling approximately 25 pages and satisfy the disciplinary communication (DC) general education requirement. Seminars must be taken in the student's chosen area of concentration to qualify as their comprehensive requirement.\nThesis (Two Quarters: HIS 195A , Thesis Research and HIS 195B , Thesis Writing)\nBefore undertaking an independent thesis students must complete one research seminar in their region of concentration. In extraordinary circumstances, students may petition the History Department for an exception to this requirement. The successful completion of both HIS 195A and HIS 195B will satisfy the comprehensive and disciplinary communication (DC) requirements for students who are granted an exception to the seminar requirement.\nStudents who want to write a thesis need to begin planning well in advance. Students must find a faculty thesis adviser and a second reader to sponsor and advise on the thesis project. Once a thesis adviser and a second reader have been secured and a topic defined, students must submit a thesis proposal to the department for consideration. Proposals are due at least one quarter before the start of the research quarter. Completed theses must be at least 40 pages in length and are due on the last day of the writing quarter.\nPlease consult the department website for more information about the thesis option."
+}

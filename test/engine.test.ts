@@ -20,8 +20,23 @@ function plan(over: Partial<Plan> = {}): Plan {
 }
 
 describe('catalog data', () => {
-  it('loads every program listed in the index', () => {
-    expect(Object.keys(cat.programs).sort()).toEqual(['am-bs', 'cs-minor', 'ee-minor', 'phys-minor', 'stat-minor']);
+  it('loads every program listed in the index, keeping the hand-reviewed ones', () => {
+    expect(Object.keys(cat.programs).sort()).toEqual(cat.index.programs.map((p) => p.id).sort());
+    expect(cat.index.programs.length).toBeGreaterThan(100);
+    for (const id of ['am-bs', 'cs-minor', 'ee-minor', 'phys-minor', 'stat-minor']) expect(cat.programs[id].status).toBe('reviewed');
+    expect(cat.programs['psychology-ba'].status).toBe('draft');
+  });
+  it('every course code in every program exists in the catalog (or is a known gap)', () => {
+    const missing = new Set<string>();
+    const walk = (r: any): void => {
+      if (r.kind === 'oneOf') r.options.flat().forEach((c: string) => !cat.courses[c] && missing.add(c));
+      else if (r.kind === 'allOf') r.courses.forEach((c: string) => !cat.courses[c] && missing.add(c));
+      else if (r.kind === 'pick' || r.kind === 'credits') (r.pool ?? []).forEach((c: string) => !cat.courses[c] && missing.add(c));
+      else if (r.kind === 'group') r.requirements.forEach(walk);
+      else if (r.kind === 'choice') Object.values(r.options).forEach(walk);
+    };
+    Object.values(cat.programs).forEach((p) => p.requirements.forEach(walk));
+    expect([...missing]).toEqual(['CSE 131']); // referenced by the catalog's EE program, but not offered
   });
   it('every prerequisite token is a well-formed course code', () => {
     for (const c of Object.values(cat.courses)) {
@@ -100,6 +115,49 @@ describe('requirements', () => {
     const ud = evaluate(cat, p).ud!;
     expect(ud.needDistinct).toBe(65);
     expect(ud.shared).toBe(10); // AM 147 and STAT 131 count in both
+  });
+});
+
+describe('group requirements', () => {
+  // A synthetic program: a concentration choice whose options are groups.
+  const prog = () => ({
+    id: 'test-prog', name: 'Test', type: 'major' as const,
+    requirements: [
+      { id: 'core', label: 'Core', kind: 'allOf' as const, courses: ['MATH 19A'] },
+      { id: 'conc', label: 'Concentration', kind: 'choice' as const, options: {
+        Pure: { id: 'conc:Pure', label: 'Pure', kind: 'group' as const, requirements: [
+          { id: 'p1', label: 'Linear algebra', kind: 'oneOf' as const, options: [['MATH 21'], ['AM 10']] },
+          { id: 'p2', label: 'Two electives', kind: 'pick' as const, count: 2, pool: ['MATH 100', 'MATH 105A', 'MATH 19A'] },
+        ] },
+        Applied: { id: 'conc:Applied', label: 'Applied', kind: 'group' as const, requirements: [
+          { id: 'a1', label: 'ODEs', kind: 'allOf' as const, courses: ['AM 20'] },
+        ] },
+      } },
+    ],
+  });
+  const run = (placements: Record<string, number>, choice = 'Pure') => {
+    const c = { ...cat, programs: { ...cat.programs, 'test-prog': prog() } };
+    const p = plan({ programs: [{ id: 'test-prog', choices: { conc: choice } }], placements });
+    return { res: evaluate(c, p).programs[0].results, c, p };
+  };
+
+  it('is met only when every sub-requirement is met', () => {
+    expect(run({ 'MATH 19A': 0, 'MATH 21': 1, 'MATH 100': 2 }).res[1].ok).toBe(false);
+    const { res } = run({ 'MATH 19A': 0, 'MATH 21': 1, 'MATH 100': 2, 'MATH 105A': 3 });
+    expect(res[1].ok).toBe(true);
+    expect(res[1].chosen).toBe('Pure');
+    expect(res[1].children!.map((c) => c.ok)).toEqual([true, true]);
+    expect(res[1].used.sort()).toEqual(['MATH 100', 'MATH 105A', 'MATH 21']);
+  });
+  it('shares the used set: a course counted by the core is not reused inside the group', () => {
+    // MATH 19A is in the pick pool, but the core already used it.
+    const { res } = run({ 'MATH 19A': 0, 'MATH 21': 1, 'MATH 100': 2 });
+    expect(res[1].children![1].used).toEqual(['MATH 100']);
+  });
+  it('follows the chosen option and lists group courses in requirementsFor', () => {
+    expect(run({ 'MATH 19A': 0, 'AM 20': 1 }, 'Applied').res[1].ok).toBe(true);
+    const { c, p } = run({}, 'Pure');
+    expect(requirementsFor(c, p, 'MATH 105A')).toEqual(['Test: Two electives']);
   });
 });
 

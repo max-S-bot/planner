@@ -1,0 +1,147 @@
+{
+ "id": "dance-minor",
+ "name": "Dance Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/arts-division/performance-play-and-design/dance-minor",
+ "division": "arts-division",
+ "department": "performance-play-and-design",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: one course in creative practice, chosen from",
+   "kind": "oneOf",
+   "options": [
+    [
+     "THEA 30"
+    ],
+    [
+     "THEA 36"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one course in cross-cultural techniques, chosen from",
+   "kind": "oneOf",
+   "options": [
+    [
+     "THEA 31A"
+    ],
+    [
+     "THEA 31B"
+    ],
+    [
+     "THEA 31C"
+    ],
+    [
+     "THEA 31L"
+    ],
+    [
+     "THEA 31M"
+    ],
+    [
+     "THEA 37"
+    ],
+    [
+     "THEA 80R"
+    ],
+    [
+     "THEA 80U"
+    ],
+    [
+     "THEA 80Z"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "The following production fundamentals course",
+   "kind": "allOf",
+   "courses": [
+    "THEA 50"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "One course in creative practice or cross-cultural techniques, chosen from",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "THEA 131A"
+    ],
+    [
+     "THEA 131B"
+    ],
+    [
+     "THEA 131C"
+    ],
+    [
+     "THEA 131L"
+    ],
+    [
+     "THEA 135"
+    ],
+    [
+     "THEA 136"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Courses: one course in critical studies, chosen from",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "THEA 164"
+    ],
+    [
+     "THEA 165"
+    ],
+    [
+     "THEA 166"
+    ],
+    [
+     "THEA 167"
+    ],
+    [
+     "THEA 168"
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Three upper-division elective courses, which may be chosen from the following",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 3,
+   "pool": [
+    "THEA 100A",
+    "THEA 124",
+    "THEA 137",
+    "THEA 137A",
+    "THEA 139",
+    "THEA 151I",
+    "THEA 161D"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "The following DO NOT satisfy the dance minor requirements",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "THEA 55A",
+    "THEA 55B",
+    "THEA 158",
+    "THEA 190",
+    "THEA 198",
+    "THEA 199"
+   ],
+   "unverified": true
+  }
+ ],
+ "prose": "Complete the following requirements. This program does not have a letter grade policy aside from the university's Pass/No Pass limit and minimum grade requirement (more information is available on the university's Pass/No Pass web page)\nLower-Division Courses\nLower-division courses may be used to fulfill requirements in both the theater arts major and dance minor, but separate upper-division courses must be taken to satisfy major and minor requirements for these degrees. Consult with the Theater Arts advisor if planning to pursue both the theater arts major and dance minor.\nOne course in creative practice, chosen from:\nPlus one course in cross-cultural techniques, chosen from:\nThe following production fundamentals course:\nStudents are highly encouraged to contact the Theater Arts advisor early to learn about the unique enrollment process for THEA 50 , as well as to complete this course as early as possible, before their last year on campus.\nUpper-Division Courses\nOne course in creative practice or cross-cultural techniques, chosen from:\nPlus one course in critical studies, chosen from:\nPlus three upper-division elective courses, which may be chosen from the following:\nAny upper-division course listed in the Creative Practice/Cross-Cultural Techniques or Critical Studies sections may be used as an elective (but not double counted).\nA select number of other courses may be used if approved by the department in advance (consult with the Theater Arts advisor).\nCourses that list \"Repeatable For Credit: Yes\" in the General Catalog may be taken more than once.\nTHEA 139 , Random With A Purpose, is repeatable for credit and may be used to fulfill up to two upper-division elective requirements for the dance minor.\nThe following DO NOT satisfy the dance minor requirements:"
+}

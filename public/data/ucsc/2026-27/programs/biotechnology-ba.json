@@ -1,0 +1,118 @@
+{
+ "id": "biotechnology-ba",
+ "name": "Biotechnology B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/baskin-engineering/biomolecular-engineering/biotechnology-ba",
+ "division": "baskin-engineering",
+ "department": "biomolecular-engineering",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Chemistry",
+   "kind": "allOf",
+   "courses": [
+    "CHEM 3A",
+    "CHEM 4A",
+    "CHEM 4AL"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r2",
+   "label": "Introductory Biology and Biotechnology",
+   "kind": "allOf",
+   "courses": [
+    "BIOL 20A",
+    "BME 5"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r3",
+   "label": "Statistics",
+   "kind": "oneOf",
+   "options": [
+    [
+     "STAT 7",
+     "STAT 7L"
+    ],
+    [
+     "STAT 5"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Biotechnology and Society",
+   "kind": "oneOf",
+   "options": [
+    [
+     "BME 18"
+    ],
+    [
+     "BME 80H"
+    ],
+    [
+     "ECE 80B"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Biotechnology Upper-Division Core",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "BME 105",
+    "BME 110",
+    "BME 160"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r6",
+   "label": "Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 4,
+   "pool": [
+    "BME 122H",
+    "BME 128",
+    "BME 130",
+    "BME 132",
+    "BME 140",
+    "BME 177",
+    "BME 178",
+    "ECE 104",
+    "FMST 124",
+    "FMST 133",
+    "METX 100",
+    "SOCY 121",
+    "SOCY 123",
+    "SOCY 127P"
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "BME 185"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "BME 175"
+   ]
+  }
+ ],
+ "prose": "Lower-Division Courses\nChemistry\nCHEM 3A is recommended.\nIntroductory Biology and Biotechnology\nCHEM 3A is waived for students transferring in credit for BIOL 20A .\nFor students intending to migrate from the Molecular, Cell and Developmental Biology Department (MCDB), the program will consider appropriate MCDB courses to substitute for specific biotechnology electives.\nStatistics\nSTAT 7 and STAT 7L is strongly preferred. Students may substitute STAT 131 for STAT 7 and STAT 7L , but it has several prerequisites that are not required for the major.\nBiotechnology and Society\nThis course\nAnd one of these courses\nUpper-Division Courses\nBiotechnology Upper-Division Core\nStudents may substitute CSE 20 for BME 160 , although BME 160 is strongly recommended. CSE 20 has a test-out exam that will also be accepted.\nElectives\nThree or more of the following courses must be taken to meet the requirement of 40 upper-division credits for the major. At least four of the following courses must be taken if a student completes CSE 20 instead of BME 160 . We recommend that two or more of the courses should be BME courses.\nBME 128 , BME 177 , BME 178 , ECE 104 , FMST 133 , and SOCY 127P all have additional prerequisites not covered by the major requirements.\nStudents may petition to have one upper-division biology credited as an elective, but most such courses have prerequisites that are not required for the major.\nDisciplinary Communication (DC) Requirement\nComprehensive Requirement\nThe comprehensive requirement is covered by the project in the entrepreneurship course:"
+}

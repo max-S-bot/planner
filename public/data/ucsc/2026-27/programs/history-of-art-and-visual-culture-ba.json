@@ -1,0 +1,109 @@
+{
+ "id": "history-of-art-and-visual-culture-ba",
+ "name": "History of Art and Visual Culture B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/arts-division/history-of-art-and-visual-culture/history-of-art-and-visual-culture-ba",
+ "division": "arts-division",
+ "department": "history-of-art-and-visual-culture",
+ "requirements": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "kind": "choice",
+   "options": {
+    "General Major": {
+     "id": "conc1",
+     "label": "General Major",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c1-r1",
+       "label": "Upper-Division Courses: take the following course",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "HAVC 100A"
+       ]
+      },
+      {
+       "id": "c1-r2",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "HAVC 100A"
+        ]
+       ]
+      }
+     ]
+    },
+    "Concentration in Curation, Heritage, and Museums": {
+     "id": "conc2",
+     "label": "Concentration in Curation, Heritage, and Museums",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c2-r1",
+       "label": "Upper-Division Courses: take the following course",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "HAVC 100A"
+       ]
+      },
+      {
+       "id": "c2-r2",
+       "label": "Approved Concentration Courses List",
+       "kind": "allOf",
+       "courses": [
+        "HAVC 40",
+        "HAVC 141L",
+        "HAVC 141M",
+        "HAVC 141N",
+        "HAVC 141Z",
+        "HAVC 142M",
+        "HAVC 143F",
+        "HAVC 178",
+        "HAVC 185",
+        "HAVC 188A",
+        "HAVC 188B",
+        "HAVC 188C",
+        "HAVC 188M",
+        "ANTH 187",
+        "ANTH 187B",
+        "ANTH 196J",
+        "HIS 104D"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r3",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "HAVC 100A"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "unchecked": [
+  "General Major: Lower-Division Courses: Take four lower-division courses, each from a different geographic region listed below:",
+  "General Major: Plus two upper-division geographic regional courses:: Take two upper-division geographic regional courses, one each from the two geographic regions not studied at the lower-division level. These are:",
+  "General Major: Plus five upper-division electives:: These are any HAVC courses numbered 110-191.",
+  "General Major: Plus one senior exit seminar:: HAVC seminar courses are numbered 190-191. The senior exit seminar can be taken any quarter in which a student is in senior standing. Seminars can be taken for senior exit credit only by permission of the instructor.",
+  "Concentration in Curation, Heritage, and Museums: In fulfilling the major requirements, students in the concentration must successfully complete four courses from the \"Approved Concentration Courses\" list below. No more than one of the four courses can be lower-division and at least two of the four courses…",
+  "Concentration in Curation, Heritage, and Museums: Lower-Division Courses: Take four lower-division courses, each from a different geographic region listed below:",
+  "Concentration in Curation, Heritage, and Museums: Plus two upper-division geographic regional courses:: Take two upper-division geographic regional courses, one each from the two geographic regions not studied at the lower-division level. These are:",
+  "Concentration in Curation, Heritage, and Museums: Plus five upper-division electives:: These are any HAVC courses numbered 110-191. Students in the concentration should note that courses from the \"Approved Concentration Courses\" list below will most likely be taken in the process of completing the five …",
+  "Concentration in Curation, Heritage, and Museums: Plus one senior exit seminar:: HAVC seminar courses are numbered 190-191. The senior exit seminar can be taken any quarter in which a student is in senior standing. Seminars can be taken for senior exit credit only by permission of the instructor."
+ ],
+ "prose": "The HAVC major requires four lower-division and nine upper-division courses for a total of 13 courses, including the satisfactory completion of the senior comprehensive requirement. Students must take courses in each of the six different geographic regions listed below to ensure cultural, methodological, and disciplinary breadth.\nFor course offerings that satisfy specific geographic regional requirements, please see the Course List by Geographic Region .\nFor a tentative list of courses offered during the current academic year, please visit the Undergraduate Courses page of the HAVC website.\nFor a comprehensive list of all HAVC courses, please see the 'Courses' section of the general catalog.\nLower-Division Courses\nTake four lower-division courses, each from a different geographic region listed below:\nHAVC courses 10-19: Africa and its Diaspora\nHAVC courses 20-29: Asia and its Diaspora\nHAVC courses 30-49: Europe and the Americas\nHAVC courses 50-59: Mediterranean\nHAVC courses 60-69: Native Americas\nHAVC courses 70-79: Oceania and its Diaspora\nHAVC 80 may be used to fulfill a lower-division requirement for one of the following geographic regions: 10s (Africa), 60s (Native Americas), or 70s (Oceania).\nUpper-Division Courses\nTake the following course:\nHAVC 100A fulfills the Disciplinary Communication (DC) requirement for the HAVC major. Students are recommended to complete this course during winter quarter of their sophomore year. It is a prerequisite for the senior comprehensive requirement. If not completed by winter quarter of their junior year, students may have difficulty enrolling in a seminar to fulfill their senior comprehensive requirement, potentially delaying graduation.\nPlus two upper-division geographic regional courses:\nTake two upper-division geographic regional courses, one each from the two geographic regions not studied at the lower-division level. These are:\nHAVC courses 110-119: Africa and its Diaspora\nHAVC courses 120-129: Asia and its Diaspora\nHAVC courses 130-149: Europe and the Americas\nHAVC courses 150-159: Mediterranean\nHAVC courses 160-169: Native Americas\nHAVC courses 170-179: Oceania and its Diaspora\nPlus five upper-division electives:\nThese are any HAVC courses numbered 110-191.\nThe department encourages students to take cross-regional and topical courses. These are HAVC courses numbered 180-189, which can fulfill upper-division major elective requirements but do not fulfill specific regional requirements.\nPlus one senior exit seminar:\nHAVC seminar courses are numbered 190-191. The senior exit seminar can be taken any quarter in which a student is in senior standing. Seminars can be taken for senior exit credit only by permission of the instructor.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement. Students in HAVC meet the DC requirement by completing:\nComprehensive Requirement\nAll seniors must complete one HAVC seminar (courses in the 190-191 series) as their “senior exit” course to satisfy the senior comprehensive requirement. Seminars can be taken for senior exit credit only by permission of the instructor. Within the context of this advanced seminar, students will work under the close supervision of their professor to produce a written project that demonstrates a high level of achievement in research, writing, and critical thinking. Students whose performance is outstanding are eligible for honors in the senior comprehensive requirement.\nThe HAVC major requires four lower-division and nine upper-division courses for a total of 13 courses, including the satisfactory completion of the senior comprehensive requirement. Students must take courses in each of the six different geographic regions listed below to ensure cultural, methodological, and disciplinary breadth.\nFor course offerings that satisfy specific geographic regional requirements, please see the Course List by Geographic Region .\nFor a tentative list of courses offered during the current academic year, please visit the Undergraduate Courses page of the HAVC website.\nFor a comprehensive list of all HAVC courses, please see the 'Courses' section of the general catalog.\nIn fulfilling the major requirements, students in the concentration must successfully complete four courses from the \"Approved Concentration Courses\" list below. No more than one of the four courses can be lower-division and at least two of the four courses must be HAVC-sponsored courses. Upper-division concentration courses fulfill elective requirements for the major, or if appropriate, concentration courses can be used to fulfill geographic regional requirements. Students can petition to apply courses that are not on the approved list by submitting a comprehensive syllabus to the HAVC undergraduate advisor by email to havc@ucsc.edu . Approval of petitions will be determined by the amount of relevant course content and assignments.\nLower-Division Courses\nTake four lower-division courses, each from a different geographic region listed below:\nHAVC courses 10-19: Africa and its Diaspora\nHAVC courses 20-29: Asia and its Diaspora\nHAVC courses 30-49: Europe and the Americas\nHAVC courses 50-59: Mediterranean\nHAVC courses 60-69: Native Americas\nHAVC courses 70-79: Oceania and its Diaspora\nHAVC 80 may be used to fulfill a lower-division requirement for one of the following geographic regions: 10s (Africa), 60s (Native Americas), or 70s (Oceania).\nUpper-Division Courses\nTake the following course:\nHAVC 100A fulfills the Disciplinary Communication (DC) requirement for the HAVC major. Students are recommended to complete this course during winter quarter of their sophomore year. It is a prerequisite for the senior comprehensive requirement. If not completed by winter quarter of their junior year, students may have difficulty enrolling in a seminar to fulfill their senior comprehensive requirement, potentially delaying graduation.\nPlus two upper-division geographic regional courses:\nTake two upper-division geographic regional courses, one each from the two geographic regions not studied at the lower-division level. These are:\nHAVC courses 110-119: Africa and its Diaspora\nHAVC courses 120-129: Asia and its Diaspora\nHAVC courses 130-149: Europe and the Americas\nHAVC courses 150-159: Mediterranean\nHAVC courses 160-169: Native Americas\nHAVC courses 170-179: Oceania and its Diaspora\nPlus five upper-division electives:\nThese are any HAVC courses numbered 110-191. Students in the concentration should note that courses from the \"Approved Concentration Courses\" list below will most likely be taken in the process of completing the five upper-division electives.\nThe department encourages students to take cross-regional and topical courses. These are HAVC courses numbered 180-189, which can fulfill upper-division major elective requirements but do not fulfill specific regional requirements.\nPlus one senior exit seminar:\nHAVC seminar courses are numbered 190-191. The senior exit seminar can be taken any quarter in which a student is in senior standing. Seminars can be taken for senior exit credit only by permission of the instructor.\nApproved Concentration Courses List\nStudents may petition for HAVC-199 \"> HAVC 199 or HIS-199 \"> HIS 199 to count for a concentration course under certain circumstances. Students should consult the HAVC undergraduate advisor prior to enrolling.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement. Students in HAVC meet the DC requirement by completing:\nComprehensive Requirement\nAll seniors must complete one HAVC seminar (courses in the 190-191 series) as their “senior exit” course to satisfy the senior comprehensive requirement. Seminars can be taken for senior exit credit only by permission of the instructor. Within the context of this advanced seminar, students will work under the close supervision of their professor to produce a written project that demonstrates a high level of achievement in research, writing, and critical thinking. Students whose performance is outstanding are eligible for honors in the senior comprehensive requirement."
+}

@@ -1,0 +1,565 @@
+{
+ "id": "film-and-digital-media-ba",
+ "name": "Film and Digital Media B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/arts-division/film-and-digital-media/film-and-digital-media-ba",
+ "division": "arts-division",
+ "department": "film-and-digital-media",
+ "requirements": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "kind": "choice",
+   "options": {
+    "General Film and Digital Media Major": {
+     "id": "conc1",
+     "label": "General Film and Digital Media Major",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c1-r1",
+       "label": "Lower-Division Courses: take the following course",
+       "kind": "allOf",
+       "courses": [
+        "FILM 20A"
+       ]
+      },
+      {
+       "id": "c1-r2",
+       "label": "Lower-Division Courses: two additional 20-level courses",
+       "kind": "pick",
+       "count": 2,
+       "pool": [
+        "FILM 20B",
+        "FILM 20C",
+        "FILM 20P"
+       ]
+      },
+      {
+       "id": "c1-r3",
+       "label": "Core Curriculum",
+       "upperDivision": true,
+       "kind": "pick",
+       "count": 3,
+       "pool": [
+        "FILM 120"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r4",
+       "label": "One course from three of the following four groups: (three total)",
+       "upperDivision": true,
+       "kind": "pick",
+       "count": 3,
+       "pool": [
+        "FILM 130",
+        "FILM 132A",
+        "FILM 132B",
+        "FILM 134A",
+        "FILM 134B",
+        "FILM 136A",
+        "FILM 136B",
+        "FILM 136C",
+        "FILM 136D",
+        "FILM 170A",
+        "FILM 170B"
+       ]
+      },
+      {
+       "id": "c1-r5",
+       "label": "The Diversity Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "ANTH 110P"
+        ],
+        [
+         "FILM 132A"
+        ],
+        [
+         "FILM 132B"
+        ],
+        [
+         "FILM 165A"
+        ],
+        [
+         "FILM 165B"
+        ],
+        [
+         "FILM 165C"
+        ],
+        [
+         "FILM 165D"
+        ],
+        [
+         "FILM 165E"
+        ],
+        [
+         "FILM 165G"
+        ],
+        [
+         "FILM 168A"
+        ],
+        [
+         "FILM 168F"
+        ],
+        [
+         "FILM 168M"
+        ],
+        [
+         "HAVC 141O"
+        ],
+        [
+         "LALS 122"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r6",
+       "label": "One course from the following to satisfy the senior comprehensive requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "FILM 194A"
+        ],
+        [
+         "FILM 194B"
+        ],
+        [
+         "FILM 194C"
+        ],
+        [
+         "FILM 194D"
+        ],
+        [
+         "FILM 194E"
+        ],
+        [
+         "FILM 194F"
+        ],
+        [
+         "FILM 194G"
+        ],
+        [
+         "FILM 194H"
+        ],
+        [
+         "FILM 194S"
+        ],
+        [
+         "FILM 196A"
+        ],
+        [
+         "FILM 196B"
+        ],
+        [
+         "FILM 196C"
+        ],
+        [
+         "FILM 197"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r7",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "FILM 130"
+        ],
+        [
+         "FILM 132A"
+        ],
+        [
+         "FILM 132B"
+        ],
+        [
+         "FILM 134A"
+        ],
+        [
+         "FILM 134B"
+        ],
+        [
+         "FILM 194A"
+        ],
+        [
+         "FILM 194B"
+        ],
+        [
+         "FILM 194C"
+        ],
+        [
+         "FILM 194D"
+        ],
+        [
+         "FILM 194E"
+        ],
+        [
+         "FILM 194F"
+        ],
+        [
+         "FILM 194G"
+        ],
+        [
+         "FILM 194H"
+        ],
+        [
+         "FILM 194S"
+        ],
+        [
+         "FILM 196A"
+        ],
+        [
+         "FILM 196B"
+        ],
+        [
+         "FILM 196C"
+        ],
+        [
+         "FILM 197"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r8",
+       "label": "Senior Comprehensive Course",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "FILM 194A"
+        ],
+        [
+         "FILM 194B"
+        ],
+        [
+         "FILM 194C"
+        ],
+        [
+         "FILM 194D"
+        ],
+        [
+         "FILM 194E"
+        ],
+        [
+         "FILM 194F"
+        ],
+        [
+         "FILM 194G"
+        ],
+        [
+         "FILM 194H"
+        ],
+        [
+         "FILM 194S"
+        ],
+        [
+         "FILM 196A"
+        ],
+        [
+         "FILM 196B"
+        ],
+        [
+         "FILM 196C"
+        ],
+        [
+         "FILM 197"
+        ]
+       ]
+      }
+     ]
+    },
+    "Integrated Critical Practice Concentration": {
+     "id": "conc2",
+     "label": "Integrated Critical Practice Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c2-r1",
+       "label": "Lower-Division Courses: take the following course",
+       "kind": "allOf",
+       "courses": [
+        "FILM 20A"
+       ]
+      },
+      {
+       "id": "c2-r2",
+       "label": "Lower-Division Courses: two additional 20-level courses",
+       "kind": "pick",
+       "count": 2,
+       "pool": [
+        "FILM 20B",
+        "FILM 20C",
+        "FILM 20P"
+       ]
+      },
+      {
+       "id": "c2-r3",
+       "label": "Upper-Division Courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "FILM 120"
+       ]
+      },
+      {
+       "id": "c2-r4",
+       "label": "Upper-Division Courses: one course from each of the following five groups",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "FILM 130"
+        ],
+        [
+         "FILM 132A"
+        ],
+        [
+         "FILM 132B"
+        ],
+        [
+         "FILM 134A"
+        ],
+        [
+         "FILM 134B"
+        ],
+        [
+         "FILM 136A"
+        ],
+        [
+         "FILM 136B"
+        ],
+        [
+         "FILM 136C"
+        ],
+        [
+         "FILM 136D"
+        ],
+        [
+         "FILM 170A"
+        ],
+        [
+         "FILM 170B"
+        ],
+        [
+         "FILM 194A"
+        ],
+        [
+         "FILM 194B"
+        ],
+        [
+         "FILM 194C"
+        ],
+        [
+         "FILM 194D"
+        ],
+        [
+         "FILM 194E"
+        ],
+        [
+         "FILM 194F"
+        ],
+        [
+         "FILM 194G"
+        ],
+        [
+         "FILM 194H"
+        ],
+        [
+         "FILM 194S"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r5",
+       "label": "Two courses to satisfy the senior comprehensive requirement",
+       "upperDivision": true,
+       "kind": "pick",
+       "count": 2,
+       "pool": [
+        "FILM 199"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r6",
+       "label": "Two courses to satisfy the senior comprehensive requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "FILM 195"
+        ],
+        [
+         "FILM 196A"
+        ],
+        [
+         "FILM 196B"
+        ],
+        [
+         "FILM 196C"
+        ],
+        [
+         "FILM 197"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r7",
+       "label": "Electives",
+       "upperDivision": true,
+       "kind": "pick",
+       "count": 5,
+       "pool": [
+        "FILM 152",
+        "FILM 160",
+        "FILM 162",
+        "FILM 162F",
+        "FILM 165A",
+        "FILM 165B",
+        "FILM 165C",
+        "FILM 165D",
+        "FILM 165E",
+        "FILM 165G",
+        "FILM 168",
+        "FILM 168A",
+        "FILM 168M",
+        "FILM 180",
+        "FILM 185D",
+        "FILM 185R",
+        "FILM 185S",
+        "FILM 185X",
+        "FILM 187",
+        "FILM 189",
+        "FILM 145",
+        "FILM 150",
+        "FILM 151",
+        "FILM 170A",
+        "FILM 170B",
+        "FILM 171A",
+        "FILM 171C",
+        "FILM 171D",
+        "FILM 171F",
+        "FILM 171S",
+        "FILM 172",
+        "FILM 173",
+        "FILM 175",
+        "FILM 176",
+        "FILM 177",
+        "FILM 178A",
+        "FILM 178B",
+        "FILM 179A",
+        "FILM 179B"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c2-r8",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "FILM 130"
+        ],
+        [
+         "FILM 132A"
+        ],
+        [
+         "FILM 132B"
+        ],
+        [
+         "FILM 134A"
+        ],
+        [
+         "FILM 134B"
+        ],
+        [
+         "FILM 194A"
+        ],
+        [
+         "FILM 194B"
+        ],
+        [
+         "FILM 194C"
+        ],
+        [
+         "FILM 194D"
+        ],
+        [
+         "FILM 194E"
+        ],
+        [
+         "FILM 194F"
+        ],
+        [
+         "FILM 194G"
+        ],
+        [
+         "FILM 194H"
+        ],
+        [
+         "FILM 194S"
+        ],
+        [
+         "FILM 196A"
+        ],
+        [
+         "FILM 196B"
+        ],
+        [
+         "FILM 196C"
+        ],
+        [
+         "FILM 197"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r9",
+       "label": "Comprehensive Requirement: one of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "FILM 195"
+        ],
+        [
+         "FILM 196A"
+        ],
+        [
+         "FILM 196B"
+        ],
+        [
+         "FILM 196C"
+        ],
+        [
+         "FILM 197"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r10",
+       "label": "Comprehensive Requirement: the following course",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "FILM 199"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "unchecked": [
+  "General Film and Digital Media Major: Electives: Five (5-credit) upper-division elective courses are to meet the following criteria:"
+ ],
+ "prose": "Lower-Division Courses\nTake the following course:\nPlus two additional 20-level courses:\nUpper-Division Courses\nCore Curriculum\nThe core curriculum consists of four courses total: FILM 120 , plus one course from three of the following four groups (three total, each from a different group):\nOne course from three of the following four groups: (three total)\nGroup 1:\nGroup 2:\nGroup 3:\nGroup 4:\nPlus the Diversity Requirement\nStudents take at least one course from the following list focusing on non-Western perspectives, races, ethnicities, genders, classes, sexualities, or abilities. The course chosen will satisfy the Diversity Requirement along with its respective category of the Core Curriculum or upper-division elective requirement.\nNon-FILM courses on this list will count toward the two-course maximum outlined in the Course Substitution Policy.\nStudents may submit a petition to the department to have other courses reviewed to satisfy the diversity requirement. Please send course syllabi to fdmadvising@ucsc.edu for review.\nPlus one course from the following to satisfy the senior comprehensive requirement:\nElectives\nFive (5-credit) upper-division elective courses are to meet the following criteria:\nFive courses total, in any combination of 5-credit critical studies ( FILM 145 , FILM 160 , FILM 180 series), production ( FILM 150 , FILM 170 series), and/or additional Core Curriculum courses ( FILM 130 /FILM 132/FILM 134/FILM 136 course, taken after its respective Core Curriculum requirement has been satisfied). FILM 185F (a two-credit course) is excluded from this list.\nA maximum of two upper-division electives may be taken in another department or at another institution if pre-approved by the Film and Digital Media Department.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement.\nThe DC requirement is met by passing one course from each of the two following categories:\nFirst Category\nSecond category:\nComprehensive Requirement\nSenior Comprehensive Course\nSeniors in the general film and digital media major satisfy the senior comprehensive requirement by completing one of the following senior-level classes.\nLower-Division Courses\nTake the following course:\nPlus two additional 20-level courses\nFILM 20P cannot be used toward declaring the major.\nUpper-Division Courses\nStudents in the integrated critical practice concentration complete the following required upper-division core curriculum:\nOne course from each of the following five groups\nGroup 1:\nGroup 2:\nGroup 3:\nGroup 4:\nGroup 5:\nTwo courses to satisfy the senior comprehensive requirement:\nThe following course:\nPlus one of the following courses:\nElectives\nFive upper-division elective courses to be chosen from the following:\nTwo upper-division critical studies courses\nIn film and digital media chosen from the following:\nThree upper-division production courses\nIn film and digital media chosen from the following:\nGraduate seminars, taken with the permission of the faculty advisor, may substitute for one of the electives.\nA maximum of two major requirements may be taken in another department or another institution if pre-approved by the Film and Digital Media Department.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division Disciplinary Communication (DC) requirement.\nThe DC requirement is met by passing one course from each of the two following categories:\nFirst category\nSecond category\nComprehensive Requirement\nOne of the following courses\nSeniors in the integrated critical practice concentration must complete one of the following courses:\nPlus the following course"
+}

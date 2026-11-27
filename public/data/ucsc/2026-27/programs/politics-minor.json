@@ -1,0 +1,32 @@
+{
+ "id": "politics-minor",
+ "name": "Politics Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/politics/politics-minor",
+ "division": "social-sciences-division",
+ "department": "politics",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Comparative: four core courses",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 4,
+   "pool": [
+    "POLI 140A",
+    "POLI 140C",
+    "POLI 140D",
+    "POLI 140E",
+    "POLI 160A",
+    "POLI 160C",
+    "POLI 160D"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Lower-Division Elective: One 5-credit lower-division politics course from POLI 1 - POLI 70 .",
+  "Plus one upper-division elective: Take one course numbered POLI 100 -189."
+ ],
+ "prose": "The minor requires six courses: one lower-division elective, four upper-division core courses, and one upper-division elective.\nThis program does not have a letter grade policy.\nLower-Division Courses\nLower-Division Elective\nOne 5-credit lower-division politics course from POLI 1 - POLI 70 .\nUpper-Division Courses\nStudents take five upper-division electives: four core courses chosen from two subfields, and one upper-division elective.\nFour core courses\nTake two courses each from two different subfields below.\nTheory\nU.S. Politics\nComparative\nGlobal Politics/International Relations\nPlus one upper-division elective\nTake one course numbered POLI 100 -189."
+}

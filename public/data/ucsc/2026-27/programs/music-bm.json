@@ -1,0 +1,204 @@
+{
+ "id": "music-bm",
+ "name": "Music B.M.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/arts-division/music/music-bm",
+ "division": "arts-division",
+ "department": "music",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Theory",
+   "kind": "allOf",
+   "courses": [
+    "MUSC 31",
+    "MUSC 60"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Upper-Division History and Culture",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 4,
+   "pool": [
+    "MUSC 101A",
+    "MUSC 101B",
+    "MUSC 101C",
+    "MUSC 101E",
+    "MUSC 101F",
+    "MUSC 101G",
+    "MUSC 101H"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Upper-Division History and Culture",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MUSC 105A"
+    ],
+    [
+     "MUSC 105C"
+    ],
+    [
+     "MUSC 105E"
+    ],
+    [
+     "MUSC 105H"
+    ],
+    [
+     "MUSC 105I"
+    ],
+    [
+     "MUSC 105L"
+    ],
+    [
+     "MUSC 105M"
+    ],
+    [
+     "MUSC 105O"
+    ],
+    [
+     "MUSC 105P"
+    ],
+    [
+     "MUSC 105Q"
+    ],
+    [
+     "MUSC 105R"
+    ],
+    [
+     "MUSC 105T"
+    ],
+    [
+     "MUSC 105V"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Core and Elective Theory",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 2,
+   "pool": [
+    "MUSC 150A",
+    "MUSC 150B",
+    "MUSC 150C",
+    "MUSC 150D",
+    "MUSC 150H",
+    "MUSC 150I",
+    "MUSC 150J",
+    "MUSC 150K",
+    "MUSC 150N",
+    "MUSC 150P",
+    "MUSC 150R",
+    "MUSC 150S",
+    "MUSC 150X",
+    "MUSC 150T",
+    "MUSC 150Z"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Performing Ensembles",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "MUSC 1C",
+    "MUSC 2",
+    "MUSC 3",
+    "MUSC 5A",
+    "MUSC 5B",
+    "MUSC 5C",
+    "MUSC 8A",
+    "MUSC 8B",
+    "MUSC 9",
+    "MUSC 10",
+    "MUSC 12",
+    "MUSC 102",
+    "MUSC 103",
+    "MUSC 158",
+    "MUSC 160",
+    "MUSC 163",
+    "MUSC 164",
+    "MUSC 165",
+    "MUSC 166",
+    "MUSC 168"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r6",
+   "label": "Individual Applied Lessons",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "MUSC 61",
+    "MUSC 62",
+    "MUSC 161",
+    "MUSC 161A",
+    "MUSC 162"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r7",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "MUSC 101A"
+    ],
+    [
+     "MUSC 101B"
+    ],
+    [
+     "MUSC 101C"
+    ],
+    [
+     "MUSC 101F"
+    ],
+    [
+     "MUSC 101G"
+    ],
+    [
+     "MUSC 105A"
+    ],
+    [
+     "MUSC 105C"
+    ],
+    [
+     "MUSC 105M"
+    ],
+    [
+     "MUSC 105Q"
+    ],
+    [
+     "MUSC 105T"
+    ],
+    [
+     "MUSC 150D"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "MUSC 196B"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Foreign Language Requirement: FREN 1 and ITAL 1 are required for B.M. voice students. High school transcripts or Advanced Placement (AP) examination scores may satisfy this requirement. The quarter varies for when each class is offered. Students s…"
+ ],
+ "prose": "Lower-Division Courses\nLower-Division Theory\nTake all of the following courses. Students are accepted to MUSC 30A if they have taken MUSC 14 at UCSC and received an \"A-\" or above, or have tested in via the Theory Placement Exam. See the Music Department website for more information on the TPE.\nStudents that have passed theory/musicianship courses at California community colleges (CCC) with the following C-ID descriptors can have those courses articulated for certain Western theory courses at UC Santa Cruz, including MUSC 14 , MUSC 30A , MUSC 30B , and MUSC 30C (and MUSC 31 : Ear Training).\nRelevant theory C-ID articulations:\n&bull; \"MUSC 110\" -> MUSC 14\n&bull; \" MUSC 120 and MUSC 125\" -> MUSC 30A and MUSC 31\n&bull; \"MUSC 130 and MUSC 135\" -> MUSC 30B and MUSC 31\n&bull; \"MUSC 140 and MUSC 145\" -> MUSC 30C and MUSC 31\nLower-Division Keyboard and Musicianship\nThe following courses should be taken alongside MUSC 30 series classes.\nStudents who fail a section of MUSC 31 do not have to repeat the failed section, so long as they:\n1) have passed the associated section of MUSC 30;\n2) have passed their final quarter of MUSC 31 (i.e. spring 31, related to MUSC 30C );\n3) have passed at least half of their total required sections of 31 (i.e. at least two sections for the B.M. track)\nAny student who does need meet all three of the criteria above must retake the failed section of MUSC 31 during its next offering.\nForeign Language Requirement\nFREN 1 and ITAL 1 are required for B.M. voice students. High school transcripts or Advanced Placement (AP) examination scores may satisfy this requirement. The quarter varies for when each class is offered. Students should check with the departments offering these courses to determine when they are regularly offered. Students may also take these courses during Summer Session at UC Santa Cruz, or at another institution.\nThere are no foreign language requirements for other students in the B.A. or B.M. programs; however, students who are planning to apply for graduate school are strongly advised to study a language pertinent to their research area.\nPlease see the Language and Applied Linguistics Department page for further information on language courses.\nAs for fall 2025 term, UCSC no longer offers GERM 1, so that requirement has been removed from the major requirements, starting in the '26-27 academic year. If you are a current Music B.M. student who has yet to take GERM 1 for your requirements, please contact music@ucsc.edu .\nUpper-Division Courses\nUpper-Division History and Culture\nCore History/Culture\nTake four of these courses. At least two of the courses must be MUSC 101A , 101B, or 101C.\nElective History/Culture\nTake one of these courses\nCore and Elective Theory\nTake two of the following courses. At least one of the courses must be MUSC 150A , 150B, 150C, 150K, 150T, or 150X.\nPerforming Ensembles\nStudents must participate in performing ensembles for every quarter they are in the B.M. program, for a minimum of six (6) quarters (for transfer students), and nine (9) quarters (for frosh students).\nAll ensembles are 2 credits each and may be repeated for credit.\nA maximum of one ensemble per quarter can be counted toward fulfillment of the total requirement. If two ensembles in one quarter need to be taken to meet time to degree plans approval can be requested to the department Curriculum Committee by email to music@ucsc.edu .\nIndividual Applied Lessons\nStudents must take applied lessons with UCSC faculty for every quarter they are in the B.M. program, for a minimum of six (6) quarters (for transfer students), and nine (9) quarters (for frosh students).\nStudents can contact the applied instrument instructor of their primary instrument to arrange an audition prior to the start of the quarter. Applied instrument instructor emails are listed on the department website .\nStudents should work with the applied instructor of their primary instrument to determine which of the courses listed would be appropriate.\nThe lessons carry an additional course fee. Concurrent enrollment in an appropriate ensemble is required. Consult the Music Student Handbook for more details.\nContinuing B.M. Juries\nDemonstration of an advanced level at Continuing B.M. juries each fall and spring quarter.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) requirement.\nThe DC requirement for the Music B.M. degree is satisfied by completing one of the following courses. Some courses may already be core or elective requirements for the major track, meaning students would satisfy the DC requirement through the natural progression of their degree.\nComprehensive Requirement\nStudents fulfill the comprehensive requirement for the Music B.M. degree by completing MUSC 196B : Senior Recital Preparation (w/ lessons). Enrollment in MUSC 196B will replace applied lessons for the quarter."
+}

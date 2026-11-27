@@ -1,0 +1,920 @@
+{
+ "id": "earth-sciences-bs",
+ "name": "Earth Sciences B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/earth-and-planetary-sciences/earth-sciences-bs",
+ "division": "physical-and-biological-sciences-division",
+ "department": "earth-and-planetary-sciences",
+ "requirements": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "kind": "choice",
+   "options": {
+    "General Earth Sciences Major": {
+     "id": "conc1",
+     "label": "General Earth Sciences Major",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c1-r1",
+       "label": "Lower-Division Courses: choose one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 5",
+         "EART 5L"
+        ],
+        [
+         "EART 10",
+         "EART 10L"
+        ],
+        [
+         "EART 20",
+         "EART 20L"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r2",
+       "label": "Lower-Division Courses: one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 3A",
+         "CHEM 3B",
+         "CHEM 3C"
+        ],
+        [
+         "CHEM 4A",
+         "CHEM 4AL",
+         "CHEM 4B",
+         "CHEM 4BL"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r3",
+       "label": "Lower-Division Courses: one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 11A",
+         "MATH 11B"
+        ],
+        [
+         "MATH 19A",
+         "MATH 19B"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r4",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 22"
+        ],
+        [
+         "MATH 23A"
+        ],
+        [
+         "EART 111"
+        ],
+        [
+         "EART 125"
+        ],
+        [
+         "EART 119A"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r5",
+       "label": "Lower-Division Courses: all of the following courses",
+       "kind": "allOf",
+       "courses": [
+        "PHYS 6A",
+        "PHYS 6B",
+        "PHYS 6L",
+        "PHYS 6M"
+       ]
+      },
+      {
+       "id": "c1-r6",
+       "label": "Upper-Division Courses: all of the following courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 110A",
+        "EART 110B",
+        "EART 110M",
+        "EART 110C",
+        "EART 110N"
+       ]
+      },
+      {
+       "id": "c1-r7",
+       "label": "Two field/laboratory/data analysis courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 109",
+        "EART 109L",
+        "EART 116",
+        "EART 119A",
+        "EART 120",
+        "EART 120L",
+        "EART 125",
+        "EART 130",
+        "EART 130L",
+        "EART 140",
+        "EART 140L",
+        "EART 142",
+        "EART 146",
+        "EART 146L",
+        "EART 148",
+        "EART 150",
+        "EART 150L",
+        "EART 189B",
+        "EART 191C",
+        "EART 191D"
+       ]
+      },
+      {
+       "id": "c1-r8",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 189A",
+         "EART 189B"
+        ],
+        [
+         "EART 191",
+         "EART 191C",
+         "EART 191D",
+         "EART 195"
+        ]
+       ]
+      },
+      {
+       "id": "c1-r9",
+       "label": "Satisfactory completion of Summer Field",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 189A",
+        "EART 189B"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c1-r10",
+       "label": "Satisfactory completion of a senior thesis",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 195"
+       ]
+      },
+      {
+       "id": "c1-r11",
+       "label": "Satisfactory completion of one of the following capstone course offerings",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 191"
+        ],
+        [
+         "EART 191C"
+        ],
+        [
+         "EART 191D"
+        ]
+       ]
+      }
+     ]
+    },
+    "Geology Concentration": {
+     "id": "conc2",
+     "label": "Geology Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c2-r1",
+       "label": "Lower-Division Courses: choose one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 5",
+         "EART 5L"
+        ],
+        [
+         "EART 10",
+         "EART 10L"
+        ],
+        [
+         "EART 20",
+         "EART 20L"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r2",
+       "label": "Lower-Division Courses: one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 3A",
+         "CHEM 3B",
+         "CHEM 3C"
+        ],
+        [
+         "CHEM 4A",
+         "CHEM 4AL",
+         "CHEM 4B",
+         "CHEM 4BL"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r3",
+       "label": "Lower-Division Courses: one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 11A",
+         "MATH 11B"
+        ],
+        [
+         "MATH 19A",
+         "MATH 19B"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r4",
+       "label": "Lower-Division Courses: all of the following courses",
+       "kind": "allOf",
+       "courses": [
+        "PHYS 6A",
+        "PHYS 6L",
+        "PHYS 6B",
+        "PHYS 6M"
+       ]
+      },
+      {
+       "id": "c2-r5",
+       "label": "Upper-Division Courses: all of the following courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 109",
+        "EART 109L",
+        "EART 110A",
+        "EART 110B",
+        "EART 110M",
+        "EART 110C",
+        "EART 110N",
+        "EART 120",
+        "EART 120L",
+        "EART 150",
+        "EART 150L"
+       ]
+      },
+      {
+       "id": "c2-r6",
+       "label": "Upper-Division Courses: geology Elective: One of the following",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 100"
+        ],
+        [
+         "EART 100L"
+        ],
+        [
+         "EART 101"
+        ],
+        [
+         "EART 101L"
+        ],
+        [
+         "EART 140"
+        ],
+        [
+         "EART 140L"
+        ],
+        [
+         "EART 142"
+        ],
+        [
+         "EART 146"
+        ],
+        [
+         "EART 146L"
+        ]
+       ]
+      },
+      {
+       "id": "c2-r7",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 189A",
+        "EART 189B"
+       ]
+      },
+      {
+       "id": "c2-r8",
+       "label": "Satisfactory completion of Summer Field",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 189A",
+        "EART 189B"
+       ],
+       "unverified": true
+      }
+     ]
+    },
+    "Planetary Sciences Concentration": {
+     "id": "conc3",
+     "label": "Planetary Sciences Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c3-r1",
+       "label": "Lower-Division Courses: choose one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 5",
+         "EART 5L"
+        ],
+        [
+         "EART 10",
+         "EART 10L"
+        ],
+        [
+         "EART 20",
+         "EART 20L"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r2",
+       "label": "Lower-Division Courses: one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 3A",
+         "CHEM 3B",
+         "CHEM 3C"
+        ],
+        [
+         "CHEM 4A",
+         "CHEM 4AL",
+         "CHEM 4B",
+         "CHEM 4BL"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r3",
+       "label": "Lower-Division Courses: one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 19A",
+         "MATH 19B"
+        ],
+        [
+         "MATH 11A",
+         "MATH 11B"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r4",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 22"
+        ],
+        [
+         "MATH 23A"
+        ],
+        [
+         "EART 111"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r5",
+       "label": "Lower-Division Courses: all of the following courses",
+       "kind": "allOf",
+       "courses": [
+        "PHYS 6A",
+        "PHYS 6L",
+        "PHYS 6B",
+        "PHYS 6M"
+       ]
+      },
+      {
+       "id": "c3-r6",
+       "label": "Upper-Division Courses: all of the following courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 110A",
+        "EART 110B",
+        "EART 110M",
+        "EART 110C",
+        "EART 110N",
+        "EART 119A",
+        "EART 160"
+       ]
+      },
+      {
+       "id": "c3-r7",
+       "label": "Upper-Division Courses: one of the following",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 162"
+        ],
+        [
+         "EART 163"
+        ],
+        [
+         "EART 164"
+        ],
+        [
+         "EART 165"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r8",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 189A",
+         "EART 189B"
+        ],
+        [
+         "EART 191",
+         "EART 191C",
+         "EART 191D",
+         "EART 195"
+        ]
+       ]
+      },
+      {
+       "id": "c3-r9",
+       "label": "Satisfactory Completion of Summer Field",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 189A",
+        "EART 189B"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c3-r10",
+       "label": "Satisfactory Completion of a Senior Thesis",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 195"
+       ]
+      },
+      {
+       "id": "c3-r11",
+       "label": "Satisfactory Completion of One of the Following Capstone Course Offerings",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 191"
+        ],
+        [
+         "EART 191C"
+        ],
+        [
+         "EART 191D"
+        ]
+       ]
+      }
+     ]
+    },
+    "Ocean Sciences Concentration": {
+     "id": "conc4",
+     "label": "Ocean Sciences Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c4-r1",
+       "label": "Lower-Division Courses: choose one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 5",
+         "EART 5L"
+        ],
+        [
+         "EART 10",
+         "EART 10L"
+        ],
+        [
+         "EART 20",
+         "EART 20L"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r2",
+       "label": "Lower-Division Courses: one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 3A",
+         "CHEM 3B",
+         "CHEM 3C"
+        ],
+        [
+         "CHEM 4A",
+         "CHEM 4AL",
+         "CHEM 4B",
+         "CHEM 4BL"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r3",
+       "label": "Lower-Division Courses: one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 11A",
+         "MATH 11B"
+        ],
+        [
+         "MATH 19A",
+         "MATH 19B"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r4",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 22"
+        ],
+        [
+         "MATH 23A"
+        ],
+        [
+         "EART 111"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r5",
+       "label": "Lower-Division Courses: all of the following courses",
+       "kind": "allOf",
+       "courses": [
+        "BIOE 20C",
+        "PHYS 6A",
+        "PHYS 6L",
+        "PHYS 6B",
+        "PHYS 6M"
+       ]
+      },
+      {
+       "id": "c4-r6",
+       "label": "Upper-Division Courses: all of the following courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 110A",
+        "EART 110B",
+        "EART 110M",
+        "EART 110C",
+        "EART 110N"
+       ]
+      },
+      {
+       "id": "c4-r7",
+       "label": "Upper-Division Courses: one of the following courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "OCEA 101"
+        ],
+        [
+         "OCEA 102"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r8",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 189A",
+         "EART 189B"
+        ],
+        [
+         "EART 191",
+         "EART 191C",
+         "EART 191D",
+         "EART 195"
+        ]
+       ]
+      },
+      {
+       "id": "c4-r9",
+       "label": "Satisfactory completion of Summer Field",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 189A",
+        "EART 189B"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c4-r10",
+       "label": "Satisfactory completion of a senior thesis",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 195"
+       ]
+      },
+      {
+       "id": "c4-r11",
+       "label": "Satisfactory completion of one of the following capstone course offerings",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 191"
+        ],
+        [
+         "EART 191C"
+        ],
+        [
+         "EART 191D"
+        ]
+       ]
+      }
+     ]
+    },
+    "Geophysics Concentration": {
+     "id": "conc5",
+     "label": "Geophysics Concentration",
+     "kind": "group",
+     "requirements": [
+      {
+       "id": "c5-r1",
+       "label": "Lower-Division Courses: choose one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 5",
+         "EART 5L"
+        ],
+        [
+         "EART 10",
+         "EART 10L"
+        ],
+        [
+         "EART 20",
+         "EART 20L"
+        ]
+       ]
+      },
+      {
+       "id": "c5-r2",
+       "label": "Lower-Division Courses: one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "CHEM 3A",
+         "CHEM 3B",
+         "CHEM 3C"
+        ],
+        [
+         "CHEM 4A",
+         "CHEM 4AL",
+         "CHEM 4B",
+         "CHEM 4BL"
+        ]
+       ]
+      },
+      {
+       "id": "c5-r3",
+       "label": "Lower-Division Courses: one of the following options",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 19A",
+         "MATH 19B"
+        ],
+        [
+         "MATH 11A",
+         "MATH 11B"
+        ]
+       ]
+      },
+      {
+       "id": "c5-r4",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 21"
+        ],
+        [
+         "AM 10"
+        ]
+       ]
+      },
+      {
+       "id": "c5-r5",
+       "label": "Lower-Division Courses: one of the following courses",
+       "kind": "oneOf",
+       "options": [
+        [
+         "MATH 22"
+        ],
+        [
+         "MATH 23A"
+        ],
+        [
+         "EART 111"
+        ]
+       ]
+      },
+      {
+       "id": "c5-r6",
+       "label": "Lower-Division Courses: all of the following courses",
+       "kind": "allOf",
+       "courses": [
+        "PHYS 6A",
+        "PHYS 6L",
+        "PHYS 6B",
+        "PHYS 6M"
+       ]
+      },
+      {
+       "id": "c5-r7",
+       "label": "Upper-Division Courses: all of the following courses",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 110A",
+        "EART 110B",
+        "EART 110M",
+        "EART 110C",
+        "EART 110N"
+       ]
+      },
+      {
+       "id": "c5-r8",
+       "label": "Upper-Division Courses: one of these courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 112"
+        ],
+        [
+         "EART 119A"
+        ]
+       ]
+      },
+      {
+       "id": "c5-r9",
+       "label": "Upper-Division Courses: one of these courses",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 114"
+        ],
+        [
+         "EART 118"
+        ],
+        [
+         "EART 126"
+        ],
+        [
+         "EART 162"
+        ]
+       ]
+      },
+      {
+       "id": "c5-r10",
+       "label": "Electives",
+       "upperDivision": true,
+       "kind": "pick",
+       "count": 1,
+       "pool": [
+        "EART 104",
+        "EART 109",
+        "EART 109L",
+        "EART 112",
+        "EART 114",
+        "EART 116",
+        "EART 118",
+        "EART 119A",
+        "EART 125",
+        "EART 126",
+        "EART 140",
+        "EART 140L",
+        "EART 142",
+        "EART 146",
+        "EART 146L",
+        "EART 148",
+        "EART 150",
+        "EART 150L",
+        "EART 152",
+        "EART 160",
+        "EART 162",
+        "EART 163",
+        "EART 164",
+        "EART 165",
+        "EART 270",
+        "EART 273",
+        "EART 278A"
+       ],
+       "unverified": true
+      },
+      {
+       "id": "c5-r11",
+       "label": "Disciplinary Communication (DC) Requirement",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 191C"
+        ],
+        [
+         "EART 195"
+        ]
+       ]
+      },
+      {
+       "id": "c5-r12",
+       "label": "Satisfactory completion of a senior thesis",
+       "upperDivision": true,
+       "kind": "allOf",
+       "courses": [
+        "EART 195"
+       ]
+      },
+      {
+       "id": "c5-r13",
+       "label": "Satisfactory completion of one of the following capstone course offerings",
+       "upperDivision": true,
+       "kind": "oneOf",
+       "options": [
+        [
+         "EART 191C"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "unchecked": [
+  "General Earth Sciences Major: Electives: Students take four upper-division Earth sciences or ocean sciences courses of 5 or more credits, chosen from EART 100 -199 (excluding EART 196B and EART 198 ) or OCEA 100 -199. No more than one quarter of EART 199 or …",
+  "Geology Concentration: Electives: Students take two upper-division Earth sciences or ocean sciences courses of 5 or more credits, chosen from EART 100 -199 (excluding EART 196B and EART 198 ) or OCEA 100 -199. No more than one quarter of EART 199 or O…",
+  "Planetary Sciences Concentration: Electives: Students take three upper-division Earth sciences or ocean sciences courses of 5 or more credits, chosen from EART 100 -199 (excluding EART 196B and EART 198 ) or OCEA 100 -199. No more than one quarter of EART 199 or…",
+  "Ocean Sciences Concentration: Electives: Students take four upper-division Earth sciences or ocean sciences courses of 5 or more credits, chosen from EART 100 -199 (excluding EART 196B and EART 198 ) or OCEA 100 -199. No more than one quarter of EART 199 or …"
+ ],
+ "prose": "Lower-Division Courses\nSome courses may be satisfied via exam credit .\nChoose one of the following options:\nPlus one of the following options:\nCHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nPlus one of the following options:\nPlus one of the following courses:\nStudents that have completed a prior course in programming or statistics may petition for equivalency.\nPlus all of the following courses:\nUpper-Division Courses\nAll of the following courses:\nTwo field/laboratory/data analysis courses\nLecture/lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be passed to count for this requirement. The following courses satisfy this requirement:\nCourses used to satisfy the senior comprehensive requirement cannot be used to satisfy this requirement.\nElectives\nStudents take four upper-division Earth sciences or ocean sciences courses of 5 or more credits, chosen from EART 100 -199 (excluding EART 196B and EART 198 ) or OCEA 100 -199. No more than one quarter of EART 199 or OCEA 199 may be used as an elective. Lecture/lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be passed to count for this requirement.\nENVS 115A and ENVS 115L are open to Earth science students with permission of the instructor, and taken together are approved as one elective.\nStudents are encouraged to take more than the minimum number of elective courses and may craft an elective distribution from many areas of specific research and career interests.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) general education requirement. Students in the Earth Sciences B.S. major satisfy the DC requirement by completing one of the following options:\nCourses taken to satisfy the DC requirement may also satisfy upper-division elective or senior comprehensive requirements. Consult the Earth and Planetary Sciences undergraduate advising office for the most up-to-date list of scheduled classes.\nComprehensive Requirement\nAll students must satisfy the senior comprehensive requirement. The intent of this requirement is to synthesize knowledge and skills from a student’s undergraduate career. Therefore, prior to completing an activity to satisfy the senior comprehensive requirement, students should have already completed EART 110A , one of EART 110B or EART 110C , and three other upper-division courses that fulfill major requirements. Students should consult an advisor if they have any questions about the timing of their proposed comprehensive requirement activity. Enrollment in the senior comprehensive is by petition or application.\nNote: Courses used to satisfy the senior comprehensive requirement cannot be used to satisfy the upper-division elective requirement or the field/laboratory/data analysis requirement.\nTo satisfy the comprehensive requirement, each student in these majors must complete one of the following options:\nSatisfactory completion of Summer Field\nStudents who wish to complete their senior comprehensive requirement with EART 189A and EART 189B should be aware that the following courses are prerequisites: EART 109 and EART 109L , EART 110A , and EART 110B and EART 110M .\nEART 189B must be completed in the summer.\nSatisfactory completion of a senior thesis\nA senior thesis must include a significant element of independent research or original work and can only be undertaken after an agreement is obtained from a faculty member to supervise it. It is recommended that students allocate three quarters for the thesis process.\nStudents may take EART 199 , Independent Study, as part of performing the research for their senior thesis. It is required that each student enroll in and pass EART 195 : Senior Thesis, in the academic quarter during which they complete their thesis.\nStudents expecting to write a senior thesis for their comprehensive requirement are required to contact the department at least three quarters before graduation to identify the intended project and faculty adviser. Senior theses usually require at least two or three quarters for completion.\nSatisfactory completion of one of the following capstone course offerings:\nCapstone course offerings vary year to year. If you are interested in completing a capstone course please contact the Earth and Planetary Sciences undergraduate advising office.\nOther Options\nOther options such as external field research experiences or internships may be suitable by permission of the faculty adviser.\nPlease meet with an adviser if you have an idea to propose.\nLower-Division Courses\nSome courses may be satisfied via exam credit .\nChoose one of the following options:\nPlus one of the following options:\nCHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nPlus one of the following options:\nPlus all of the following courses:\nUpper-Division Courses\nAll of the following courses:\nGeology Elective: One of the following:\nWhere the lab course follows a lecture course the pair of courses counts as a single course.\nElectives\nStudents take two upper-division Earth sciences or ocean sciences courses of 5 or more credits, chosen from EART 100 -199 (excluding EART 196B and EART 198 ) or OCEA 100 -199. No more than one quarter of EART 199 or OCEA 199 may be used as an elective. Lecture/lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be passed to count for this requirement.\nENVS 115A and ENVS 115L are open to Earth science students with permission of the instructor, and taken together are approved as one elective.\nStudents are encouraged to take more than the minimum number of elective courses and may craft an elective distribution from many areas of specific research and career interests.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) general education requirement. Students in the Earth Sciences B.S. major with a geology concentration satisfy the DC requirement by completing the following courses:\nCourses taken to satisfy the DC requirement may also satisfy upper-division elective or senior comprehensive requirements. Consult the Earth and Planetary Sciences undergraduate advising office for the most up-to-date list of scheduled classes.\nComprehensive Requirement\nAll students must satisfy the senior comprehensive requirement.\nThe intent of this requirement is to synthesize knowledge and skills from a student’s undergraduate career and to provide the instructional hours in the field needed to prepare students for the California professional geologist licensing requirements. Therefore, prior to completing an activity to satisfy the senior comprehensive requirement, students should have already completed EART 110A , one of EART 110B or EART 110C , and three other upper-division courses that fulfill major requirements. Students should consult an advisor if they have any questions about the timing of their proposed comprehensive requirement activity. Enrollment in the senior comprehensive is by petition or application.\nNote: Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement.\nTo do so, each student in the geology concentration must complete:\nSatisfactory completion of Summer Field\nStudents completing their senior comprehensive requirement with EART 189A and EART 189B should be aware that the following courses are prerequisites: EART 109 and EART 109L , EART 110A , and EART 110B and EART 110M .\nEART 189B must be completed in the summer.\nLower-Division Courses\nSome courses may be satisfied via exam credit .\nChoose one of the following options:\nPlus one of the following options:\nCHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nPlus one of the following options:\nPlus one of the following courses:\nPlus all of the following courses:\nUpper-Division Courses\nAll of the following courses:\nPlus one of the following:\nOne elective from the following planetary science courses:\nElectives\nStudents take three upper-division Earth sciences or ocean sciences courses of 5 or more credits, chosen from EART 100 -199 (excluding EART 196B and EART 198 ) or OCEA 100 -199. No more than one quarter of EART 199 or OCEA 199 may be used as an elective. Lecture/lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be passed to count for this requirement.\nENVS 115A and ENVS 115L are open to Earth science students with permission of the instructor, and taken together are approved as one elective.\nStudents are encouraged to take more than the minimum number of elective courses and may craft an elective distribution from many areas of specific research and career interests.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) general education requirement. Students in the Earth Sciences B.S. major satisfy the DC requirement by completing one of the following options:\nCourses taken to satisfy the DC requirement may also satisfy upper-division elective or senior comprehensive requirements. Consult the Earth and Planetary Sciences undergraduate advising office for the most up-to-date list of scheduled classes.\nComprehensive Requirement\nAll students must satisfy the senior comprehensive requirement. The intent of this requirement is to synthesize knowledge and skills from a student’s undergraduate career. Therefore, prior to completing an activity to satisfy the senior comprehensive requirement, students should have already completed EART 110A , one of EART 110B or EART 110C , and three other upper-division courses that fulfill major requirements. Students should consult an adviser if they have any questions about the timing of their proposed comprehensive requirement activity. Enrollment in the senior comprehensive is by petition or application.\nNote: Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement.\nTo satisfy the comprehensive requirement, each student in these majors must complete one of the following options:\nSatisfactory Completion of Summer Field\nStudents who wish to complete their senior comprehensive requirement with EART 189A and EART 189B should be aware that the following courses are prerequisites: EART 109 and EART 109L , EART 110A , and EART 110B and EART 110M .\nEART 189B must be completed in the summer.\nSatisfactory Completion of a Senior Thesis\nA senior thesis must include a significant element of independent research or original work and can only be undertaken after an agreement is obtained from a faculty member to supervise it. It is recommended that students allocate three quarters for the thesis process.\nStudents may take EART 199 : Independent Study, as part of performing the research for their senior thesis. It is required that each student enroll in and pass EART 195 : Senior Thesis, in the academic quarter during which they complete their thesis.\nStudents expecting to write a senior thesis for their comprehensive requirement are required to contact the department at least three quarters before graduation to identify the intended project and faculty adviser. Senior theses usually require at least two or three quarters for completion.\nSatisfactory Completion of One of the Following Capstone Course Offerings:\nCapstone course offerings vary year to year. If you are interested in completing a capstone course please contact the Earth and Planetary Sciences undergraduate advising office.\nOther options\nOther options such as external field research experiences or internships may be suitable by permission of the faculty adviser.\nPlease meet with an advisor if you have an idea to propose.\nLower-Division Courses\nSome courses may be satisfied via exam credit .\nChoose one of the following options:\nPlus one of the following options:\nWhere the lab course follows a lecture course the pair of courses counts as a single course.\nPlus one of the following options:\nPlus one of the following courses:\nPlus all of the following courses:\nWhere the lab course follows a lecture course the pair of courses counts as a single course.\nUpper-Division Courses\nAll of the following courses:\nPlus one of the following courses:\nElectives\nStudents take four upper-division Earth sciences or ocean sciences courses of 5 or more credits, chosen from EART 100 -199 (excluding EART 196B and EART 198 ) or OCEA 100 -199. No more than one quarter of EART 199 or OCEA 199 may be used as an elective. Lecture/lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be passed to count for this requirement.\nENVS 115A and ENVS 115L are open to Earth science students with permission of the instructor, and taken together are approved as one elective.\nStudents are encouraged to take more than the minimum number of elective courses and may craft an elective distribution from many areas of specific research and career interests.\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) general education requirement. Students in the Earth Sciences B.S. major satisfy the DC requirement by completing one of the following options:\nCourses taken to satisfy the DC requirement may also satisfy upper-division elective or senior comprehensive requirements. Consult the Earth and Planetary Sciences undergraduate advising office for the most up-to-date list of scheduled classes.\nComprehensive Requirement\nAll students must satisfy the senior comprehensive requirement. The intent of this requirement is to synthesize knowledge and skills from a student’s undergraduate career. Therefore, prior to completing an activity to satisfy the senior comprehensive requirement, students should have already completed EART 110A , one of EART 110B or EART 110C , and three other upper-division courses that fulfill major requirements. Students should consult an adviser if they have any questions about the timing of their proposed comprehensive requirement activity. Enrollment in the senior comprehensive is by petition or application.\nNote: Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement.\nTo satisfy the comprehensive requirement, each student in these majors must complete one of the following options:\nSatisfactory completion of Summer Field\nStudents who wish to complete their senior comprehensive requirement with EART 189A and EART 189B should be aware that the following courses are prerequisites: EART 109 and EART 109L , EART 110A , and EART 110B and EART 110M .\nEART 189B must be completed in the summer.\nSatisfactory completion of a senior thesis\nA senior thesis must include a significant element of independent research or original work and can only be undertaken after an agreement is obtained from a faculty member to supervise it. It is recommended that students allocate three quarters for the thesis process.\nStudents may take EART 199 : Independent Study, as part of performing the research for their senior thesis. It is required that each student enroll in and pass EART 195 : Senior Thesis, in the academic quarter during which they complete their thesis.\nStudents expecting to write a senior thesis for their comprehensive requirement are required to contact the department at least three quarters before graduation to identify the intended project and faculty adviser. Senior theses usually require at least two or three quarters for completion.\nSatisfactory completion of one of the following capstone course offerings:\nCapstone course offerings vary year to year. If you are interested in completing a capstone course please contact the Earth and Planetary Sciences undergraduate advising office.\nOther options\nOther options such as external field research experiences or internships may be suitable by permission of the faculty adviser.\nPlease meet with an adviser if you have an idea to propose.\nLower-Division Courses\nSome courses may be satisfied via exam credit .\nChoose one of the following options:\nPlus one of the following options:\nCHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nPlus one of the following options:\nMATH 19A and MATH 19B are strongly preferred.\nPlus one of the following courses:\nPlus one of the following courses:\nAll of the following courses:\nUpper-Division Courses\nAll of the following courses:\nPlus one of these courses:\nPlus one of these courses:\nElectives\nStudents take four upper-division Earth sciences or ocean sciences courses of 5 or more credits, chosen from EART 100 -199 (excluding EART 196B and EART 198 ) or OCEA 100 -199. No more than one quarter of EART 199 or OCEA 199 may be used as an elective. Lecture/lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be passed to count for this requirement.\nENVS 115A and ENVS 115L are open to Earth science students with permission of the instructor, and taken together are approved as one elective. Relevant courses in physics or mathematics may be substituted by petition.\nStudents are encouraged to take more than the minimum number of elective courses and may craft an elective distribution from many areas of specific research and career interests.\nChoosing from the following list is recommended, but not mandatory:\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) general education requirement. Students in the Earth Sciences B.S. major satisfy the DC requirement by completing one of the following options:\nCourses taken to satisfy the DC requirement may also satisfy upper-division elective or senior comprehensive requirements. Consult the Earth and Planetary Sciences undergraduate advising office for the most up-to-date list of scheduled classes.\nComprehensive Requirement\nAll students must satisfy the senior comprehensive requirement.\nThe intent of this requirement is to synthesize knowledge and skills from a student’s undergraduate career. Therefore, prior to completing an activity to satisfy the senior comprehensive requirement, students should have already completed EART 110A , one of EART 110B or EART 110C , and three other upper-division courses that fulfill major requirements. Students should consult an adviser if they have any questions about the timing of their proposed comprehensive requirement activity. Enrollment in the senior comprehensive is by petition or application.\nNote: Courses used to satisfy the senior comprehensive requirement cannot also be used to fulfill the upper-division elective requirement.\nTo do so, each student in the geophysics concentration must complete one of the following options:\nSatisfactory completion of a senior thesis\nA senior thesis must include a significant element of independent research or original work and can only be undertaken after an agreement is obtained from a faculty member to supervise it. It is recommended that students allocate three quarters for the thesis process.\nStudents may take EART 199 : Independent Study, as part of performing the research for their senior thesis. It is required that each student enroll in and pass EART 195 : Senior Thesis, in the academic quarter during which they complete their thesis.\nStudents expecting to write a senior thesis for their comprehensive requirement are required to contact the department at least three quarters before graduation to identify the intended project and faculty adviser. Senior theses usually require two or three quarters for completion.\nSatisfactory completion of one of the following capstone course offerings:\nCapstone course offerings vary year to year. If you are interested in completing a capstone course please contact the Earth and Planetary Sciences undergraduate advising office."
+}

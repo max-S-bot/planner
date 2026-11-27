@@ -1,0 +1,119 @@
+{
+ "id": "environmental-sciences-bs",
+ "name": "Environmental Sciences B.S.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/physical-and-biological-sciences-division/earth-and-planetary-sciences/environmental-sciences-bs",
+ "division": "physical-and-biological-sciences-division",
+ "department": "earth-and-planetary-sciences",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "CHEM 3A",
+     "CHEM 3B",
+     "CHEM 3C"
+    ],
+    [
+     "CHEM 4A",
+     "CHEM 4AL",
+     "CHEM 4B",
+     "CHEM 4BL"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "MATH 11A",
+     "MATH 11B"
+    ],
+    [
+     "MATH 19A",
+     "MATH 19B"
+    ]
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Lower-Division Courses: one of the following options",
+   "kind": "oneOf",
+   "options": [
+    [
+     "EART 5",
+     "EART 5L"
+    ],
+    [
+     "EART 10",
+     "EART 10L"
+    ],
+    [
+     "EART 20",
+     "EART 20L"
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Lower-Division Courses: all of the following courses",
+   "kind": "allOf",
+   "courses": [
+    "ENVS 25",
+    "ESCI 30",
+    "PHYS 6A",
+    "PHYS 6L",
+    "PHYS 6B",
+    "PHYS 6M"
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Upper-Division Courses: all of the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "ESCI 100A",
+    "ESCI 100B",
+    "ESCI 160"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Disciplinary Communication (DC) Requirement",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ESCI 191"
+    ],
+    [
+     "ESCI 195"
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "label": "Satisfactory completion of one of the following capstone course offerings",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "ESCI 195"
+    ],
+    [
+     "ESCI 191"
+    ]
+   ]
+  }
+ ],
+ "unchecked": [
+  "At least five elective courses.: Students take five upper-division Earth sciences, ocean sciences, and/or environmental sciences courses of 5 credits or more, chosen from EART 100 -199 (excluding EART 196B and 198), OCEA 100 -199, and/or ESCI (100-18…"
+ ],
+ "prose": "Complete the following requirements. Some courses may be satisfied via exam credit .\nLower-Division Courses\nOne of the following options:\nCHEM 3B and CHEM 3C taken fall 2026 or later will satisfy this requirement as they are inclusive of lab curriculum. If taken prior to fall 2026, students must also have completed CHEM 3BL and CHEM 3CL .\nPlus one of the following options:\nPlus one of the following options:\nEART 5 , EART 10 , EART 20 , and the corresponding labs are interchangeable.\nPlus all of the following courses:\n* ESCI 30 students who were formerly proposed or declared majors in biology, biochemistry, bioengineering, or other related majors may have other options to fulfill this requirement. Please inquire with an adviser.\nUpper-Division Courses\nAll of the following courses:\nAt least five elective courses.\nStudents take five upper-division Earth sciences, ocean sciences, and/or environmental sciences courses of 5 credits or more, chosen from EART 100 -199 (excluding EART 196B and 198), OCEA 100 -199, and/or ESCI (100-189). No more than one quarter of EART 199 or OCEA 199 may be used as an elective. Lecture/lab combinations count as one course. If a lecture has a lab offered (required or optional), the lab must be passed to count for this requirement.\nENVS 115A and 115L, taken together, are approved as one elective. METX 150 and ECE 180J are also allowed as electives. Up to two courses from other departments may be considered for upper-division elective credit by permission of a faculty advisor. Please consult with an advisor for more details.\nStudents are encouraged to take more than the minimum number of elective courses and may craft an elective distribution from many areas of specific research and career interests.\nDisciplinary Communication (DC) Requirement\nStudents fulfill the disciplinary communication (DC) requirement through successful completion of either (1) one of the environmental sciences senior capstone seminars ( ESCI 191 ) or (2) a senior thesis based on original research performed by the student (completion of ESCI 195 : Senior Thesis is required).\nComprehensive Requirement\nAll students must satisfy the senior comprehensive requirement. The intent of this requirement is to synthesize knowledge and skills from a student’s undergraduate career. Students should consult an adviser if they have any questions about the timing of their proposed comprehensive requirement activity.\nOther comprehensive options will not be considered unless they also satisfy the DC requirement.\nCourses that are used to satisfy the comprehensive requirement may not also count toward fulfilling the upper-division elective requirement.\nSatisfactory completion of one of the following capstone course offerings:\nSenior Thesis\nESCI 195 requires original research performed by the student. Approval from a faculty sponsor is required prior to embarking on a senior thesis. Completion of the senior thesis is necessary to pass ESCI 195 . Students expecting to write a senior thesis for their comprehensive requirement should contact the department at least three quarters before graduation to identify the intended project and faculty adviser. Senior theses usually require at least three quarters for completion.\nESCI 195 also satisfies the DC requirement.\nCapstone Seminar\nEnrollment in ESCI 191 is limited to environmental science majors with senior standing.\nESCI 191 also satisfies the DC requirement."
+}

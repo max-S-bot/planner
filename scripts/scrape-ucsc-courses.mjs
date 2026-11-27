@@ -8,6 +8,7 @@
 // Usage: node scripts/scrape-ucsc-courses.mjs [--segment current] [--year 2026-27] [--refresh]
 import fs from 'node:fs';
 import path from 'node:path';
+import { decode, makeFetcher } from './lib/catalog-fetch.mjs';
 import { parseRequirements } from './lib/ucsc-prereqs.mjs';
 
 const args = process.argv.slice(2);
@@ -15,35 +16,10 @@ const opt = (name, dflt) => { const i = args.indexOf('--' + name); return i >= 0
 const SEGMENT = opt('segment', 'current');
 const YEAR = opt('year', '2026-27');
 const REFRESH = args.includes('--refresh');
-const BASE = 'https://catalog.ucsc.edu';
 const ROOT = path.join(import.meta.dirname, '..');
 const CACHE = path.join(ROOT, '.cache/catalog', SEGMENT);
 const OUT = path.join(ROOT, 'public/data/ucsc', YEAR, 'courses.json');
-const DELAY_MS = 1000;
-const UA = 'degree-planner-catalog-scraper (personal, non-commercial; 1 req/s)';
-
-fs.mkdirSync(CACHE, { recursive: true });
-
-let lastFetch = 0;
-async function get(urlPath, cacheName) {
-  const file = path.join(CACHE, cacheName);
-  if (!REFRESH && fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
-  const wait = lastFetch + DELAY_MS - Date.now();
-  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-  lastFetch = Date.now();
-  const res = await fetch(BASE + urlPath, { headers: { 'User-Agent': UA } });
-  if (!res.ok) throw new Error(`${res.status} for ${urlPath}`);
-  const text = await res.text();
-  fs.writeFileSync(file, text);
-  return text;
-}
-
-const decode = (s) => s
-  .replace(/<[^>]+>/g, ' ')
-  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-  .replace(/&quot;/g, '"').replace(/&#39;|&rsquo;|&lsquo;/g, "'").replace(/&ldquo;|&rdquo;/g, '"')
-  .replace(/&ndash;|&mdash;/g, '-').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n))
-  .replace(/\s+/g, ' ').trim();
+const get = makeFetcher(CACHE, { refresh: REFRESH });
 
 // GE codes on course pages include subtypes (PE-H, PR-E); the planner tracks the parent area.
 const GE_AREA = (g) => (/^(PE|PR)-/.test(g) ? g.slice(0, 2) : g);

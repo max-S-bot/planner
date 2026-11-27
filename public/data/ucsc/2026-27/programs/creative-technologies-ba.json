@@ -1,0 +1,85 @@
+{
+ "id": "creative-technologies-ba",
+ "name": "Creative Technologies B.A.",
+ "type": "major",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/arts-division/creative-technologies/creative-technologies-ba",
+ "division": "arts-division",
+ "department": "creative-technologies",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Take three quarters of colloquium",
+   "kind": "allOf",
+   "courses": [
+    "CT 1"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Lower-Division Courses: the following courses",
+   "kind": "allOf",
+   "courses": [
+    "CT 10",
+    "CT 11",
+    "CT 20"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Upper-Division Courses: take the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CT 101",
+    "CT 120",
+    "CT 125",
+    "CT 151",
+    "CT 195"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "Upper-Division Courses: one of the following special topics courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "CT 167I"
+    ],
+    [
+     "CT 167N"
+    ],
+    [
+     "CT 167Q"
+    ],
+    [
+     "CT 167S"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Disciplinary Communication DC Requirement",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CT 101",
+    "CT 195"
+   ]
+  },
+  {
+   "id": "r6",
+   "label": "Comprehensive Requirement",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CT 195"
+   ]
+  }
+ ],
+ "unchecked": [
+  "Breadth of Arts Electives:: Students majoring in creative technologies are required to take three Breadth of Arts elective courses. At least one of the three Breadth of Arts elective courses must be upper-division (numbered 100 and above). The r…"
+ ],
+ "prose": "Lower-Division Courses\nTake three quarters of colloquium:\nPlus the following courses:\nBreadth of Arts Electives:\nStudents majoring in creative technologies are required to take three Breadth of Arts elective courses. At least one of the three Breadth of Arts elective courses must be upper-division (numbered 100 and above). The remaining two courses may be lower- or upper-division.\nCourses relevant to the requirement, but not listed here (including graduate seminars), may be proposed to fulfill this requirement via petition; please contact the major advisor to learn about the petition process.\nStudents are encouraged to take courses in their preferred artistic media.\nStudents may choose from the list of Breadth of Arts elective courses .\nUpper-Division Courses\nStudents take six upper-division core courses, one special topics course, and one upper-division Breadth of Arts elective (see above), for a total of eight upper-division courses.\nTake the following courses:\nPlus one of the following special topics courses:\nDisciplinary Communication DC Requirement\nStudents of every major must satisfy that major’s upper-division disciplinary communication (DC) requirement. The DC requirement in creative technologies is satisfied by completing the following two courses:\nComprehensive Requirement\nStudents satisfy the senior comprehensive requirement by completing the following course:"
+}
