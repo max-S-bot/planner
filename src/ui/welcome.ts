@@ -1,5 +1,6 @@
 import type { Catalog, Plan } from '../types';
 import { defaultPlan, exportPlanJson, importPlanJson, importWarnings, PlanError } from '../plan';
+import { parseTranscript, transcriptToPlan, TranscriptError } from '../transcript';
 import { h } from './dom';
 import { collegePicker, universityReqToggles, examEditor, programPicker, testOutEditor } from './shared';
 
@@ -9,6 +10,10 @@ interface WelcomeState {
   pendingExam: { exam: string; score: number | '' };
   programSearch: { q: string };
   error: string;
+  /** Where the file input that failed lives ('open' or 'transcript'), for showing the error there. */
+  errorAt: 'open' | 'transcript';
+  /** What a transcript import found, shown above the new-plan form. */
+  notes: string[];
 }
 
 /**
@@ -16,7 +21,7 @@ interface WelcomeState {
  * (programs, start term, exam scores), or open an exported plan file.
  */
 export function showWelcome(root: HTMLElement, cat: Catalog, stored: Plan | null, open: (plan: Plan, message?: string) => void) {
-  const st: WelcomeState = { mode: 'choose', draft: defaultPlan(cat.index), pendingExam: { exam: '', score: '' }, programSearch: { q: '' }, error: '' };
+  const st: WelcomeState = { mode: 'choose', draft: defaultPlan(cat.index), pendingExam: { exam: '', score: '' }, programSearch: { q: '' }, error: '', errorAt: 'open', notes: [] };
 
   const render = () => {
     const y = window.scrollY;
@@ -40,10 +45,31 @@ export function showWelcome(root: HTMLElement, cat: Catalog, stored: Plan | null
           open(p, `Opened “${p.name}” from ${f.name}.` + (warnings.length ? ' ' + warnings.join(' ') : ''));
         } catch (err) {
           st.error = `Could not open ${f.name}: ` + (err instanceof PlanError ? err.message : String(err));
+          st.errorAt = 'open';
           render();
         }
       },
     });
+    const transcript = h('input', {
+      type: 'file', accept: '.htm,.html,text/html', id: 'transcriptfile',
+      onchange: async (e: Event) => {
+        const input = e.target as HTMLInputElement;
+        const f = input.files?.[0];
+        input.value = '';
+        if (!f) return;
+        try {
+          const r = transcriptToPlan(cat, parseTranscript(await f.text()), defaultPlan(cat.index));
+          Object.assign(st, { draft: r.plan, notes: r.notes, programSearch: { q: r.programQuery }, mode: 'new', error: '' });
+          render();
+          window.scrollTo(0, 0);
+        } catch (err) {
+          st.error = `Could not read ${f.name}: ` + (err instanceof TranscriptError ? err.message : String(err));
+          st.errorAt = 'transcript';
+          render();
+        }
+      },
+    });
+    const err = (at: WelcomeState['errorAt']) => st.error && st.errorAt === at ? h('p', { class: 'status err', role: 'alert' }, st.error) : null;
     return h('div', { class: 'welcome-grid' },
       stored ? h('section', { class: 'card' },
         h('h2', null, 'Continue your plan'),
@@ -54,12 +80,18 @@ export function showWelcome(root: HTMLElement, cat: Catalog, stored: Plan | null
         h('h2', null, 'Start a new plan'),
         h('p', null, 'Choose your major, when you start, and any AP exam scores or test-outs. You can change all of this later.'),
         stored ? h('p', { class: 'flag small' }, 'This replaces the plan saved in this browser once you create it. Export that one first if you want to keep it.') : null,
-        h('button', { class: 'primary', onclick: () => { st.mode = 'new'; st.error = ''; render(); window.scrollTo(0, 0); } }, 'Start new plan')),
+        h('button', { class: 'primary', onclick: () => { Object.assign(st, { mode: 'new', error: '', notes: [], draft: defaultPlan(cat.index), programSearch: { q: '' } }); render(); window.scrollTo(0, 0); } }, 'Start new plan')),
+      h('section', { class: 'card' },
+        h('h2', null, 'Start from your transcript'),
+        h('p', null, 'Fill in your courses, start term, college, major and writing/history requirements from your UCSC unofficial transcript. In MyUCSC, open your unofficial transcript and save the page (usually named SSR_TSPRT_H.htm).'),
+        h('label', { class: 'filebtn' }, transcript, h('span', null, 'Choose transcript…')),
+        h('p', { class: 'muted small' }, 'The file is read in your browser and never uploaded. Your name and student ID aren’t saved.'),
+        err('transcript')),
       h('section', { class: 'card' },
         h('h2', null, 'Open a saved plan'),
         h('p', null, 'Load a plan file you exported earlier (.json).'),
         h('label', { class: 'filebtn' }, file, h('span', null, 'Choose file…')),
-        st.error ? h('p', { class: 'status err', role: 'alert' }, st.error) : null),
+        err('open')),
       h('p', { class: 'muted small span' }, 'Plans are stored only in your browser. Nothing is sent to a server; export your plan to back it up or move it to another device.'));
   }
 
@@ -70,7 +102,9 @@ export function showWelcome(root: HTMLElement, cat: Catalog, stored: Plan | null
     return h('form', {
       class: 'card setup', onsubmit: (e: Event) => { e.preventDefault(); if (ready) open(d, `Created “${d.name}”.`); },
     },
-      h('h2', null, 'Start a new plan'),
+      h('h2', null, st.notes.length ? 'Start from your transcript' : 'Start a new plan'),
+      st.notes.length ? h('div', { class: 'status' }, h('b', null, 'From your transcript — check each step below, then create the plan.'),
+        h('ul', null, st.notes.map((n) => h('li', null, n)))) : null,
       h('h3', null, '1. Your programs'),
       programPicker(cat, d, change, st.programSearch, render),
       h('h3', null, '2. Your college'),

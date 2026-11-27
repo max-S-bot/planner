@@ -5,6 +5,11 @@ AM degree planner (kept in `reference/` for comparison).
 
 - First visit shows a start screen: create a plan (programs, start term, AP scores) or open an exported
   plan file. After that the saved plan opens directly; Plan → "Close plan" returns to the start screen.
+- "Start from your transcript" reads a MyUCSC unofficial transcript (the saved HTML report,
+  `SSR_TSPRT_H.htm`) in the browser (`src/transcript.ts`) and pre-fills the new-plan form: courses by
+  term (graded = completed, no grade = in progress, no credit earned = skipped), start term, summers,
+  college, declared major/minor, and the ELWR/AHI milestones. Test credit is printed only as a total, so
+  AP exams are still entered by hand. Only a synthetic transcript is used in tests.
 - Plans live in the browser's localStorage and can be exported as JSON (Plan tab) and reopened from the
   start screen. The file format is versioned (`version` field); older versions are migrated on import.
 - Catalog data is static JSON under `public/data/<school>/<year>/`:
