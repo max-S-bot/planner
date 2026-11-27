@@ -6,7 +6,7 @@ import { evaluate, requirementsFor } from '../src/engine/evaluate';
 import { examSummary } from '../src/engine/exams';
 import { allPrereqIssues, prereqGaps } from '../src/engine/prereqs';
 import { planTerms } from '../src/engine/terms';
-import { defaultPlan, exportPlanJson, importPlanJson, PlanError, setCollege } from '../src/plan';
+import { defaultPlan, exportPlanJson, importPlanJson, keptCollegeCourses, PlanError, setCollege } from '../src/plan';
 import type { Catalog, Plan } from '../src/types';
 
 const DIR = path.join(__dirname, '../public/data/ucsc/2026-27/');
@@ -144,6 +144,12 @@ describe('credits and GE', () => {
     const p = plan({ placements: { 'CSE 20': 0 }, testOuts: [{ code: 'CSE 20', credits: 0 }] });
     expect(examSummary(cat, p).redundantTestOuts).toEqual(['CSE 20']);
   });
+  it('awards GE carried by an exam\'s course equivalencies (AP Spanish -> SPAN 4 -> CC)', () => {
+    const ge = (score: number) => evaluate(cat, plan({ exams: [{ exam: 'ap-language-and-culture-spanish', score }] })).ge.CC;
+    expect(ge(5)).toEqual(['SPAN 4 (via AP Language and Culture: Spanish)', 'SPAN 5 (via AP Language and Culture: Spanish)']);
+    expect(ge(4)).toEqual(['SPAN 4 (via AP Language and Culture: Spanish)']);
+    expect(ge(3)).toEqual([]);
+  });
   it('collects GE areas from courses, overrides, exams and manual entries', () => {
     const p = plan({ placements: { 'PHYS 5A': 2, 'ANTH 1': 0 }, custom: [{ code: 'ANTH 1', title: 'Intro', credits: 5, ge: ['CC'], upperDivision: false }],
       geOverrides: { 'PHYS 5A': ['SI'] }, exams: [{ exam: 'ap-statistics', score: 3 }], manualGe: ['TA'] });
@@ -171,6 +177,29 @@ describe('college', () => {
     setCollege(cat.index, p, undefined);
     expect(p.college).toBeUndefined();
     expect(p.placements).toEqual({});
+  });
+  it('only changes terms that are not completed yet', () => {
+    // Crown student who finished the summer course and fall quarter, then switches colleges.
+    const p = plan();
+    setCollege(cat.index, p, 'crown');
+    p.lastCompleted = 0;
+    setCollege(cat.index, p, 'porter');
+    expect(p.college).toBe('porter');
+    expect(p.placements).toEqual({ 'CRWN 1A': -1, 'CRWN 1': 0 }); // history untouched, nothing new added
+    expect(keptCollegeCourses(cat.index, p)).toEqual(['CRWN 1A', 'CRWN 1']);
+    expect(evaluate(cat, p).ge.CORE).toEqual(['CRWN 1']); // the old core course still counts
+
+    // Only the summer course is done: the core course moves to the new college.
+    const q = plan();
+    setCollege(cat.index, q, 'crown');
+    q.lastCompleted = -1;
+    setCollege(cat.index, q, 'porter');
+    expect(q.placements).toEqual({ 'CRWN 1A': -1, 'PRTR 1': 0 });
+
+    // Choosing a college for the first time doesn't write into completed terms.
+    const r = plan({ lastCompleted: -1 });
+    setCollege(cat.index, r, 'oakes');
+    expect(r.placements).toEqual({ 'OAKS 1': 0 });
   });
   it('counts the college core course for the CORE requirement', () => {
     const p = plan();

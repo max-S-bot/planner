@@ -31,6 +31,16 @@ export function examRule(exam: Exam, score: number): ExamRule | null {
   return exam.rules.find((r) => r.scores.includes(score)) ?? null;
 }
 
+/**
+ * GE areas an exam earns through its course equivalencies, beyond the chart's own GE column.
+ * E.g. AP Spanish Language (5) lists no GE, but counts as SPAN 4 and SPAN 5, which carry CC.
+ */
+export function equivalencyGe(cat: Catalog, rule: ExamRule): { code: string; ge: string[] }[] {
+  return rule.covers
+    .map((code) => ({ code, ge: (cat.courses[code]?.ge ?? []).filter((g) => !rule.ge.includes(g)) }))
+    .filter((x) => x.ge.length);
+}
+
 export function scoreRange(cat: Catalog, exam: Exam): [number, number] {
   return cat.exams.scoreRange[exam.type] ?? [1, 5];
 }

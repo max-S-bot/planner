@@ -32,29 +32,45 @@ export function defaultPlan(index: CatalogIndex, now = new Date()): Plan {
 export const findCollege = (index: CatalogIndex, id: string | undefined) => index.colleges?.find((c) => c.id === id);
 
 /**
- * Set the plan's college. The new college's first-year course goes in the term before the start and its
- * core course in the first term; if the previous college's courses were placed, the new ones take their terms.
+ * Set the plan's college. Only terms that aren't completed yet change: a course already taken
+ * (placed on or before `lastCompleted`) stays, even if it belongs to the previous college.
+ *
+ * For each of the college's two courses (first-year summer course, core course):
+ *  - previous college's course already taken  -> keep it; don't add the new college's version
+ *  - previous college's course planned        -> replace it with the new one in the same term
+ *  - previous college's course removed        -> leave it removed
+ *  - no previous college                      -> add the new course in its default term,
+ *                                                unless that term is already completed
  */
 export function setCollege(index: CatalogIndex, plan: Plan, id: string | undefined) {
   const old = findCollege(index, plan.college);
   const next = findCollege(index, id);
-  const termOf = (code: string | undefined, dflt: number) => {
-    if (!code || !old) return dflt;
-    return plan.placements[code];
+  const taken = (term: number | undefined) => term !== undefined && term <= plan.lastCompleted;
+
+  const swap = (oldCode: string | undefined, newCode: string | undefined, defaultTerm: number) => {
+    const oldTerm = oldCode ? plan.placements[oldCode] : undefined;
+    if (old && oldCode) {
+      if (taken(oldTerm)) return; // already taken: history stays as it is
+      if (oldTerm === undefined) return; // student removed it: respect that
+      delete plan.placements[oldCode];
+      if (newCode) plan.placements[newCode] = oldTerm;
+      return;
+    }
+    if (newCode && plan.placements[newCode] === undefined && !taken(defaultTerm)) plan.placements[newCode] = defaultTerm;
   };
-  const firstYearTerm = old ? termOf(old.firstYear, -1) : -1;
-  const coreTerm = old ? termOf(old.core, 0) : 0;
-  if (old) {
-    if (old.firstYear) delete plan.placements[old.firstYear];
-    delete plan.placements[old.core];
-  }
-  if (next) {
-    plan.college = next.id;
-    if (next.firstYear && firstYearTerm !== undefined) plan.placements[next.firstYear] = firstYearTerm;
-    if (coreTerm !== undefined) plan.placements[next.core] = coreTerm;
-  } else {
-    delete plan.college;
-  }
+
+  swap(old?.firstYear, next?.firstYear, -1);
+  swap(old?.core, next?.core, 0);
+  if (next) plan.college = next.id;
+  else delete plan.college;
+}
+
+/** College courses from other colleges that stay in the plan because they were already taken. */
+export function keptCollegeCourses(index: CatalogIndex, plan: Plan): string[] {
+  const own = findCollege(index, plan.college);
+  const mine = new Set([own?.core, own?.firstYear]);
+  return (index.colleges ?? []).flatMap((c) => [c.firstYear, c.core])
+    .filter((code): code is string => !!code && !mine.has(code) && plan.placements[code] !== undefined && plan.placements[code] <= plan.lastCompleted);
 }
 
 // ---------- validation (used for localStorage and imported files) ----------

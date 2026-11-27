@@ -1,6 +1,6 @@
 import type { Catalog, ChoiceRequirement, Plan, Program, Requirement } from '../types';
 import { allCodes, courseInfo, matches } from './courses';
-import { examSummary, type ExamSummary } from './exams';
+import { equivalencyGe, examSummary, type ExamSummary } from './exams';
 import { inPlan, isCompleted } from './terms';
 
 type Simple = Exclude<Requirement, ChoiceRequirement>;
@@ -154,7 +154,12 @@ export function evaluate(cat: Catalog, plan: Plan, attainedOnly = false): Evalua
   cat.index.ge.forEach((a) => (ge[a.code] = []));
   const addGe = (name: string, tags: string[]) => tags.forEach((t) => (ge[t] ??= []).push(name));
   placed.forEach((c) => addGe(c, geTags(cat, plan, c)));
-  exams.awarded.forEach((a) => { if (a.rule && !a.forfeitedBy.length) addGe(`${a.exam.name} (${a.entry.score})`, a.rule.ge); });
+  exams.awarded.forEach((a) => {
+    if (!a.rule || a.forfeitedBy.length) return;
+    addGe(`${a.exam.name} (${a.entry.score})`, a.rule.ge);
+    // Course equivalencies bring their own GE areas (AP Spanish 5 -> SPAN 4 -> CC).
+    equivalencyGe(cat, a.rule).forEach((x) => addGe(`${x.code} (via ${a.exam.name})`, x.ge));
+  });
   addGe('Satisfied otherwise (Setup)', plan.manualGe);
 
   return {

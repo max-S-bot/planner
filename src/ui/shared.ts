@@ -1,8 +1,8 @@
 import type { Catalog, ChoiceRequirement, Exam, Plan, Program } from '../types';
 import { chosenOption } from '../engine/evaluate';
 import { allCodes, courseInfo } from '../engine/courses';
-import { examRule, findExam, scoreRange, type ExamSummary } from '../engine/exams';
-import { findCollege, setCollege } from '../plan';
+import { equivalencyGe, examRule, findExam, scoreRange, type ExamSummary } from '../engine/exams';
+import { findCollege, keptCollegeCourses, setCollege } from '../plan';
 import { h } from './dom';
 
 /** Applies a change to the plan and re-renders (and saves, inside the planner). */
@@ -46,6 +46,7 @@ export function collegePicker(cat: Catalog, plan: Plan, change: Change) {
   const cols = cat.index.colleges ?? [];
   if (!cols.length) return null;
   const cur = findCollege(cat.index, plan.college);
+  const kept = keptCollegeCourses(cat.index, plan);
   return h('div', null,
     h('label', { class: 'row' }, 'College ', h('select', {
       'aria-label': 'College',
@@ -54,8 +55,9 @@ export function collegePicker(cat: Catalog, plan: Plan, change: Change) {
       h('option', { value: '' }, 'No college / not sure yet'),
       cols.map((c) => h('option', { value: c.id, selected: plan.college === c.id }, c.name)))),
     h('p', { class: 'muted small' }, cur
-      ? `Adds ${cur.firstYear ? cur.firstYear + ' (summer before you start) and ' : ''}${cur.core} (college core course, first quarter). Changing your college swaps these courses.`
-      : 'Your college adds its summer first-year course and its core course to your plan.'));
+      ? `Adds ${cur.firstYear ? cur.firstYear + ' (summer before you start) and ' : ''}${cur.core} (college core course, first quarter). Changing your college swaps these courses in terms you haven’t completed; courses already taken stay.`
+      : 'Your college adds its summer first-year course and its core course to your plan.'),
+    kept.length ? h('p', { class: 'small' }, `Already taken, kept in your plan: ${kept.join(', ')}.`) : null);
 }
 
 // ---------- exams ----------
@@ -70,12 +72,14 @@ function scoreSelect(cat: Catalog, exam: Exam, value: number | '', onPick: (scor
 }
 
 /** One-line description of what a score earns, straight from the chart. */
-export function examAwardText(exam: Exam, score: number): string {
+export function examAwardText(cat: Catalog, exam: Exam, score: number): string {
   const r = examRule(exam, score);
   if (!r) return 'No credit for this score.';
   const parts = [`${r.credits} credits`];
   if (r.covers.length) parts.push('counts as ' + r.covers.join(', '));
-  if (r.ge.length) parts.push('GE ' + (r.geNote ?? r.ge.join(', ')));
+  const viaCourses = equivalencyGe(cat, r).map((x) => `${x.ge.join(', ')} via ${x.code}`);
+  const ge = [...(r.ge.length ? [r.geNote ?? r.ge.join(', ')] : []), ...viaCourses];
+  if (ge.length) parts.push('GE ' + ge.join('; '));
   return parts.join(' · ');
 }
 
@@ -98,7 +102,7 @@ export function examEditor(cat: Catalog, plan: Plan, change: Change, pending: { 
     if (a && exam.capGroup && summary?.capped[exam.capGroup]) notes.push(`Subject-area cap: ${a.credits} of ${a.rule?.credits ?? 0} credits counted.`);
     return h('li', { class: 'erow' },
       h('div', null, h('b', null, exam.name),
-        h('div', { class: 'small' + (examRule(exam, entry.score) ? ' muted' : ' flag') }, examAwardText(exam, entry.score)),
+        h('div', { class: 'small' + (examRule(exam, entry.score) ? ' muted' : ' flag') }, examAwardText(cat, exam, entry.score)),
         notes.map((n) => h('div', { class: 'flag small' }, n)),
         exam.note ? h('div', { class: 'muted small' }, exam.note) : null),
       h('label', { class: 'small' }, 'Score ', scoreSelect(cat, exam, entry.score, (s) => change(() => { entry.score = s; }), 'Score for ' + exam.name)),
@@ -121,7 +125,7 @@ export function examEditor(cat: Catalog, plan: Plan, change: Change, pending: { 
       type: 'button', class: 'addb', disabled: !(pendingExam && pending.score !== ''),
       onclick: () => { const entry = { exam: pending.exam, score: pending.score as number }; pending.exam = ''; pending.score = ''; change(() => { plan.exams.push(entry); }); },
     }, 'Add'),
-    pendingExam && pending.score !== '' ? h('div', { class: 'small muted', style: 'flex-basis:100%' }, examAwardText(pendingExam, pending.score)) : null);
+    pendingExam && pending.score !== '' ? h('div', { class: 'small muted', style: 'flex-basis:100%' }, examAwardText(cat, pendingExam, pending.score)) : null);
 
   const src = cat.exams;
   return h('div', null,
