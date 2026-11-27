@@ -1,0 +1,158 @@
+import type { Catalog, CatalogIndex, CustomCourse, Plan, PlanExam, PlanProgram, TestOut } from './types';
+
+export const PLAN_FORMAT = 'degree-planner-plan';
+export const PLAN_VERSION = 3;
+const STORAGE_KEY = 'degree-planner:plan';
+
+export function defaultPlan(index: CatalogIndex, now = new Date()): Plan {
+  // Next fall: this year if we're before September, otherwise next year.
+  const year = now.getMonth() < 8 ? now.getFullYear() : now.getFullYear() + 1;
+  return {
+    format: PLAN_FORMAT,
+    version: PLAN_VERSION,
+    name: 'My plan',
+    catalog: { school: index.school, year: index.year },
+    programs: [],
+    start: { term: index.terms.yearStartsWith, year },
+    summers: false,
+    termCount: 12,
+    lastCompleted: -2,
+    placements: {},
+    custom: [],
+    geOverrides: {},
+    prereqOverrides: {},
+    exams: [],
+    testOuts: [],
+    manualGe: [],
+  };
+}
+
+// ---------- validation (used for localStorage and imported files) ----------
+
+export class PlanError extends Error {}
+
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isStrArr = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
+const isInt = (v: unknown): v is number => Number.isInteger(v);
+
+function need(cond: unknown, msg: string): asserts cond {
+  if (!cond) throw new PlanError(msg);
+}
+
+function recordOf<T>(v: unknown, field: string, check: (x: unknown, k: string) => T): Record<string, T> {
+  need(isObj(v), `"${field}" must be an object`);
+  const out: Record<string, T> = {};
+  for (const [k, x] of Object.entries(v)) out[k] = check(x, k);
+  return out;
+}
+
+// Version 3 added testOuts (v2 files get an empty list).
+// Version 1 stored exams as { [id]: {...} } using ids from the original single-page planner,
+// each tied to one score. Version 2 stores [{ exam, score }] against the catalog's exam chart.
+const V1_EXAMS: Record<string, PlanExam> = {
+  calc: { exam: 'ap-mathematics-calculus-bc', score: 5 },
+  csa: { exam: 'ap-computer-science-a', score: 5 },
+  chem: { exam: 'ap-chemistry', score: 5 },
+  span: { exam: 'ap-language-and-culture-spanish', score: 4 },
+  mech: { exam: 'ap-physics-c-mechanics', score: 5 },
+  em: { exam: 'ap-physics-c-electricity-and-magnetism', score: 4 },
+  stats: { exam: 'ap-statistics', score: 4 },
+  gov: { exam: 'ap-government-and-politics-united-states', score: 3 },
+};
+
+function migrate(raw: Record<string, unknown>): Record<string, unknown> {
+  if (raw.version === 1) {
+    const exams = isObj(raw.exams) ? Object.keys(raw.exams).map((k) => V1_EXAMS[k]).filter(Boolean) : [];
+    raw = { ...raw, version: 2, exams };
+  }
+  if (raw.version === 2) raw = { ...raw, version: 3, testOuts: [] };
+  return raw;
+}
+
+/** Parse and validate an unknown value as a Plan. Throws PlanError with a readable message. */
+export function parsePlan(input: unknown): Plan {
+  need(isObj(input), 'Not a plan file (expected a JSON object).');
+  need(input.format === PLAN_FORMAT, `Not a plan file (missing "format": "${PLAN_FORMAT}").`);
+  need(isInt(input.version) && input.version >= 1 && input.version <= PLAN_VERSION,
+    `Unsupported plan version ${String(input.version)} (this app reads versions 1–${PLAN_VERSION}).`);
+  const r = migrate(input);
+  need(typeof r.name === 'string', '"name" must be a string');
+  need(isObj(r.catalog) && typeof r.catalog.school === 'string' && typeof r.catalog.year === 'string', '"catalog" must have "school" and "year"');
+  need(Array.isArray(r.programs), '"programs" must be a list');
+  const programs: PlanProgram[] = r.programs.map((p, i) => {
+    need(isObj(p) && typeof p.id === 'string', `programs[${i}] needs an "id"`);
+    return { id: p.id, choices: recordOf(p.choices ?? {}, `programs[${i}].choices`, (x, k) => { need(typeof x === 'string', `choice "${k}" must be a string`); return x; }) };
+  });
+  need(isObj(r.start) && typeof r.start.term === 'string' && isInt(r.start.year), '"start" must have "term" and an integer "year"');
+  need(typeof r.summers === 'boolean', '"summers" must be true or false');
+  need(isInt(r.termCount) && r.termCount >= 1 && r.termCount <= 40, '"termCount" must be an integer from 1 to 40');
+  need(isInt(r.lastCompleted) && r.lastCompleted >= -2, '"lastCompleted" must be an integer ≥ -2');
+  const placements = recordOf(r.placements, 'placements', (x, k) => { need(isInt(x) && x >= -1, `placement of "${k}" must be an integer ≥ -1`); return x; });
+  need(Array.isArray(r.custom), '"custom" must be a list');
+  const custom: CustomCourse[] = r.custom.map((c, i) => {
+    need(isObj(c) && typeof c.code === 'string' && c.code.trim() !== '', `custom[${i}] needs a "code"`);
+    need(typeof c.credits === 'number' && c.credits >= 0, `custom[${i}].credits must be a number ≥ 0`);
+    return {
+      code: c.code, title: typeof c.title === 'string' ? c.title : '', credits: c.credits,
+      ge: isStrArr(c.ge) ? c.ge : [], upperDivision: !!c.upperDivision, ...(c.assumedCredits ? { assumedCredits: true } : {}),
+    };
+  });
+  const geOverrides = recordOf(r.geOverrides, 'geOverrides', (x, k) => { need(isStrArr(x), `geOverrides["${k}"] must be a list of strings`); return x; });
+  const prereqOverrides = recordOf(r.prereqOverrides, 'prereqOverrides', (x) => !!x);
+  need(Array.isArray(r.exams), '"exams" must be a list');
+  const exams: PlanExam[] = r.exams.map((x, i) => {
+    need(isObj(x) && typeof x.exam === 'string' && isInt(x.score), `exams[${i}] needs an "exam" id and an integer "score"`);
+    return { exam: x.exam, score: x.score };
+  });
+  need(Array.isArray(r.testOuts), '"testOuts" must be a list');
+  const testOuts: TestOut[] = r.testOuts.map((t, i) => {
+    need(isObj(t) && typeof t.code === 'string' && t.code.trim() !== '', `testOuts[${i}] needs a "code"`);
+    need(typeof t.credits === 'number' && t.credits >= 0, `testOuts[${i}].credits must be a number ≥ 0`);
+    return { code: t.code, credits: t.credits };
+  });
+  need(isStrArr(r.manualGe), '"manualGe" must be a list of strings');
+  return {
+    format: PLAN_FORMAT, version: PLAN_VERSION, name: r.name, catalog: { school: r.catalog.school, year: r.catalog.year },
+    programs, start: { term: r.start.term, year: r.start.year }, summers: r.summers, termCount: r.termCount,
+    lastCompleted: r.lastCompleted, placements, custom, geOverrides, prereqOverrides, exams, testOuts, manualGe: r.manualGe,
+  };
+}
+
+// ---------- import / export ----------
+
+export function exportPlanJson(plan: Plan): string {
+  return JSON.stringify(plan, null, 2) + '\n';
+}
+
+export function importPlanJson(text: string): Plan {
+  let raw: unknown;
+  try { raw = JSON.parse(text); } catch { throw new PlanError('That file is not valid JSON.'); }
+  return parsePlan(raw);
+}
+
+/** Warnings about an imported plan that don't prevent loading it. */
+export function importWarnings(plan: Plan, cat: Catalog): string[] {
+  const w: string[] = [];
+  const { index } = cat;
+  if (plan.catalog.school !== index.school || plan.catalog.year !== index.year) {
+    w.push(`This plan was made for ${plan.catalog.school} ${plan.catalog.year}; it is being opened with ${index.school} ${index.year}.`);
+  }
+  const unknown = plan.programs.filter((p) => !cat.programs[p.id]).map((p) => p.id);
+  if (unknown.length) w.push(`Programs not in this catalog were ignored: ${unknown.join(', ')}.`);
+  const badExams = plan.exams.filter((e) => !cat.exams.exams.some((x) => x.id === e.exam)).map((e) => e.exam);
+  if (badExams.length) w.push(`Exams not in this catalog’s chart won’t count: ${badExams.join(', ')}.`);
+  return w;
+}
+
+// ---------- localStorage ----------
+
+export function loadStoredPlan(): Plan | null {
+  let text: string | null = null;
+  try { text = localStorage.getItem(STORAGE_KEY); } catch { return null; }
+  if (!text) return null;
+  try { return importPlanJson(text); } catch { return null; }
+}
+
+export function storePlan(plan: Plan): boolean {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(plan)); return true; } catch { return false; }
+}

@@ -1,0 +1,344 @@
+{
+  "id": "ee-minor",
+  "name": "Electrical Engineering",
+  "type": "minor",
+  "upperDivisionCredits": 25,
+  "requirements": [
+    {
+      "id": "calc",
+      "label": "Calculus: MATH 19A + 19B",
+      "kind": "oneOf",
+      "options": [
+        [
+          "MATH 19A",
+          "MATH 19B"
+        ]
+      ]
+    },
+    {
+      "id": "mv",
+      "label": "Multivariate: MATH 23A or AM 30",
+      "kind": "oneOf",
+      "options": [
+        [
+          "MATH 23A"
+        ],
+        [
+          "AM 30"
+        ]
+      ]
+    },
+    {
+      "id": "la",
+      "label": "Linear algebra",
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 10"
+        ],
+        [
+          "MATH 21"
+        ]
+      ]
+    },
+    {
+      "id": "de",
+      "label": "Differential equations",
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 20"
+        ],
+        [
+          "MATH 24"
+        ]
+      ]
+    },
+    {
+      "id": "p1",
+      "label": "Physics I + lab",
+      "kind": "oneOf",
+      "options": [
+        [
+          "PHYS 5A",
+          "PHYS 5L"
+        ],
+        [
+          "PHYS 6A",
+          "PHYS 6L"
+        ],
+        [
+          "PHYS 15A",
+          "PHYS 5L"
+        ]
+      ]
+    },
+    {
+      "id": "p3",
+      "label": "Physics III + lab",
+      "kind": "oneOf",
+      "options": [
+        [
+          "PHYS 5C",
+          "PHYS 5N"
+        ],
+        [
+          "PHYS 6C",
+          "PHYS 6N"
+        ],
+        [
+          "PHYS 15C",
+          "PHYS 5N"
+        ]
+      ]
+    },
+    {
+      "id": "core",
+      "label": "Upper-division core (Option 1 or 2)",
+      "upperDivision": true,
+      "kind": "choice",
+      "options": {
+        "Option 1": {
+          "id": "core:Option 1",
+          "label": "Option 1",
+          "kind": "allOf",
+          "courses": [
+            "ECE 101",
+            "ECE 101L",
+            "ECE 103",
+            "ECE 171",
+            "ECE 171L"
+          ],
+          "upperDivision": true
+        },
+        "Option 2": {
+          "id": "core:Option 2",
+          "label": "Option 2",
+          "kind": "allOf",
+          "courses": [
+            "ECE 101",
+            "ECE 101L",
+            "ECE 141",
+            "ECE 171",
+            "ECE 171L",
+            "PHYS 116A",
+            "PHYS 116C",
+            "PHYS 133"
+          ],
+          "upperDivision": true
+        }
+      }
+    },
+    {
+      "id": "conc",
+      "label": "UD electives: ≥15 credits from one concentration",
+      "upperDivision": true,
+      "kind": "choice",
+      "options": {
+        "Communications Signal Processing": {
+          "id": "conc:Communications Signal Processing",
+          "label": "Communications Signal Processing",
+          "kind": "credits",
+          "minCredits": 15,
+          "pool": [
+            "ECE 118",
+            "ECE 130",
+            "ECE 136",
+            "ECE 141",
+            "ECE 145",
+            "ECE 149",
+            "ECE 152",
+            "ECE 157",
+            "ECE 163",
+            "ECE 183",
+            "ECE 193",
+            "ECE 198",
+            "ECE 215",
+            "ECE 242",
+            "ECE 243",
+            "ECE 245",
+            "ECE 251",
+            "ECE 253",
+            "ECE 255",
+            "ECE 256",
+            "CSE 150"
+          ],
+          "upperDivision": true
+        },
+        "Control and Signal Processing": {
+          "id": "conc:Control and Signal Processing",
+          "label": "Control and Signal Processing",
+          "kind": "credits",
+          "minCredits": 15,
+          "pool": [
+            "ECE 130",
+            "ECE 135",
+            "ECE 136",
+            "ECE 145",
+            "ECE 149",
+            "CSE 152",
+            "ECE 163",
+            "ECE 172",
+            "ECE 176",
+            "ECE 177",
+            "ECE 183",
+            "ECE 193",
+            "ECE 198",
+            "ECE 215",
+            "ECE 237",
+            "ECE 242",
+            "ECE 243",
+            "ECE 244",
+            "ECE 245",
+            "ECE 251",
+            "ECE 253",
+            "ECE 255",
+            "ECE 256",
+            "CSE 150"
+          ],
+          "upperDivision": true
+        },
+        "Electronics and Photonics": {
+          "id": "conc:Electronics and Photonics",
+          "label": "Electronics and Photonics",
+          "kind": "credits",
+          "minCredits": 15,
+          "pool": [
+            "ECE 102",
+            "ECE 104",
+            "ECE 110",
+            "ECE 115",
+            "ECE 121",
+            "ECE 130",
+            "ECE 135",
+            "ECE 136",
+            "ECE 141",
+            "ECE 145",
+            "ECE 149",
+            "ECE 152",
+            "ECE 153",
+            "ECE 157",
+            "ECE 163",
+            "ECE 167",
+            "ECE 172",
+            "ECE 173",
+            "ECE 174",
+            "ECE 175",
+            "ECE 176",
+            "ECE 177",
+            "ECE 178",
+            "ECE 180J",
+            "ECE 183",
+            "ECE 193",
+            "ECE 198",
+            "ECE 201",
+            "ECE 203",
+            "ECE 210",
+            "ECE 215",
+            "ECE 231",
+            "ECE 242",
+            "ECE 243",
+            "ECE 245"
+          ],
+          "upperDivision": true
+        },
+        "Power and Energy": {
+          "id": "conc:Power and Energy",
+          "label": "Power and Energy",
+          "kind": "credits",
+          "minCredits": 15,
+          "pool": [
+            "ECE 104",
+            "ECE 121",
+            "ECE 130",
+            "ECE 135",
+            "ECE 136",
+            "ECE 141",
+            "ECE 149",
+            "ECE 152",
+            "ECE 153",
+            "ECE 157",
+            "ECE 163",
+            "ECE 167",
+            "ECE 170",
+            "ECE 172",
+            "ECE 173",
+            "ECE 174",
+            "ECE 175",
+            "ECE 176",
+            "ECE 177",
+            "ECE 178",
+            "ECE 180J",
+            "ECE 181J",
+            "ECE 183",
+            "ECE 185",
+            "ECE 193",
+            "ECE 198",
+            "ECE 215",
+            "ECE 242",
+            "ECE 243",
+            "ECE 275"
+          ],
+          "upperDivision": true
+        },
+        "Robotics and Automation": {
+          "id": "conc:Robotics and Automation",
+          "label": "Robotics and Automation",
+          "kind": "credits",
+          "minCredits": 15,
+          "pool": [
+            "ECE 115",
+            "ECE 145",
+            "ECE 149",
+            "ECE 151",
+            "ECE 152",
+            "ECE 153",
+            "ECE 163",
+            "ECE 176",
+            "ECE 183",
+            "ECE 193",
+            "ECE 198",
+            "ECE 215",
+            "ECE 242",
+            "ECE 243",
+            "ECE 245"
+          ],
+          "upperDivision": true
+        },
+        "Digital Hardware": {
+          "id": "conc:Digital Hardware",
+          "label": "Digital Hardware",
+          "kind": "credits",
+          "minCredits": 15,
+          "pool": [
+            "ECE 130",
+            "ECE 135",
+            "ECE 136",
+            "ECE 141",
+            "ECE 145",
+            "ECE 149",
+            "ECE 151",
+            "ECE 152",
+            "ECE 153",
+            "ECE 163",
+            "ECE 167",
+            "ECE 172",
+            "ECE 176",
+            "ECE 183",
+            "ECE 193",
+            "ECE 198",
+            "ECE 215",
+            "ECE 242",
+            "ECE 243",
+            "ECE 245"
+          ],
+          "upperDivision": true
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Catalog says ECE 141 may not count toward the core or elective, which seems to conflict with Option 2 — confirm with the department.",
+    "Concentration lists exclude lab co-courses (e.g. ECE 130L)."
+  ]
+}

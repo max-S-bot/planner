@@ -1,0 +1,1047 @@
+{
+  "source": "https://degreeprogress.ucsc.edu/transfer-exam-credit/exam-credit/",
+  "chartYear": "2025-26",
+  "scoreRange": {
+    "AP": [
+      1,
+      5
+    ]
+  },
+  "caps": {
+    "art-design": 8,
+    "english": 8,
+    "math": 8,
+    "physics": 8
+  },
+  "rules": [
+    "Credit is granted for AP scores of 3 or higher.",
+    "Footnoted subject areas (art and design, English, mathematics, physics) are capped at 8 units; all course and GE equivalencies still apply.",
+    "Taking a UCSC course you already have exam credit for forfeits that exam’s units, course equivalency and GE credit (unless dropped by the add/drop deadline)."
+  ],
+  "exams": [
+    {
+      "id": "ap-african-american-studies",
+      "type": "AP",
+      "code": "10",
+      "name": "AP African American Studies",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 4,
+          "covers": [
+            "CRES 68"
+          ],
+          "ge": [
+            "ER"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-art-and-design-2-d-art-and-design",
+      "type": "AP",
+      "code": "15",
+      "name": "AP Art and Design: 2-D Art and Design",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [
+            "ART 10D"
+          ],
+          "ge": [
+            "IM"
+          ]
+        }
+      ],
+      "capGroup": "art-design"
+    },
+    {
+      "id": "ap-art-and-design-3-d-art-and-design",
+      "type": "AP",
+      "code": "16",
+      "name": "AP Art and Design: 3-D Art and Design",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [
+            "ART 10E"
+          ],
+          "ge": [
+            "IM"
+          ]
+        }
+      ],
+      "capGroup": "art-design"
+    },
+    {
+      "id": "ap-art-and-design-drawing",
+      "type": "AP",
+      "code": "14",
+      "name": "AP Art and Design: Drawing",
+      "rules": [
+        {
+          "scores": [
+            3
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "PR"
+          ],
+          "geNote": "PR-C"
+        },
+        {
+          "scores": [
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [
+            "ART 20L"
+          ],
+          "ge": [
+            "PR"
+          ],
+          "geNote": "PR-C"
+        }
+      ],
+      "capGroup": "art-design"
+    },
+    {
+      "id": "ap-art-history",
+      "type": "AP",
+      "code": "13",
+      "name": "AP Art History",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "IM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-biology",
+      "type": "AP",
+      "code": "20",
+      "name": "AP Biology",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "SI"
+          ]
+        },
+        {
+          "scores": [
+            5
+          ],
+          "credits": 8,
+          "covers": [
+            "BIOL 20A",
+            "BIOE 20B"
+          ],
+          "ge": [
+            "SI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-chemistry",
+      "type": "AP",
+      "code": "25",
+      "name": "AP Chemistry",
+      "rules": [
+        {
+          "scores": [
+            3
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "SI"
+          ]
+        },
+        {
+          "scores": [
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [
+            "CHEM 3A",
+            "CHEM 3B"
+          ],
+          "ge": [
+            "SI"
+          ]
+        }
+      ],
+      "note": "Beginning Fall 2026, CHEM 3B includes the lab; AP exams from May 2026 on satisfy both lecture and lab."
+    },
+    {
+      "id": "ap-computer-science-a",
+      "type": "AP",
+      "code": "31",
+      "name": "AP Computer Science: A",
+      "rules": [
+        {
+          "scores": [
+            3
+          ],
+          "credits": 8,
+          "covers": [
+            "CSE 10"
+          ],
+          "ge": [
+            "MF"
+          ]
+        },
+        {
+          "scores": [
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [
+            "CSE 5J"
+          ],
+          "ge": [
+            "MF"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-computer-science-principles",
+      "type": "AP",
+      "code": "32",
+      "name": "AP Computer Science: Principles",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [
+            "CSE 10"
+          ],
+          "ge": [
+            "MF"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-economics-microeconomics",
+      "type": "AP",
+      "code": "34",
+      "name": "AP Economics: Microeconomics",
+      "rules": [
+        {
+          "scores": [
+            3
+          ],
+          "credits": 4,
+          "covers": [],
+          "ge": [
+            "PE"
+          ],
+          "geNote": "PE-H"
+        },
+        {
+          "scores": [
+            4,
+            5
+          ],
+          "credits": 4,
+          "covers": [
+            "ECON 1"
+          ],
+          "ge": [
+            "PE"
+          ],
+          "geNote": "PE-H"
+        }
+      ]
+    },
+    {
+      "id": "ap-economics-macroeconomics",
+      "type": "AP",
+      "code": "35",
+      "name": "AP Economics: Macroeconomics",
+      "rules": [
+        {
+          "scores": [
+            3
+          ],
+          "credits": 4,
+          "covers": [],
+          "ge": [
+            "PE"
+          ],
+          "geNote": "PE-H"
+        },
+        {
+          "scores": [
+            4,
+            5
+          ],
+          "credits": 4,
+          "covers": [
+            "ECON 2"
+          ],
+          "ge": [
+            "PE"
+          ],
+          "geNote": "PE-H"
+        }
+      ]
+    },
+    {
+      "id": "ap-english-language-and-composition",
+      "type": "AP",
+      "code": "36",
+      "name": "AP English: Language and Composition",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "ELWR"
+          ]
+        }
+      ],
+      "capGroup": "english"
+    },
+    {
+      "id": "ap-english-literature-and-composition",
+      "type": "AP",
+      "code": "37",
+      "name": "AP English: Literature and Composition",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "ELWR"
+          ]
+        }
+      ],
+      "capGroup": "english"
+    },
+    {
+      "id": "ap-environmental-science",
+      "type": "AP",
+      "code": "40",
+      "name": "AP Environmental Science",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 4,
+          "covers": [],
+          "ge": [
+            "PE"
+          ],
+          "geNote": "PE-E"
+        }
+      ]
+    },
+    {
+      "id": "ap-government-and-politics-united-states",
+      "type": "AP",
+      "code": "57",
+      "name": "AP Government and Politics: United States",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 4,
+          "covers": [],
+          "ge": []
+        }
+      ]
+    },
+    {
+      "id": "ap-government-and-politics-comparative",
+      "type": "AP",
+      "code": "58",
+      "name": "AP Government and Politics: Comparative",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 4,
+          "covers": [],
+          "ge": [
+            "CC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-history-united-states",
+      "type": "AP",
+      "code": "07",
+      "name": "AP History: United States",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "AHI"
+          ],
+          "geNote": "AH&I"
+        }
+      ]
+    },
+    {
+      "id": "ap-history-european",
+      "type": "AP",
+      "code": "43",
+      "name": "AP History: European",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "CC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-history-modern-world",
+      "type": "AP",
+      "code": "93",
+      "name": "AP History: Modern World",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "CC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-human-geography",
+      "type": "AP",
+      "code": "53",
+      "name": "AP Human Geography",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 4,
+          "covers": [],
+          "ge": []
+        }
+      ]
+    },
+    {
+      "id": "ap-language-and-culture-chinese",
+      "type": "AP",
+      "code": "28",
+      "name": "AP Language and Culture: Chinese",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": []
+        }
+      ]
+    },
+    {
+      "id": "ap-language-and-culture-french",
+      "type": "AP",
+      "code": "48",
+      "name": "AP Language and Culture: French",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": []
+        }
+      ]
+    },
+    {
+      "id": "ap-language-and-culture-german",
+      "type": "AP",
+      "code": "55",
+      "name": "AP Language and Culture: German",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": []
+        }
+      ]
+    },
+    {
+      "id": "ap-language-and-culture-italian",
+      "type": "AP",
+      "code": "62",
+      "name": "AP Language and Culture: Italian",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": []
+        }
+      ]
+    },
+    {
+      "id": "ap-language-and-culture-japanese",
+      "type": "AP",
+      "code": "54",
+      "name": "AP Language and Culture: Japanese",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": []
+        }
+      ]
+    },
+    {
+      "id": "ap-language-and-culture-spanish",
+      "type": "AP",
+      "code": "87",
+      "name": "AP Language and Culture: Spanish",
+      "rules": [
+        {
+          "scores": [
+            3
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": []
+        },
+        {
+          "scores": [
+            4
+          ],
+          "credits": 8,
+          "covers": [
+            "SPAN 1",
+            "SPAN 2",
+            "SPAN 3",
+            "SPAN 4"
+          ],
+          "ge": []
+        },
+        {
+          "scores": [
+            5
+          ],
+          "credits": 8,
+          "covers": [
+            "SPAN 1",
+            "SPAN 2",
+            "SPAN 3",
+            "SPAN 4",
+            "SPAN 5"
+          ],
+          "ge": []
+        }
+      ]
+    },
+    {
+      "id": "ap-language-latin",
+      "type": "AP",
+      "code": "60",
+      "name": "AP Language: Latin",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "TA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-literature-and-culture-spanish",
+      "type": "AP",
+      "code": "89",
+      "name": "AP Literature and Culture: Spanish",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "TA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-mathematics-precalculus",
+      "type": "AP",
+      "code": "65",
+      "name": "AP Mathematics: Precalculus",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 0,
+          "covers": [
+            "MATH 3"
+          ],
+          "ge": [
+            "MF"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-mathematics-calculus-ab",
+      "type": "AP",
+      "code": "66",
+      "name": "AP Mathematics: Calculus AB",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 4,
+          "covers": [
+            "MATH 11A",
+            "MATH 19A"
+          ],
+          "ge": [
+            "MF"
+          ]
+        }
+      ],
+      "capGroup": "math"
+    },
+    {
+      "id": "ap-mathematics-calculus-bc-ab-subscore",
+      "type": "AP",
+      "code": "69",
+      "name": "AP Mathematics: Calculus BC (AB Subscore)",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 4,
+          "covers": [
+            "MATH 11A",
+            "MATH 19A"
+          ],
+          "ge": [
+            "MF"
+          ]
+        }
+      ],
+      "capGroup": "math"
+    },
+    {
+      "id": "ap-mathematics-calculus-bc",
+      "type": "AP",
+      "code": "68",
+      "name": "AP Mathematics: Calculus BC",
+      "rules": [
+        {
+          "scores": [
+            3
+          ],
+          "credits": 8,
+          "covers": [
+            "MATH 11A",
+            "MATH 19A"
+          ],
+          "ge": [
+            "MF"
+          ]
+        },
+        {
+          "scores": [
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [
+            "MATH 11A",
+            "MATH 11B",
+            "MATH 19A",
+            "MATH 19B"
+          ],
+          "ge": [
+            "MF"
+          ]
+        }
+      ],
+      "capGroup": "math"
+    },
+    {
+      "id": "ap-music-theory",
+      "type": "AP",
+      "code": "75",
+      "name": "AP Music Theory",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": []
+        }
+      ],
+      "note": "Awarded on the overall Music Theory score; Aural and Nonaural subscores earn no credit."
+    },
+    {
+      "id": "ap-physics-1",
+      "type": "AP",
+      "code": "83",
+      "name": "AP Physics 1",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "SI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-physics-2",
+      "type": "AP",
+      "code": "84",
+      "name": "AP Physics 2",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "SI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-physics-c-mechanics",
+      "type": "AP",
+      "code": "80",
+      "name": "AP Physics C: Mechanics",
+      "rules": [
+        {
+          "scores": [
+            3
+          ],
+          "credits": 4,
+          "covers": [],
+          "ge": [
+            "SI"
+          ]
+        },
+        {
+          "scores": [
+            4
+          ],
+          "credits": 4,
+          "covers": [
+            "PHYS 6A",
+            "PHYS 6L"
+          ],
+          "ge": [
+            "MF"
+          ]
+        },
+        {
+          "scores": [
+            5
+          ],
+          "credits": 4,
+          "covers": [
+            "PHYS 5A",
+            "PHYS 5L"
+          ],
+          "ge": [
+            "MF"
+          ]
+        }
+      ],
+      "capGroup": "physics"
+    },
+    {
+      "id": "ap-physics-c-electricity-and-magnetism",
+      "type": "AP",
+      "code": "82",
+      "name": "AP Physics C: Electricity and Magnetism",
+      "rules": [
+        {
+          "scores": [
+            3
+          ],
+          "credits": 4,
+          "covers": [],
+          "ge": [
+            "SI"
+          ]
+        },
+        {
+          "scores": [
+            4
+          ],
+          "credits": 4,
+          "covers": [
+            "PHYS 6C",
+            "PHYS 6N"
+          ],
+          "ge": [
+            "SI"
+          ]
+        },
+        {
+          "scores": [
+            5
+          ],
+          "credits": 4,
+          "covers": [
+            "PHYS 5C",
+            "PHYS 5N"
+          ],
+          "ge": [
+            "SI"
+          ]
+        }
+      ],
+      "capGroup": "physics"
+    },
+    {
+      "id": "ap-psychology",
+      "type": "AP",
+      "code": "85",
+      "name": "AP Psychology",
+      "rules": [
+        {
+          "scores": [
+            3
+          ],
+          "credits": 4,
+          "covers": [],
+          "ge": [
+            "PE"
+          ],
+          "geNote": "PE-H"
+        },
+        {
+          "scores": [
+            4,
+            5
+          ],
+          "credits": 4,
+          "covers": [
+            "PSYC 1"
+          ],
+          "ge": [
+            "PE"
+          ],
+          "geNote": "PE-H"
+        }
+      ]
+    },
+    {
+      "id": "ap-research",
+      "type": "AP",
+      "code": "23",
+      "name": "AP Research",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 0,
+          "covers": [],
+          "ge": [
+            "ELWR"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-seminar",
+      "type": "AP",
+      "code": "22",
+      "name": "AP Seminar",
+      "rules": [
+        {
+          "scores": [
+            3,
+            4,
+            5
+          ],
+          "credits": 0,
+          "covers": [],
+          "ge": [
+            "ELWR"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ap-statistics",
+      "type": "AP",
+      "code": "90",
+      "name": "AP Statistics",
+      "rules": [
+        {
+          "scores": [
+            3
+          ],
+          "credits": 4,
+          "covers": [],
+          "ge": [
+            "SR"
+          ]
+        },
+        {
+          "scores": [
+            4,
+            5
+          ],
+          "credits": 4,
+          "covers": [
+            "STAT 5",
+            "PSYC 2",
+            "SOCY 3B"
+          ],
+          "ge": [
+            "SR"
+          ]
+        }
+      ]
+    }
+  ]
+}

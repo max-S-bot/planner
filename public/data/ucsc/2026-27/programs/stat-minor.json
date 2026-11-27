@@ -1,0 +1,174 @@
+{
+  "id": "stat-minor",
+  "name": "Statistics",
+  "type": "minor",
+  "upperDivisionCredits": 25,
+  "requirements": [
+    {
+      "id": "calc",
+      "label": "Calculus series",
+      "kind": "oneOf",
+      "options": [
+        [
+          "MATH 19A",
+          "MATH 19B"
+        ],
+        [
+          "MATH 20A",
+          "MATH 20B"
+        ],
+        [
+          "MATH 11A",
+          "MATH 11B"
+        ],
+        [
+          "AM 11A",
+          "AM 11B"
+        ]
+      ]
+    },
+    {
+      "id": "sc",
+      "label": "Statistical concepts",
+      "kind": "oneOf",
+      "options": [
+        [
+          "STAT 5"
+        ],
+        [
+          "STAT 7",
+          "STAT 7L"
+        ],
+        [
+          "STAT 17",
+          "STAT 17L"
+        ]
+      ]
+    },
+    {
+      "id": "prog",
+      "label": "Programming (CSE 20 test-out counts)",
+      "kind": "oneOf",
+      "options": [
+        [
+          "BME 160"
+        ],
+        [
+          "CSE 20"
+        ],
+        [
+          "CSE 30"
+        ],
+        [
+          "ASTR 119"
+        ],
+        [
+          "MATH 152"
+        ]
+      ]
+    },
+    {
+      "id": "la",
+      "label": "Linear algebra",
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 10"
+        ],
+        [
+          "MATH 21"
+        ],
+        [
+          "PHYS 116A"
+        ]
+      ]
+    },
+    {
+      "id": "mv",
+      "label": "Multivariate calculus",
+      "kind": "oneOf",
+      "options": [
+        [
+          "MATH 22"
+        ],
+        [
+          "AM 30"
+        ],
+        [
+          "MATH 23A",
+          "MATH 23B"
+        ]
+      ]
+    },
+    {
+      "id": "prob",
+      "label": "Probability",
+      "upperDivision": true,
+      "kind": "oneOf",
+      "options": [
+        [
+          "STAT 131"
+        ],
+        [
+          "STAT 203"
+        ],
+        [
+          "CSE 107"
+        ]
+      ]
+    },
+    {
+      "id": "inf",
+      "label": "Statistical inference: STAT 132",
+      "upperDivision": true,
+      "kind": "oneOf",
+      "options": [
+        [
+          "STAT 132"
+        ]
+      ]
+    },
+    {
+      "id": "comp",
+      "label": "Computational methods",
+      "upperDivision": true,
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 147"
+        ],
+        [
+          "MATH 148"
+        ]
+      ]
+    },
+    {
+      "id": "el",
+      "label": "Upper-division electives (pick 2)",
+      "upperDivision": true,
+      "kind": "pick",
+      "count": 2,
+      "pool": [
+        "STAT 108",
+        "STAT 204",
+        "STAT 206",
+        "STAT 207",
+        "STAT 208",
+        "BME 205",
+        "ECE 145",
+        "CSE 142",
+        "ECON 104",
+        "ECON 113",
+        "ECON 120",
+        "ECON 161B",
+        "ECON 190",
+        "ECON 114",
+        "MATH 105A",
+        "MATH 105B",
+        "MATH 114",
+        "PSYC 181",
+        "TIM 147"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { loadCatalog } from '../src/catalog';
+import { evaluate, requirementsFor } from '../src/engine/evaluate';
+import { examSummary } from '../src/engine/exams';
+import { allPrereqIssues, prereqGaps } from '../src/engine/prereqs';
+import { planTerms } from '../src/engine/terms';
+import { defaultPlan, exportPlanJson, importPlanJson, PlanError } from '../src/plan';
+import type { Catalog, Plan } from '../src/types';
+
+const DIR = path.join(__dirname, '../public/data/ucsc/2026-27/');
+let cat: Catalog;
+beforeAll(async () => {
+  cat = await loadCatalog(DIR, async (f) => JSON.parse(fs.readFileSync(f, 'utf8')));
+});
+
+function plan(over: Partial<Plan> = {}): Plan {
+  return { ...defaultPlan(cat.index, new Date(2026, 0, 1)), ...over };
+}
+
+describe('catalog data', () => {
+  it('loads every program listed in the index', () => {
+    expect(Object.keys(cat.programs).sort()).toEqual(['am-bs', 'cs-minor', 'ee-minor', 'phys-minor', 'stat-minor']);
+  });
+  it('every prerequisite token is a well-formed course code', () => {
+    for (const c of Object.values(cat.courses)) {
+      for (const g of c.prereqs ?? []) for (const t of g) expect(t).toMatch(/^[A-Z]+ \d+[A-Z]*~?$/);
+    }
+  });
+});
+
+describe('terms', () => {
+  it('labels a fall start with academic-year rollover', () => {
+    const t = planTerms(cat, plan({ start: { term: 'Fall', year: 2026 }, termCount: 4 }));
+    expect(t.map((x) => x.label)).toEqual(['Fall 2026', 'Winter 2027', 'Spring 2027', 'Fall 2027']);
+  });
+  it('labels a winter start and summers', () => {
+    const t = planTerms(cat, plan({ start: { term: 'Winter', year: 2027 }, summers: true, termCount: 4 }));
+    expect(t.map((x) => x.label)).toEqual(['Winter 2027', 'Spring 2027', 'Summer 2027', 'Fall 2027']);
+  });
+});
+
+describe('prerequisites', () => {
+  it('flags a course placed before its prerequisite', () => {
+    const p = plan({ placements: { 'MATH 19A': 1, 'MATH 19B': 0 } });
+    const iss = allPrereqIssues(cat, p);
+    expect(iss.map((i) => i.code)).toEqual(['MATH 19B']);
+    expect(iss[0].gaps[0].hints).toContain('MATH 19A (planned later: Winter 2027)');
+  });
+  it('allows same-term placement only for concurrent (~) prerequisites', () => {
+    // PHYS 5A needs MATH 19A earlier, MATH 19B same-or-earlier, PHYS 5L same-or-earlier.
+    const p = plan({ placements: { 'MATH 19A': 0, 'MATH 19B': 1, 'PHYS 5A': 1, 'PHYS 5L': 1 } });
+    expect(prereqGaps(cat, p, 'PHYS 5A')).toEqual([]);
+    p.placements['MATH 19A'] = 1;
+    expect(prereqGaps(cat, p, 'PHYS 5A')).toHaveLength(1);
+  });
+  it('counts exam credit as satisfying prerequisites', () => {
+    const p = plan({ placements: { 'MATH 23A': 0 } });
+    expect(prereqGaps(cat, p, 'MATH 23A')).toHaveLength(1);
+    p.exams.push({ exam: 'ap-mathematics-calculus-bc', score: 5 });
+    expect(prereqGaps(cat, p, 'MATH 23A')).toEqual([]);
+  });
+  it('ignores placements beyond the plan horizon', () => {
+    const p = plan({ termCount: 2, placements: { 'MATH 19A': 5, 'MATH 19B': 1 } });
+    expect(prereqGaps(cat, p, 'MATH 19B')[0].hints).toContain('MATH 19A (not in plan)');
+  });
+});
+
+describe('requirements', () => {
+  it('evaluates oneOf alternatives', () => {
+    const p = plan({ programs: [{ id: 'am-bs', choices: {} }], placements: { 'MATH 20A': 0, 'MATH 20B': 1 } });
+    const calc = evaluate(cat, p).programs[0].results.find((r) => r.req.id === 'calc')!;
+    expect(calc.ok).toBe(true);
+    expect(calc.used).toEqual(['MATH 20A', 'MATH 20B']);
+  });
+  it('matches AM electives by subject/number but excludes the core', () => {
+    const p = plan({ programs: [{ id: 'am-bs', choices: {} }], placements: { 'AM 107': 9, 'AM 147': 8, 'AM 148': 9, 'CSE 101': 10 } });
+    const udel = evaluate(cat, p).programs[0].results.find((r) => r.req.id === 'udel')!;
+    expect(udel.used.sort()).toEqual(['AM 107', 'AM 148', 'CSE 101']);
+    expect(udel.ok).toBe(true);
+    expect(requirementsFor(cat, p, 'AM 107').some((s) => s.includes('Upper-division electives'))).toBe(true);
+  });
+  it('switches the evaluated requirement with the student’s choice', () => {
+    const placements = { 'ECE 101': 6, 'ECE 101L': 6, 'ECE 103': 7, 'ECE 171': 7, 'ECE 171L': 7 };
+    const core = (choice: string) => evaluate(cat, plan({ programs: [{ id: 'ee-minor', choices: { core: choice } }], placements }))
+      .programs[0].results.find((r) => r.req.id === 'core')!;
+    expect(core('Option 1').ok).toBe(true);
+    expect(core('Option 2').ok).toBe(false);
+    expect(core('Option 2').missing).toEqual(['ECE 141', 'PHYS 116A', 'PHYS 116C', 'PHYS 133']);
+  });
+  it('separates attained from planned', () => {
+    const p = plan({ programs: [{ id: 'am-bs', choices: {} }], placements: { 'MATH 19A': 0, 'MATH 19B': 1 }, lastCompleted: 0 });
+    const find = (attained: boolean) => evaluate(cat, p, attained).programs[0].results.find((r) => r.req.id === 'calc')!.ok;
+    expect(find(false)).toBe(true);
+    expect(find(true)).toBe(false);
+  });
+  it('checks upper-division credits across a major and minor', () => {
+    const p = plan({ programs: [{ id: 'am-bs', choices: {} }, { id: 'stat-minor', choices: {} }], placements: { 'AM 147': 8, 'STAT 131': 8 } });
+    const ud = evaluate(cat, p).ud!;
+    expect(ud.needDistinct).toBe(65);
+    expect(ud.shared).toBe(10); // AM 147 and STAT 131 count in both
+  });
+});
+
+describe('credits and GE', () => {
+  it('awards exam credit by score from the chart', () => {
+    const bc = (score: number) => examSummary(cat, plan({ exams: [{ exam: 'ap-mathematics-calculus-bc', score }] }));
+    expect(bc(5).credits).toBe(8);
+    expect([...bc(5).covered].sort()).toEqual(['MATH 11A', 'MATH 11B', 'MATH 19A', 'MATH 19B']);
+    expect([...bc(3).covered].sort()).toEqual(['MATH 11A', 'MATH 19A']);
+    expect(bc(2).credits).toBe(0);
+    expect(bc(2).covered.size).toBe(0);
+  });
+  it('forfeits an exam when the plan includes a course it covers', () => {
+    const p = plan({ placements: { 'MATH 19A': 0, 'MATH 21': 0 }, exams: [{ exam: 'ap-mathematics-calculus-bc', score: 5 }] });
+    const ev = evaluate(cat, p);
+    expect(ev.examCredits).toBe(0);
+    expect(ev.courseCredits).toBe(10);
+    expect(ev.exams.awarded[0].forfeitedBy).toEqual(['MATH 19A']);
+    expect(ev.exams.covered.has('MATH 19B')).toBe(false);
+    expect(ev.ge.MF.some((n) => n.startsWith('AP '))).toBe(false); // the exam's GE is forfeited; the courses' own MF remains
+  });
+  it('caps credits within a subject area but keeps equivalencies', () => {
+    // Calculus AB (4) + BC (8) share the 8-unit mathematics cap; Physics 1 has no cap.
+    const p = plan({ exams: [{ exam: 'ap-mathematics-calculus-ab', score: 5 }, { exam: 'ap-mathematics-calculus-bc', score: 5 }, { exam: 'ap-physics-1', score: 4 }] });
+    const ex = examSummary(cat, p);
+    expect(ex.capped.math).toEqual([12, 8]);
+    expect(ex.credits).toBe(16);
+    expect(ex.covered.has('MATH 19B')).toBe(true);
+  });
+  it('treats test-outs as completed courses with their own credits', () => {
+    const p = plan({ programs: [{ id: 'am-bs', choices: {} }], placements: { 'AM 129': 6, 'MATH 19A': 0, 'AM 10': 1, 'AM 20': 3 },
+      testOuts: [{ code: 'CSE 20', credits: 0 }] });
+    // AM 129 needs one of CSE 20/13S/30/ECE 13/ASTR 19 earlier: the CSE 20 test-out satisfies it.
+    expect(prereqGaps(cat, p, 'AM 129')).toEqual([]);
+    const ev = evaluate(cat, p);
+    expect(ev.programs[0].results.find((r) => r.req.id === 'prog')!.ok).toBe(true);
+    expect(ev.examCredits).toBe(0);
+    p.testOuts[0].credits = 5;
+    expect(evaluate(cat, p).examCredits).toBe(5);
+  });
+  it('flags a placed course that was already tested out of', () => {
+    const p = plan({ placements: { 'CSE 20': 0 }, testOuts: [{ code: 'CSE 20', credits: 0 }] });
+    expect(examSummary(cat, p).redundantTestOuts).toEqual(['CSE 20']);
+  });
+  it('collects GE areas from courses, overrides, exams and manual entries', () => {
+    const p = plan({ placements: { 'PHYS 5A': 2, 'ANTH 1': 0 }, custom: [{ code: 'ANTH 1', title: 'Intro', credits: 5, ge: ['CC'], upperDivision: false }],
+      geOverrides: { 'PHYS 5A': ['SI'] }, exams: [{ exam: 'ap-statistics', score: 3 }], manualGe: ['TA'] });
+    const ge = evaluate(cat, p).ge;
+    expect(ge.CC).toEqual(['ANTH 1']);
+    expect(ge.SI).toEqual(['PHYS 5A']);
+    expect(ge.MF).toEqual([]);
+    expect(ge.SR).toHaveLength(1);
+    expect(ge.TA).toHaveLength(1);
+  });
+});
+
+describe('plan import/export', () => {
+  it('round-trips through JSON', () => {
+    const p = plan({ name: 'Test', programs: [{ id: 'ee-minor', choices: { conc: 'Power and Energy' } }], placements: { 'MATH 19A': -1 },
+      custom: [{ code: 'X 1', title: 't', credits: 2, ge: ['PR'], upperDivision: false, assumedCredits: true }], exams: [{ exam: 'ap-statistics', score: 3 }], testOuts: [{ code: 'CSE 20', credits: 0 }] });
+    expect(importPlanJson(exportPlanJson(p))).toEqual(p);
+  });
+  it('migrates version 1 files', () => {
+    const v1 = { ...JSON.parse(exportPlanJson(plan())), version: 1, exams: { calc: {}, em: { credits: 4 } } };
+    expect(importPlanJson(JSON.stringify(v1)).exams).toEqual([
+      { exam: 'ap-mathematics-calculus-bc', score: 5 }, { exam: 'ap-physics-c-electricity-and-magnetism', score: 4 }]);
+  });
+  it('migrates version 2 files (adds empty test-outs)', () => {
+    const v2 = JSON.parse(exportPlanJson(plan()));
+    v2.version = 2; delete v2.testOuts;
+    const p = importPlanJson(JSON.stringify(v2));
+    expect(p.version).toBe(3);
+    expect(p.testOuts).toEqual([]);
+  });
+  it('rejects non-plan JSON with a readable message', () => {
+    expect(() => importPlanJson('{"hello":1}')).toThrow(PlanError);
+    expect(() => importPlanJson('not json')).toThrow('not valid JSON');
+    const bad = JSON.parse(exportPlanJson(plan()));
+    bad.placements = { 'MATH 19A': 'Fall' };
+    expect(() => importPlanJson(JSON.stringify(bad))).toThrow('placement of "MATH 19A"');
+  });
+});

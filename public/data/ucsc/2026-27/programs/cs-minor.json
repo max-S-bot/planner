@@ -1,0 +1,161 @@
+{
+  "id": "cs-minor",
+  "name": "Computer Science",
+  "type": "minor",
+  "upperDivisionCredits": 25,
+  "requirements": [
+    {
+      "id": "calc",
+      "label": "Calculus series",
+      "kind": "oneOf",
+      "options": [
+        [
+          "MATH 19A",
+          "MATH 19B"
+        ],
+        [
+          "MATH 20A",
+          "MATH 20B"
+        ],
+        [
+          "MATH 11A",
+          "MATH 11B"
+        ]
+      ]
+    },
+    {
+      "id": "la",
+      "label": "Linear algebra",
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 10"
+        ],
+        [
+          "MATH 21"
+        ]
+      ]
+    },
+    {
+      "id": "c12",
+      "label": "CSE 12",
+      "kind": "oneOf",
+      "options": [
+        [
+          "CSE 12"
+        ]
+      ]
+    },
+    {
+      "id": "c16",
+      "label": "CSE 16",
+      "kind": "oneOf",
+      "options": [
+        [
+          "CSE 16"
+        ]
+      ]
+    },
+    {
+      "id": "c20",
+      "label": "CSE 20 (test-out counts)",
+      "kind": "oneOf",
+      "options": [
+        [
+          "CSE 20"
+        ]
+      ]
+    },
+    {
+      "id": "c30",
+      "label": "CSE 30",
+      "kind": "oneOf",
+      "options": [
+        [
+          "CSE 30"
+        ]
+      ]
+    },
+    {
+      "id": "c13",
+      "label": "Programming in C",
+      "kind": "oneOf",
+      "options": [
+        [
+          "ECE 13"
+        ],
+        [
+          "CSE 13S"
+        ]
+      ]
+    },
+    {
+      "id": "c101",
+      "label": "CSE 101",
+      "upperDivision": true,
+      "kind": "oneOf",
+      "options": [
+        [
+          "CSE 101"
+        ]
+      ]
+    },
+    {
+      "id": "ud2",
+      "label": "Two from the listed upper-division courses",
+      "upperDivision": true,
+      "kind": "pick",
+      "count": 2,
+      "pool": [
+        "CSE 101M",
+        "CSE 102",
+        "CSE 103",
+        "CSE 110A",
+        "CSE 114A",
+        "CSE 115A",
+        "CSE 118",
+        "CSE 120",
+        "CSE 130",
+        "CSE 132",
+        "CSE 134",
+        "CSE 138",
+        "CSE 140",
+        "CSE 142",
+        "CSE 143",
+        "CSE 144",
+        "CSE 150",
+        "CSE 160",
+        "CSE 180",
+        "CSE 183",
+        "CSE 184",
+        "CSE 186"
+      ]
+    },
+    {
+      "id": "ud2b",
+      "label": "Two additional UD courses (CSE 100–189 ≥5 cr, CSE 195, CSE 201–279, AM 148, AM 160)",
+      "upperDivision": true,
+      "kind": "pick",
+      "count": 2,
+      "pool": [
+        "CSE 195",
+        "AM 148",
+        "AM 160"
+      ],
+      "match": [
+        {
+          "subject": "CSE",
+          "min": 100,
+          "max": 189,
+          "minCredits": 5
+        },
+        {
+          "subject": "CSE",
+          "min": 201,
+          "max": 279,
+          "minCredits": 5
+        }
+      ]
+    }
+  ]
+}

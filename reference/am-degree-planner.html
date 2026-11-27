@@ -1,0 +1,845 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AM Degree Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#f6f4ee;--panel:#fffdf8;--fg:#1d2420;--mute:#66706a;--line:#ddd8c9;--accent:#1f6f5c;--accent-fg:#fff;--soft:#e4efe9;--bad:#b3261e;--badbg:#fbe9e7;--warn:#8a5a00;--warnbg:#fff3d6;--ok:#1f6f5c;--chip:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a17;--panel:#1b2320;--fg:#e8ede9;--mute:#9aa7a0;--line:#2e3a35;--accent:#5fc2a6;--accent-fg:#0d1512;--soft:#22322c;--bad:#ff8a80;--badbg:#3a1f1c;--warn:#f0c36a;--warnbg:#3a3118;--ok:#5fc2a6;--chip:#212b27;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a17;--panel:#1b2320;--fg:#e8ede9;--mute:#9aa7a0;--line:#2e3a35;--accent:#5fc2a6;--accent-fg:#0d1512;--soft:#22322c;--bad:#ff8a80;--badbg:#3a1f1c;--warn:#f0c36a;--warnbg:#3a3118;--ok:#5fc2a6;--chip:#212b27;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 Inter,system-ui,sans-serif;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 26px/1.1 "Space Grotesk",Inter,sans-serif;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 14px;max-width:70ch}
+#summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.stat.bad{border-color:var(--bad);background:var(--badbg)}
+.k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.v{font:700 24px "Space Grotesk",Inter,sans-serif}.s{font-size:12px;color:var(--mute)}
+.meter{height:5px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:14px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+#timeline{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.qcol{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:120px;min-width:0}
+.qcol.over{outline:2px dashed var(--accent)}
+.qcol header{display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px}
+.ld{color:var(--mute);font-size:12px}
+.empty{color:var(--mute);font-size:12px;padding:14px 4px;text-align:center}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-bottom:6px;cursor:grab;min-width:0}
+.chip.sel{outline:2px solid var(--accent)}.chip.bad{border-color:var(--bad);background:var(--badbg)}.chip.ovr{border-color:var(--warn);background:var(--warnbg)}.chip.dup{opacity:.7}
+.cc{font-weight:600}.ct{font-size:12px;color:var(--mute);overflow-wrap:anywhere}.cm{font-size:11px;color:var(--mute)}
+.chip.bad .cm{color:var(--bad)}
+#tlnote{color:var(--bad);font-size:12px;margin-top:6px}
+#panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:0;position:sticky;top:8px;max-height:calc(100vh - 16px);display:flex;flex-direction:column}
+@media(max-width:900px){#panel{position:static;max-height:none}}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);padding:10px 8px;font:500 13px Inter,sans-serif;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--fg);border-bottom-color:var(--accent)}
+.pbody{padding:12px;overflow:auto;min-width:0}
+button,select,input[type=text],input[type=search],input[type=number],input:not([type]){font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
+button{cursor:pointer}button:hover{border-color:var(--accent)}
+button.seg.on,button.tag.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button.danger{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.tags{display:flex;flex-wrap:wrap;gap:4px}.tag{padding:2px 7px;font-size:12px}
+.muted{color:var(--mute)}.small{font-size:12px}.flag{color:var(--warn)}.okt{color:var(--ok)}
+.detail{border:1px solid var(--accent);border-radius:8px;padding:10px;margin-bottom:12px;background:var(--soft)}
+.dh{display:flex;gap:6px;align-items:baseline}.x{margin-left:auto;padding:0 8px;font-size:18px;line-height:1.2}
+.bank{list-style:none;padding:0;margin:0}
+.bi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.bi.placed{opacity:.6}.bn{border:0;background:none;text-align:left;padding:0;grid-column:1;color:var(--fg);overflow-wrap:anywhere}
+.bt{grid-column:1;display:flex;flex-wrap:wrap;gap:4px}.bi select{grid-row:1/3;grid-column:2;align-self:center;width:9.5em}
+.pill{font-size:11px;background:var(--soft);border-radius:10px;padding:1px 7px;color:var(--mute)}
+.custom{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+details{margin-bottom:12px}summary{font:600 14px Inter,sans-serif;cursor:pointer;margin-bottom:6px}
+.reqs{list-style:none;padding:0;margin:0 0 6px}.reqs li{display:flex;gap:8px;padding:4px 0}
+.mk{width:1.2em;flex:none}.reqs li.ok .mk{color:var(--ok)}.reqs li.no .mk{color:var(--mute)}
+.warn{border:1px solid var(--bad);background:var(--badbg);border-radius:8px;padding:8px 10px;margin-bottom:8px}.warn.ovr{border-color:var(--warn);background:var(--warnbg)}
+.wh{margin-bottom:2px}.exam{margin-bottom:8px}
+.reqs li.pl .mk{color:var(--warn)}.qcol.done{background:var(--soft)}.meter.plan i{background:var(--warn)}
+.slotb{min-width:0;flex:1}.addc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}.addc select{max-width:100%;flex:1 1 140px;min-width:0}.addb:disabled{opacity:.5;cursor:default}.addb:not(:disabled){background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+#foot{margin-top:16px;color:var(--mute);font-size:12px;max-width:90ch}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+</style>
+<div class="top"><div><h1>AM Degree Planner</h1>
+<p class="sub">UCSC Applied Mathematics B.S., 2026-27 catalog. Drag courses between quarters, pick a minor, and watch prerequisites, GE and the 180-credit minimum.</p></div><div class="muted small" id="savemsg" role="status"></div></div>
+<div id="summary"></div>
+<div class="layout"><div><div id="timeline"></div><div id="tlnote"></div></div><aside id="panel" aria-label="Planner panel"></aside></div>
+<p id="foot"><b>What’s unchecked:</b> any course tagged “prerequisites not loaded”, “credits ?” or “title not loaded” comes from a requirement list, not its course page. Not modeled: quarter offerings, class standing, placement scores, grade minimums, ELWR, and whether the Physics department accepts AP physics for 5C/5N. Always confirm with your advisor and the live catalog.</p>
+
+<script>
+// ===== DATA (UCSC 2026-27 catalog pages fetched this session) =====
+// Course tuple: [code, title, credits, prereqGroups|null, opts]
+// prereqGroups = AND of groups; each group = OR of tokens. "X" = completed in an EARLIER quarter, "X~" = earlier OR same quarter.
+// null = prerequisites NOT loaded (unchecked). opts: ge:[...catalog GE codes], note:'', approx:true (prereqs paraphrased)
+const RAW = [
+// ---- Math / AM lower division
+['MATH 19A','Calculus for Science, Engineering, and Mathematics',5,[],{note:'Catalog: MATH 3, placement score 400+, or qualifying AP exam (placement not modeled).'}],
+['MATH 19B','Calculus for Science, Engineering, and Mathematics',5,[['MATH 11A','MATH 19A','MATH 20A']],{note:'Catalog also allows a qualifying exam.'}],
+['MATH 20A','Honors Calculus',5,null],['MATH 20B','Honors Calculus',5,null],
+['MATH 11A','Calculus with Applications',5,null],['MATH 11B','Calculus with Applications',5,null],
+['AM 11A','(title not loaded)',5,null,{unverifiedTitle:true}],['AM 11B','(AM 11B)',5,null,{unverifiedTitle:true}],
+['MATH 21','Linear Algebra',5,[['MATH 3','AM 11A','MATH 11A','MATH 19A','MATH 20A']],{note:'Catalog also allows placement score 400+ (not modeled).'}],
+['MATH 22','(MATH 22)',5,null,{unverifiedTitle:true}],
+['MATH 23A','Vector Calculus',5,[['MATH 19B','MATH 20B']],{note:'Catalog also allows a qualifying AP exam.'}],
+['MATH 23B','Vector Calculus',5,[['MATH 23A']]],
+['MATH 24','Ordinary Differential Equations',5,[['MATH 22','MATH 23A','AM 30']],{note:'MATH 21 recommended as preparation.'}],
+['MATH 100','Introduction to Proof and Problem Solving',5,null],
+['AM 10','Linear Algebra for Engineers',5,[['MATH 19A','MATH 20A']]],
+['AM 20','Ordinary Differential Equations for Engineers',5,[['MATH 19B','MATH 20B'],['AM 10','MATH 21']]],
+['AM 30','Multivariate Calculus for Engineers',5,[['AM 10','MATH 21'],['MATH 19B','MATH 20B']]],
+// ---- CSE / ECE / STAT / other lower division
+['CSE 12','Computer Systems and Assembly Language and Lab',7,[['CSE 5J','CSE 20','CSE 30','BME 160']]],
+['CSE 13S','Computer Systems and C Programming',7,[['CSE 12','BME 160']]],
+['ECE 13','Computer Systems and C Programming',7,null],
+['CSE 16','Applied Discrete Mathematics',5,[['MATH 19A','MATH 20A','MATH 19B','MATH 20B','MATH 11B','AM 11B','AM 15B','ECON 11B']]],
+['CSE 20','Beginning Programming in Python',5,[],{note:'No prerequisite; cannot enroll after a C or better in CSE 30.'}],
+['CSE 30','Programming Abstractions: Python',7,[['CSE 20','BME 160'],['MATH 3','MATH 11A','MATH 19A','MATH 20A','AM 3','AM 11A','ECON 11A']],{note:'Catalog also allows math placement 400+.'}],
+['CSE 40','Machine Learning Basics: Data Analysis and Empirical Methods',5,[['MATH 19B','MATH 20B'],['CSE 30']]],
+['ECE 9','Statics and Mechanics of Materials',5,null],
+['ASTR 19','(ASTR 19)',5,null,{unverifiedTitle:true}],['ASTR 21','(ASTR 21)',5,null,{unverifiedTitle:true}],
+['ECON 22P','(ECON 22P)',5,null,{unverifiedTitle:true}],['ECON 1','(ECON 1)',5,null,{unverifiedTitle:true}],['ECON 2','(ECON 2)',5,null,{unverifiedTitle:true}],
+['STAT 5','(title not loaded)',5,null,{unverifiedTitle:true}],['STAT 7','(STAT 7)',5,null,{unverifiedTitle:true}],['STAT 7L','(STAT 7 lab)',2,null,{unverifiedTitle:true}],
+['STAT 17','(STAT 17)',5,null,{unverifiedTitle:true}],['STAT 17L','(STAT 17 lab)',2,null,{unverifiedTitle:true}],
+['BIOL 20A','(BIOL 20A)',5,null,{unverifiedTitle:true}],['BIOE 20C','(BIOE 20C)',5,null,{unverifiedTitle:true}],
+['BME 160','(BME 160)',6,null,{unverifiedTitle:true}],
+// ---- Physics lower division
+['PHYS 5A','Introduction to Physics I',5,[['MATH 19A','MATH 20A'],['MATH 19B~','MATH 20B~'],['PHYS 5L~']],{ge:['MF']}],
+['PHYS 5L','Introduction to Physics I Laboratory',1,[['PHYS 5A~','PHYS 15A~']]],
+['PHYS 5B','Introduction to Physics II',5,[['PHYS 5A','PHYS 15A'],['MATH 19B','MATH 20B'],['PHYS 5M~']],{ge:['SI']}],
+['PHYS 5M','Introduction to Physics II Laboratory',1,[['PHYS 5L'],['PHYS 5B~']]],
+['PHYS 5C','Introduction to Physics III',5,[['PHYS 5A','PHYS 15A'],['MATH 19B','MATH 20B'],['PHYS 5N~']],{ge:['SI']}],
+['PHYS 5N','Introduction to Physics Laboratory III',1,[['PHYS 5L'],['PHYS 5C~','PHYS 15C~']]],
+['PHYS 5D','Introduction to Physics IV',5,[['PHYS 5A','PHYS 15A','PHYS 6A'],['PHYS 5L','PHYS 6L'],['PHYS 5B','PHYS 6B'],['MATH 19B','MATH 20B']],{approx:true}],
+['PHYS 6A','Introductory Physics I',5,[['MATH 11B','MATH 16B','MATH 19B','MATH 20B','AM 15B']],{ge:['MF']}],
+['PHYS 6L','Introductory Physics I Laboratory',1,[['PHYS 6A~','PHYS 7A~']]],
+['PHYS 6B','Introductory Physics II',5,[['PHYS 5A','PHYS 15A','PHYS 6A','PHYS 7A'],['MATH 11B','MATH 16B','MATH 19B','MATH 20B','AM 15B']],{ge:['SI']}],
+['PHYS 6M','Introductory Physics II Laboratory',1,[['PHYS 6B~']]],
+['PHYS 6C','Introductory Physics III',5,[['PHYS 5A','PHYS 15A','PHYS 6A','PHYS 7A'],['MATH 11B','MATH 16B','MATH 19B','MATH 20B','AM 15B']],{ge:['SI']}],
+['PHYS 6N','Introductory Physics III Laboratory',1,[['PHYS 6C~']]],
+['PHYS 15A','Honors Introduction to Physics I',5,[['MATH 19A','MATH 20A'],['MATH 19B~','MATH 20B~'],['PHYS 5L~']],{ge:['MF']}],
+['PHYS 15C','Honors Introduction to Physics III',5,[['PHYS 5A','PHYS 15A'],['MATH 19B','MATH 20B'],['PHYS 5N~']],{ge:['SI']}],
+// ---- AM upper division
+['AM 100','Mathematical Methods for Engineers',5,[['AM 20','MATH 24'],['AM 30','MATH 23B']],{note:'Or by permission of instructor.'}],
+['AM 107','Introduction to Fluid Dynamics',5,[['AM 112','MATH 107','PHYS 116C','EART 111']]],
+['AM 112','Introduction to Partial Differential Equations',5,[['AM 100']],{note:'Or by permission of instructor.'}],
+['AM 114','Introduction to Dynamical Systems',5,[['AM 10','MATH 21'],['AM 20','MATH 24'],['AM 30','MATH 23A','MATH 22']],{note:'Catalog wording also lists "or PHYS 116A" — parse ambiguous.',approx:true}],
+['AM 115','Stochastic Modeling in Biology',5,[['STAT 131'],['AM 20']],{note:'Also needs a university biology course and programming knowledge, or consent of instructor.'}],
+['AM 129','Foundations of Scientific Computing for Scientists and Engineers',5,[['CSE 20','CSE 13S','CSE 30','ECE 13','ASTR 19'],['AM 10','MATH 21'],['MATH 11A','MATH 19A','MATH 20A'],['AM 20','MATH 24']]],
+['AM 147','Computational Methods and Applications',5,[['AM 10','MATH 21'],['AM 20','MATH 24']]],
+['AM 148','GPU Programming for Scientific Computations',5,[['CSE 20','CSE 13S','CSE 30','ECE 13','ASTR 19'],['AM 147','MATH 148','PHYS 115']]],
+['AM 160','Introduction to Scientific Machine Learning',5,null,{note:'Catalog wording is ambiguous ("AM 20 and AM 30, or MATH 24, or PHYS 116A, and AM 129 or CSE 30"); not checked.'}],
+['AM 170A','Mathematical Modeling 1',5,[['CSE 20','CSE 13S','CSE 30','ECE 13','ASTR 19'],['AM 30','MATH 23B'],['AM 114'],['STAT 131','CSE 107']],{ge:['DC'],note:'Also requires Entry Level Writing and Composition (not modeled), or instructor permission.'}],
+['AM 170B','Mathematical Modeling 2',5,[['AM 129'],['AM 112'],['AM 147'],['AM 170A']]],
+['AM 195','Senior Thesis Research',5,[['AM 129','AM 209'],['AM 112'],['AM 147'],['AM 170A']]],
+['AM 198','Independent Study or Research',5,[],{note:'Counts once as an AM elective; only one independent study allowed among the three UD electives.'}],
+['MATH 148','Numerical Analysis',5,null],
+// ---- STAT upper
+['STAT 131','Introduction to Probability Theory',5,[['MATH 22','MATH 23B','AM 30']]],
+['STAT 132','Classical and Bayesian Inference',5,[['STAT 131','CSE 107']]],
+['STAT 108','Linear Regression',5,[['STAT 132']],{note:'Also requires Entry Level Writing and Composition (not modeled).'}],
+// ---- CSE upper
+['CSE 101','Introduction to Data Structures and Algorithms',5,[['CSE 12','BME 160'],['CSE 13E','ECE 13','CSE 13S'],['CSE 16'],['CSE 30'],['MATH 11B','MATH 19B','MATH 20B','AM 11B','ECON 11B']]],
+['CSE 101M','Mathematical Thinking for Computer Science',5,[['CSE 101','CSE 101P']]],
+['CSE 102','Introduction to Analysis of Algorithms',5,[['CSE 101M']]],
+['CSE 103','Computational Models',5,[['CSE 101M']]],
+['CSE 104','Computability and Computational Complexity',5,[['CSE 103']]],
+['CSE 106','Applied Graph Theory and Algorithms',5,[['CSE 101']]],
+['CSE 107','Probability and Statistics for Engineers',5,[['CSE 16'],['AM 30','MATH 22','MATH 23A']]],
+['CSE 108','Algorithmic Foundations of Cryptography',5,[['CSE 101']],{note:'Enrollment restricted to CE/CS majors.'}],
+['CSE 110A','Fundamentals of Compiler Design I',5,[['CSE 12'],['CSE 101']]],
+['CSE 113','Parallel and Concurrent Programming',5,[['CSE 12'],['CSE 101']]],
+['CSE 114A','Foundations of Programming Languages',5,[['CSE 101','CSE 101P']]],
+['CSE 115A','Introduction to Software Engineering',5,[['CSE 101'],['CSE 130']],{note:'Also Entry Level Writing and Composition (not modeled).'}],
+['CSE 118','Mobile Applications',5,[['CSE 101','CSE 101P']],{note:'Juniors/seniors only.'}],
+['CSE 120','Computer Architecture',5,[['CSE 12'],['CSE 13E','CSE 13S','ECE 13']]],
+['CSE 130','Principles of Computer Systems Design',5,[['CSE 12'],['CSE 101','CSE 15']],{note:'Also knowledge of C.'}],
+['CSE 132','Computer Security',5,[['CSE 130','CSE 131']],{note:'Restricted to School of Engineering majors, or instructor permission.'}],
+['CSE 134','Embedded Operating Systems',5,[['CSE 120']]],
+['CSE 138','Distributed Systems',5,[['CSE 130','CSE 131']]],
+['CSE 140','Artificial Intelligence',5,[['CSE 101','CSE 101P'],['CSE 40','STAT 132']]],
+['CSE 142','Machine Learning',5,[['CSE 40','STAT 132'],['CSE 101','CSE 101P'],['AM 30','MATH 22','MATH 23A'],['STAT 131','CSE 107']]],
+['CSE 143','Introduction to Natural Language Processing',5,[['CSE 101','CSE 101P'],['CSE 107','STAT 131'],['CSE 40']]],
+['CSE 144','Applied Machine Learning: Deep Learning',5,[['CSE 40','STAT 132'],['CSE 101','CSE 101P']],{note:'Juniors/seniors only.'}],
+['CSE 150','Introduction to Computer Networks',7,[['CSE 16'],['CSE 12'],['CSE 30','CSE 15']]],
+['CSE 152','Principles of Computer Communication',5,[['CSE 107'],['CSE 150']]],
+['CSE 160','Introduction to Computer Graphics',7,[['CSE 101'],['MATH 21','AM 10']]],
+['CSE 161','Introduction to Data Visualization',5,[['CSE 160']],{note:'Needs concurrent CSE 161L (not modeled).'}],
+['CSE 162','Advanced Computer Graphics and Animation',5,[['CSE 160']],{note:'Needs concurrent CSE 162L (not modeled).'}],
+['CSE 180','Database Systems I',5,[['CSE 101']]],
+['CSE 183','Web Applications',5,[['CSE 15','CMPM 35','CSE 101']]],
+['CSE 184','Data Wrangling and Web Scraping',5,null,{note:'Catalog text was truncated for this course; prerequisites not loaded.'}],
+['CSE 186','Full Stack Web Development I',5,null,{note:'Not in the fetched catalog text; credits and prerequisites unchecked.',unverifiedTitle:true}],
+['CSE 195','(CSE 195)',5,null,{unverifiedTitle:true}],
+// ---- ECE upper
+['ECE 101','Introduction to Electronic Circuits',5,[['PHYS 5C','PHYS 15C','PHYS 6C'],['PHYS 5N','PHYS 6N'],['MATH 24','PHYS 116A','AM 20~'],['ECE 101L~']],{approx:true}],
+['ECE 101L','Introduction to Electronic Circuits Laboratory',2,[['ECE 101~']],{approx:true}],
+['ECE 102','Properties of Materials',5,null,{note:'Physics sequence; concurrent ECE 102L.'}],
+['ECE 103','Signals and Systems',5,[['ECE 101'],['ECE 101L'],['AM 20','MATH 24']]],
+['ECE 104','Bioelectronics',5,[],{note:'Juniors/seniors/grad only.'}],
+['ECE 110','Brain-Inspired Machine Learning',5,[['ECE 101']]],
+['ECE 115','Introduction to Solid Mechanics',5,[['ECE 9'],['MATH 19B','MATH 20B'],['AM 10','MATH 21']]],
+['ECE 118','Introduction to Mechatronics',10,null,{note:'Needs ECE 101/101L, CSE 100/100L, ECE 13 or CSE 13S/13E (paraphrased; unchecked).'}],
+['ECE 121','Microcontroller System Design',7,null,{note:'Paraphrased: CSE 12; ECE 13 or CSE 13E; concurrent ECE 101/101L. Unchecked.'}],
+['ECE 130','Introduction to Optoelectronics and Photonics',5,null,{note:'Paraphrased: PHYS 5B and 5C (or 15C, or 6B and 6C); concurrent ECE 130L. Unchecked.'}],
+['ECE 135','Electromagnetic Fields and Waves',5,null,{note:'Paraphrased: ECE 101/101L or PHYS 102; AM 20, PHYS 116A or MATH 24; concurrent ECE 135L. Unchecked.'}],
+['ECE 136','Engineering Electromagnetics',5,[['ECE 135']],{note:'Restricted to SoE/PBS majors or permission.'}],
+['ECE 141','Feedback Control Systems',5,[['ECE 103']],{note:'Enrollment restrictions apply.'}],
+['ECE 145','Estimation and Introduction to Control of Stochastic Processes',5,[],{note:'By instructor permission.'}],
+['ECE 149','Introduction to Cyber-physical Systems',5,null,{note:'Paraphrased: CSE 100/100L; ECE 13 or CSE 13E. Unchecked.'}],
+['ECE 151','Communications Systems',5,null,{note:'Paraphrased: ECE 103, 101, 101L; CSE 107/STAT 131. Unchecked.'}],
+['ECE 152','Introduction to Wireless Communications',5,[['CSE 107'],['ECE 151']],{note:'Or instructor consent; juniors/seniors.'}],
+['ECE 153','Digital Signal Processing',5,[['ECE 103']]],
+['ECE 157','RF Hardware Design',5,[['ECE 101'],['ECE 101L'],['ECE 103'],['ECE 171'],['ECE 174']],{note:'Needs concurrent ECE 157L (not modeled).'}],
+['ECE 163','Introduction to Small-Scale UAV Theory and Practice',7,null,{note:'Paraphrased: ECE 141/241/242; CSE 30/ECE 13/CSE 13S. Unchecked.'}],
+['ECE 167','Sensing and Sensor Technologies',7,null,{note:'Paraphrased: CSE 13E or ECE 13; ECE 103 and 103L. Unchecked.'}],
+['ECE 170','Advanced Power Electronics',5,[['ECE 177']],{note:'Seniors only, or instructor approval.'}],
+['ECE 171','Analog Electronics',5,[['ECE 101'],['ECE 101L'],['ECE 171L~']]],
+['ECE 171L','Analog Electronics Laboratory',2,[['ECE 101'],['ECE 101L'],['ECE 171~']]],
+['ECE 172','Advanced Analog Circuits',5,[['ECE 171']]],
+['ECE 173','High-Speed Digital Design',7,[['ECE 101'],['ECE 101L'],['ECE 174']],{note:'Or instructor permission.'}],
+['ECE 174','Introduction to EDA Tools for PCB Design',3,[['ECE 101'],['ECE 101L']],{note:'Or instructor consent.'}],
+['ECE 175','Energy Generation and Control',5,[['ECE 101']],{note:'Concurrent ECE 175L (not modeled).'}],
+['ECE 176','Energy Conservation and Control',5,[['ECE 101']],{note:'Concurrent ECE 176L (not modeled).'}],
+['ECE 177','Power Electronics',5,[['ECE 103']],{note:'Concurrent ECE 177L (not modeled).'}],
+['ECE 178','Device Electronics',5,null,{note:'Paraphrased: ECE 102/102L, 171/171L. Unchecked.'}],
+['ECE 180J','Advanced Renewable Energy Sources, Storage, and Smart Grids',5,null],
+['ECE 181J','Renewable Energy Sources in Practice',7,null],
+['ECE 183','Special Topics in Electrical Engineering',5,[],{note:'Instructor permission; EE minor needs undergraduate-director approval; usable once.'}],
+['ECE 185','Introduction to the US Electricity Industry',5,null],
+['ECE 193','Field Study',5,[],{note:'Usable once as an elective.'}],
+['ECE 198','Individual Study or Research',5,[],{note:'Usable once as an elective.'}],
+// ---- PHYS upper (prereqs paraphrased from a summary; flagged approx)
+['PHYS 102','Modern Physics',5,[['PHYS 5A','PHYS 15A','PHYS 6A'],['PHYS 5L','PHYS 6L'],['PHYS 5B','PHYS 6B'],['PHYS 5M','PHYS 6M'],['PHYS 5C','PHYS 15C','PHYS 6C'],['PHYS 5N','PHYS 6N'],['PHYS 5D'],['MATH 23B']],{approx:true}],
+['PHYS 105','Mechanics',5,[['PHYS 5A','PHYS 15A'],['PHYS 5L'],['PHYS 116A','MATH 24','AM 20'],['ASTR 119','CSE 20'],['PHYS 116C~','MATH 107~']],{approx:true}],
+['PHYS 110A','Electricity, Magnetism, and Optics',5,[['PHYS 5C','PHYS 15C'],['PHYS 116A','MATH 24'],['PHYS 116C','MATH 107']],{approx:true}],
+['PHYS 110B','Electricity, Magnetism, and Optics',5,[['PHYS 110A'],['PHYS 116C','MATH 107']],{approx:true}],
+['PHYS 112','Thermodynamics and Statistical Mechanics',5,[['PHYS 5D'],['MATH 23B'],['PHYS 102~']],{approx:true}],
+['PHYS 115','Computational Physics',5,null],
+['PHYS 116A','Mathematical Methods in Physics',5,[['MATH 23A']]],
+['PHYS 116C','Mathematical Methods in Physics',5,[['PHYS 116A','MATH 24'],['MATH 23A'],['MATH 23B']],{approx:true}],
+['PHYS 120','Polymer Physics',5,[['PHYS 112']],{approx:true}],
+['PHYS 129','Particle Physics and Astrophysics',5,null],['PHYS 130','Multiwavelength Astronomical Techniques',5,null],
+['PHYS 133','Intermediate Laboratory',5,[['PHYS 5C','PHYS 15C'],['PHYS 5D'],['CSE 5J','CSE 14','CSE 20','ASTR 119']],{note:'Restricted to physics-related majors and physics minors.',approx:true}],
+['PHYS 134','Physics Advanced Laboratory',5,[['PHYS 133'],['PHYS 102']],{approx:true}],
+['PHYS 137','Advanced Optics Laboratory',5,null],['PHYS 138','Quantum Information Science Laboratory',5,null,{note:'Restricted to physics B.S. majors.'}],
+['PHYS 139A','Quantum Mechanics I',5,[['PHYS 102'],['PHYS 116A','MATH 24'],['PHYS 116C','MATH 107']],{approx:true}],
+['PHYS 139B','Quantum Mechanics II',5,[['PHYS 102'],['PHYS 116A','MATH 24'],['PHYS 116C','MATH 107'],['PHYS 139A']],{approx:true}],
+['PHYS 150','Quantum Computing',5,[['PHYS 116A','MATH 21','AM 10']],{note:'Juniors and seniors; also listed as CSE 109.',approx:true}],
+['PHYS 152','Physics and Machine Learning',5,null],
+['PHYS 156','Applications of Quantum Materials',5,[['PHYS 102','CHEM 163A']],{approx:true}],
+['PHYS 157','Frontier of Quantum Materials',5,[['PHYS 112'],['PHYS 139A']],{approx:true}],
+['PHYS 160','Practical Electronics',5,[['PHYS 5C','PHYS 15C','PHYS 6C'],['PHYS 5N','PHYS 6N']],{approx:true}],
+['PHYS 161','Quantum Materials Research Laboratory',5,[['PHYS 102','CHEM 163A']],{approx:true}],
+['PHYS 171','General Relativity, Black Holes, and Cosmology',5,[['PHYS 105'],['PHYS 110A'],['PHYS 110B'],['PHYS 116A','MATH 24']],{approx:true}],
+['PHYS 180','Biophysics',5,[['PHYS 112']],{note:'Juniors/seniors.',approx:true}],
+];
+
+// Codes that appear only in elective/minor lists (title/credits/prereqs NOT loaded -> stubs created automatically).
+const KNOWN_CR = {'ECON 114':6,'BME 160':6,'CSE 160':7,'CSE 150':7};
+
+const FOREIGN = []; // reserved
+
+// ===== REQUIREMENTS =====
+// slot: {id,label,alts:[[codes]]}  OR {id,label,pick:n,pool:[codes],fn:(c)=>bool}  OR {id,label,cred:min,pool,fn}
+const L = s => s.split(',').map(x=>x.trim()).filter(Boolean);
+const AM_CORE = L('AM 100,AM 112,AM 114,AM 129,AM 147,AM 170A,AM 170B,AM 195');
+const AM_UD_ELEC_POOL = L(
+ 'ASTR 112,ASTR 113,ASTR 119,BME 110,BME 118,BME 160,'+
+ 'CSE 101,CSE 102,CSE 104,CSE 106,CSE 108,CSE 113,CSE 140,CSE 142,CSE 144,CSE 160,CSE 161,CSE 162,'+
+ 'ECE 101,ECE 103,ECE 115,ECE 135,ECE 136,ECE 141,ECE 145,ECE 149,ECE 151,ECE 153,ECE 163,ECE 179,'+
+ 'ECON 100A,ECON 100B,ECON 100M,ECON 100N,ECON 101,ECON 113,ECON 114,ECON 115,ECON 124,ECON 166A,'+
+ 'EART 112,EART 118,EART 119A,EART 121,EART 124,EART 160,EART 162,EART 163,EART 164,'+
+ 'MATH 105A,MATH 105B,MATH 105C,MATH 110,MATH 111A,MATH 111T,MATH 114,MATH 115,MATH 116,MATH 117,MATH 118,MATH 120,MATH 121A,MATH 121B,MATH 124,MATH 130,MATH 134,MATH 140,MATH 152,MATH 160,'+
+ 'OCEA 260,OCEA 267,OCEA 286,PHYS 105,PHYS 110A,PHYS 110B,PHYS 139A,PHYS 139B,PHYS 150,PHYS 171,'+
+ 'STAT 108,STAT 132,STAT 204,STAT 205,TIM 147,TIM 150');
+const isAMelec = (c)=>{const m=/^AM (\d+)/.exec(c.code); if(!m) return false; const n=+m[1]; return n>=100&&n<=299&&n!==200&&n!==211&&n<280&&!AM_CORE.includes(c.code)&&c.cr>=5;};
+
+const MAJOR = {name:'Applied Mathematics B.S.', slots:[
+ {id:'calc',label:'Calculus series',alts:[['MATH 19A','MATH 19B'],['MATH 20A','MATH 20B']]},
+ {id:'la',label:'Linear algebra',alts:[['AM 10'],['MATH 21']]},
+ {id:'de',label:'Differential equations',alts:[['AM 20'],['MATH 24']]},
+ {id:'mv',label:'Multivariate calculus',alts:[['AM 30'],['MATH 23A','MATH 23B']]},
+ {id:'disc',label:'Discrete math',alts:[['CSE 16'],['MATH 100']]},
+ {id:'prog',label:'Programming (one course; CSE 20 test-out counts)',alts:[['CSE 20'],['CSE 13S'],['ECE 13'],['ASTR 19'],['ECON 22P']]},
+ {id:'ldel',label:'Lower-division electives (pick 2)',pick:2,pool:L('PHYS 5A,PHYS 5B,PHYS 5C,PHYS 15A,PHYS 15C,ASTR 21,CSE 30,CSE 40,ECE 9,ECON 1,ECON 2,STAT 7,STAT 17,BIOL 20A,BIOE 20C')},
+ {id:'am100',label:'AM 100',alts:[['AM 100']],ud:1},
+ {id:'am112',label:'AM 112',alts:[['AM 112']],ud:1},
+ {id:'am114',label:'AM 114',alts:[['AM 114']],ud:1},
+ {id:'am129',label:'AM 129',alts:[['AM 129']],ud:1},
+ {id:'num',label:'AM 147 or MATH 148',alts:[['AM 147'],['MATH 148']],ud:1},
+ {id:'prob',label:'STAT 131 or CSE 107',alts:[['STAT 131'],['CSE 107']],ud:1},
+ {id:'cap1',label:'Capstone + DC: AM 170A',alts:[['AM 170A']],ud:1},
+ {id:'cap2',label:'Capstone: AM 170B or AM 195',alts:[['AM 170B'],['AM 195']],ud:1},
+ {id:'udel',label:'Upper-division electives (pick 3, 5 cr each)',pick:3,pool:AM_UD_ELEC_POOL,fn:isAMelec,ud:1,note:'At most one independent study. Other courses by petition only.'},
+]};
+
+const calcAlts = [['MATH 19A','MATH 19B'],['MATH 20A','MATH 20B'],['MATH 11A','MATH 11B']];
+const EE_CONC = {
+ 'Communications Signal Processing':L('ECE 118,ECE 130,ECE 136,ECE 141,ECE 145,ECE 149,ECE 152,ECE 157,ECE 163,ECE 183,ECE 193,ECE 198,ECE 215,ECE 242,ECE 243,ECE 245,ECE 251,ECE 253,ECE 255,ECE 256,CSE 150'),
+ 'Control and Signal Processing':L('ECE 130,ECE 135,ECE 136,ECE 145,ECE 149,CSE 152,ECE 163,ECE 172,ECE 176,ECE 177,ECE 183,ECE 193,ECE 198,ECE 215,ECE 237,ECE 242,ECE 243,ECE 244,ECE 245,ECE 251,ECE 253,ECE 255,ECE 256,CSE 150'),
+ 'Electronics and Photonics':L('ECE 102,ECE 104,ECE 110,ECE 115,ECE 121,ECE 130,ECE 135,ECE 136,ECE 141,ECE 145,ECE 149,ECE 152,ECE 153,ECE 157,ECE 163,ECE 167,ECE 172,ECE 173,ECE 174,ECE 175,ECE 176,ECE 177,ECE 178,ECE 180J,ECE 183,ECE 193,ECE 198,ECE 201,ECE 203,ECE 210,ECE 215,ECE 231,ECE 242,ECE 243,ECE 245'),
+ 'Power and Energy':L('ECE 104,ECE 121,ECE 130,ECE 135,ECE 136,ECE 141,ECE 149,ECE 152,ECE 153,ECE 157,ECE 163,ECE 167,ECE 170,ECE 172,ECE 173,ECE 174,ECE 175,ECE 176,ECE 177,ECE 178,ECE 180J,ECE 181J,ECE 183,ECE 185,ECE 193,ECE 198,ECE 215,ECE 242,ECE 243,ECE 275'),
+ 'Robotics and Automation':L('ECE 115,ECE 145,ECE 149,ECE 151,ECE 152,ECE 153,ECE 163,ECE 176,ECE 183,ECE 193,ECE 198,ECE 215,ECE 242,ECE 243,ECE 245'),
+ 'Digital Hardware':L('ECE 130,ECE 135,ECE 136,ECE 141,ECE 145,ECE 149,ECE 151,ECE 152,ECE 153,ECE 163,ECE 167,ECE 172,ECE 176,ECE 183,ECE 193,ECE 198,ECE 215,ECE 242,ECE 243,ECE 245'),
+};
+const MINORS = {
+ stat:{name:'Statistics',slots:[
+  {id:'calc',label:'Calculus series',alts:[['MATH 19A','MATH 19B'],['MATH 20A','MATH 20B'],['MATH 11A','MATH 11B'],['AM 11A','AM 11B']]},
+  {id:'sc',label:'Statistical concepts',alts:[['STAT 5'],['STAT 7','STAT 7L'],['STAT 17','STAT 17L']]},
+  {id:'prog',label:'Programming (CSE 20 test-out counts)',alts:[['BME 160'],['CSE 20'],['CSE 30'],['ASTR 119'],['MATH 152']]},
+  {id:'la',label:'Linear algebra',alts:[['AM 10'],['MATH 21'],['PHYS 116A']]},
+  {id:'mv',label:'Multivariate calculus',alts:[['MATH 22'],['AM 30'],['MATH 23A','MATH 23B']]},
+  {id:'prob',label:'Probability',alts:[['STAT 131'],['STAT 203'],['CSE 107']],ud:1},
+  {id:'inf',label:'Statistical inference: STAT 132',alts:[['STAT 132']],ud:1},
+  {id:'comp',label:'Computational methods',alts:[['AM 147'],['MATH 148']],ud:1},
+  {id:'el',label:'Upper-division electives (pick 2)',pick:2,ud:1,pool:L('STAT 108,STAT 204,STAT 206,STAT 207,STAT 208,BME 205,ECE 145,CSE 142,ECON 104,ECON 113,ECON 120,ECON 161B,ECON 190,ECON 114,MATH 105A,MATH 105B,MATH 114,PSYC 181,TIM 147')},
+ ]},
+ ee:{name:'Electrical Engineering',slots:[
+  {id:'calc',label:'Calculus: MATH 19A + 19B',alts:[['MATH 19A','MATH 19B']]},
+  {id:'mv',label:'Multivariate: MATH 23A or AM 30',alts:[['MATH 23A'],['AM 30']]},
+  {id:'la',label:'Linear algebra',alts:[['AM 10'],['MATH 21']]},
+  {id:'de',label:'Differential equations',alts:[['AM 20'],['MATH 24']]},
+  {id:'p1',label:'Physics I + lab',alts:[['PHYS 5A','PHYS 5L'],['PHYS 6A','PHYS 6L'],['PHYS 15A','PHYS 5L']]},
+  {id:'p3',label:'Physics III + lab',alts:[['PHYS 5C','PHYS 5N'],['PHYS 6C','PHYS 6N'],['PHYS 15C','PHYS 5N']]},
+  {id:'core',label:'UD core (Option 1 or 2 — choose in Setup)',optionSlot:true,ud:1},
+  {id:'conc',label:'UD electives: ≥15 credits from ONE concentration',cred:15,ud:1,concSlot:true},
+ ],options:{
+  'Option 1':['ECE 101','ECE 101L','ECE 103','ECE 171','ECE 171L'],
+  'Option 2':['ECE 101','ECE 101L','ECE 141','ECE 171','ECE 171L','PHYS 116A','PHYS 116C','PHYS 133'],
+ },note:'Catalog says ECE 141 may not count toward the core or elective, which seems to conflict with Option 2 — confirm with the department.'},
+ cs:{name:'Computer Science',slots:[
+  {id:'calc',label:'Calculus series',alts:[['MATH 19A','MATH 19B'],['MATH 20A','MATH 20B'],['MATH 11A','MATH 11B']]},
+  {id:'la',label:'Linear algebra',alts:[['AM 10'],['MATH 21']]},
+  {id:'c12',label:'CSE 12',alts:[['CSE 12']]},
+  {id:'c16',label:'CSE 16',alts:[['CSE 16']]},
+  {id:'c20',label:'CSE 20 (test-out counts)',alts:[['CSE 20']]},
+  {id:'c30',label:'CSE 30',alts:[['CSE 30']]},
+  {id:'c13',label:'Programming in C',alts:[['ECE 13'],['CSE 13S']]},
+  {id:'c101',label:'CSE 101',alts:[['CSE 101']],ud:1},
+  {id:'ud2',label:'Two from the listed upper-division courses',pick:2,ud:1,pool:L('CSE 101M,CSE 102,CSE 103,CSE 110A,CSE 114A,CSE 115A,CSE 118,CSE 120,CSE 130,CSE 132,CSE 134,CSE 138,CSE 140,CSE 142,CSE 143,CSE 144,CSE 150,CSE 160,CSE 180,CSE 183,CSE 184,CSE 186')},
+  {id:'ud2b',label:'Two additional UD courses (CSE 100–189 ≥5 cr, CSE 195, CSE 201–279, AM 148, AM 160)',pick:2,ud:1,pool:L('CSE 195,AM 148,AM 160'),fn:(c)=>{const m=/^CSE (\d+)/.exec(c.code); if(!m) return false; const n=+m[1]; return c.cr>=5&&((n>=100&&n<=189)||(n>=201&&n<=279));}},
+ ]},
+ phys:{name:'Physics',slots:[
+  {id:'seq',label:'Physics sequence (5-series or 6-series, with labs)',alts:[['PHYS 5A','PHYS 5L','PHYS 5B','PHYS 5M','PHYS 5C','PHYS 5N'],['PHYS 6A','PHYS 6L','PHYS 6B','PHYS 6M','PHYS 6C','PHYS 6N']]},
+  {id:'5d',label:'PHYS 5D',alts:[['PHYS 5D']]},
+  {id:'calc',label:'Calculus series',alts:[['MATH 19A','MATH 19B'],['MATH 20A','MATH 20B'],['MATH 19A','MATH 20B'],['MATH 20A','MATH 19B']]},
+  {id:'vc',label:'Vector calculus: MATH 23A + 23B',alts:[['MATH 23A','MATH 23B']]},
+  {id:'102',label:'PHYS 102',alts:[['PHYS 102']],ud:1},
+  {id:'133',label:'PHYS 133',alts:[['PHYS 133']],ud:1},
+  {id:'el',label:'Three 5-credit electives (not offered by AM)',pick:3,ud:1,pool:L('ASTR 111,ASTR 112,ASTR 113,ASTR 117,ASTR 118,EART 121,EART 160,EART 172,ECE 101,ECE 102,ECE 103,ECE 130,ECE 136,ECE 141,ECE 171,ECE 172,ECE 178,MATH 130'),
+    fn:(c)=>{const m=/^PHYS (\d+)/.exec(c.code); if(!m) return false; const n=+m[1]; return n>=100&&n<=180&&c.cr>=5&&c.code!=='PHYS 102'&&c.code!=='PHYS 133';},
+    note:'AM 107 and AM 114 appear on the catalog list but are excluded here: electives cannot come from the department sponsoring your major.'},
+ ]},
+};
+
+const GE_AREAS = [
+ ['CC','Cross-Cultural Analysis',5],['ER','Ethnicity and Race',5],['IM','Interpreting Arts and Media',5],
+ ['MF','Mathematical and Formal Reasoning',5],['SI','Scientific Inquiry',5],['SR','Statistical Reasoning',5],
+ ['TA','Textual Analysis and Interpretation',5],['PE','Perspectives (PE-E, PE-H or PE-T)',5],
+ ['PR','Practice (PR-E, PR-C or PR-S)',2],['C','Composition (Writing 2; before 7th quarter)',5],
+ ['DC','Disciplinary Communication (via major: AM 170A)',5],
+];
+const TAGS = GE_AREAS.map(a=>a[0]).concat(['CORE']);
+
+// AP / exam credit. Credits are from the exam-credit chart as read earlier; "covers" mappings are ASSUMPTIONS to confirm.
+const EXAMS = [
+ {id:'calc',name:'AP Calculus BC (5)',cr:8,covers:['MATH 19A','MATH 19B'],map:'assumed: counts as MATH 19A + 19B'},
+ {id:'csa',name:'AP Computer Science A (5)',cr:8,covers:[],map:'no course mapping loaded'},
+ {id:'cse20',name:'CSE 20 test-out (your note)',cr:0,covers:['CSE 20'],map:'you said you tested out'},
+ {id:'chem',name:'AP Chemistry (5)',cr:8,covers:[],map:'no course mapping loaded'},
+ {id:'span',name:'AP Spanish Language (4)',cr:8,covers:[],map:'no course mapping loaded'},
+ {id:'mech',name:'AP Physics C: Mechanics (5)',cr:4,covers:['PHYS 5A'],map:'assumed: counts as PHYS 5A (you said it filled an AM elective) — confirm'},
+ {id:'em',name:'AP Physics C: E&M (4)',cr:4,covers:['PHYS 5C'],map:'assumed: counts as PHYS 5C — confirm; lab (5L/5N) not covered'},
+ {id:'stats',name:'AP Statistics (4)',cr:4,covers:[],map:'no course mapping loaded'},
+ {id:'gov',name:'AP U.S. Government (3)',cr:4,covers:[],map:'no course mapping loaded'},
+];
+
+// ===== COURSE INDEX =====
+const COURSES = {};
+RAW.forEach(r=>{const o=r[4]||{};COURSES[r[0]]={code:r[0],title:r[1],cr:r[2],pre:r[3],ge:o.ge||[],note:o.note||'',approx:!!o.approx,unverifiedTitle:!!o.unverifiedTitle,loaded:true};});
+function ensure(code){
+  if(!COURSES[code]) COURSES[code]={code,title:'(title not loaded)',cr:KNOWN_CR[code]||5,pre:null,ge:[],note:'',approx:false,unverifiedTitle:true,loaded:false,assumedCr:!(code in KNOWN_CR)};
+  return COURSES[code];
+}
+const baseOf = t=>t.replace('~','');
+(function seed(){
+  const add=(codes)=>codes.forEach(ensure);
+  const walk=(slots)=>slots.forEach(s=>{(s.alts||[]).forEach(a=>add(a));if(s.pool)add(s.pool);});
+  walk(MAJOR.slots);Object.values(MINORS).forEach(m=>{walk(m.slots);if(m.options)Object.values(m.options).forEach(add);});
+  Object.values(EE_CONC).forEach(add);
+  Object.values(COURSES).slice().forEach(c=>{(c.pre||[]).forEach(g=>g.forEach(t=>ensure(baseOf(t))));});
+  EXAMS.forEach(e=>add(e.covers));
+})();
+const num = c=>{const m=/(\d+)/.exec(c.replace(/^[A-Z]+ /,''));return m?+m[1]:0;};
+const isUD = code=>{const c=COURSES[code]||S.custom.find(x=>x.code===code); if(c&&c.ud!=null) return !!c.ud; return num(code)>=100;};
+
+// ===== STATE =====
+const TERMS=['Winter','Spring','Summer','Fall'];
+function defaultState(){return {
+  v:1, minor:'cs', eeOption:'Option 1', eeConc:'Communications Signal Processing',
+  startYear:2026, startTerm:'Fall', summers:false, nq:12,
+  placed:{'CRWN 1A':-1,'LING 80D':0,'CRWN 1':0,'BIOL 20A':0,'MATH 21':1,'WRIT 2':1,'MATH 181':1,'AM 30':1},
+  custom:[
+    {code:'CRWN 1A',title:'Summer orientation (required of all incoming freshmen)',cr:1,ge:[],ud:0},
+    {code:'LING 80D',title:'(your note: GE PE)',cr:5,ge:['PE'],assumedCr:true},
+    {code:'CRWN 1',title:'(college core course)',cr:5,ge:['CORE'],assumedCr:true},
+    {code:'WRIT 2',title:'Writing 2',cr:5,ge:['C'],assumedCr:true},
+    {code:'MATH 181',title:'(your note: GE TA)',cr:5,ge:['TA'],assumedCr:true},
+  ],
+  geOver:{}, override:{}, exam:Object.fromEntries(EXAMS.map(e=>[e.id,true])), examGe:{}, examCr:{},
+  critOver:{}, sel:null, lastDone:-1, examGeAreas:['CC','MF','SI','SR'],
+};}
+let S=defaultState();
+const ui={pick:{},tab:'bank',q:'',filter:'need',sel:null,saveMsg:'',dbOK:false,loaded:false};
+
+// ===== TIMELINE =====
+function quarters(){
+  const order=S.summers?['Fall','Winter','Spring','Summer']:['Fall','Winter','Spring'];
+  let si=order.indexOf(S.startTerm); if(si<0)si=0;
+  const y0=S.startTerm==='Fall'?S.startYear:S.startYear-1;
+  const out=[];
+  for(let k=0;k<S.nq;k++){
+    const idx=si+k,t=order[idx%order.length],a=Math.floor(idx/order.length);
+    out.push({i:k,t,label:t+' '+(t==='Fall'?y0+a:y0+a+1)});
+  }
+  return out;
+}
+const startOpts=['Fall','Winter','Spring'];
+
+// ===== COURSE LOOKUP =====
+function info(code){
+  const cu=S.custom.find(c=>c.code===code);
+  if(cu) return {code,title:cu.title,cr:cu.cr,pre:null,ge:cu.ge||[],note:'Custom course (you entered it).',custom:true,assumedCr:cu.assumedCr,loaded:true};
+  return ensure(code);
+}
+const examCovered=()=>{const s=new Set();EXAMS.forEach(e=>{if(S.exam[e.id])e.covers.forEach(c=>s.add(c));});return s;};
+const geOf=code=>{ if(S.geOver[code]) return S.geOver[code]; return info(code).ge||[]; };
+const crOf=code=>info(code).cr;
+
+// ===== PREREQS =====
+function tokOK(tok,qi,cov){
+  const code=baseOf(tok); if(cov.has(code)) return true;
+  const p=S.placed[code]; if(p===undefined) return false;
+  return tok.endsWith('~')?p<=qi:p<qi;
+}
+function prereqIssues(code){
+  const qi=S.placed[code]; const c=info(code); const out=[];
+  if(qi===undefined||!c.pre) return out;
+  const cov=examCovered();
+  c.pre.forEach(g=>{
+    if(g.some(t=>tokOK(t,qi,cov))) return;
+    const q=quarters();
+    const hints=g.map(t=>{const b=baseOf(t);const p=S.placed[b];
+      if(p===undefined) return b+' (not in plan)';
+      if(p===qi) return b+' (same quarter)';
+      if(p>qi) return b+' (planned later: '+(q[p]?q[p].label:'?')+')';
+      return b;});
+    out.push({code,need:g.map(baseOf),hints,concurrentOK:g.some(t=>t.endsWith('~'))});
+  });
+  return out;
+}
+function allIssues(){
+  const out=[];
+  Object.keys(S.placed).forEach(code=>{
+    if(S.placed[code]>=S.nq) return;
+    const is=prereqIssues(code);
+    if(is.length) out.push({code,overridden:!!S.override[code],items:is});
+  });
+  return out;
+}
+
+// ===== REQUIREMENT ENGINE =====
+function doneSet(att){const s=new Set(Object.keys(S.placed).filter(c=>S.placed[c]<S.nq&&(!att||S.placed[c]<=S.lastDone)));examCovered().forEach(c=>s.add(c));return s;}
+function evalSlots(slots,done,extra){
+  const used=new Set(); const res=[];
+  const pools=(s)=>{ // eligible codes for pick slots
+    let set=new Set(s.pool||[]);
+    if(s.fn){Object.values(COURSES).forEach(c=>{if(s.fn(c))set.add(c.code);});S.custom.forEach(c=>{if(s.fn(c))set.add(c.code);});}
+    return [...set];
+  };
+  slots.forEach(s=>{
+    if(s.alts){
+      let hit=null;
+      for(const a of s.alts){ if(a.every(c=>done.has(c))){hit=a;break;} }
+      if(!hit){ // closest alt
+        let best=null,bn=-1;s.alts.forEach(a=>{const n=a.filter(c=>done.has(c)).length;if(n>bn){bn=n;best=a;}});
+        res.push({slot:s,ok:false,have:best?best.filter(c=>done.has(c)):[],missing:best?best.filter(c=>!done.has(c)):[],alts:s.alts});
+      } else {hit.forEach(c=>used.add(c));res.push({slot:s,ok:true,used:hit});}
+    } else if(s.pick){
+      const elig=pools(s).filter(c=>done.has(c)&&!used.has(c)&&(!(extra&&extra.exclude)||!extra.exclude(c)));
+      const take=elig.slice(0,s.pick); take.forEach(c=>used.add(c));
+      res.push({slot:s,ok:take.length>=s.pick,used:take,n:take.length});
+    } else if(s.cred){
+      const elig=(extra&&extra.concPool||[]).filter(c=>done.has(c)&&!used.has(c));
+      let sum=0;elig.forEach(c=>{sum+=crOf(c);used.add(c);});
+      res.push({slot:s,ok:sum>=s.cred,used:elig,sum});
+    } else if(s.optionSlot){
+      const need=(extra&&extra.optCodes)||[];
+      const have=need.filter(c=>done.has(c));need.forEach(c=>{if(done.has(c))used.add(c);});
+      res.push({slot:s,ok:have.length===need.length,used:have,missing:need.filter(c=>!done.has(c))});
+    }
+  });
+  return {res,used};
+}
+function evaluate(att){
+  const inS=q=>q<S.nq&&(!att||q<=S.lastDone);
+  const done=doneSet(att);
+  const maj=evalSlots(MAJOR.slots,done);
+  let minRes=null,minor=null;
+  if(S.minor&&MINORS[S.minor]){
+    minor=MINORS[S.minor]; const extra={};
+    if(S.minor==='ee'){extra.optCodes=minor.options[S.eeOption];extra.concPool=EE_CONC[S.eeConc];}
+    minRes=evalSlots(minor.slots,done,extra);
+  }
+  // credits
+  const cov=examCovered();
+  let examCr=0;EXAMS.forEach(e=>{if(S.exam[e.id])examCr+=(S.examCr[e.id]!=null?S.examCr[e.id]:e.cr);});
+  let planCr=0,assumed=0,dup=[];const perQ={};
+  Object.keys(S.placed).forEach(c=>{
+    const q=S.placed[c]; if(!inS(q))return;
+    const i=info(c);
+    if(cov.has(c)){dup.push(c);return;}
+    planCr+=i.cr;perQ[q]=(perQ[q]||0)+i.cr;
+    if(i.assumedCr||(!i.loaded)||i.unverifiedTitle&&i.assumedCr) assumed++;
+  });
+  // UD accounting
+  const majUD=new Set(),minUD=new Set();
+  MAJOR.slots.forEach((s,k)=>{if(s.ud)(maj.res[k].used||[]).forEach(c=>{if(isUD(c))majUD.add(c);});});
+  if(minRes)minor.slots.forEach((s,k)=>{(minRes.res[k].used||[]).forEach(c=>{if(isUD(c))minUD.add(c);});});
+  const sumCr=set=>[...set].reduce((a,c)=>a+crOf(c),0);
+  const both=new Set([...majUD,...minUD]);
+  const allUD=Object.keys(S.placed).filter(c=>inS(S.placed[c])&&isUD(c)&&!cov.has(c)).reduce((a,c)=>a+crOf(c),0);
+  // GE
+  const geHave={};
+  const items=Object.keys(S.placed).filter(c=>inS(S.placed[c])).map(c=>({name:c,tags:geOf(c)}))
+    .concat(EXAMS.filter(e=>S.exam[e.id]).map(e=>({name:e.name,tags:S.examGe[e.id]||[]})))
+    .concat([{name:'Exam credit (your note)',tags:S.examGeAreas||[]}]);
+  TAGS.forEach(t=>geHave[t]=items.filter(i=>i.tags.includes(t)).map(i=>i.name));
+  return {maj,minRes,minor,examCr,planCr,assumed,dup,perQ,total:examCr+planCr,
+    ud:{maj:sumCr(majUD),min:sumCr(minUD),union:sumCr(both),overlap:sumCr(new Set([...majUD].filter(c=>minUD.has(c)))),all:allUD},geHave,done};
+}
+
+// ===== HELPERS =====
+function h(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  for(const k in (attrs||{})){const v=attrs[k];
+    if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+    else if(k==='checked'||k==='disabled'||k==='selected'||k==='draggable'||k==='open')e[k]=!!v;
+    else if(k==='value')e.value=v;
+    else if(v!=null&&v!==false)e.setAttribute(k,v);}
+  kids.flat().forEach(k=>{if(k==null||k===false)return;e.append(k.nodeType?k:document.createTextNode(String(k)));});
+  return e;
+}
+const $=id=>document.getElementById(id);
+
+// ===== PERSISTENCE =====
+let saveTimer=null,saving=false,pendingSave=false,dbRef=null;
+function lsGet(){try{return localStorage.getItem('am-planner-v1');}catch(e){return null;}}
+function lsSet(s){try{localStorage.setItem('am-planner-v1',s);}catch(e){}}
+function persist(){
+  const json=JSON.stringify(S); lsSet(json);
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    if(!dbRef){ui.saveMsg='Saved in this browser only';paintSave();return;}
+    if(saving){pendingSave=true;return;}
+    saving=true;
+    try{await dbRef.set({json:JSON.stringify(S),updated:Date.now()});ui.saveMsg='Saved';}
+    catch(e){ui.saveMsg='Could not save to your private storage (kept in this browser)';}
+    saving=false;paintSave();
+    if(pendingSave){pendingSave=false;persist();}
+  },700);
+}
+function paintSave(){const e=$('savemsg');if(e)e.textContent=ui.saveMsg;}
+function mutate(fn){fn();persist();render();}
+async function loadState(){
+  let loaded=null;
+  try{
+    const claudeObj=window.claude;
+    if(claudeObj&&claudeObj.use){
+      const t=new Promise(r=>setTimeout(()=>r('timeout'),10000));
+      const go=(async()=>{
+        const db=await claudeObj.use('db'); const user=await claudeObj.use('user');
+        if(!db||!user)return null; const id=await user.id(); if(!id)return null;
+        dbRef=db.doc('data/users/'+id+'/plan');
+        const snap=await dbRef.get();
+        return snap.exists?snap.data():{};
+      })();
+      const r=await Promise.race([go,t]);
+      if(r&&r!=='timeout'&&r.json){try{loaded=JSON.parse(r.json);}catch(e){}}
+      if(r==='timeout')dbRef=null;
+    }
+  }catch(e){dbRef=null;}
+  if(!loaded){const ls=lsGet();if(ls){try{loaded=JSON.parse(ls);}catch(e){}}}
+  if(loaded&&loaded.v===1){S=Object.assign(defaultState(),loaded);
+    if(!S.custom.some(c=>c.code==='CRWN 1A')){S.custom.unshift({code:'CRWN 1A',title:'Summer orientation (required of all incoming freshmen)',cr:1,ge:[],ud:0});if(S.placed['CRWN 1A']===undefined)S.placed['CRWN 1A']=-1;}}
+  ui.saveMsg=dbRef?'Private storage connected':'Saved in this browser only (private storage not available)';
+  ui.loaded=true;render();
+}
+
+// ===== RENDER =====
+function render(){
+  const ev=evaluate(false); ev.att=evaluate(true); const iss=allIssues(); const active=iss.filter(i=>!i.overridden);
+  renderHeader(ev,active);renderTimeline(ev,iss);renderPanel(ev,iss);paintSave();
+}
+function renderHeader(ev,active){
+  const n=ev.total, short=180-n;
+  const bar=$('summary');bar.replaceChildren(
+    h('div',{class:'stat'},h('div',{class:'k'},'Credits attained'),h('div',{class:'v'},String(ev.att.total)),h('div',{class:'s'},'exam '+ev.examCr+' + completed courses '+ev.att.planCr+' · of 180'),
+      h('div',{class:'meter'},h('i',{style:'width:'+Math.min(100,ev.att.total/1.8)+'%'}))),
+    h('div',{class:'stat'},h('div',{class:'k'},'Attained + planned'),h('div',{class:'v'},String(n)),h('div',{class:'s'},'of 180 minimum · '+(short>0?short+' to go':(n-180)+' above')),
+      h('div',{class:'meter plan'},h('i',{style:'width:'+Math.min(100,n/1.8)+'%'}))),
+    h('div',{class:'stat '+(active.length?'bad':'')},h('div',{class:'k'},'Prereq warnings'),h('div',{class:'v'},String(active.length)),h('div',{class:'s'},active.length?'see Warnings tab':'none in plan')),
+    h('div',{class:'stat'},h('div',{class:'k'},'Requirements met'),h('div',{class:'v'},reqProgress(ev)),h('div',{class:'s'},'attained · with plan / total: major'+(ev.minor?' + '+ev.minor.name+' minor':'')+' + GE')));
+  $('savemsg').textContent=ui.saveMsg;
+}
+function reqCounts(ev){
+  let ok=ev.maj.res.filter(r=>r.ok).length,tot=ev.maj.res.length;
+  if(ev.minRes){ok+=ev.minRes.res.filter(r=>r.ok).length;tot+=ev.minRes.res.length;}
+  ok+=GE_AREAS.filter(a=>ev.geHave[a[0]].length).length;tot+=GE_AREAS.length;
+  return [ok,tot];
+}
+function reqProgress(ev){const a=reqCounts(ev.att),p=reqCounts(ev);return a[0]+' · '+p[0]+'/'+p[1];}
+function chip(code,qi,iss){
+  const i=info(code); const pi=iss.find(x=>x.code===code);
+  const cov=examCovered().has(code);
+  const cls=['chip']; if(pi&&!pi.overridden)cls.push('bad'); else if(pi)cls.push('ovr'); if(ui.sel===code)cls.push('sel');
+  if(cov)cls.push('dup');
+  const el=h('div',{class:cls.join(' '),draggable:true,tabindex:0,
+    ondragstart:e=>{e.dataTransfer.setData('text/plain',code);e.dataTransfer.effectAllowed='move';},
+    onclick:()=>{ui.sel=code;ui.tab='bank';render();},
+    onkeydown:e=>{if(e.key==='Enter'){ui.sel=code;render();}}},
+    h('div',{class:'cc'},code),h('div',{class:'ct'},i.title),
+    h('div',{class:'cm'},(cov?'0':i.cr)+' cr'+(i.assumedCr?' ?':'')+(pi&&!pi.overridden?' · ⚠ prereq':pi?' · override':'')+(cov?' · already covered by exam':'')));
+  return el;
+}
+function renderTimeline(ev,iss){
+  const q=[{i:-1,label:'Summer before Fall start'}].concat(quarters()); const root=$('timeline');root.replaceChildren();
+  q.forEach(Q=>{
+    const codes=Object.keys(S.placed).filter(c=>S.placed[c]===Q.i);
+    const load=ev.perQ[Q.i]||0;
+    const isDone=Q.i<=S.lastDone;
+    const col=h('section',{class:'qcol'+(isDone?' done':''),
+      ondragover:e=>{e.preventDefault();col.classList.add('over');},ondragleave:()=>col.classList.remove('over'),
+      ondrop:e=>{e.preventDefault();col.classList.remove('over');const c=e.dataTransfer.getData('text/plain');if(c)mutate(()=>{S.placed[c]=Q.i;});}},
+      h('header',{},h('b',{},Q.label+(isDone?' ✓':'')),h('span',{class:'ld'},(isDone?'completed · ':'')+load+' cr')),
+      codes.map(c=>chip(c,Q.i,iss)),
+      codes.length?null:h('div',{class:'empty'},'drop courses here'));
+    root.append(col);
+  });
+  const over=S.nq>15;
+  $('tlnote').textContent=over?'⚠ Plan runs past 15 quarters; the 180 credits must be completed within 15 quarters (per the graduation requirements page I read).':'';
+}
+function eligibleFor(code){
+  const tags=[];
+  const check=(slots,who)=>slots.forEach(s=>{
+    let ok=false;
+    if(s.alts&&s.alts.some(a=>a.includes(code)))ok=true;
+    if(s.pool&&s.pool.includes(code))ok=true;
+    if(s.fn){const c=info(code);if(s.fn(c))ok=true;}
+    if(s.concSlot&&S.minor==='ee'&&EE_CONC[S.eeConc].includes(code))ok=true;
+    if(s.optionSlot&&S.minor==='ee'&&MINORS.ee.options[S.eeOption].includes(code))ok=true;
+    if(ok)tags.push(who+': '+s.label);
+  });
+  check(MAJOR.slots,'Major');
+  if(S.minor&&MINORS[S.minor])check(MINORS[S.minor].slots,MINORS[S.minor].name+' minor');
+  return tags;
+}
+// ----- panel
+function renderPanel(ev,iss){
+  const p=$('panel');p.replaceChildren();
+  const tabs=[['bank','Courses'],['req','Requirements'],['warn','Warnings'],['setup','Setup']];
+  const nWarn=iss.filter(i=>!i.overridden).length;
+  p.append(h('nav',{class:'tabs',role:'tablist'},tabs.map(t=>h('button',{role:'tab','aria-selected':ui.tab===t[0],class:ui.tab===t[0]?'on':'',onclick:()=>{ui.tab=t[0];render();}},t[1]+(t[0]==='warn'&&nWarn?' ('+nWarn+')':'')))));
+  const body=h('div',{class:'pbody'});p.append(body);
+  if(ui.tab==='bank')bankTab(body,ev,iss);
+  if(ui.tab==='req')reqTab(body,ev);
+  if(ui.tab==='warn')warnTab(body,iss);
+  if(ui.tab==='setup')setupTab(body);
+}
+function qSelect(code){
+  const q=quarters();
+  const s=h('select',{'aria-label':'Quarter for '+code,onchange:e=>{const v=e.target.value;mutate(()=>{if(v==='')delete S.placed[code];else S.placed[code]=+v;});}},
+    h('option',{value:''},'— not in plan —'),h('option',{value:-1,selected:S.placed[code]===-1},'Summer before start'),q.map(Q=>h('option',{value:Q.i,selected:S.placed[code]===Q.i},Q.label)));
+  return s;
+}
+function detail(code,iss){
+  const i=info(code);const placed=S.placed[code]!==undefined;
+  const tags=geOf(code);const pi=iss.find(x=>x.code===code);
+  const box=h('div',{class:'detail'},
+    h('div',{class:'dh'},h('b',{},code),h('span',{class:'muted'},' · '+i.cr+' credits'+(i.assumedCr?' (assumed — edit)':'')),h('button',{class:'x',onclick:()=>{ui.sel=null;render();},'aria-label':'Close'},'×')),
+    h('div',{},i.title),
+    h('label',{class:'row'},'Quarter ',qSelect(code)),
+    i.pre===null&&!i.custom?h('p',{class:'flag'},'Prerequisites not loaded for this course — not checked.'+(i.note?' '+i.note:'')):null,
+    i.pre&&i.pre.length?h('p',{class:'pre'},h('b',{},'Prereqs: '),i.pre.map(g=>g.map(t=>t.replace('~',t.endsWith('~')?' (may be concurrent)':'')).join(' or ')).join('; AND '),i.approx?h('span',{class:'flag'},' (paraphrased from a catalog summary — double-check)'):null):null,
+    i.pre&&!i.pre.length?h('p',{class:'pre'},'No catalog-listed prerequisite course.'):null,
+    i.note&&i.pre!==null?h('p',{class:'muted'},i.note):null,
+    !i.loaded?h('p',{class:'flag'},'Title, credits and prerequisites not loaded; credits assumed 5 unless known.'):null,
+    h('div',{class:'row'},h('span',{},'GE / core tags:'),h('div',{class:'tags'},TAGS.map(t=>h('button',{class:'tag'+(tags.includes(t)?' on':''),onclick:()=>mutate(()=>{const cur=geOf(code).slice();const k=cur.indexOf(t);if(k>=0)cur.splice(k,1);else cur.push(t);S.geOver[code]=cur;})},t)))),
+    h('p',{class:'muted small'},'GE tags on catalog courses are only what the catalog pages I read showed; for everything else, tag it yourself from the course page (CORE = college core course).'),
+    pi?h('label',{class:'row'},h('input',{type:'checkbox',checked:!!S.override[code],onchange:e=>mutate(()=>{S.override[code]=e.target.checked;})}),' I have an override / permission for this course (silences its prerequisite warning)'):null);
+  const cu=S.custom.find(c=>c.code===code);
+  if(cu){
+    box.append(h('div',{class:'row'},h('label',{},'Credits ',h('input',{type:'number',min:0,max:20,value:cu.cr,style:'width:4.5em',onchange:e=>mutate(()=>{cu.cr=+e.target.value||0;cu.assumedCr=false;})})),
+      h('label',{},'Title ',h('input',{type:'text',value:cu.title,onchange:e=>mutate(()=>{cu.title=e.target.value;})})),
+      h('button',{class:'danger',onclick:()=>mutate(()=>{S.custom=S.custom.filter(c=>c!==cu);delete S.placed[code];ui.sel=null;})},'Delete custom course')));
+  }
+  return box;
+}
+function bankTab(body,ev,iss){
+  if(ui.sel)body.append(detail(ui.sel,iss));
+  const filters=[['need','Needed for my plan'],['all','All loaded'],['unplaced','Not yet placed']];
+  const q=h('input',{type:'search',placeholder:'Search code or title',value:ui.q,'aria-label':'Search courses',oninput:e=>{ui.q=e.target.value;render();const n=$('panel').querySelector('input[type=search]');if(n){n.focus();n.setSelectionRange(ui.q.length,ui.q.length);}}});
+  body.append(h('div',{class:'row'},q,h('select',{'aria-label':'Filter',onchange:e=>{ui.filter=e.target.value;render();}},filters.map(f=>h('option',{value:f[0],selected:ui.filter===f[0]},f[1])))));
+  const term=ui.q.trim().toLowerCase();
+  let list=Object.values(COURSES).concat(S.custom.map(c=>({code:c.code,title:c.title,cr:c.cr,custom:true,assumedCr:c.assumedCr})));
+  list=list.filter(c=>{
+    if(term&&!(c.code.toLowerCase().includes(term)||c.title.toLowerCase().includes(term)))return false;
+    if(ui.filter==='need'&&!c.custom&&eligibleFor(c.code).length===0)return false;
+    if(ui.filter==='unplaced'&&S.placed[c.code]!==undefined)return false;
+    return true;
+  });
+  list.sort((a,b)=>(num(a.code)>=100)-(num(b.code)>=100)||a.code.localeCompare(b.code,undefined,{numeric:true}));
+  body.append(h('p',{class:'muted small'},list.length+' courses'+(list.length>150?' (search to narrow)':'')));
+  const ul=h('ul',{class:'bank'});
+  list.slice(0,300).forEach(c=>{
+    const tags=c.custom?['Your custom course']:eligibleFor(c.code);
+    const placed=S.placed[c.code];
+    ul.append(h('li',{class:'bi'+(placed!==undefined?' placed':'')},
+      h('button',{class:'bn',onclick:()=>{ui.sel=c.code;render();}},h('b',{},c.code),' ',c.title,' ',h('span',{class:'muted'},'· '+c.cr+' cr'+(c.assumedCr?' ?':'')+(isUD(c.code)?' · UD':''))),
+      h('div',{class:'bt'},tags.slice(0,3).map(t=>h('span',{class:'pill'},t)),tags.length>3?h('span',{class:'pill'},'+'+(tags.length-3)):null),
+      qSelect(c.code)));
+  });
+  body.append(ul);
+  body.append(addCustom());
+}
+function addCustom(){
+  const f=h('form',{class:'custom',onsubmit:e=>{e.preventDefault();
+    const code=f.code.value.trim().toUpperCase().replace(/\s+/g,' ');
+    if(!code)return;
+    if(COURSES[code]||S.custom.some(c=>c.code===code)){f.code.setCustomValidity('Already exists');f.code.reportValidity();return;}
+    const cr=+f.cr.value;mutate(()=>{S.custom.push({code,title:f.title.value.trim()||'(no title)',cr:isNaN(cr)?5:cr,ge:[],ud:f.ud.checked?1:0,assumedCr:f.cr.value===''});ui.sel=code;});}},
+    h('b',{},'Add a course not in the bank (GE courses, electives, etc.)'),
+    h('div',{class:'row'},h('input',{name:'code',placeholder:'e.g. ANTH 1',required:true,'aria-label':'Course code',oninput:e=>e.target.setCustomValidity('')}),h('input',{name:'title',placeholder:'Title','aria-label':'Title'}),h('input',{name:'cr',type:'number',min:0,max:20,placeholder:'Credits','aria-label':'Credits',style:'width:5.5em'}),h('label',{},h('input',{type:'checkbox',name:'ud'}),' upper division'),h('button',{type:'submit'},'Add')),
+    h('p',{class:'muted small'},'Leave credits blank if you don’t know — the course is counted at 5 and marked “?”.'));
+  return f;
+}
+function optionsFor(r,done){
+  const s=r.slot,out=[];
+  if(s.alts){s.alts.forEach(a=>{const miss=a.filter(c=>!done.has(c));if(miss.length)out.push({label:a.join(' + ')+(miss.length<a.length?'  (adds '+miss.join(' + ')+')':''),codes:miss});});}
+  else{let set=new Set(s.pool||[]);if(s.fn){Object.values(COURSES).forEach(c=>{if(s.fn(c))set.add(c.code);});S.custom.forEach(c=>{if(s.fn(c))set.add(c.code);});}
+    if(s.concSlot&&S.minor==='ee')set=new Set(EE_CONC[S.eeConc]);
+    if(s.optionSlot&&S.minor==='ee')set=new Set(MINORS.ee.options[S.eeOption]);
+    [...set].filter(c=>!done.has(c)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(c=>out.push({label:c+' — '+info(c).title+' ('+info(c).cr+' cr)',codes:[c]}));}
+  return out;
+}
+function addControl(r,key,done){
+  const s=r.slot; if(r.ok) return null;
+  const opts=optionsFor(r,done);
+  if(!opts.length) return null;
+  if(opts.length>40) return h('div',{class:'muted small'},'Long list ('+opts.length+' eligible courses) — use the Courses tab, filter “Needed for my plan”.');
+  const st=ui.pick[key]||(ui.pick[key]={o:'',t:''});
+  const q=quarters();
+  const sel=st.o!==''?opts[+st.o]:null;
+  let preview=null;
+  if(sel&&st.t!==''){
+    const saved={};sel.codes.forEach(c=>{saved[c]=S.placed[c];S.placed[c]=+st.t;});
+    const bad=[];sel.codes.forEach(c=>prereqIssues(c).forEach(i=>bad.push(c+': needs '+i.hints.join(' or '))));
+    sel.codes.forEach(c=>{if(saved[c]===undefined)delete S.placed[c];else S.placed[c]=saved[c];});
+    preview=bad.length?h('div',{class:'flag small'},'⚠ If added there: '+bad.join('; ')):h('div',{class:'okt small'},'No prerequisite problems in that term.');
+  }
+  return h('div',{class:'addc'},
+    h('select',{'aria-label':'Option for '+s.label,onchange:e=>{st.o=e.target.value;render();}},h('option',{value:''},'Choose an option…'),opts.map((o,i)=>h('option',{value:i,selected:String(st.o)===String(i)},o.label))),
+    h('select',{'aria-label':'Term for '+s.label,onchange:e=>{st.t=e.target.value;render();}},h('option',{value:''},'Term…'),h('option',{value:-1,selected:String(st.t)==='-1'},'Summer before start'),q.map(Q=>h('option',{value:Q.i,selected:String(st.t)===String(Q.i)},Q.label))),
+    h('button',{class:'addb',disabled:!(sel&&st.t!==''),onclick:()=>{const codes=sel.codes.slice(),t=+st.t;ui.pick[key]={o:'',t:st.t};mutate(()=>{codes.forEach(c=>{ensure(c);S.placed[c]=t;});});}},'Add to plan'),
+    preview);
+}
+function slotLine(r,ev,key){
+  const s=r.slot;
+  let detailTxt='';
+  if(r.ok) detailTxt=(r.used||[]).join(', ');
+  else if(s.alts) detailTxt='Options: '+s.alts.map(a=>a.join(' + ')).join('  |  ')+(r.have&&r.have.length?'  — have: '+r.have.join(', '):'');
+  else if(s.pick) detailTxt=(r.n||0)+'/'+s.pick+(r.used&&r.used.length?' ('+r.used.join(', ')+')':'')+' — pick from the “Needed for my plan” list in Courses';
+  else if(s.cred) detailTxt=r.sum+'/'+s.cred+' credits'+(r.used&&r.used.length?' ('+r.used.join(', ')+')':'');
+  else if(s.optionSlot) detailTxt='Missing: '+(r.missing||[]).join(', ');
+  const st=r.ok?(r.att?'ok':'pl'):'no';
+  return h('li',{class:st},h('span',{class:'mk','aria-hidden':'true',title:st==='ok'?'Attained':st==='pl'?'Planned, not yet completed':'Not met'},st==='ok'?'✓':st==='pl'?'◐':'○'),h('div',{class:'slotb'},h('b',{},s.label),h('div',{class:'muted small'},detailTxt),addControl(r,key,ev.done),s.note?h('div',{class:'flag small'},s.note):null));
+}
+function rank(r){return r.ok?(r.att?2:1):0;}
+function decorate(res,att){return res.map((r,i)=>Object.assign({},r,{att:att[i].ok}));}
+function lastDoneLabel(){return S.lastDone<-1?'nothing yet':S.lastDone===-1?'the summer before Fall start':(quarters()[S.lastDone]||{label:'?'}).label;}
+function sortedRes(res){return res.map((r,i)=>[r,i]).sort((a,b)=>(rank(a[0])-rank(b[0]))||a[1]-b[1]).map(x=>x[0]);}
+function reqTab(body,ev){
+  const cr180=ev.total>=180;
+  body.append(h('details',{open:true},h('summary',{},'Graduation credits'),
+    h('p',{},h('b',{},ev.att.total+' attained'),' (',ev.examCr,' exam + ',ev.att.planCr,' completed courses; through ',lastDoneLabel(),')'),
+    h('p',{},h('b',{},ev.total+' with planned classes'),' / 180 minimum',cr180?' — met on paper.':' — '+(180-ev.total)+' short.'),
+    h('p',{class:'muted small'},ev.examCr+' exam credit (counts toward the 180; editable in Setup) + '+ev.planCr+' from planned courses. 180 is a minimum, not a cap.'),
+    ev.assumed?h('p',{class:'flag small'},ev.assumed+' placed course(s) have assumed/unverified credits (marked “?”) — total may be off.'):null,
+    ev.dup.length?h('p',{class:'flag small'},'Counted as 0 credits because exam credit already covers them: '+ev.dup.join(', ')+'.'):null));
+  const oq=S.placed['CRWN 1A'];const orient=oq!==undefined&&oq<S.nq;const orientDone=orient&&oq<=S.lastDone;
+  body.append(h('details',{open:true},h('summary',{},'Other requirements'),h('ul',{class:'reqs'},
+    h('li',{class:orientDone?'ok':orient?'pl':'no'},h('span',{class:'mk','aria-hidden':'true'},orientDone?'✓':orient?'◐':'○'),h('div',{},h('b',{},'Summer orientation (CRWN 1A, 1 credit)'),h('div',{class:'muted small'},orientDone?'Completed':orient?'Planned':'Place CRWN 1A in the plan (Courses tab).')))),
+    h('p',{class:'muted small'},'Required of all incoming freshmen (per you); counts its 1 credit toward the 180.')));
+  body.append(h('details',{open:true},h('summary',{},'AM B.S. major  ('+ev.att.maj.res.filter(r=>r.ok).length+' attained · '+ev.maj.res.filter(r=>r.ok).length+' with plan / '+ev.maj.res.length+')'),h('ul',{class:'reqs'},sortedRes(decorate(ev.maj.res,ev.att.maj.res)).map(r=>slotLine(r,ev,'maj:'+r.slot.id))),
+    h('p',{class:'muted small'},'Also required: exit survey; letter grades in all major courses. Not tracked here.')));
+  if(ev.minRes){
+    body.append(h('details',{open:true},h('summary',{},ev.minor.name+' minor  ('+ev.att.minRes.res.filter(r=>r.ok).length+' attained · '+ev.minRes.res.filter(r=>r.ok).length+' with plan / '+ev.minRes.res.length+')'),h('ul',{class:'reqs'},sortedRes(decorate(ev.minRes.res,ev.att.minRes.res)).map(r=>slotLine(r,ev,'min:'+r.slot.id))),ev.minor.note?h('p',{class:'flag small'},ev.minor.note):null));
+    const u=ev.ud;const need=65;
+    const ok=u.maj>=40&&u.min>=25&&u.union>=need;
+    body.append(h('details',{open:true},h('summary',{},'Upper-division sharing (40 major + 25 minor)'),
+      h('p',{},'Major UD credits counted: ',h('b',{},u.maj),' (need 40) · Minor UD credits: ',h('b',{},u.min),' (need 25)'),
+      h('p',{},'Distinct UD credits across both: ',h('b',{},u.union),' of ',need,' needed; ',u.overlap,' credits are shared by both lists.'),
+      h('p',{class:ok?'okt':'flag'},ok?'Looks sufficient under the no-sharing rule for the minimums.':'Shortfall: shared UD credits can’t count twice toward the 40 and 25 minimums.'),
+      h('p',{class:'muted small'},'Based on my reading of the Baskin double-major/minor policy; lower-division courses can be shared freely. Verify with an advisor.')));
+  }
+  body.append(h('details',{open:true},h('summary',{},'General Education  ('+GE_AREAS.filter(a=>ev.geHave[a[0]].length).length+'/'+GE_AREAS.length+')'),
+    h('ul',{class:'reqs'},GE_AREAS.map(a=>{const have=ev.geHave[a[0]],ha=ev.att.geHave[a[0]];const st=ha.length?'ok':have.length?'pl':'no';return h('li',{class:st},h('span',{class:'mk','aria-hidden':'true'},st==='ok'?'✓':st==='pl'?'◐':'○'),h('div',{},h('b',{},a[0]+' — '+a[1]),h('div',{class:'muted small'},have.length?(ha.length?'Attained: '+ha.join(', '):'Planned: '+have.join(', ')):'Tag a course (select it → GE tags). '+a[2]+' credits.')));})),
+    h('ul',{class:'reqs'},h('li',{class:ev.att.geHave.CORE.length?'ok':ev.geHave.CORE.length?'pl':'no'},h('span',{class:'mk','aria-hidden':'true'},ev.att.geHave.CORE.length?'✓':ev.geHave.CORE.length?'◐':'○'),h('div',{},h('b',{},'College core course'),h('div',{class:'muted small'},ev.geHave.CORE.length?ev.geHave.CORE.join(', '):'Tag a course CORE.')))),
+    h('p',{class:'muted small'},'GE areas come from the 2026-27 GE page (my read of it was cut off after 100,000 characters, so rules beyond the table — e.g. exam-credit handling, PR minimums per course — are unchecked). Entry-Level Writing is not tracked. Exam-covered areas are the ones you listed (Setup). ✓ = attained, ◐ = planned only, ○ = not met. A course counts for an area only if you tag it; I don’t know most course GE codes.')));
+}
+function warnTab(body,iss){
+  if(!iss.length){body.append(h('p',{},'No prerequisite problems in the current plan.'));}
+  iss.forEach(x=>{
+    body.append(h('div',{class:'warn'+(x.overridden?' ovr':'')},
+      h('div',{class:'wh'},h('button',{class:'bn',onclick:()=>{ui.sel=x.code;ui.tab='bank';render();}},h('b',{},x.code)),' in ',quarters()[S.placed[x.code]]?.label,x.overridden?h('span',{class:'pill'},'override noted'):null),
+      x.items.map(it=>h('div',{class:'small'},'Needs one of: ',it.hints.join(', or '),it.concurrentOK?' (concurrent allowed)':'')),
+      h('label',{class:'small'},h('input',{type:'checkbox',checked:x.overridden,onchange:e=>mutate(()=>{S.override[x.code]=e.target.checked;})}),' I have permission / an override for this')));
+  });
+  body.append(h('p',{class:'muted small'},'Checks use catalog prerequisite text. Not checked: placement scores, class standing, major restrictions, grade minimums, and when each course is offered. Courses marked “prerequisites not loaded” are never flagged.'));
+}
+function setupTab(body){
+  const q=quarters();
+  body.append(h('details',{open:true},h('summary',{},'Progress so far'),
+    h('label',{class:'row'},'Last completed term ',h('select',{'aria-label':'Last completed term',onchange:e=>mutate(()=>{S.lastDone=+e.target.value;})},
+      h('option',{value:-2,selected:S.lastDone===-2},'Nothing completed yet'),h('option',{value:-1,selected:S.lastDone===-1},'Summer before start (orientation)'),q.map(Q=>h('option',{value:Q.i,selected:S.lastDone===Q.i},Q.label)))),
+    h('p',{class:'muted small'},'Courses in terms up to this one count as attained; later ones count as planned. Update it as each quarter finishes.')));
+  body.append(h('details',{open:true},h('summary',{},'GE areas covered by exams'),
+    h('div',{class:'tags'},TAGS.filter(t=>t!=='CORE').map(t=>h('button',{class:'tag'+((S.examGeAreas||[]).includes(t)?' on':''),onclick:()=>mutate(()=>{const cur=(S.examGeAreas||[]).slice();const k=cur.indexOf(t);if(k>=0)cur.splice(k,1);else cur.push(t);S.examGeAreas=cur;})},t))),
+    h('p',{class:'muted small'},'Set from your note (CC, MF, SI, SR). I haven’t matched these to specific exams or checked the Exam Equivalency chart — edit freely.')));
+  body.append(h('details',{open:true},h('summary',{},'Minor'),
+    h('div',{class:'row'},[['','None'],['stat','Statistics'],['ee','Electrical Eng.'],['cs','Computer Science'],['phys','Physics']].map(m=>h('button',{class:'seg'+(S.minor===m[0]?' on':''),onclick:()=>mutate(()=>{S.minor=m[0];})},m[1]))),
+    S.minor==='ee'?h('div',{},h('label',{class:'row'},'Core ',h('select',{onchange:e=>mutate(()=>{S.eeOption=e.target.value;})},Object.keys(MINORS.ee.options).map(o=>h('option',{selected:S.eeOption===o},o)))),
+      h('label',{class:'row'},'Concentration ',h('select',{onchange:e=>mutate(()=>{S.eeConc=e.target.value;})},Object.keys(EE_CONC).map(o=>h('option',{selected:S.eeConc===o},o)))),
+      h('p',{class:'muted small'},'Concentration lists exclude lab co-courses (e.g. ECE 130L); their credits are not loaded.')):null,
+    h('p',{class:'muted small'},'Only the four minors we discussed. Others can be added later.')));
+  body.append(h('details',{open:true},h('summary',{},'Timeline'),
+    h('div',{class:'row'},h('label',{},'Start ',h('select',{onchange:e=>mutate(()=>{S.startTerm=e.target.value;})},startOpts.map(t=>h('option',{selected:S.startTerm===t},t)))),
+      h('input',{type:'number',value:S.startYear,min:2020,max:2040,style:'width:5.5em','aria-label':'Start year',onchange:e=>mutate(()=>{S.startYear=+e.target.value||2026;})})),
+    h('label',{class:'row'},h('input',{type:'checkbox',checked:S.summers,onchange:e=>mutate(()=>{S.summers=e.target.checked;})}),' Include summer quarters'),
+    h('div',{class:'row'},h('span',{},S.nq+' quarters'),h('button',{onclick:()=>mutate(()=>{if(S.nq<24)S.nq++;})},'+ Add quarter'),
+      h('button',{onclick:()=>mutate(()=>{const last=S.nq-1;if(Object.values(S.placed).some(v=>v===last)){ui.saveMsg='Last quarter has courses — move them first';return;}if(S.nq>1)S.nq--;})},'− Remove last')),
+    h('p',{class:'muted small'},'Courses can be dragged between quarters or moved with the quarter menu. Changing the start shifts the quarter labels, not the course placements. Quarter offerings are not loaded, so nothing checks when a course runs.')));
+  body.append(h('details',{open:true},h('summary',{},'Exam / test-out credit'),
+    EXAMS.map(e=>h('div',{class:'exam'},
+      h('label',{class:'row'},h('input',{type:'checkbox',checked:!!S.exam[e.id],onchange:ev=>mutate(()=>{S.exam[e.id]=ev.target.checked;})}),h('b',{},' '+e.name),
+        h('span',{class:'muted'},' · '),h('input',{type:'number',min:0,max:12,value:S.examCr[e.id]!=null?S.examCr[e.id]:e.cr,style:'width:4em','aria-label':'Credits for '+e.name,onchange:ev=>mutate(()=>{S.examCr[e.id]=+ev.target.value||0;})}),' cr'),
+      h('div',{class:'small flag'},e.covers.length?'Counts as: '+e.covers.join(', ')+' — '+e.map:e.map),
+      h('div',{class:'row small'},'GE tags: ',h('div',{class:'tags'},TAGS.filter(t=>t!=='CORE').map(t=>h('button',{class:'tag'+((S.examGe[e.id]||[]).includes(t)?' on':''),onclick:()=>mutate(()=>{const cur=(S.examGe[e.id]||[]).slice();const k=cur.indexOf(t);if(k>=0)cur.splice(k,1);else cur.push(t);S.examGe[e.id]=cur;})},t)))))),
+    h('p',{class:'muted small'},'Credit values are from the exam-credit chart as I read it earlier; whether UCSC caps total exam credit is unchecked. Course mappings are assumptions — check the Exam Equivalency chart and edit here.')));
+  body.append(h('p',{class:'muted small'},h('button',{class:'danger',onclick:()=>mutate(()=>{S=defaultState();ui.sel=null;})},'Reset to starting plan')));
+}
+document.addEventListener('DOMContentLoaded',()=>{render();loadState();});
+
+</script>
+
+</body></html>

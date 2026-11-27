@@ -1,0 +1,137 @@
+{
+  "id": "phys-minor",
+  "name": "Physics",
+  "type": "minor",
+  "upperDivisionCredits": 25,
+  "requirements": [
+    {
+      "id": "seq",
+      "label": "Physics sequence (5-series or 6-series, with labs)",
+      "kind": "oneOf",
+      "options": [
+        [
+          "PHYS 5A",
+          "PHYS 5L",
+          "PHYS 5B",
+          "PHYS 5M",
+          "PHYS 5C",
+          "PHYS 5N"
+        ],
+        [
+          "PHYS 6A",
+          "PHYS 6L",
+          "PHYS 6B",
+          "PHYS 6M",
+          "PHYS 6C",
+          "PHYS 6N"
+        ]
+      ]
+    },
+    {
+      "id": "5d",
+      "label": "PHYS 5D",
+      "kind": "oneOf",
+      "options": [
+        [
+          "PHYS 5D"
+        ]
+      ]
+    },
+    {
+      "id": "calc",
+      "label": "Calculus series",
+      "kind": "oneOf",
+      "options": [
+        [
+          "MATH 19A",
+          "MATH 19B"
+        ],
+        [
+          "MATH 20A",
+          "MATH 20B"
+        ],
+        [
+          "MATH 19A",
+          "MATH 20B"
+        ],
+        [
+          "MATH 20A",
+          "MATH 19B"
+        ]
+      ]
+    },
+    {
+      "id": "vc",
+      "label": "Vector calculus: MATH 23A + 23B",
+      "kind": "oneOf",
+      "options": [
+        [
+          "MATH 23A",
+          "MATH 23B"
+        ]
+      ]
+    },
+    {
+      "id": "102",
+      "label": "PHYS 102",
+      "upperDivision": true,
+      "kind": "oneOf",
+      "options": [
+        [
+          "PHYS 102"
+        ]
+      ]
+    },
+    {
+      "id": "133",
+      "label": "PHYS 133",
+      "upperDivision": true,
+      "kind": "oneOf",
+      "options": [
+        [
+          "PHYS 133"
+        ]
+      ]
+    },
+    {
+      "id": "el",
+      "label": "Three 5-credit electives (not offered by AM)",
+      "upperDivision": true,
+      "note": "AM 107 and AM 114 appear on the catalog list but are excluded here: electives cannot come from the department sponsoring your major.",
+      "kind": "pick",
+      "count": 3,
+      "pool": [
+        "ASTR 111",
+        "ASTR 112",
+        "ASTR 113",
+        "ASTR 117",
+        "ASTR 118",
+        "EART 121",
+        "EART 160",
+        "EART 172",
+        "ECE 101",
+        "ECE 102",
+        "ECE 103",
+        "ECE 130",
+        "ECE 136",
+        "ECE 141",
+        "ECE 171",
+        "ECE 172",
+        "ECE 178",
+        "MATH 130"
+      ],
+      "match": [
+        {
+          "subject": "PHYS",
+          "min": 100,
+          "max": 180,
+          "minCredits": 5,
+          "exclude": [
+            "PHYS 102",
+            "PHYS 133"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "id": "am-bs",
+  "name": "Applied Mathematics B.S.",
+  "type": "major",
+  "upperDivisionCredits": 40,
+  "requirements": [
+    {
+      "id": "calc",
+      "label": "Calculus series",
+      "kind": "oneOf",
+      "options": [
+        [
+          "MATH 19A",
+          "MATH 19B"
+        ],
+        [
+          "MATH 20A",
+          "MATH 20B"
+        ]
+      ]
+    },
+    {
+      "id": "la",
+      "label": "Linear algebra",
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 10"
+        ],
+        [
+          "MATH 21"
+        ]
+      ]
+    },
+    {
+      "id": "de",
+      "label": "Differential equations",
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 20"
+        ],
+        [
+          "MATH 24"
+        ]
+      ]
+    },
+    {
+      "id": "mv",
+      "label": "Multivariate calculus",
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 30"
+        ],
+        [
+          "MATH 23A",
+          "MATH 23B"
+        ]
+      ]
+    },
+    {
+      "id": "disc",
+      "label": "Discrete math",
+      "kind": "oneOf",
+      "options": [
+        [
+          "CSE 16"
+        ],
+        [
+          "MATH 100"
+        ]
+      ]
+    },
+    {
+      "id": "prog",
+      "label": "Programming (one course; CSE 20 test-out counts)",
+      "kind": "oneOf",
+      "options": [
+        [
+          "CSE 20"
+        ],
+        [
+          "CSE 13S"
+        ],
+        [
+          "ECE 13"
+        ],
+        [
+          "ASTR 19"
+        ],
+        [
+          "ECON 22P"
+        ]
+      ]
+    },
+    {
+      "id": "ldel",
+      "label": "Lower-division electives (pick 2)",
+      "kind": "pick",
+      "count": 2,
+      "pool": [
+        "PHYS 5A",
+        "PHYS 5B",
+        "PHYS 5C",
+        "PHYS 15A",
+        "PHYS 15C",
+        "ASTR 21",
+        "CSE 30",
+        "CSE 40",
+        "ECE 9",
+        "ECON 1",
+        "ECON 2",
+        "STAT 7",
+        "STAT 17",
+        "BIOL 20A",
+        "BIOE 20C"
+      ]
+    },
+    {
+      "id": "am100",
+      "label": "AM 100",
+      "upperDivision": true,
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 100"
+        ]
+      ]
+    },
+    {
+      "id": "am112",
+      "label": "AM 112",
+      "upperDivision": true,
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 112"
+        ]
+      ]
+    },
+    {
+      "id": "am114",
+      "label": "AM 114",
+      "upperDivision": true,
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 114"
+        ]
+      ]
+    },
+    {
+      "id": "am129",
+      "label": "AM 129",
+      "upperDivision": true,
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 129"
+        ]
+      ]
+    },
+    {
+      "id": "num",
+      "label": "AM 147 or MATH 148",
+      "upperDivision": true,
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 147"
+        ],
+        [
+          "MATH 148"
+        ]
+      ]
+    },
+    {
+      "id": "prob",
+      "label": "STAT 131 or CSE 107",
+      "upperDivision": true,
+      "kind": "oneOf",
+      "options": [
+        [
+          "STAT 131"
+        ],
+        [
+          "CSE 107"
+        ]
+      ]
+    },
+    {
+      "id": "cap1",
+      "label": "Capstone + DC: AM 170A",
+      "upperDivision": true,
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 170A"
+        ]
+      ]
+    },
+    {
+      "id": "cap2",
+      "label": "Capstone: AM 170B or AM 195",
+      "upperDivision": true,
+      "kind": "oneOf",
+      "options": [
+        [
+          "AM 170B"
+        ],
+        [
+          "AM 195"
+        ]
+      ]
+    },
+    {
+      "id": "udel",
+      "label": "Upper-division electives (pick 3, 5 cr each)",
+      "upperDivision": true,
+      "note": "At most one independent study. Other courses by petition only.",
+      "kind": "pick",
+      "count": 3,
+      "pool": [
+        "ASTR 112",
+        "ASTR 113",
+        "ASTR 119",
+        "BME 110",
+        "BME 118",
+        "BME 160",
+        "CSE 101",
+        "CSE 102",
+        "CSE 104",
+        "CSE 106",
+        "CSE 108",
+        "CSE 113",
+        "CSE 140",
+        "CSE 142",
+        "CSE 144",
+        "CSE 160",
+        "CSE 161",
+        "CSE 162",
+        "ECE 101",
+        "ECE 103",
+        "ECE 115",
+        "ECE 135",
+        "ECE 136",
+        "ECE 141",
+        "ECE 145",
+        "ECE 149",
+        "ECE 151",
+        "ECE 153",
+        "ECE 163",
+        "ECE 179",
+        "ECON 100A",
+        "ECON 100B",
+        "ECON 100M",
+        "ECON 100N",
+        "ECON 101",
+        "ECON 113",
+        "ECON 114",
+        "ECON 115",
+        "ECON 124",
+        "ECON 166A",
+        "EART 112",
+        "EART 118",
+        "EART 119A",
+        "EART 121",
+        "EART 124",
+        "EART 160",
+        "EART 162",
+        "EART 163",
+        "EART 164",
+        "MATH 105A",
+        "MATH 105B",
+        "MATH 105C",
+        "MATH 110",
+        "MATH 111A",
+        "MATH 111T",
+        "MATH 114",
+        "MATH 115",
+        "MATH 116",
+        "MATH 117",
+        "MATH 118",
+        "MATH 120",
+        "MATH 121A",
+        "MATH 121B",
+        "MATH 124",
+        "MATH 130",
+        "MATH 134",
+        "MATH 140",
+        "MATH 152",
+        "MATH 160",
+        "OCEA 260",
+        "OCEA 267",
+        "OCEA 286",
+        "PHYS 105",
+        "PHYS 110A",
+        "PHYS 110B",
+        "PHYS 139A",
+        "PHYS 139B",
+        "PHYS 150",
+        "PHYS 171",
+        "STAT 108",
+        "STAT 132",
+        "STAT 204",
+        "STAT 205",
+        "TIM 147",
+        "TIM 150"
+      ],
+      "match": [
+        {
+          "subject": "AM",
+          "min": 100,
+          "max": 279,
+          "minCredits": 5,
+          "exclude": [
+            "AM 200",
+            "AM 211",
+            "AM 100",
+            "AM 112",
+            "AM 114",
+            "AM 129",
+            "AM 147",
+            "AM 170A",
+            "AM 170B",
+            "AM 195"
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Also required: exit survey; letter grades in all major courses (not tracked)."
+  ]
+}

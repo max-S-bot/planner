@@ -1,0 +1,201 @@
+import type { Catalog, ChoiceRequirement, Plan, Program, Requirement } from '../types';
+import { allCodes, courseInfo, matches } from './courses';
+import { examSummary, type ExamSummary } from './exams';
+import { inPlan, isCompleted } from './terms';
+
+type Simple = Exclude<Requirement, ChoiceRequirement>;
+
+export interface ReqResult {
+  /** The requirement as written (a `choice` stays a choice here). */
+  req: Requirement;
+  /** What is actually evaluated: the chosen option for a `choice`. */
+  effective: Simple;
+  chosen?: string;
+  ok: boolean;
+  /** Courses counted toward this requirement. */
+  used: string[];
+  /** oneOf/allOf: the closest option's missing courses. */
+  missing: string[];
+  /** oneOf: the closest option's completed courses. */
+  have: string[];
+  /** pick: number counted; credits: credits counted. */
+  count: number;
+}
+
+export interface ProgramResult {
+  program: Program;
+  results: ReqResult[];
+  /** Upper-division credits used by this program's upper-division requirements. */
+  udCodes: string[];
+}
+
+export interface Evaluation {
+  done: Set<string>;
+  programs: ProgramResult[];
+  examCredits: number;
+  courseCredits: number;
+  total: number;
+  perTerm: Record<number, number>;
+  /** Placed courses with guessed credits. */
+  assumedCredits: string[];
+  exams: ExamSummary;
+  ge: Record<string, string[]>;
+  ud: UpperDivisionCheck | null;
+}
+
+export interface UpperDivisionCheck {
+  perProgram: { program: Program; credits: number; need: number }[];
+  distinct: number;
+  needDistinct: number;
+  shared: number;
+  ok: boolean;
+}
+
+export function chosenOption(plan: Plan, programId: string, req: ChoiceRequirement): string {
+  const pick = plan.programs.find((p) => p.id === programId)?.choices[req.id];
+  return pick && req.options[pick] ? pick : Object.keys(req.options)[0];
+}
+
+/** Codes eligible for a pick/credits requirement. */
+export function eligibleCodes(cat: Catalog, plan: Plan, req: Simple): string[] {
+  if (req.kind === 'oneOf') return [...new Set(req.options.flat())];
+  if (req.kind === 'allOf') return req.courses;
+  const set = new Set(req.pool ?? []);
+  if (req.match?.length) {
+    for (const code of allCodes(cat, plan)) {
+      const info = courseInfo(cat, plan, code);
+      if (req.match.some((m) => matches(m, info))) set.add(code);
+    }
+  }
+  return [...set];
+}
+
+function evalRequirement(cat: Catalog, plan: Plan, programId: string, req: Requirement, done: Set<string>, used: Set<string>): ReqResult {
+  let effective: Simple;
+  let chosen: string | undefined;
+  if (req.kind === 'choice') {
+    chosen = chosenOption(plan, programId, req);
+    effective = req.options[chosen];
+  } else effective = req;
+
+  const base = { req, effective, chosen, used: [] as string[], missing: [] as string[], have: [] as string[], count: 0 };
+  switch (effective.kind) {
+    case 'oneOf': {
+      const hit = effective.options.find((o) => o.every((c) => done.has(c)));
+      if (hit) { hit.forEach((c) => used.add(c)); return { ...base, ok: true, used: hit }; }
+      let best = effective.options[0] ?? [], bn = -1;
+      for (const o of effective.options) {
+        const n = o.filter((c) => done.has(c)).length;
+        if (n > bn) { bn = n; best = o; }
+      }
+      return { ...base, ok: false, have: best.filter((c) => done.has(c)), missing: best.filter((c) => !done.has(c)) };
+    }
+    case 'allOf': {
+      const have = effective.courses.filter((c) => done.has(c));
+      have.forEach((c) => used.add(c));
+      return { ...base, ok: have.length === effective.courses.length, used: have, have, missing: effective.courses.filter((c) => !done.has(c)) };
+    }
+    case 'pick': {
+      const take = eligibleCodes(cat, plan, effective).filter((c) => done.has(c) && !used.has(c)).slice(0, effective.count);
+      take.forEach((c) => used.add(c));
+      return { ...base, ok: take.length >= effective.count, used: take, count: take.length };
+    }
+    case 'credits': {
+      const take = eligibleCodes(cat, plan, effective).filter((c) => done.has(c) && !used.has(c));
+      let sum = 0;
+      take.forEach((c) => { sum += courseInfo(cat, plan, c).credits; used.add(c); });
+      return { ...base, ok: sum >= effective.minCredits, used: take, count: sum };
+    }
+  }
+}
+
+export function evaluateProgram(cat: Catalog, plan: Plan, program: Program, done: Set<string>): ProgramResult {
+  const used = new Set<string>();
+  const results = program.requirements.map((r) => evalRequirement(cat, plan, program.id, r, done, used));
+  const ud = new Set<string>();
+  results.forEach((r) => {
+    if (r.req.upperDivision || r.effective.upperDivision) {
+      r.used.forEach((c) => { if (courseInfo(cat, plan, c).upperDivision) ud.add(c); });
+    }
+  });
+  return { program, results, udCodes: [...ud] };
+}
+
+/**
+ * Evaluate the plan. With `attainedOnly`, only courses in completed terms (plus exam credit) count;
+ * otherwise everything placed within the plan's terms counts.
+ */
+export function evaluate(cat: Catalog, plan: Plan, attainedOnly = false): Evaluation {
+  const inScope = (t: number) => inPlan(plan, t) && (!attainedOnly || isCompleted(plan, t));
+  const exams = examSummary(cat, plan);
+  const covered = exams.covered;
+  const placed = Object.entries(plan.placements).filter(([, t]) => inScope(t)).map(([c]) => c);
+  const done = new Set([...placed, ...covered]);
+
+  const programs = plan.programs
+    .map((pp) => cat.programs[pp.id])
+    .filter((p): p is Program => !!p)
+    .map((p) => evaluateProgram(cat, plan, p, done));
+
+  const examCredits = exams.credits;
+
+  let courseCredits = 0;
+  const perTerm: Record<number, number> = {};
+  const assumedCredits: string[] = [];
+  for (const code of placed) {
+    const info = courseInfo(cat, plan, code);
+    courseCredits += info.credits;
+    const t = plan.placements[code];
+    perTerm[t] = (perTerm[t] ?? 0) + info.credits;
+    if (info.assumedCredits) assumedCredits.push(code);
+  }
+
+  const ge: Record<string, string[]> = {};
+  cat.index.ge.forEach((a) => (ge[a.code] = []));
+  const addGe = (name: string, tags: string[]) => tags.forEach((t) => (ge[t] ??= []).push(name));
+  placed.forEach((c) => addGe(c, geTags(cat, plan, c)));
+  exams.awarded.forEach((a) => { if (a.rule && !a.forfeitedBy.length) addGe(`${a.exam.name} (${a.entry.score})`, a.rule.ge); });
+  addGe('Satisfied otherwise (Setup)', plan.manualGe);
+
+  return {
+    done, programs, examCredits, courseCredits, total: examCredits + courseCredits, perTerm,
+    assumedCredits, exams, ge, ud: upperDivisionCheck(cat, plan, programs),
+  };
+}
+
+export function geTags(cat: Catalog, plan: Plan, code: string): string[] {
+  return plan.geOverrides[code] ?? courseInfo(cat, plan, code).ge;
+}
+
+function upperDivisionCheck(cat: Catalog, plan: Plan, programs: ProgramResult[]): UpperDivisionCheck | null {
+  const withMin = programs.filter((p) => p.program.upperDivisionCredits);
+  if (withMin.length < 2) return null;
+  const cr = (codes: Iterable<string>) => [...codes].reduce((a, c) => a + courseInfo(cat, plan, c).credits, 0);
+  const perProgram = withMin.map((p) => ({ program: p.program, credits: cr(p.udCodes), need: p.program.upperDivisionCredits! }));
+  const all = new Set(withMin.flatMap((p) => p.udCodes));
+  const counts = new Map<string, number>();
+  withMin.forEach((p) => p.udCodes.forEach((c) => counts.set(c, (counts.get(c) ?? 0) + 1)));
+  const shared = cr([...counts].filter(([, n]) => n > 1).map(([c]) => c));
+  const distinct = cr(all);
+  const needDistinct = perProgram.reduce((a, p) => a + p.need, 0);
+  return { perProgram, distinct, needDistinct, shared, ok: perProgram.every((p) => p.credits >= p.need) && distinct >= needDistinct };
+}
+
+/** Which requirements (in the plan's programs) a course could count toward. */
+export function requirementsFor(cat: Catalog, plan: Plan, code: string): string[] {
+  const out: string[] = [];
+  const info = courseInfo(cat, plan, code);
+  for (const pp of plan.programs) {
+    const p = cat.programs[pp.id];
+    if (!p) continue;
+    for (const r of p.requirements) {
+      const eff = r.kind === 'choice' ? r.options[chosenOption(plan, p.id, r)] : r;
+      let ok = false;
+      if (eff.kind === 'oneOf') ok = eff.options.some((o) => o.includes(code));
+      else if (eff.kind === 'allOf') ok = eff.courses.includes(code);
+      else ok = !!eff.pool?.includes(code) || !!eff.match?.some((m) => matches(m, info));
+      if (ok) out.push(`${p.name}: ${r.label}`);
+    }
+  }
+  return out;
+}

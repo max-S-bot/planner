@@ -1,0 +1,129 @@
+{
+  "school": "ucsc",
+  "schoolName": "UC Santa Cruz",
+  "year": "2026-27",
+  "terms": {
+    "names": [
+      "Fall",
+      "Winter",
+      "Spring",
+      "Summer"
+    ],
+    "summer": "Summer",
+    "yearStartsWith": "Fall"
+  },
+  "graduation": {
+    "minCredits": 180,
+    "maxTerms": 15
+  },
+  "ge": [
+    {
+      "code": "CC",
+      "name": "Cross-Cultural Analysis",
+      "credits": 5
+    },
+    {
+      "code": "ER",
+      "name": "Ethnicity and Race",
+      "credits": 5
+    },
+    {
+      "code": "IM",
+      "name": "Interpreting Arts and Media",
+      "credits": 5
+    },
+    {
+      "code": "MF",
+      "name": "Mathematical and Formal Reasoning",
+      "credits": 5
+    },
+    {
+      "code": "SI",
+      "name": "Scientific Inquiry",
+      "credits": 5
+    },
+    {
+      "code": "SR",
+      "name": "Statistical Reasoning",
+      "credits": 5
+    },
+    {
+      "code": "TA",
+      "name": "Textual Analysis and Interpretation",
+      "credits": 5
+    },
+    {
+      "code": "PE",
+      "name": "Perspectives (PE-E, PE-H or PE-T)",
+      "credits": 5
+    },
+    {
+      "code": "PR",
+      "name": "Practice (PR-E, PR-C or PR-S)",
+      "credits": 2
+    },
+    {
+      "code": "C",
+      "name": "Composition (Writing 2; before 7th quarter)",
+      "credits": 5
+    },
+    {
+      "code": "DC",
+      "name": "Disciplinary Communication (via your major)",
+      "credits": 5
+    },
+    {
+      "code": "CORE",
+      "name": "College core course",
+      "credits": 5
+    },
+    {
+      "code": "ELWR",
+      "name": "Entry Level Writing Requirement",
+      "credits": 0
+    },
+    {
+      "code": "AHI",
+      "name": "American History and Institutions",
+      "credits": 0
+    }
+  ],
+  "examsFile": "exams.json",
+  "programs": [
+    {
+      "id": "am-bs",
+      "name": "Applied Mathematics B.S.",
+      "type": "major",
+      "file": "programs/am-bs.json"
+    },
+    {
+      "id": "stat-minor",
+      "name": "Statistics",
+      "type": "minor",
+      "file": "programs/stat-minor.json"
+    },
+    {
+      "id": "ee-minor",
+      "name": "Electrical Engineering",
+      "type": "minor",
+      "file": "programs/ee-minor.json"
+    },
+    {
+      "id": "cs-minor",
+      "name": "Computer Science",
+      "type": "minor",
+      "file": "programs/cs-minor.json"
+    },
+    {
+      "id": "phys-minor",
+      "name": "Physics",
+      "type": "minor",
+      "file": "programs/phys-minor.json"
+    }
+  ],
+  "coursesFile": "courses.json",
+  "notes": [
+    "Data converted from a hand-built planner; many courses lack titles, credits or prerequisites.",
+    "Not modeled: quarter offerings, class standing, placement scores, grade minimums, ELWR."
+  ]
+}

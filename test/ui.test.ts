@@ -1,0 +1,179 @@
+// @vitest-environment jsdom
+import fs from 'node:fs';
+import path from 'node:path';
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { loadCatalog } from '../src/catalog';
+import type { Catalog, Plan } from '../src/types';
+import { showPlanner } from '../src/ui/planner';
+import { showWelcome } from '../src/ui/welcome';
+
+const DIR = path.join(__dirname, '../public/data/ucsc/2026-27/');
+let cat: Catalog;
+beforeAll(async () => {
+  cat = await loadCatalog(DIR, async (f) => JSON.parse(fs.readFileSync(f, 'utf8')));
+});
+beforeEach(() => {
+  window.scrollTo = () => {}; // jsdom has no layout
+  const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+  document.body.innerHTML = html.slice(html.indexOf('<body>') + 6, html.indexOf('<script'));
+  localStorage.clear();
+});
+
+const byText = <T extends HTMLElement>(sel: string, text: string) =>
+  [...document.querySelectorAll<T>(sel)].find((e) => e.textContent!.trim().includes(text))!;
+function choose(select: HTMLSelectElement, value: string) {
+  select.value = value;
+  select.dispatchEvent(new Event('change'));
+}
+function check(label: string) {
+  const input = byText<HTMLLabelElement>('label', label).querySelector('input')!;
+  input.checked = !input.checked;
+  input.dispatchEvent(new Event('change'));
+}
+
+describe('start screen', () => {
+  it('creates a plan with a major and an exam score', () => {
+    let opened: Plan | null = null;
+    showWelcome(document.getElementById('welcome')!, cat, null, (p) => { opened = p; });
+    byText<HTMLButtonElement>('button', 'Start new plan').click();
+    const create = byText<HTMLButtonElement>('button', 'Create plan');
+    expect(create.disabled).toBe(true);
+
+    check('Applied Mathematics B.S.');
+    choose(document.querySelector<HTMLSelectElement>('select[aria-label="Exam to add"]')!, 'ap-mathematics-calculus-bc');
+    choose(document.querySelector<HTMLSelectElement>('select[aria-label="Score for AP Mathematics: Calculus BC"]')!, '4');
+    expect(document.getElementById('welcome')!.textContent).toContain('8 credits · counts as MATH 11A, MATH 11B, MATH 19A, MATH 19B');
+    byText<HTMLButtonElement>('button', 'Add').click();
+
+    const to = document.querySelector<HTMLInputElement>('input[aria-label="Course tested out of"]')!;
+    to.value = 'cse  20';
+    byText<HTMLButtonElement>('button', 'Add test-out').click();
+
+    byText<HTMLButtonElement>('button', 'Create plan').click();
+    expect(opened).not.toBeNull();
+    expect(opened!.programs.map((p) => p.id)).toEqual(['am-bs']);
+    expect(opened!.exams).toEqual([{ exam: 'ap-mathematics-calculus-bc', score: 4 }]);
+    expect(opened!.testOuts).toEqual([{ code: 'CSE 20', credits: 0 }]);
+  });
+
+  it('reports a bad plan file without leaving the start screen', async () => {
+    showWelcome(document.getElementById('welcome')!, cat, null, () => { throw new Error('should not open'); });
+    const input = document.getElementById('openfile') as HTMLInputElement;
+    const file = new File(['{"nope":1}'], 'bad.json');
+    Object.defineProperty(file, 'text', { value: async () => '{"nope":1}' }); // jsdom's File lacks text()
+    Object.defineProperty(input, 'files', { value: [file] });
+    input.dispatchEvent(new Event('change'));
+    await new Promise((r) => setTimeout(r, 20));
+    expect(document.querySelector('[role=alert]')!.textContent).toContain('Not a plan file');
+  });
+});
+
+describe('planner', () => {
+  it('renders, saves changes, and flags exam forfeits', () => {
+    const plan: Plan = JSON.parse(JSON.stringify({
+      format: 'degree-planner-plan', version: 3, name: 'Test', catalog: { school: 'ucsc', year: '2026-27' },
+      programs: [{ id: 'am-bs', choices: {} }], start: { term: 'Fall', year: 2026 }, summers: false, termCount: 12,
+      lastCompleted: -2, placements: { 'MATH 19A': 0 }, custom: [], geOverrides: {}, prereqOverrides: {},
+      exams: [{ exam: 'ap-mathematics-calculus-bc', score: 5 }], testOuts: [], manualGe: [],
+    }));
+    let closed = false;
+    showPlanner(cat, plan, () => { closed = true; });
+    expect(document.getElementById('timeline')!.textContent).toContain('Fall 2026');
+    expect(byText('button', 'Warnings').textContent).toContain('(1)');
+
+    byText<HTMLButtonElement>('button', 'Warnings').click();
+    expect(document.getElementById('panel')!.textContent).toContain('credit is forfeited');
+    byText<HTMLButtonElement>('button', 'Remove MATH 19A from plan').click();
+    expect(plan.placements['MATH 19A']).toBeUndefined();
+    expect(JSON.parse(localStorage.getItem('degree-planner:plan')!).placements).toEqual({});
+
+    byText<HTMLButtonElement>('button', 'Plan').click();
+    check('Statistics');
+    expect(plan.programs.map((p) => p.id)).toEqual(['am-bs', 'stat-minor']);
+    byText<HTMLButtonElement>('button', 'Close plan').click();
+    expect(closed).toBe(true);
+  });
+
+  const basePlan = (): Plan => ({
+    format: 'degree-planner-plan', version: 3, name: 'T', catalog: { school: 'ucsc', year: '2026-27' },
+    programs: [{ id: 'am-bs', choices: {} }], start: { term: 'Fall', year: 2026 }, summers: false, termCount: 12,
+    lastCompleted: -2, placements: { 'MATH 19A': 0, 'MATH 19B': 1 }, custom: [], geOverrides: {}, prereqOverrides: {},
+    exams: [], testOuts: [], manualGe: [],
+  });
+
+  it('removes a course from the Requirements tab, with undo', () => {
+    const plan = basePlan();
+    showPlanner(cat, plan, () => {});
+    document.querySelector<HTMLButtonElement>('button[aria-label="Remove MATH 19A from plan"]')!.click();
+    expect(plan.placements['MATH 19A']).toBeUndefined();
+    expect(document.getElementById('panel')!.textContent).toContain('Removed MATH 19A (Fall 2026)');
+    byText<HTMLButtonElement>('#panel button', 'Undo').click();
+    expect(plan.placements['MATH 19A']).toBe(0);
+  });
+
+  it('removes a course dragged off the timeline, but moves it when dropped on a term', () => {
+    const plan = basePlan();
+    showPlanner(cat, plan, () => {});
+    const drag = (code: string, target: Element) => {
+      const chip = [...document.querySelectorAll('.chip')].find((c) => c.querySelector('.cc')!.textContent === code)!;
+      const dt = { data: '', setData(_: string, v: string) { this.data = v; }, getData() { return this.data; }, effectAllowed: '' };
+      const ev = (type: string) => Object.assign(new Event(type, { bubbles: true, cancelable: true }), { dataTransfer: dt });
+      chip.dispatchEvent(ev('dragstart'));
+      expect(document.body.classList.contains('dragging')).toBe(true);
+      target.dispatchEvent(ev('drop'));
+    };
+    drag('MATH 19B', document.querySelectorAll('.qcol')[3]); // onto a term (index 2 = Spring 2027)
+    expect(plan.placements['MATH 19B']).toBe(2);
+    expect(document.body.classList.contains('dragging')).toBe(false);
+    drag('MATH 19B', document.getElementById('panel')!); // off the timeline
+    expect(plan.placements['MATH 19B']).toBeUndefined();
+  });
+
+  it('removes a focused course with the Delete key', () => {
+    const plan = basePlan();
+    showPlanner(cat, plan, () => {});
+    const chip = [...document.querySelectorAll('.chip')].find((c) => c.querySelector('.cc')!.textContent === 'MATH 19A')!;
+    chip.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
+    expect(plan.placements['MATH 19A']).toBeUndefined();
+  });
+
+  it('filters the course list by subject, number range and GE', () => {
+    showPlanner(cat, basePlan(), () => {});
+    byText<HTMLButtonElement>('#panel .tabs button', 'Courses').click();
+    const sel = (label: string) => document.querySelector<HTMLSelectElement>(`#panel select[aria-label="${label}"]`)!;
+    const num = (label: string, v: string) => {
+      const i = document.querySelector<HTMLInputElement>(`#panel input[aria-label="${label}"]`)!;
+      i.value = v; i.dispatchEvent(new Event('change'));
+    };
+    const listed = () => [...document.querySelectorAll('#panel .bank .bn b')].map((b) => b.textContent!);
+
+    choose(sel('Filter by subject'), 'AM');
+    num('Lowest course number', '100');
+    num('Highest course number', '199');
+    const am = listed();
+    expect(am.length).toBeGreaterThan(5);
+    expect(am.every((c) => /^AM 1\d\d/.test(c))).toBe(true);
+
+    choose(sel('Filter by subject'), '');
+    num('Lowest course number', '');
+    num('Highest course number', '');
+    choose(sel('Filter by GE area'), 'CC');
+    const cc = listed();
+    expect(cc.length).toBeGreaterThan(5);
+    expect(cc.every((c) => (cat.courses[c]?.ge ?? []).includes('CC'))).toBe(true);
+
+    // Exclude subjects from the GE results, then undo one exclusion with its chip.
+    const subjOf = (c: string) => c.split(' ')[0];
+    const [first, second] = [...new Set(cc.map(subjOf))];
+    choose(sel('Exclude a subject'), first);
+    choose(sel('Exclude a subject'), second);
+    expect(listed().some((c) => [first, second].includes(subjOf(c)))).toBe(false);
+    document.querySelector<HTMLButtonElement>(`#panel button[aria-label="Stop excluding ${first}"]`)!.click();
+    expect(listed().some((c) => subjOf(c) === first)).toBe(true);
+    expect(listed().some((c) => subjOf(c) === second)).toBe(false);
+
+    byText<HTMLButtonElement>('#panel button', 'Clear').click();
+    expect(sel('Filter by GE area').value).toBe('');
+    expect(document.querySelector('#panel button[aria-label^="Stop excluding"]')).toBeNull();
+  });
+});

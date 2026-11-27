@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Degree Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+</head>
+<body>
+<div class="top"><div><h1>Degree Planner <span id="planname" class="planname"></span></h1>
+<p class="sub" id="subtitle">Loading catalog…</p></div><div class="muted small" id="savemsg" role="status"></div></div>
+<section id="welcome" hidden></section>
+<main id="planner" hidden>
+<div id="summary"></div>
+<div id="dropbar" aria-hidden="true">Drop here to remove from plan</div>
+<div class="layout"><div><div id="timeline"></div><div id="tlnote"></div></div><aside id="panel" aria-label="Planner panel"></aside></div>
+</main>
+<p id="foot"><b>Not official.</b> Course data may be incomplete: courses marked “?” or “prerequisites not loaded” are unchecked. Not modeled: term offerings, class standing, placement scores, grade minimums. Always confirm with your advisor and the official catalog.</p>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

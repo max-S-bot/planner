@@ -1,0 +1,164 @@
+import type { Catalog, ChoiceRequirement, Exam, Plan, Program } from '../types';
+import { chosenOption } from '../engine/evaluate';
+import { allCodes, courseInfo } from '../engine/courses';
+import { examRule, findExam, scoreRange, type ExamSummary } from '../engine/exams';
+import { h } from './dom';
+
+/** Applies a change to the plan and re-renders (and saves, inside the planner). */
+export type Change = (fn: () => void) => void;
+
+export const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+
+export function tagButtons(cat: Catalog, current: string[], onToggle: (tag: string) => void) {
+  return h('div', { class: 'tags' }, cat.index.ge.map((g) =>
+    h('button', { type: 'button', class: 'tag' + (current.includes(g.code) ? ' on' : ''), title: g.name, 'aria-pressed': String(current.includes(g.code)), onclick: () => onToggle(g.code) }, g.code)));
+}
+
+// ---------- programs ----------
+
+export function programPicker(cat: Catalog, plan: Plan, change: Change) {
+  const section = (type: Program['type'], title: string) => {
+    const refs = cat.index.programs.filter((p) => p.type === type);
+    return h('fieldset', { class: 'progs' }, h('legend', null, title), refs.map((ref) => {
+      const pp = plan.programs.find((p) => p.id === ref.id);
+      const prog = cat.programs[ref.id];
+      const choices = pp && prog ? prog.requirements.filter((r): r is ChoiceRequirement => r.kind === 'choice') : [];
+      return h('div', { class: 'prog' },
+        h('label', null, h('input', {
+          type: 'checkbox', checked: !!pp,
+          onchange: (e: Event) => change(() => {
+            plan.programs = (e.target as HTMLInputElement).checked ? [...plan.programs, { id: ref.id, choices: {} }] : plan.programs.filter((p) => p.id !== ref.id);
+          }),
+        }), ' ' + ref.name),
+        choices.map((r) => h('label', { class: 'row choice' }, r.label + ' ',
+          h('select', { onchange: (e: Event) => change(() => { pp!.choices[r.id] = (e.target as HTMLSelectElement).value; }) },
+            Object.keys(r.options).map((o) => h('option', { value: o, selected: chosenOption(plan, ref.id, r) === o }, o))))));
+    }));
+  };
+  return h('div', null, section('major', 'Majors'), section('minor', 'Minors'),
+    h('p', { class: 'muted small' }, `${cat.index.programs.length} programs available so far; more are being added.`));
+}
+
+// ---------- exams ----------
+
+function scoreSelect(cat: Catalog, exam: Exam, value: number | '', onPick: (score: number) => void, label: string) {
+  const [lo, hi] = scoreRange(cat, exam);
+  const opts: number[] = [];
+  for (let s = hi; s >= lo; s--) opts.push(s);
+  return h('select', { 'aria-label': label, onchange: (e: Event) => onPick(+(e.target as HTMLSelectElement).value) },
+    value === '' ? h('option', { value: '' }, 'Score…') : null,
+    opts.map((s) => h('option', { value: s, selected: value === s }, String(s))));
+}
+
+/** One-line description of what a score earns, straight from the chart. */
+export function examAwardText(exam: Exam, score: number): string {
+  const r = examRule(exam, score);
+  if (!r) return 'No credit for this score.';
+  const parts = [`${r.credits} credits`];
+  if (r.covers.length) parts.push('counts as ' + r.covers.join(', '));
+  if (r.ge.length) parts.push('GE ' + (r.geNote ?? r.ge.join(', ')));
+  return parts.join(' · ');
+}
+
+const examTypes = (cat: Catalog) => [...new Set(cat.exams.exams.map((e) => e.type))];
+
+/**
+ * Lists the plan's exams with editable scores, plus a control to add one.
+ * Pass `summary` (inside the planner) to show forfeits and caps.
+ */
+export function examEditor(cat: Catalog, plan: Plan, change: Change, pending: { exam: string; score: number | '' }, rerender: () => void, summary?: ExamSummary) {
+  const rows = plan.exams.map((entry, i) => {
+    const exam = findExam(cat, entry.exam);
+    if (!exam) {
+      return h('li', { class: 'erow' }, h('div', null, h('b', null, entry.exam), h('div', { class: 'flag small' }, 'Not in this catalog’s exam chart — not counted.')),
+        h('button', { type: 'button', class: 'x', 'aria-label': 'Remove ' + entry.exam, onclick: () => change(() => { plan.exams.splice(i, 1); }) }, '×'));
+    }
+    const a = summary?.awarded.find((x) => x.entry === entry);
+    const notes: string[] = [];
+    if (a?.forfeitedBy.length) notes.push(`Forfeited: ${a.forfeitedBy.join(', ')} is in your plan, and taking a course you have exam credit for cancels this exam’s credit.`);
+    if (a && exam.capGroup && summary?.capped[exam.capGroup]) notes.push(`Subject-area cap: ${a.credits} of ${a.rule?.credits ?? 0} credits counted.`);
+    return h('li', { class: 'erow' },
+      h('div', null, h('b', null, exam.name),
+        h('div', { class: 'small' + (examRule(exam, entry.score) ? ' muted' : ' flag') }, examAwardText(exam, entry.score)),
+        notes.map((n) => h('div', { class: 'flag small' }, n)),
+        exam.note ? h('div', { class: 'muted small' }, exam.note) : null),
+      h('label', { class: 'small' }, 'Score ', scoreSelect(cat, exam, entry.score, (s) => change(() => { entry.score = s; }), 'Score for ' + exam.name)),
+      h('button', { type: 'button', class: 'x', 'aria-label': 'Remove ' + exam.name, onclick: () => change(() => { plan.exams.splice(i, 1); }) }, '×'));
+  });
+
+  const taken = new Set(plan.exams.map((e) => e.exam));
+  const types = examTypes(cat);
+  const pendingExam = pending.exam ? findExam(cat, pending.exam) : undefined;
+  const add = h('div', { class: 'addc' },
+    h('select', {
+      'aria-label': 'Exam to add',
+      onchange: (e: Event) => { pending.exam = (e.target as HTMLSelectElement).value; pending.score = ''; rerender(); },
+    },
+      h('option', { value: '' }, 'Add an exam…'),
+      types.map((t) => h('optgroup', { label: t }, cat.exams.exams.filter((e) => e.type === t && !taken.has(e.id))
+        .map((e) => h('option', { value: e.id, selected: pending.exam === e.id }, e.name))))),
+    pendingExam ? scoreSelect(cat, pendingExam, pending.score, (s) => { pending.score = s; rerender(); }, 'Score for ' + pendingExam.name) : null,
+    h('button', {
+      type: 'button', class: 'addb', disabled: !(pendingExam && pending.score !== ''),
+      onclick: () => { const entry = { exam: pending.exam, score: pending.score as number }; pending.exam = ''; pending.score = ''; change(() => { plan.exams.push(entry); }); },
+    }, 'Add'),
+    pendingExam && pending.score !== '' ? h('div', { class: 'small muted', style: 'flex-basis:100%' }, examAwardText(pendingExam, pending.score)) : null);
+
+  const src = cat.exams;
+  return h('div', null,
+    rows.length ? h('ul', { class: 'exams' }, rows) : h('p', { class: 'muted small' }, 'No exams added.'),
+    add,
+    h('p', { class: 'muted small' },
+      `Credit rules from ${cat.index.schoolName}’s ${src.chartYear ?? ''} exam credit chart`,
+      src.source ? [' (', h('a', { href: src.source, target: '_blank', rel: 'noopener' }, 'source'), ')'] : null,
+      '. ', src.rules.join(' ')));
+}
+
+// ---------- test-outs ----------
+
+// The course datalist has thousands of options; build it once and reuse the element across renders.
+let datalistCache: { cat: Catalog; el: HTMLDataListElement } | null = null;
+function courseDatalist(cat: Catalog, plan: Plan, id: string) {
+  if (datalistCache?.cat !== cat) {
+    const el = h('datalist', { id }, allCodes(cat, plan).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+      .map((c) => h('option', { value: c }, courseInfo(cat, plan, c).title)));
+    datalistCache = { cat, el };
+  }
+  return datalistCache.el;
+}
+
+/**
+ * Courses tested out of or waived. They count as completed before the plan starts
+ * (for prerequisites and requirements) and add their credits, which default to 0.
+ */
+export function testOutEditor(cat: Catalog, plan: Plan, change: Change, redundant: string[] = []) {
+  const listId = 'testout-codes';
+  const rows = plan.testOuts.map((t, i) => {
+    const info = courseInfo(cat, plan, t.code);
+    return h('li', { class: 'erow' },
+      h('div', null, h('b', null, t.code), ' ', h('span', { class: 'muted' }, info.title),
+        redundant.includes(t.code) ? h('div', { class: 'flag small' }, 'Also placed in your plan — you don’t need to take it.') : null),
+      h('label', { class: 'small' }, 'Credits ', h('input', {
+        type: 'number', min: 0, max: 20, value: t.credits, style: 'width:4em', 'aria-label': 'Credits for test-out ' + t.code,
+        onchange: (e: Event) => change(() => { t.credits = Math.max(0, +(e.target as HTMLInputElement).value || 0); }),
+      })),
+      h('button', { type: 'button', class: 'x', 'aria-label': 'Remove test-out ' + t.code, onclick: () => change(() => { plan.testOuts.splice(i, 1); }) }, '×'));
+  });
+
+  const code = h('input', { list: listId, placeholder: 'Course, e.g. CSE 20', 'aria-label': 'Course tested out of', style: 'flex:1 1 140px', oninput: () => code.setCustomValidity('') });
+  const credits = h('input', { type: 'number', min: 0, max: 20, value: 0, style: 'width:4em', 'aria-label': 'Credits granted' });
+  const add = () => {
+    const c = code.value.trim().toUpperCase().replace(/\s+/g, ' ');
+    if (!/^[A-Z]+ \d+[A-Z]*$/.test(c)) { code.setCustomValidity('Enter a course code like CSE 20'); code.reportValidity(); return; }
+    if (plan.testOuts.some((t) => t.code === c)) { code.setCustomValidity('Already added'); code.reportValidity(); return; }
+    change(() => { plan.testOuts.push({ code: c, credits: Math.max(0, +credits.value || 0) }); });
+  };
+  code.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+
+  return h('div', null,
+    rows.length ? h('ul', { class: 'exams' }, rows) : h('p', { class: 'muted small' }, 'No test-outs added.'),
+    h('div', { class: 'addc' }, code, h('label', { class: 'small' }, 'Credits ', credits),
+      h('button', { type: 'button', class: 'addb', onclick: add }, 'Add test-out')),
+    courseDatalist(cat, plan, listId),
+    h('p', { class: 'muted small' }, 'For courses you tested out of or had waived (e.g. the CSE 20 test-out). They count as completed for prerequisites and requirements. Test-outs usually grant no credits; change the number if yours did.'));
+}
