@@ -87,6 +87,8 @@ const index = {
   ge: [...GE_AREAS.map(([code, name, credits]) => ({ code, name: name.replace(/ \(via major: [^)]*\)/, ' (via your major)'), credits })), { code: 'CORE', name: 'College core course', credits: 5 },
     { code: 'ELWR', name: 'Entry Level Writing Requirement', credits: 0 }, { code: 'AHI', name: 'American History and Institutions', credits: 0 }],
   examsFile: 'exams.json',
+  // Test-outs the catalog mentions (they satisfy prerequisites; no credit).
+  testOuts: [{"code": "CSE 20", "name": "CSE 20 Testout Exam (Python programming)"}, {"code": "CSE 40", "name": "CSE 40 test-out (machine learning basics)"}],
   // College affiliation: [code] 1A (summer, entering first-years) and [code] 1 (core course, first quarter).
   colleges: [{"id": "cowell", "name": "Cowell College", "core": "COWL 1", "firstYear": "COWL 1A"}, {"id": "stevenson", "name": "Stevenson College", "core": "STEV 1", "firstYear": "STEV 1A"}, {"id": "crown", "name": "Crown College", "core": "CRWN 1", "firstYear": "CRWN 1A"}, {"id": "merrill", "name": "Merrill College", "core": "MERR 1", "firstYear": "MERR 1A"}, {"id": "porter", "name": "Porter College", "core": "PRTR 1", "firstYear": "PRTR 1A"}, {"id": "kresge", "name": "Kresge College", "core": "KRSG 1", "firstYear": "KRSG 1A"}, {"id": "oakes", "name": "Oakes College", "core": "OAKS 1", "firstYear": "OAKS 1A"}, {"id": "rachel-carson", "name": "Rachel Carson College", "core": "CRSN 1", "firstYear": "CRSN 1A"}, {"id": "college-nine", "name": "College Nine", "core": "CLNI 1", "firstYear": "CLNI 1A"}, {"id": "john-r-lewis", "name": "John R. Lewis College", "core": "JRLC 1", "firstYear": "JRLC 1A"}],
   programs: programs.map((p) => ({ id: p.id, name: p.name, type: p.type, file: 'programs/' + p.id + '.json' })),

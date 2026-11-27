@@ -147,7 +147,7 @@ function renderHeader(ev: Evaluation, att: Evaluation, active: PrereqIssue[]) {
   const names = plan.programs.map((p) => cat.programs[p.id]?.name).filter(Boolean);
   $('summary').replaceChildren(
     h('div', { class: 'stat' }, h('div', { class: 'k' }, 'Credits attained'), h('div', { class: 'v' }, att.total),
-      h('div', { class: 's' }, `exam/test-out ${ev.examCredits} + completed courses ${att.courseCredits} · of ${min}`),
+      h('div', { class: 's' }, `exam ${ev.examCredits} + completed courses ${att.courseCredits} · of ${min}`),
       h('div', { class: 'meter' }, h('i', { style: `width:${Math.min(100, (att.total / min) * 100)}%` }))),
     h('div', { class: 'stat' }, h('div', { class: 'k' }, 'Attained + planned'), h('div', { class: 'v' }, n),
       h('div', { class: 's' }, `of ${min} minimum · ${short > 0 ? short + ' to go' : n - min + ' above'}`),
@@ -272,7 +272,16 @@ function detail(code: string, ev: Evaluation, iss: PrereqIssue[]) {
     h('div', null, i.title),
     h('label', { class: 'row' }, 'Term ', termSelect(code)),
     viaExam.length ? h('p', { class: 'flag small' }, `You have credit for this through ${viaExam.map((a) => `${a.exam.name} (${a.entry.score})`).join(', ')}. Taking it would cancel that exam’s credit.`) : null,
-    plan.testOuts.some((t) => t.code === code) ? h('p', { class: 'okt small' }, 'You tested out of this course (Plan tab → Test-outs).') : null,
+    plan.testOuts.some((t) => t.code === code)
+      ? h('div', { class: 'row' }, h('span', { class: 'okt small' }, 'You tested out of this course.'),
+        h('button', { onclick: () => mutate(() => { plan.testOuts = plan.testOuts.filter((t) => t.code !== code); }) }, 'Undo test-out'))
+      : !i.custom ? h('div', { class: 'row' }, h('button', {
+        onclick: () => {
+          const wasPlaced = plan.placements[code] !== undefined;
+          ui.message = wasPlaced ? { text: `Marked ${code} as tested out. It’s still in your plan — remove it if you won’t take it.` } : null;
+          mutate(() => { plan.testOuts = [...plan.testOuts, { code }]; });
+        },
+      }, 'I tested out of this')) : null,
     i.prereqs === null && !i.custom ? h('p', { class: 'flag' }, (i.prereqText ? 'Prerequisites couldn’t be read automatically — not checked. Check the catalog text below.' : 'Prerequisites not loaded for this course — not checked.') + (i.note ? ' ' + i.note : '')) : null,
     i.prereqs?.length ? h('p', null, h('b', null, 'Prereqs: '),
       i.prereqs.map((g) => g.map((t) => (t.endsWith('~') ? t.slice(0, -1) + ' (may be concurrent)' : t)).join(' or ')).join('; AND '),
@@ -487,7 +496,7 @@ function reqTab(body: HTMLElement, ev: Evaluation, att: Evaluation) {
   const g = cat.index.graduation;
   const lost = forfeits(ev);
   body.append(h('details', { open: true }, h('summary', null, 'Graduation credits'),
-    h('p', null, h('b', null, att.total + ' attained'), ` (${ev.examCredits} exam/test-out + ${att.courseCredits} completed courses; through ${lastDoneLabel()})`),
+    h('p', null, h('b', null, att.total + ' attained'), ` (${ev.examCredits} exam + ${att.courseCredits} completed courses; through ${lastDoneLabel()})`),
     h('p', null, h('b', null, ev.total + ' with planned courses'), ` / ${g.minCredits} minimum`, ev.total >= g.minCredits ? ' — met on paper.' : ` — ${g.minCredits - ev.total} short.`),
     ev.assumedCredits.length ? h('p', { class: 'flag small' }, `${ev.assumedCredits.length} placed course(s) have assumed credits (marked “?”) — total may be off.`) : null,
     lost.length ? h('p', { class: 'flag small' }, 'Exam credit forfeited by courses in your plan: ' + lost.map((a) => `${a.exam.name} (by ${a.forfeitedBy.join(', ')})`).join('; ') + '. See Warnings.') : null,

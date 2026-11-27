@@ -95,3 +95,4 @@ body.dragging #dropbar{display:block}
 .facets select{flex:1 1 9em;min-width:0}
 .numrange{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .pbody input[type=search]{flex:1 1 auto}
+.other-testout{margin:6px 0}.other-testout summary{cursor:pointer;color:var(--accent)}

@@ -129,19 +129,18 @@ describe('credits and GE', () => {
     expect(ex.credits).toBe(16);
     expect(ex.covered.has('MATH 19B')).toBe(true);
   });
-  it('treats test-outs as completed courses with their own credits', () => {
+  it('treats test-outs as completed courses that grant no credits', () => {
     const p = plan({ programs: [{ id: 'am-bs', choices: {} }], placements: { 'AM 129': 6, 'MATH 19A': 0, 'AM 10': 1, 'AM 20': 3 },
-      testOuts: [{ code: 'CSE 20', credits: 0 }] });
+      testOuts: [{ code: 'CSE 20' }] });
     // AM 129 needs one of CSE 20/13S/30/ECE 13/ASTR 19 earlier: the CSE 20 test-out satisfies it.
     expect(prereqGaps(cat, p, 'AM 129')).toEqual([]);
     const ev = evaluate(cat, p);
     expect(ev.programs[0].results.find((r) => r.req.id === 'prog')!.ok).toBe(true);
     expect(ev.examCredits).toBe(0);
-    p.testOuts[0].credits = 5;
-    expect(evaluate(cat, p).examCredits).toBe(5);
+    expect(ev.courseCredits).toBe(20); // only the four placed courses
   });
   it('flags a placed course that was already tested out of', () => {
-    const p = plan({ placements: { 'CSE 20': 0 }, testOuts: [{ code: 'CSE 20', credits: 0 }] });
+    const p = plan({ placements: { 'CSE 20': 0 }, testOuts: [{ code: 'CSE 20' }] });
     expect(examSummary(cat, p).redundantTestOuts).toEqual(['CSE 20']);
   });
   it('awards GE carried by an exam\'s course equivalencies (AP Spanish -> SPAN 4 -> CC)', () => {
@@ -217,13 +216,18 @@ describe('college', () => {
 describe('plan import/export', () => {
   it('round-trips through JSON', () => {
     const p = plan({ name: 'Test', college: 'kresge', programs: [{ id: 'ee-minor', choices: { conc: 'Power and Energy' } }], placements: { 'MATH 19A': -1 },
-      custom: [{ code: 'X 1', title: 't', credits: 2, ge: ['PR'], upperDivision: false, assumedCredits: true }], exams: [{ exam: 'ap-statistics', score: 3 }], testOuts: [{ code: 'CSE 20', credits: 0 }] });
+      custom: [{ code: 'X 1', title: 't', credits: 2, ge: ['PR'], upperDivision: false, assumedCredits: true }], exams: [{ exam: 'ap-statistics', score: 3 }], testOuts: [{ code: 'CSE 20' }] });
     expect(importPlanJson(exportPlanJson(p))).toEqual(p);
   });
   it('migrates version 1 files', () => {
     const v1 = { ...JSON.parse(exportPlanJson(plan())), version: 1, exams: { calc: {}, em: { credits: 4 } } };
     expect(importPlanJson(JSON.stringify(v1)).exams).toEqual([
       { exam: 'ap-mathematics-calculus-bc', score: 5 }, { exam: 'ap-physics-c-electricity-and-magnetism', score: 4 }]);
+  });
+  it('ignores credits on test-outs from older files', () => {
+    const f = JSON.parse(exportPlanJson(plan()));
+    f.testOuts = [{ code: 'CSE 20', credits: 5 }];
+    expect(importPlanJson(JSON.stringify(f)).testOuts).toEqual([{ code: 'CSE 20' }]);
   });
   it('migrates version 2 files (adds empty test-outs)', () => {
     const v2 = JSON.parse(exportPlanJson(plan()));

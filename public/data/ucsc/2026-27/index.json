@@ -187,5 +187,15 @@
       "core": "JRLC 1",
       "firstYear": "JRLC 1A"
     }
+  ],
+  "testOuts": [
+    {
+      "code": "CSE 20",
+      "name": "CSE 20 Testout Exam (Python programming)"
+    },
+    {
+      "code": "CSE 40",
+      "name": "CSE 40 test-out (machine learning basics)"
+    }
   ]
 }

@@ -153,8 +153,7 @@ export function parsePlan(input: unknown): Plan {
   need(Array.isArray(r.testOuts), '"testOuts" must be a list');
   const testOuts: TestOut[] = r.testOuts.map((t, i) => {
     need(isObj(t) && typeof t.code === 'string' && t.code.trim() !== '', `testOuts[${i}] needs a "code"`);
-    need(typeof t.credits === 'number' && t.credits >= 0, `testOuts[${i}].credits must be a number ≥ 0`);
-    return { code: t.code, credits: t.credits };
+    return { code: t.code }; // older files may carry "credits"; test-outs grant none, so it's ignored
   });
   need(isStrArr(r.manualGe), '"manualGe" must be a list of strings');
   need(r.college === undefined || typeof r.college === 'string', '"college" must be a string');

@@ -163,6 +163,8 @@ export interface CatalogIndex {
   examsFile: string;
   programs: ProgramRef[];
   colleges?: College[];
+  /** Test-out exams offered, shown as one-click choices. */
+  testOuts?: { code: string; name: string }[];
   coursesFile: string;
   notes?: string[];
 }
@@ -198,10 +200,9 @@ export interface PlanExam {
   score: number;
 }
 
+/** A course tested out of: satisfies prerequisites and requirements, but grants no units. */
 export interface TestOut {
   code: string;
-  /** Units granted (UCSC test-outs such as CSE 20 grant none). */
-  credits: number;
 }
 
 export interface Plan {

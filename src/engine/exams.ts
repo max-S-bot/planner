@@ -19,8 +19,6 @@ export interface ExamSummary {
   covered: Set<string>;
   /** Cap groups whose total was reduced: group -> [raw, capped]. */
   capped: Record<string, [number, number]>;
-  /** Credits from test-outs (included in `credits`). */
-  testOutCredits: number;
   /** Test-out codes that are also placed in the plan (redundant). */
   redundantTestOuts: string[];
 }
@@ -78,8 +76,7 @@ export function examSummary(cat: Catalog, plan: Plan): ExamSummary {
 
   // Test-outs: completed before the plan; placing the same course again is redundant (not a forfeit).
   plan.testOuts.forEach((t) => covered.add(t.code));
-  const testOutCredits = plan.testOuts.reduce((s, t) => s + t.credits, 0);
   const redundantTestOuts = plan.testOuts.map((t) => t.code).filter((c) => placed.has(c));
 
-  return { awarded, credits: awarded.reduce((s, a) => s + a.credits, 0) + testOutCredits, covered, capped, testOutCredits, redundantTestOuts };
+  return { awarded, credits: awarded.reduce((s, a) => s + a.credits, 0), covered, capped, redundantTestOuts };
 }

@@ -48,8 +48,9 @@ describe('start screen', () => {
     expect(document.getElementById('welcome')!.textContent).toContain('8 credits · counts as MATH 11A, MATH 11B, MATH 19A, MATH 19B');
     byText<HTMLButtonElement>('button', 'Add').click();
 
-    const to = document.querySelector<HTMLInputElement>('input[aria-label="Course tested out of"]')!;
-    to.value = 'cse  20';
+    check('CSE 20 — Beginning Programming in Python'); // one-click known test-out
+    const to = document.querySelector<HTMLInputElement>('input[aria-label="Course tested out of"]')!; // "Other course…"
+    to.value = 'math  3';
     byText<HTMLButtonElement>('button', 'Add test-out').click();
 
     check('Entry Level Writing Requirement already satisfied');
@@ -58,7 +59,7 @@ describe('start screen', () => {
     expect(opened).not.toBeNull();
     expect(opened!.programs.map((p) => p.id)).toEqual(['am-bs']);
     expect(opened!.exams).toEqual([{ exam: 'ap-mathematics-calculus-bc', score: 4 }]);
-    expect(opened!.testOuts).toEqual([{ code: 'CSE 20', credits: 0 }]);
+    expect(opened!.testOuts).toEqual([{ code: 'CSE 20' }, { code: 'MATH 3' }]);
     expect(opened!.college).toBe('crown');
     expect(opened!.manualGe).toEqual(['ELWR']);
     expect(opened!.placements).toEqual({ 'CRWN 1A': -1, 'CRWN 1': 0 });
@@ -199,5 +200,19 @@ describe('planner', () => {
     byText<HTMLButtonElement>('#panel .tabs button', 'Plan').click();
     const box = byText<HTMLLabelElement>('#panel label', 'Entry Level Writing Requirement already satisfied').querySelector('input')!;
     expect(box.checked).toBe(true);
+  });
+
+  it('marks a course as tested out from its details', () => {
+    const plan = basePlan();
+    showPlanner(cat, plan, () => {});
+    byText<HTMLButtonElement>('#panel .tabs button', 'Courses').click();
+    const search = document.querySelector<HTMLInputElement>('#panel input[type=search]')!;
+    search.value = 'CSE 20'; search.dispatchEvent(new Event('input'));
+    [...document.querySelectorAll<HTMLButtonElement>('#panel .bank .bn')].find((b) => b.textContent!.startsWith('CSE 20 '))!.click();
+    byText<HTMLButtonElement>('#panel button', 'I tested out of this').click();
+    expect(plan.testOuts).toEqual([{ code: 'CSE 20' }]);
+    expect(document.getElementById('panel')!.textContent).toContain('You tested out of this course.');
+    byText<HTMLButtonElement>('#panel button', 'Undo test-out').click();
+    expect(plan.testOuts).toEqual([]);
   });
 });

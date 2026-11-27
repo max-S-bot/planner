@@ -1,6 +1,6 @@
 import type { Catalog, ChoiceRequirement, Exam, Plan, Program } from '../types';
 import { chosenOption } from '../engine/evaluate';
-import { allCodes, courseInfo } from '../engine/courses';
+import { allCodes, courseInfo, courseNumber } from '../engine/courses';
 import { equivalencyGe, examRule, findExam, scoreRange, type ExamSummary } from '../engine/exams';
 import { findCollege, keptCollegeCourses, setCollege } from '../plan';
 import { h } from './dom';
@@ -159,7 +159,8 @@ export function examEditor(cat: Catalog, plan: Plan, change: Change, pending: { 
 let datalistCache: { cat: Catalog; el: HTMLDataListElement } | null = null;
 function courseDatalist(cat: Catalog, plan: Plan, id: string) {
   if (datalistCache?.cat !== cat) {
-    const el = h('datalist', { id }, allCodes(cat, plan).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    // Test-outs are for lower-division courses; suggesting only those keeps the list short.
+    const el = h('datalist', { id }, allCodes(cat, plan).filter((c) => courseNumber(c) < 100).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
       .map((c) => h('option', { value: c }, courseInfo(cat, plan, c).title)));
     datalistCache = { cat, el };
   }
@@ -171,33 +172,42 @@ function courseDatalist(cat: Catalog, plan: Plan, id: string) {
  * (for prerequisites and requirements) and add their credits, which default to 0.
  */
 export function testOutEditor(cat: Catalog, plan: Plan, change: Change, redundant: string[] = []) {
-  const listId = 'testout-codes';
-  const rows = plan.testOuts.map((t, i) => {
-    const info = courseInfo(cat, plan, t.code);
-    return h('li', { class: 'erow' },
-      h('div', null, h('b', null, t.code), ' ', h('span', { class: 'muted' }, info.title),
-        redundant.includes(t.code) ? h('div', { class: 'flag small' }, 'Also placed in your plan — you don’t need to take it.') : null),
-      h('label', { class: 'small' }, 'Credits ', h('input', {
-        type: 'number', min: 0, max: 20, value: t.credits, style: 'width:4em', 'aria-label': 'Credits for test-out ' + t.code,
-        onchange: (e: Event) => change(() => { t.credits = Math.max(0, +(e.target as HTMLInputElement).value || 0); }),
-      })),
-      h('button', { type: 'button', class: 'x', 'aria-label': 'Remove test-out ' + t.code, onclick: () => change(() => { plan.testOuts.splice(i, 1); }) }, '×'));
+  const known = cat.index.testOuts ?? [];
+  const has = (code: string) => plan.testOuts.some((t) => t.code === code);
+  const toggleTestOut = (code: string, on: boolean) => change(() => {
+    plan.testOuts = on ? (has(code) ? plan.testOuts : [...plan.testOuts, { code }]) : plan.testOuts.filter((t) => t.code !== code);
   });
+  const redundantNote = (code: string) => redundant.includes(code) ? h('div', { class: 'flag small' }, 'Also placed in your plan — you don’t need to take it.') : null;
 
-  const code = h('input', { list: listId, placeholder: 'Course, e.g. CSE 20', 'aria-label': 'Course tested out of', style: 'flex:1 1 140px', oninput: () => code.setCustomValidity('') });
-  const credits = h('input', { type: 'number', min: 0, max: 20, value: 0, style: 'width:4em', 'aria-label': 'Credits granted' });
+  // The test-outs the catalog offers: one click each.
+  const knownRows = known.map((k) => h('div', { class: 'prog' },
+    h('label', null, h('input', { type: 'checkbox', checked: has(k.code), onchange: (e: Event) => toggleTestOut(k.code, (e.target as HTMLInputElement).checked) }),
+      ' ', h('b', null, k.code), ' — ', courseInfo(cat, plan, k.code).title),
+    h('div', { class: 'muted small', style: 'margin-left:1.6em' }, k.name),
+    redundantNote(k.code)));
+
+  // Anything else the student entered.
+  const others = plan.testOuts.filter((t) => !known.some((k) => k.code === t.code));
+  const otherRows = others.map((t) => h('li', { class: 'erow' },
+    h('div', null, h('b', null, t.code), ' ', h('span', { class: 'muted' }, courseInfo(cat, plan, t.code).title), redundantNote(t.code)),
+    h('span', null),
+    h('button', { type: 'button', class: 'x', 'aria-label': 'Remove test-out ' + t.code, onclick: () => toggleTestOut(t.code, false) }, '×')));
+
+  const listId = 'testout-codes';
+  const code = h('input', { list: listId, placeholder: 'Course code, e.g. MATH 3', 'aria-label': 'Course tested out of', style: 'flex:1 1 140px', oninput: () => code.setCustomValidity('') });
   const add = () => {
     const c = code.value.trim().toUpperCase().replace(/\s+/g, ' ');
-    if (!/^[A-Z]+ \d+[A-Z]*$/.test(c)) { code.setCustomValidity('Enter a course code like CSE 20'); code.reportValidity(); return; }
-    if (plan.testOuts.some((t) => t.code === c)) { code.setCustomValidity('Already added'); code.reportValidity(); return; }
-    change(() => { plan.testOuts.push({ code: c, credits: Math.max(0, +credits.value || 0) }); });
+    if (!/^[A-Z]+ \d+[A-Z]*$/.test(c)) { code.setCustomValidity('Enter a course code like MATH 3'); code.reportValidity(); return; }
+    if (has(c)) { code.setCustomValidity('Already added'); code.reportValidity(); return; }
+    toggleTestOut(c, true);
   };
   code.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
 
   return h('div', null,
-    rows.length ? h('ul', { class: 'exams' }, rows) : h('p', { class: 'muted small' }, 'No test-outs added.'),
-    h('div', { class: 'addc' }, code, h('label', { class: 'small' }, 'Credits ', credits),
-      h('button', { type: 'button', class: 'addb', onclick: add }, 'Add test-out')),
-    courseDatalist(cat, plan, listId),
-    h('p', { class: 'muted small' }, 'For courses you tested out of or had waived (e.g. the CSE 20 test-out). They count as completed for prerequisites and requirements. Test-outs usually grant no credits; change the number if yours did.'));
+    knownRows,
+    otherRows.length ? h('ul', { class: 'exams' }, otherRows) : null,
+    h('details', { class: 'other-testout' }, h('summary', { class: 'small' }, 'Other course…'),
+      h('div', { class: 'addc' }, code, h('button', { type: 'button', class: 'addb', onclick: add }, 'Add test-out')),
+      courseDatalist(cat, plan, listId)),
+    h('p', { class: 'muted small' }, 'Test-outs count as completed for prerequisites and requirements, but grant no credits. You can also mark a course from its details in the Courses tab.'));
 }
