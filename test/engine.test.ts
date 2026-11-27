@@ -6,7 +6,7 @@ import { evaluate, requirementsFor } from '../src/engine/evaluate';
 import { examSummary } from '../src/engine/exams';
 import { allPrereqIssues, prereqGaps } from '../src/engine/prereqs';
 import { planTerms } from '../src/engine/terms';
-import { defaultPlan, exportPlanJson, importPlanJson, PlanError } from '../src/plan';
+import { defaultPlan, exportPlanJson, importPlanJson, PlanError, setCollege } from '../src/plan';
 import type { Catalog, Plan } from '../src/types';
 
 const DIR = path.join(__dirname, '../public/data/ucsc/2026-27/');
@@ -156,9 +156,34 @@ describe('credits and GE', () => {
   });
 });
 
+describe('college', () => {
+  it('places the first-year and core courses, and swaps them when the college changes', () => {
+    const p = plan();
+    setCollege(cat.index, p, 'crown');
+    expect(p.college).toBe('crown');
+    expect(p.placements).toEqual({ 'CRWN 1A': -1, 'CRWN 1': 0 });
+    p.placements['CRWN 1'] = 1; // moved by the student
+    setCollege(cat.index, p, 'cowell');
+    expect(p.placements).toEqual({ 'COWL 1A': -1, 'COWL 1': 1 });
+    delete p.placements['COWL 1A']; // removed by the student: stays removed
+    setCollege(cat.index, p, 'oakes');
+    expect(p.placements).toEqual({ 'OAKS 1': 1 });
+    setCollege(cat.index, p, undefined);
+    expect(p.college).toBeUndefined();
+    expect(p.placements).toEqual({});
+  });
+  it('counts the college core course for the CORE requirement', () => {
+    const p = plan();
+    setCollege(cat.index, p, 'merrill');
+    const ev = evaluate(cat, p);
+    expect(ev.ge.CORE).toEqual(['MERR 1']);
+    expect(ev.courseCredits).toBe(6); // MERR 1A (1) + MERR 1 (5)
+  });
+});
+
 describe('plan import/export', () => {
   it('round-trips through JSON', () => {
-    const p = plan({ name: 'Test', programs: [{ id: 'ee-minor', choices: { conc: 'Power and Energy' } }], placements: { 'MATH 19A': -1 },
+    const p = plan({ name: 'Test', college: 'kresge', programs: [{ id: 'ee-minor', choices: { conc: 'Power and Energy' } }], placements: { 'MATH 19A': -1 },
       custom: [{ code: 'X 1', title: 't', credits: 2, ge: ['PR'], upperDivision: false, assumedCredits: true }], exams: [{ exam: 'ap-statistics', score: 3 }], testOuts: [{ code: 'CSE 20', credits: 0 }] });
     expect(importPlanJson(exportPlanJson(p))).toEqual(p);
   });

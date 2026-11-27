@@ -2,6 +2,7 @@ import type { Catalog, ChoiceRequirement, Exam, Plan, Program } from '../types';
 import { chosenOption } from '../engine/evaluate';
 import { allCodes, courseInfo } from '../engine/courses';
 import { examRule, findExam, scoreRange, type ExamSummary } from '../engine/exams';
+import { findCollege, setCollege } from '../plan';
 import { h } from './dom';
 
 /** Applies a change to the plan and re-renders (and saves, inside the planner). */
@@ -37,6 +38,24 @@ export function programPicker(cat: Catalog, plan: Plan, change: Change) {
   };
   return h('div', null, section('major', 'Majors'), section('minor', 'Minors'),
     h('p', { class: 'muted small' }, `${cat.index.programs.length} programs available so far; more are being added.`));
+}
+
+// ---------- college ----------
+
+export function collegePicker(cat: Catalog, plan: Plan, change: Change) {
+  const cols = cat.index.colleges ?? [];
+  if (!cols.length) return null;
+  const cur = findCollege(cat.index, plan.college);
+  return h('div', null,
+    h('label', { class: 'row' }, 'College ', h('select', {
+      'aria-label': 'College',
+      onchange: (e: Event) => change(() => setCollege(cat.index, plan, (e.target as HTMLSelectElement).value || undefined)),
+    },
+      h('option', { value: '' }, 'No college / not sure yet'),
+      cols.map((c) => h('option', { value: c.id, selected: plan.college === c.id }, c.name)))),
+    h('p', { class: 'muted small' }, cur
+      ? `Adds ${cur.firstYear ? cur.firstYear + ' (summer before you start) and ' : ''}${cur.core} (college core course, first quarter). Changing your college swaps these courses.`
+      : 'Your college adds its summer first-year course and its core course to your plan.'));
 }
 
 // ---------- exams ----------

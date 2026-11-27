@@ -144,6 +144,15 @@ export interface ProgramRef {
   file: string;
 }
 
+export interface College {
+  id: string;
+  name: string;
+  /** College core course, taken in the first quarter; counts for the CORE requirement. */
+  core: string;
+  /** First-year course taken the summer before starting. */
+  firstYear?: string;
+}
+
 export interface CatalogIndex {
   school: string;
   schoolName: string;
@@ -153,6 +162,7 @@ export interface CatalogIndex {
   ge: GeArea[];
   examsFile: string;
   programs: ProgramRef[];
+  colleges?: College[];
   coursesFile: string;
   notes?: string[];
 }
@@ -199,6 +209,8 @@ export interface Plan {
   version: 3;
   name: string;
   catalog: { school: string; year: string };
+  /** College affiliation (College.id); optional. */
+  college?: string;
   programs: PlanProgram[];
   start: { term: string; year: number };
   summers: boolean;

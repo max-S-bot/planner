@@ -27,6 +27,36 @@ export function defaultPlan(index: CatalogIndex, now = new Date()): Plan {
   };
 }
 
+// ---------- college ----------
+
+export const findCollege = (index: CatalogIndex, id: string | undefined) => index.colleges?.find((c) => c.id === id);
+
+/**
+ * Set the plan's college. The new college's first-year course goes in the term before the start and its
+ * core course in the first term; if the previous college's courses were placed, the new ones take their terms.
+ */
+export function setCollege(index: CatalogIndex, plan: Plan, id: string | undefined) {
+  const old = findCollege(index, plan.college);
+  const next = findCollege(index, id);
+  const termOf = (code: string | undefined, dflt: number) => {
+    if (!code || !old) return dflt;
+    return plan.placements[code];
+  };
+  const firstYearTerm = old ? termOf(old.firstYear, -1) : -1;
+  const coreTerm = old ? termOf(old.core, 0) : 0;
+  if (old) {
+    if (old.firstYear) delete plan.placements[old.firstYear];
+    delete plan.placements[old.core];
+  }
+  if (next) {
+    plan.college = next.id;
+    if (next.firstYear && firstYearTerm !== undefined) plan.placements[next.firstYear] = firstYearTerm;
+    if (coreTerm !== undefined) plan.placements[next.core] = coreTerm;
+  } else {
+    delete plan.college;
+  }
+}
+
 // ---------- validation (used for localStorage and imported files) ----------
 
 export class PlanError extends Error {}
@@ -111,8 +141,10 @@ export function parsePlan(input: unknown): Plan {
     return { code: t.code, credits: t.credits };
   });
   need(isStrArr(r.manualGe), '"manualGe" must be a list of strings');
+  need(r.college === undefined || typeof r.college === 'string', '"college" must be a string');
   return {
     format: PLAN_FORMAT, version: PLAN_VERSION, name: r.name, catalog: { school: r.catalog.school, year: r.catalog.year },
+    ...(typeof r.college === 'string' ? { college: r.college } : {}),
     programs, start: { term: r.start.term, year: r.start.year }, summers: r.summers, termCount: r.termCount,
     lastCompleted: r.lastCompleted, placements, custom, geOverrides, prereqOverrides, exams, testOuts, manualGe: r.manualGe,
   };

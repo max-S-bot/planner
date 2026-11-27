@@ -46,7 +46,7 @@ export function courseInfo(cat: Catalog, plan: Plan, code: string): CourseInfo {
     title: c?.title ?? '(title not loaded)',
     credits: c?.credits ?? DEFAULT_CREDITS,
     prereqs: c?.prereqs ?? null,
-    ge: c?.ge ?? [],
+    ge: cat.index.colleges?.some((col) => col.core === code) ? [...new Set([...(c?.ge ?? []), 'CORE'])] : c?.ge ?? [],
     note: c?.note ?? '',
     prereqText: c?.prereqText ?? '',
     restriction: c?.restriction ?? '',

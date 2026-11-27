@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { loadCatalog } from '../src/catalog';
+import { courseInfo } from '../src/engine/courses';
 import type { Catalog, Plan } from '../src/types';
 import { showPlanner } from '../src/ui/planner';
 import { showWelcome } from '../src/ui/welcome';
@@ -40,6 +41,8 @@ describe('start screen', () => {
     expect(create.disabled).toBe(true);
 
     check('Applied Mathematics B.S.');
+    choose(document.querySelector<HTMLSelectElement>('select[aria-label="College"]')!, 'crown');
+    expect(document.getElementById('welcome')!.textContent).toContain('Adds CRWN 1A (summer before you start) and CRWN 1');
     choose(document.querySelector<HTMLSelectElement>('select[aria-label="Exam to add"]')!, 'ap-mathematics-calculus-bc');
     choose(document.querySelector<HTMLSelectElement>('select[aria-label="Score for AP Mathematics: Calculus BC"]')!, '4');
     expect(document.getElementById('welcome')!.textContent).toContain('8 credits · counts as MATH 11A, MATH 11B, MATH 19A, MATH 19B');
@@ -54,6 +57,8 @@ describe('start screen', () => {
     expect(opened!.programs.map((p) => p.id)).toEqual(['am-bs']);
     expect(opened!.exams).toEqual([{ exam: 'ap-mathematics-calculus-bc', score: 4 }]);
     expect(opened!.testOuts).toEqual([{ code: 'CSE 20', credits: 0 }]);
+    expect(opened!.college).toBe('crown');
+    expect(opened!.placements).toEqual({ 'CRWN 1A': -1, 'CRWN 1': 0 });
   });
 
   it('reports a bad plan file without leaving the start screen', async () => {
@@ -164,7 +169,7 @@ describe('planner', () => {
 
     choose(sel('Filter by GE area'), '*');
     const anyGe = listed();
-    expect(anyGe.every((c) => (cat.courses[c]?.ge ?? []).length > 0)).toBe(true);
+    expect(anyGe.every((c) => courseInfo(cat, basePlan(), c).ge.length > 0)).toBe(true);
     choose(sel('Filter by GE area'), 'CC');
 
     // Exclude subjects from the GE results, then undo one exclusion with its chip.

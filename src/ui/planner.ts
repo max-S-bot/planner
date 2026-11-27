@@ -6,7 +6,7 @@ import { allPrereqIssues, prereqGaps, type PrereqIssue } from '../engine/prereqs
 import { PRE_START, planTerms, preStartLabel, termLabel } from '../engine/terms';
 import { storePlan } from '../plan';
 import { $, h } from './dom';
-import { examEditor, programPicker, tagButtons, testOutEditor, toggle } from './shared';
+import { collegePicker, examEditor, programPicker, tagButtons, testOutEditor, toggle } from './shared';
 import { download } from './welcome';
 
 type Tab = 'bank' | 'req' | 'warn' | 'plan';
@@ -573,6 +573,7 @@ function planTab(body: HTMLElement, ev: Evaluation) {
     h('p', { class: 'muted small' }, 'Your plan is saved in this browser as you work. Export it to back it up or move it to another device. “Close plan” returns to the start screen, where you can continue this plan, start a new one, or open a file.')));
 
   body.append(h('details', { open: true }, h('summary', null, 'Programs'), programPicker(cat, plan, mutate)));
+  if (cat.index.colleges?.length) body.append(h('details', { open: true }, h('summary', null, 'College'), collegePicker(cat, plan, mutate)));
 
   body.append(h('details', { open: true }, h('summary', null, 'Progress so far'),
     h('label', { class: 'row' }, 'Last completed term ', h('select', {
