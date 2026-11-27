@@ -162,6 +162,11 @@ describe('planner', () => {
     expect(cc.length).toBeGreaterThan(5);
     expect(cc.every((c) => (cat.courses[c]?.ge ?? []).includes('CC'))).toBe(true);
 
+    choose(sel('Filter by GE area'), '*');
+    const anyGe = listed();
+    expect(anyGe.every((c) => (cat.courses[c]?.ge ?? []).length > 0)).toBe(true);
+    choose(sel('Filter by GE area'), 'CC');
+
     // Exclude subjects from the GE results, then undo one exclusion with its chip.
     const subjOf = (c: string) => c.split(' ')[0];
     const [first, second] = [...new Set(cc.map(subjOf))];

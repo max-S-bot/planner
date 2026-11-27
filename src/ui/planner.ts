@@ -316,7 +316,10 @@ function bankTab(body: HTMLElement, ev: Evaluation, iss: PrereqIssue[]) {
     const subj = c.code.split(' ')[0];
     if (f.subject && subj !== f.subject) return false;
     if (f.exclude.includes(subj)) return false;
-    if (f.ge && !geTags(cat, plan, c.code).includes(f.ge)) return false;
+    if (f.ge) {
+      const tags = geTags(cat, plan, c.code);
+      if (f.ge === '*' ? !tags.length : !tags.includes(f.ge)) return false;
+    }
     const n = courseNumber(c.code);
     if (min !== null && n < min) return false;
     if (max !== null && n > max) return false;
@@ -361,7 +364,8 @@ function facetControls() {
   });
   return h('div', { class: 'row facets' },
     h('select', { 'aria-label': 'Filter by GE area', onchange: set('ge') },
-      h('option', { value: '' }, 'Any GE'),
+      h('option', { value: '' }, 'GE: all courses (with or without)'),
+      h('option', { value: '*', selected: f.ge === '*' }, 'Any GE area'),
       cat.index.ge.map((g) => h('option', { value: g.code, selected: f.ge === g.code }, `${g.code} — ${g.name}`))),
     h('select', { 'aria-label': 'Filter by subject', onchange: set('subject') },
       h('option', { value: '' }, 'Any subject'),
