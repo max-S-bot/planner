@@ -52,12 +52,15 @@ describe('start screen', () => {
     to.value = 'cse  20';
     byText<HTMLButtonElement>('button', 'Add test-out').click();
 
+    check('Entry Level Writing Requirement already satisfied');
+
     byText<HTMLButtonElement>('button', 'Create plan').click();
     expect(opened).not.toBeNull();
     expect(opened!.programs.map((p) => p.id)).toEqual(['am-bs']);
     expect(opened!.exams).toEqual([{ exam: 'ap-mathematics-calculus-bc', score: 4 }]);
     expect(opened!.testOuts).toEqual([{ code: 'CSE 20', credits: 0 }]);
     expect(opened!.college).toBe('crown');
+    expect(opened!.manualGe).toEqual(['ELWR']);
     expect(opened!.placements).toEqual({ 'CRWN 1A': -1, 'CRWN 1': 0 });
   });
 
@@ -185,5 +188,16 @@ describe('planner', () => {
     byText<HTMLButtonElement>('#panel button', 'Clear').click();
     expect(sel('Filter by GE area').value).toBe('');
     expect(document.querySelector('#panel button[aria-label^="Stop excluding"]')).toBeNull();
+  });
+
+  it('marks ELWR satisfied from the Requirements tab', () => {
+    const plan = basePlan();
+    showPlanner(cat, plan, () => {});
+    byText<HTMLButtonElement>('#panel button', 'Mark satisfied (e.g. Directed Self-Placement)').click();
+    expect(plan.manualGe).toEqual(['ELWR']);
+    expect(document.getElementById('panel')!.textContent).toContain('Attained: Marked satisfied (e.g. Directed Self-Placement)');
+    byText<HTMLButtonElement>('#panel .tabs button', 'Plan').click();
+    const box = byText<HTMLLabelElement>('#panel label', 'Entry Level Writing Requirement already satisfied').querySelector('input')!;
+    expect(box.checked).toBe(true);
   });
 });

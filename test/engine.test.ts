@@ -150,6 +150,10 @@ describe('credits and GE', () => {
     expect(ge(4)).toEqual(['SPAN 4 (via AP Language and Culture: Spanish)']);
     expect(ge(3)).toEqual([]);
   });
+  it('marks ELWR satisfied without a course or exam (Directed Self-Placement)', () => {
+    const p = plan({ manualGe: ['ELWR'] });
+    expect(evaluate(cat, p, true).ge.ELWR).toEqual(['Marked satisfied (e.g. Directed Self-Placement)']); // counts as attained
+  });
   it('collects GE areas from courses, overrides, exams and manual entries', () => {
     const p = plan({ placements: { 'PHYS 5A': 2, 'ANTH 1': 0 }, custom: [{ code: 'ANTH 1', title: 'Intro', credits: 5, ge: ['CC'], upperDivision: false }],
       geOverrides: { 'PHYS 5A': ['SI'] }, exams: [{ exam: 'ap-statistics', score: 3 }], manualGe: ['TA'] });

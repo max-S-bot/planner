@@ -1,7 +1,7 @@
 import type { Catalog, Plan } from '../types';
 import { defaultPlan, exportPlanJson, importPlanJson, importWarnings, PlanError } from '../plan';
 import { h } from './dom';
-import { collegePicker, examEditor, programPicker, testOutEditor } from './shared';
+import { collegePicker, elwrToggle, examEditor, programPicker, testOutEditor } from './shared';
 
 interface WelcomeState {
   mode: 'choose' | 'new';
@@ -82,11 +82,13 @@ export function showWelcome(root: HTMLElement, cat: Catalog, stored: Plan | null
         h('label', null, 'Plan length ', h('select', { onchange: (e: Event) => change(() => { d.termCount = +(e.target as HTMLSelectElement).value; }) },
           [6, 9, 12, 15].map((n) => h('option', { value: n, selected: d.termCount === n }, `${n / 3} years (${n} terms)`))))),
       h('p', { class: 'muted small' }, 'Transfer students: pick a shorter plan and add earlier coursework as custom courses later.'),
-      h('h3', null, '4. Exam credit and test-outs (optional)'),
+      h('h3', null, '4. Exam credit, test-outs and writing requirement (optional)'),
       h('h4', null, 'AP exams'),
       examEditor(cat, d, change, st.pendingExam, render),
       h('h4', null, 'Test-outs'),
       testOutEditor(cat, d, change),
+      h('h4', null, 'Writing requirement'),
+      elwrToggle(cat, d, change),
       h('h3', null, '5. Name'),
       h('label', { class: 'row' }, 'Plan name ', h('input', { type: 'text', value: d.name, onchange: (e: Event) => { d.name = (e.target as HTMLInputElement).value.trim() || 'My plan'; } })),
       h('div', { class: 'row actions' },

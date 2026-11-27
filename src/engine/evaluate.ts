@@ -160,7 +160,7 @@ export function evaluate(cat: Catalog, plan: Plan, attainedOnly = false): Evalua
     // Course equivalencies bring their own GE areas (AP Spanish 5 -> SPAN 4 -> CC).
     equivalencyGe(cat, a.rule).forEach((x) => addGe(`${x.code} (via ${a.exam.name})`, x.ge));
   });
-  addGe('Satisfied otherwise (Setup)', plan.manualGe);
+  plan.manualGe.forEach((g) => addGe(g === 'ELWR' ? 'Marked satisfied (e.g. Directed Self-Placement)' : 'Marked satisfied (Plan tab)', [g]));
 
   return {
     done, programs, examCredits, courseCredits, total: examCredits + courseCredits, perTerm,

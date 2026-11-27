@@ -6,7 +6,7 @@ import { allPrereqIssues, prereqGaps, type PrereqIssue } from '../engine/prereqs
 import { PRE_START, planTerms, preStartLabel, termLabel } from '../engine/terms';
 import { storePlan } from '../plan';
 import { $, h } from './dom';
-import { collegePicker, examEditor, programPicker, tagButtons, testOutEditor, toggle } from './shared';
+import { collegePicker, elwrToggle, examEditor, programPicker, tagButtons, testOutEditor, toggle } from './shared';
 import { download } from './welcome';
 
 type Tab = 'bank' | 'req' | 'warn' | 'plan';
@@ -520,7 +520,8 @@ function reqTab(body: HTMLElement, ev: Evaluation, att: Evaluation) {
       const have = ev.ge[a.code] ?? [], ha = att.ge[a.code] ?? [];
       const st: Status = ha.length ? 'ok' : have.length ? 'pl' : 'no';
       return h('li', { class: st }, mark(st), h('div', null, h('b', null, `${a.code} — ${a.name}`),
-        h('div', { class: 'muted small' }, have.length ? (ha.length ? 'Attained: ' + ha.join(', ') : 'Planned: ' + have.join(', ')) : 'Tag a course (select it → GE tags)' + (a.credits ? `. ${a.credits} credits.` : '.'))));
+        h('div', { class: 'muted small' }, have.length ? (ha.length ? 'Attained: ' + ha.join(', ') : 'Planned: ' + have.join(', ')) : 'Tag a course (select it → GE tags)' + (a.credits ? `. ${a.credits} credits.` : '.')),
+        a.code === 'ELWR' && !have.length ? h('button', { class: 'small', onclick: () => mutate(() => { plan.manualGe = [...new Set([...plan.manualGe, 'ELWR'])]; }) }, 'Mark satisfied (e.g. Directed Self-Placement)') : null));
     })),
     h('p', { class: 'muted small' }, 'A course counts for an area only if it is tagged. ✓ = attained, ◐ = planned only, ○ = not met.')));
 }
@@ -605,6 +606,8 @@ function planTab(body: HTMLElement, ev: Evaluation) {
     examEditor(cat, plan, mutate, ui.pendingExam, render, ev.exams)));
   body.append(h('details', { open: true }, h('summary', null, 'Test-outs'),
     testOutEditor(cat, plan, mutate, ev.exams.redundantTestOuts)));
+
+  body.append(h('details', { open: true }, h('summary', null, 'Writing requirement'), elwrToggle(cat, plan, mutate)));
 
   body.append(h('details', { open: true }, h('summary', null, 'GE areas satisfied some other way'),
     tagButtons(cat, plan.manualGe, (t) => mutate(() => { plan.manualGe = toggle(plan.manualGe, t); })),

@@ -40,6 +40,22 @@ export function programPicker(cat: Catalog, plan: Plan, change: Change) {
     h('p', { class: 'muted small' }, `${cat.index.programs.length} programs available so far; more are being added.`));
 }
 
+// ---------- writing requirement ----------
+
+/** Checkbox for marking the Entry Level Writing Requirement satisfied without a course or exam. */
+export function elwrToggle(cat: Catalog, plan: Plan, change: Change) {
+  if (!cat.index.ge.some((g) => g.code === 'ELWR')) return null;
+  return h('div', null,
+    h('label', { class: 'row' }, h('input', {
+      type: 'checkbox', checked: plan.manualGe.includes('ELWR'),
+      onchange: (e: Event) => change(() => {
+        const on = (e.target as HTMLInputElement).checked;
+        plan.manualGe = on ? [...new Set([...plan.manualGe, 'ELWR'])] : plan.manualGe.filter((g) => g !== 'ELWR');
+      }),
+    }), ' Entry Level Writing Requirement already satisfied'),
+    h('p', { class: 'muted small' }, 'For example through Directed Self-Placement, which lets you satisfy it without an exam or a course. An AP English exam satisfies it too (add the exam instead).'));
+}
+
 // ---------- college ----------
 
 export function collegePicker(cat: Catalog, plan: Plan, change: Change) {
