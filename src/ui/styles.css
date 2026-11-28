@@ -99,3 +99,4 @@ body.dragging #dropbar{display:block}
 .other-testout{margin:6px 0}.other-testout summary{cursor:pointer;color:var(--accent)}
 .pill.draft{background:var(--warnbg);color:var(--warn);margin-left:6px}
 .reqs.nested{margin:6px 0 0;padding-left:4px;border-left:2px solid var(--line)}
+.howto{margin-bottom:10px}.howto ol{margin:6px 0 0;padding-left:1.4em}.howto li{margin:2px 0}kbd{font:inherit;font-size:.9em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--panel)}
