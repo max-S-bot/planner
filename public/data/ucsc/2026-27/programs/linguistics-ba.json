@@ -126,6 +126,21 @@
    "courses": [
     "LING 195"
    ]
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minUpper": 10,
+   "minUpperCredits": 50,
+   "match": [
+    {
+     "subject": "LING"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: Students in the linguistics major are required to complete a minimum of 10 upper-division courses (50 upper-division credits) in linguistics and related disciplines, including seven named courses in linguistics:"
   }
  ],
  "unchecked": [

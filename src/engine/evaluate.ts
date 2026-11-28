@@ -1,5 +1,5 @@
-import type { Catalog, ChoiceRequirement, Plan, Program, Requirement } from '../types';
-import { allCodes, courseInfo, matches } from './courses';
+import type { Catalog, ChoiceRequirement, CountRequirement, Plan, Program, Requirement } from '../types';
+import { allCodes, courseInfo, matches, takeTerms } from './courses';
 import { equivalencyGe, examSummary, type ExamSummary } from './exams';
 import { inPlan, isCompleted } from './terms';
 
@@ -22,6 +22,8 @@ export interface ReqResult {
   count: number;
   /** group: results of the sub-requirements. */
   children?: ReqResult[];
+  /** count: what was counted (after the lower-division limit). */
+  tally?: { courses: number; credits: number; upper: number; upperCredits: number; lower: number; lowerDropped: number };
 }
 
 export interface ProgramResult {
@@ -33,6 +35,8 @@ export interface ProgramResult {
 
 export interface Evaluation {
   done: Set<string>;
+  /** Times each completed/planned course is taken (repeatable courses can be taken more than once). */
+  takes: Record<string, number>;
   programs: ProgramResult[];
   examCredits: number;
   courseCredits: number;
@@ -75,7 +79,11 @@ export function eligibleCodes(cat: Catalog, plan: Plan, req: Simple): string[] {
   return [...set];
 }
 
-function evalRequirement(cat: Catalog, plan: Plan, programId: string, req: Requirement, done: Set<string>, used: Set<string>): ReqResult {
+/** Evaluation context shared by a program's requirements. */
+interface Ctx { done: Set<string>; takes: Record<string, number>; used: Set<string> }
+
+function evalRequirement(cat: Catalog, plan: Plan, programId: string, req: Requirement, ctx: Ctx): ReqResult {
+  const { done, used } = ctx;
   let effective: Simple;
   let chosen: string | undefined;
   if (req.kind === 'choice') {
@@ -86,7 +94,7 @@ function evalRequirement(cat: Catalog, plan: Plan, programId: string, req: Requi
   const base = { req, effective, chosen, used: [] as string[], missing: [] as string[], have: [] as string[], count: 0 };
   switch (effective.kind) {
     case 'group': {
-      const children = effective.requirements.map((r) => evalRequirement(cat, plan, programId, r, done, used));
+      const children = effective.requirements.map((r) => evalRequirement(cat, plan, programId, r, ctx));
       return { ...base, ok: children.every((c) => c.ok), used: [...new Set(children.flatMap((c) => c.used))], children };
     }
     case 'oneOf': {
@@ -100,10 +108,15 @@ function evalRequirement(cat: Catalog, plan: Plan, programId: string, req: Requi
       return { ...base, ok: false, have: best.filter((c) => done.has(c)), missing: best.filter((c) => !done.has(c)) };
     }
     case 'allOf': {
-      const have = effective.courses.filter((c) => done.has(c));
-      have.forEach((c) => used.add(c));
-      return { ...base, ok: have.length === effective.courses.length, used: have, have, missing: effective.courses.filter((c) => !done.has(c)) };
+      // A course required more than once counts only when it's taken that many times.
+      const times = effective.times ?? {};
+      const enough = (c: string) => done.has(c) && (ctx.takes[c] ?? 1) >= (times[c] ?? 1);
+      const have = effective.courses.filter(enough);
+      effective.courses.filter((c) => done.has(c)).forEach((c) => used.add(c));
+      return { ...base, ok: have.length === effective.courses.length, used: have, have, missing: effective.courses.filter((c) => !enough(c)) };
     }
+    case 'count':
+      return evalCount(cat, plan, base, effective, ctx);
     case 'pick': {
       const take = eligibleCodes(cat, plan, effective).filter((c) => done.has(c) && !used.has(c)).slice(0, effective.count);
       take.forEach((c) => used.add(c));
@@ -124,9 +137,38 @@ export const MANUAL_LABEL: Record<string, string> = {
   AHI: 'Marked satisfied (e.g. high school U.S. history and government)',
 };
 
-export function evaluateProgram(cat: Catalog, plan: Plan, program: Program, done: Set<string>): ProgramResult {
-  const used = new Set<string>();
-  const results = program.requirements.map((r) => evalRequirement(cat, plan, program.id, r, done, used));
+/**
+ * A count rule: limits over the courses in its pool/matchers, or (with neither) over everything the
+ * program's other requirements counted (`ctx.used` when it runs). It doesn't consume courses.
+ */
+function evalCount(cat: Catalog, plan: Plan, base: Omit<ReqResult, 'ok'>, req: CountRequirement, ctx: Ctx): ReqResult {
+  const scoped = req.pool?.length || req.match?.length;
+  const candidates = [...new Set([
+    ...(scoped ? eligibleCodes(cat, plan, req).filter((c) => ctx.done.has(c)) : []),
+    ...(!scoped || req.withProgramCourses ? ctx.used : []),
+  ])];
+  const info = candidates.map((c) => courseInfo(cat, plan, c));
+  const upper = info.filter((i) => i.upperDivision);
+  const lowerAll = info.filter((i) => !i.upperDivision);
+  const lower = req.maxLower === undefined ? lowerAll : lowerAll.slice(0, req.maxLower);
+  const counted = [...upper, ...lower];
+  const sum = (xs: typeof info) => xs.reduce((a, i) => a + i.credits, 0);
+  const tally = { courses: counted.length, credits: sum(counted), upper: upper.length, upperCredits: sum(upper), lower: lower.length, lowerDropped: lowerAll.length - lower.length };
+  const ok = (req.minCourses === undefined || tally.courses >= req.minCourses)
+    && (req.minCredits === undefined || tally.credits >= req.minCredits)
+    && (req.minUpper === undefined || tally.upper >= req.minUpper)
+    && (req.minUpperCredits === undefined || tally.upperCredits >= req.minUpperCredits);
+  return { ...base, ok, used: counted.map((i) => i.code), count: tally.courses, tally };
+}
+
+const isCount = (r: Requirement) => r.kind === 'count';
+
+export function evaluateProgram(cat: Catalog, plan: Plan, program: Program, done: Set<string>, takes: Record<string, number> = {}): ProgramResult {
+  const ctx: Ctx = { done, takes, used: new Set<string>() };
+  // Count rules run last, over everything the other requirements counted.
+  const results: ReqResult[] = new Array(program.requirements.length);
+  program.requirements.forEach((r, i) => { if (!isCount(r)) results[i] = evalRequirement(cat, plan, program.id, r, ctx); });
+  program.requirements.forEach((r, i) => { if (isCount(r)) results[i] = evalRequirement(cat, plan, program.id, r, ctx); });
   const ud = new Set<string>();
   results.forEach((r) => {
     if (r.req.upperDivision || r.effective.upperDivision) {
@@ -146,23 +188,30 @@ export function evaluate(cat: Catalog, plan: Plan, attainedOnly = false): Evalua
   const covered = exams.covered;
   const placed = Object.entries(plan.placements).filter(([, t]) => inScope(t)).map(([c]) => c);
   const done = new Set([...placed, ...covered]);
+  // Each take of a repeatable course counts (credits, per-term load, "take twice" requirements).
+  const takes: Record<string, number> = {};
+  covered.forEach((c) => { takes[c] = 1; });
+  const takeList: [string, number][] = [];
+  for (const code of placed) {
+    for (const t of takeTerms(plan, code)) if (inScope(t)) takeList.push([code, t]);
+  }
+  takeList.forEach(([c]) => { takes[c] = (takes[c] ?? 0) + 1; });
 
   const programs = plan.programs
     .map((pp) => cat.programs[pp.id])
     .filter((p): p is Program => !!p)
-    .map((p) => evaluateProgram(cat, plan, p, done));
+    .map((p) => evaluateProgram(cat, plan, p, done, takes));
 
   const examCredits = exams.credits;
 
   let courseCredits = 0;
   const perTerm: Record<number, number> = {};
   const assumedCredits: string[] = [];
-  for (const code of placed) {
+  for (const [code, t] of takeList) {
     const info = courseInfo(cat, plan, code);
     courseCredits += info.credits;
-    const t = plan.placements[code];
     perTerm[t] = (perTerm[t] ?? 0) + info.credits;
-    if (info.assumedCredits) assumedCredits.push(code);
+    if (info.assumedCredits && !assumedCredits.includes(code)) assumedCredits.push(code);
   }
 
   const ge: Record<string, string[]> = {};
@@ -178,7 +227,7 @@ export function evaluate(cat: Catalog, plan: Plan, attainedOnly = false): Evalua
   plan.manualGe.forEach((g) => addGe(MANUAL_LABEL[g] ?? 'Marked satisfied (Plan tab)', [g]));
 
   return {
-    done, programs, examCredits, courseCredits, total: examCredits + courseCredits, perTerm,
+    done, takes, programs, examCredits, courseCredits, total: examCredits + courseCredits, perTerm,
     assumedCredits, exams, ge, ud: upperDivisionCheck(cat, plan, programs),
   };
 }

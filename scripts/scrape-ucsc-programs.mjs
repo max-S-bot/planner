@@ -56,6 +56,11 @@ if (args.includes('--crawl-only')) process.exit(0);
 
 // ---------- generate ----------
 const { parseProgramPage, programCodes } = await import('./lib/ucsc-program-parser.mjs');
+const { extractCountRules, homeSubjects } = await import('./lib/ucsc-count-rules.mjs');
+// Subject code -> name slug, from the course scraper's cached subject pages ("his-history.html").
+const SUBJECT_NAMES = Object.fromEntries(fs.readdirSync(path.join(ROOT, '.cache/catalog', SEGMENT))
+  .map((f) => /^([a-z]+)-([a-z0-9-]+)\.html$/.exec(f)).filter(Boolean).map((m) => [m[1].toUpperCase(), m[2]]));
+let countPrograms = 0, countSkipped = 0;
 const OUT = path.join(ROOT, 'public/data/ucsc', YEAR);
 const INDEX = path.join(OUT, 'index.json');
 const courses = JSON.parse(fs.readFileSync(path.join(OUT, 'courses.json'), 'utf8'));
@@ -74,6 +79,22 @@ let unknownTotal = 0;
 for (const p of programs) {
   const url = 'https://catalog.ucsc.edu' + p.path;
   const { program, flags } = parseProgramPage(p.html, { id: p.slug, url, type: p.type, division: p.division, department: p.department ?? undefined });
+  // Program-wide numeric rules from the prose ("a minimum of 12 courses, no more than four lower-division").
+  const counts = extractCountRules(program.prose);
+  if (counts.rule) {
+    const subjects = homeSubjects([...programCodes(program.requirements)], p.department ?? '', SUBJECT_NAMES);
+    program.requirements.push({
+      id: 'count', label: 'Overall course and credit totals', kind: 'count', unverified: true, ...counts.rule,
+      ...(subjects.length ? { match: subjects.map((subject) => ({ subject })), withProgramCourses: true } : {}),
+      note: 'Read from the catalog text: ' + counts.used.join(' '),
+    });
+    // The disclaimer lines these came from are now (partly) checked.
+    if (program.unchecked) program.unchecked = program.unchecked.map((u) => counts.used.some((s) => u.includes(s)) ? 'Checked as a count: ' + u : u);
+    flags.push(`count rule: ${JSON.stringify(counts.rule)}${subjects.length ? ' over ' + subjects.join('/') + ' + program courses' : ' over program courses'}`);
+    countPrograms++;
+  }
+  counts.skipped.forEach((s) => flags.push(`count sentence skipped: «${s.slice(0, 140)}»`));
+  countSkipped += counts.skipped.length;
   const unknown = [...programCodes(program.requirements)].filter((c) => !courses[c]);
   if (unknown.length) { flags.push(`unknown course codes: ${unknown.join(', ')}`); unknownTotal += unknown.length; }
   for (const f of flags) { const k = f.replace(/".*?"|\(.*?\)|:.*$/g, '').trim(); flagCounts[k] = (flagCounts[k] ?? 0) + 1; }
@@ -132,6 +153,7 @@ const majors = refs.filter((r) => r.type === 'major').length;
 const summary = [
   `UCSC ${YEAR}: ${refs.length} programs (${majors} majors, ${refs.length - majors} minors); ${refs.filter((r) => r.status === 'reviewed').length} reviewed`,
   `Unknown course codes referenced: ${unknownTotal}`,
+  `Count rules: ${countPrograms} programs; ${countSkipped} numeric sentences skipped`,
   'Flags by type:', ...Object.entries(flagCounts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `  ${v}\t${k}`),
   'Generated vs hand-reviewed (course codes):', ...compare.map((c) => '  ' + c),
 ];

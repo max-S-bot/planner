@@ -146,6 +146,20 @@
      ]
     }
    }
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minCourses": 11,
+   "match": [
+    {
+     "subject": "SOCY"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: Sociology majors are required to take a total of 11 courses (two lower-division courses in preparation for the major, two prescribed lower-division core courses, two prescribed upper-division core courses, and five upper-division electives)."
   }
  ],
  "unchecked": [

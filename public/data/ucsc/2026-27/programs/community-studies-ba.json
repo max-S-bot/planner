@@ -210,6 +210,20 @@
     "CMMU 195B",
     "CMMU 195C"
    ]
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minCourses": 11,
+   "match": [
+    {
+     "subject": "CMMU"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: Community studies majors are required to take a total of 11 courses (one lower-division course in preparation for the major;"
   }
  ],
  "unchecked": [

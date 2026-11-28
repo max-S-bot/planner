@@ -71,7 +71,10 @@
    "kind": "allOf",
    "courses": [
     "THEA 50"
-   ]
+   ],
+   "times": {
+    "THEA 50": 3
+   }
   },
   {
    "id": "r5",

@@ -77,6 +77,15 @@ describe('transcript import', () => {
     expect(notes.join(' ')).toContain('Major: undeclared');
   });
 
+  it('keeps a passed retake of a repeatable course as another take', () => {
+    const html = transcript(term('2026 Fall Quarter', ['Stevenson College'], [['CRSN', '55', 'Practicum', '2.00', '2.00', 'P', '0']])
+      + term('2027 Winter Quarter', ['Stevenson College'], [['CRSN', '55', 'Practicum', '2.00', '0.00', '', '0'], ['MATH', '19A', 'Calculus', '5.00', '0.00', '', '0']]));
+    const { plan, notes } = transcriptToPlan(cat, parseTranscript(html), defaultPlan(cat.index), new Date(2027, 1, 1).getTime());
+    expect(plan.placements['CRSN 55']).toBe(0);
+    expect(plan.extraPlacements).toEqual({ 'CRSN 55': [1] });
+    expect(notes.join(' ')).toContain('Taken more than once (repeatable for credit): CRSN 55');
+  });
+
   it('rejects files that are not transcripts', () => {
     expect(() => parseTranscript('<html><body><p>hello</p></body></html>')).toThrow(TranscriptError);
   });

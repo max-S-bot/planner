@@ -60,10 +60,27 @@
      "LALS 100L"
     ]
    ]
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minCourses": 12,
+   "match": [
+    {
+     "subject": "LALS"
+    },
+    {
+     "subject": "SOCY"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: A minimum of 12 courses and one lab are required for the Latin American and Latino studies (LALS) and sociology combined B.A."
   }
  ],
  "unchecked": [
-  "A minimum of 12 courses and one lab are required for the Latin American and Latino studies (LALS) and sociology combined B.A. Students considering a double major or major/minor plan with the combined major in LALS and sociology should contact the LALS under…",
+  "Checked as a count: A minimum of 12 courses and one lab are required for the Latin American and Latino studies (LALS) and sociology combined B.A. Students considering a double major or major/minor plan with the combined major in LALS and sociology should contact the LALS under…",
   "Four Upper-Division Elective Courses: Choose two 5-credit upper-division LALS electives (numbered 101-190) and two 5-credit upper-division sociology electives (numbered 110-189)."
  ],
  "prose": "A minimum of 12 courses and one lab are required for the Latin American and Latino studies (LALS) and sociology combined B.A. Students considering a double major or major/minor plan with the combined major in LALS and sociology should contact the LALS undergraduate advisor to discuss their options.\nLower-Division Requirements\nOne LALS Introductory course\nTwo courses chosen from:\nUpper-Division Requirements\nLALS and sociology combined majors take four upper-division core courses and one writing lab, four 5-credit upper-division electives (two in LALS and two in sociology), and one senior seminar exit requirement in LALS or sociology.\nUpper-Division Core Courses\nFour Upper-Division Elective Courses\nChoose two 5-credit upper-division LALS electives (numbered 101-190) and two 5-credit upper-division sociology electives (numbered 110-189).\nDisciplinary Communication (DC) Requirement\nStudents of every major must satisfy a disciplinary communication (DC) requirement. The DC requirement for the LALS and sociology combined B.A. is met by completing:\nComprehensive Requirement\nStudents satisfy the Comprehensive Requirement by completing either an LALS Senior Seminar (LALS 194 A-Z, excluding L) and LALS 194L , or complete SOCY 196S . Topics in SOCY 196S vary. Students interested in the SOCY 196S option will need to apply in advance ."

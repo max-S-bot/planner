@@ -11,6 +11,16 @@ AM degree planner (kept in `reference/` for comparison).
 - Credit-load warnings (`src/engine/load.ts`): a planned term above `termLoad.max` (19) or, for regular
   terms with courses, below `termLoad.min` (12, full-time) is flagged on the timeline and the Warnings tab.
   Nothing is blocked; students can acknowledge a warning (`plan.loadOverrides`, keyed by term index).
+- `count` requirements: program-wide numeric rules ("a minimum of 12 courses, no more than four
+  lower-division", "25 upper-division credits"), read from each program's prose by
+  `scripts/lib/ucsc-count-rules.mjs` (conservative regexes; skipped sentences are listed in the
+  generator report). They count the program's home subjects plus courses its other requirements use.
+- Repeatable courses (`repeatable` in courses.json, from "Repeatable for credit") can be taken in more
+  than one term: `placements` holds the first take, `extraPlacements` the rest. `allOf.times`
+  ("take CRSN 55 twice") needs that many takes.
+- Exams: AP and IB Higher Level (scores 5–7 earn credit; Standard Level earns none, so it isn't listed),
+  plus the IB Diploma (30+ adds 6 credits), all from `scripts/ucsc-ap-chart.mjs`. The same subject on
+  AP and IB (`Exam.subject`) awards units once.
 - Completed terms aren't chosen by hand: `inferLastCompleted` (`src/engine/terms.ts`) compares today's
   date with approximate term end dates (`terms.ends` in the catalog index, "MM-DD") whenever a plan is
   opened or changed. Courses in ended terms count as attained.

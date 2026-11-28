@@ -177,6 +177,7 @@ export function examAwardText(cat: Catalog, exam: Exam, score: number): string {
 }
 
 const examTypes = (cat: Catalog) => [...new Set(cat.exams.exams.map((e) => e.type))];
+const TYPE_LABEL: Record<string, string> = { AP: 'Advanced Placement (AP)', 'IB HL': 'IB Higher Level', 'IB Diploma': 'IB Diploma' };
 
 /**
  * Lists the plan's exams with editable scores, plus a control to add one.
@@ -192,6 +193,7 @@ export function examEditor(cat: Catalog, plan: Plan, change: Change, pending: { 
     const a = summary?.awarded.find((x) => x.entry === entry);
     const notes: string[] = [];
     if (a?.forfeitedBy.length) notes.push(`Forfeited: ${a.forfeitedBy.join(', ')} is in your plan, and taking a course you have exam credit for cancels this exam’s credit.`);
+    if (a?.duplicateOf) notes.push(`No credits: same subject as ${a.duplicateOf}, and credit isn’t given twice. Its course and GE credit still count.`);
     if (a && exam.capGroup && summary?.capped[exam.capGroup]) notes.push(`Subject-area cap: ${a.credits} of ${a.rule?.credits ?? 0} credits counted.`);
     return h('li', { class: 'erow' },
       h('div', null, h('b', null, exam.name),
@@ -205,25 +207,42 @@ export function examEditor(cat: Catalog, plan: Plan, change: Change, pending: { 
   const taken = new Set(plan.exams.map((e) => e.exam));
   const types = examTypes(cat);
   const pendingExam = pending.exam ? findExam(cat, pending.exam) : undefined;
-  const add = h('div', { class: 'addc' },
-    h('select', {
-      'aria-label': 'Exam to add',
-      onchange: (e: Event) => { pending.exam = (e.target as HTMLSelectElement).value; pending.score = ''; rerender(); },
-    },
-      h('option', { value: '' }, 'Add an exam…'),
-      types.map((t) => h('optgroup', { label: t }, cat.exams.exams.filter((e) => e.type === t && !taken.has(e.id))
-        .map((e) => h('option', { value: e.id, selected: pending.exam === e.id }, e.name))))),
-    pendingExam ? scoreSelect(cat, pendingExam, pending.score, (s) => { pending.score = s; rerender(); }, 'Score for ' + pendingExam.name) : null,
-    h('button', {
-      type: 'button', class: 'addb', disabled: !(pendingExam && pending.score !== ''),
-      onclick: () => { const entry = { exam: pending.exam, score: pending.score as number }; pending.exam = ''; pending.score = ''; change(() => { plan.exams.push(entry); }); },
-    }, 'Add'),
-    pendingExam && pending.score !== '' ? h('div', { class: 'small muted', style: 'flex-basis:100%' }, examAwardText(cat, pendingExam, pending.score)) : null);
+  // One "add" row per exam family (AP, IB): its own dropdown, with the score and Add button shown
+  // in the row of the exam being added.
+  const family = (type: string) => (type.startsWith('IB') ? 'IB' : type);
+  const families = [...new Set(types.map(family))];
+  const FAMILY_LABEL: Record<string, string> = { AP: 'AP exam', IB: 'IB exam' };
+  const addRow = (fam: string) => {
+    const mine = !!pendingExam && family(pendingExam.type) === fam;
+    const famTypes = types.filter((t) => family(t) === fam);
+    const options = (t: string) => cat.exams.exams.filter((e) => e.type === t && !taken.has(e.id))
+      .map((e) => h('option', { value: e.id, selected: pending.exam === e.id }, e.name));
+    const label = FAMILY_LABEL[fam] ?? `${fam} exam`;
+    return h('div', { class: 'addc' },
+      h('select', {
+        'aria-label': `${label} to add`,
+        onchange: (e: Event) => { pending.exam = (e.target as HTMLSelectElement).value; pending.score = ''; rerender(); },
+      },
+        h('option', { value: '', selected: !mine }, `Add an ${label}…`),
+        // A family with several types (IB Higher Level, IB Diploma) keeps them as groups.
+        famTypes.length > 1 ? famTypes.map((t) => h('optgroup', { label: TYPE_LABEL[t] ?? t }, options(t))) : options(famTypes[0])),
+      mine ? scoreSelect(cat, pendingExam!, pending.score, (sc) => { pending.score = sc; rerender(); }, 'Score for ' + pendingExam!.name) : null,
+      mine ? h('button', {
+        type: 'button', class: 'addb', disabled: pending.score === '',
+        onclick: () => { const entry = { exam: pending.exam, score: pending.score as number }; pending.exam = ''; pending.score = ''; change(() => { plan.exams.push(entry); }); },
+      }, 'Add') : null,
+      mine && pending.score !== '' ? h('div', { class: 'small muted', style: 'flex-basis:100%' }, examAwardText(cat, pendingExam!, pending.score)) : null);
+  };
+  const add = h('div', null, families.map(addRow));
 
   const src = cat.exams;
+  const hasIb = types.some((t) => t.startsWith('IB'));
   return h('div', null,
     rows.length ? h('ul', { class: 'exams' }, rows) : h('p', { class: 'muted small' }, 'No exams added.'),
     add,
+    hasIb ? h('p', { class: 'small ibnote' }, h('b', null, 'IB: '),
+      'UC grants credit only for IB Higher Level exams with a score of 5, 6 or 7, so only HL exams are listed; Standard Level exams earn no credit. ',
+      'An IB Diploma score of 30 or higher adds 6 credits. Credit isn’t given twice for the same subject on AP and IB.') : null,
     h('p', { class: 'muted small' },
       `Credit rules from ${cat.index.schoolName}’s ${src.chartYear ?? ''} exam credit chart`,
       src.source ? [' (', h('a', { href: src.source, target: '_blank', rel: 'noopener' }, 'source'), ')'] : null,

@@ -86,10 +86,27 @@
     "PHIL 118"
    ],
    "unverified": true
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minCourses": 7,
+   "match": [
+    {
+     "subject": "HIS"
+    },
+    {
+     "subject": "LIT"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: The ancient studies minor requires a minimum of seven courses:"
   }
  ],
  "unchecked": [
-  "The ancient studies minor requires a minimum of seven courses: two lower-division ancient Greek or Latin language courses (or equivalent), and five 5-credit upper-division courses (minimum of 25 upper-division credits). Students are allowed to complete up t…"
+  "Checked as a count: The ancient studies minor requires a minimum of seven courses: two lower-division ancient Greek or Latin language courses (or equivalent), and five 5-credit upper-division courses (minimum of 25 upper-division credits). Students are allowed to complete up t…"
  ],
  "prose": "The ancient studies minor requires a minimum of seven courses: two lower-division ancient Greek or Latin language courses (or equivalent), and five 5-credit upper-division courses (minimum of 25 upper-division credits). Students are allowed to complete up to two of their minor courses for pass/no pass grades.\nLower-Division Courses\nA minor in ancient studies requires the lower-division sequence in elementary Greek or Latin language (or equivalent):\nStudents with prior knowledge of ancient Greek or Latin are advised to consult with the ancient studies faculty to determine if they have satisfied any of the elementary language course requirements.\nUpper-Division Courses\nChoose one of the following courses:\nReading proficiency in ancient Greek or Latin required for these courses. LIT 184A should be taken after GREE 2 , and LIT 186A should be taken after LATN 2 .\nPlus any four of the upper-division courses listed below"
 }

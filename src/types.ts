@@ -29,6 +29,8 @@ export interface Course {
   level?: 'lower' | 'upper' | 'graduate';
   /** Came from the catalog scraper (scripts/scrape-ucsc-courses.mjs). */
   scraped?: boolean;
+  /** "Repeatable for credit": the course can be placed in more than one term. */
+  repeatable?: boolean;
 }
 
 /** Matches courses by subject and number range rather than by listing them. */
@@ -76,6 +78,27 @@ export interface CreditsRequirement extends RequirementBase {
 export interface AllOfRequirement extends RequirementBase {
   kind: 'allOf';
   courses: string[];
+  /** Courses that must be taken more than once (e.g. "take CRSN 55 twice": { "CRSN 55": 2 }). */
+  times?: Record<string, number>;
+}
+
+/**
+ * Numeric limits over a set of courses, e.g. "a minimum of 12 history courses, at least 8
+ * upper-division, no more than 4 lower-division". Courses come from `pool`/`match`, or with neither,
+ * from everything the program's other requirements counted. Doesn't consume courses.
+ */
+export interface CountRequirement extends RequirementBase {
+  kind: 'count';
+  pool?: string[];
+  match?: CourseMatcher[];
+  minCourses?: number;
+  minCredits?: number;
+  minUpper?: number;
+  minUpperCredits?: number;
+  /** At most this many lower-division courses count toward `minCourses` / `minCredits`. */
+  maxLower?: number;
+  /** Also count every course the program's other requirements counted (with `pool`/`match`). */
+  withProgramCourses?: boolean;
 }
 
 /** All of the sub-requirements must be met (e.g. one concentration's requirements). */
@@ -95,6 +118,7 @@ export type Requirement =
   | PickRequirement
   | CreditsRequirement
   | AllOfRequirement
+  | CountRequirement
   | GroupRequirement
   | ChoiceRequirement;
 
@@ -143,6 +167,8 @@ export interface Exam {
   rules: ExamRule[];
   /** Exams sharing a cap group have their combined credits capped (see ExamChart.caps). */
   capGroup?: string;
+  /** Exams of one subject on different exam types (AP Biology, IB HL Biology) award units only once. */
+  subject?: string;
   note?: string;
 }
 
@@ -255,6 +281,8 @@ export interface Plan {
   prereqOverrides: Record<string, boolean>;
   /** Term index → credit-load warning acknowledged (approved overload or intentional light term). */
   loadOverrides?: Record<string, boolean>;
+  /** Repeatable courses taken again: code → term indices of the extra takes (`placements` holds the first). */
+  extraPlacements?: Record<string, number[]>;
   exams: PlanExam[];
   /** Courses tested out of or waived: count as completed before the plan starts. */
   testOuts: TestOut[];

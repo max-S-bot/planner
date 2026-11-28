@@ -11,7 +11,7 @@
 //   "…Entry Level Writing Requirement" then ["Status:", "Completed"] -> a milestone
 //
 // Parsing happens in the browser; nothing is uploaded. The student's name and ID are not read.
-import { addProgram, UNDECLARED } from './plan';
+import { addProgram, addTake, removeTake, UNDECLARED } from './plan';
 import type { Catalog, Plan } from './types';
 import { inferLastCompleted, PRE_START } from './engine/terms';
 
@@ -163,24 +163,28 @@ export function transcriptToPlan(cat: Catalog, tr: Transcript, base: Plan, now: 
   plan.custom = [];
   const skipped: string[] = [];
   const unknown: string[] = [];
+  const repeats: string[] = [];
   for (const x of terms) {
     const idx = indexOf(x);
     for (const c of x.courses) {
       if (isFailing(c)) { skipped.push(`${c.code} (${c.grade}, ${x.name} ${x.year})`); continue; }
-      plan.placements[c.code] = idx;
+      // A repeatable course taken again is another take; any other retake replaces the earlier attempt.
+      if (plan.placements[c.code] !== undefined && cat.courses[c.code]?.repeatable) { addTake(plan, c.code, idx); repeats.push(c.code); }
+      else { removeTake(plan, c.code, plan.placements[c.code]); plan.placements[c.code] = idx; }
       if (!cat.courses[c.code] && !plan.custom.some((u) => u.code === c.code)) {
         unknown.push(c.code);
         plan.custom.push({ code: c.code, title: c.title || '(no title)', credits: c.attempted, ge: [], upperDivision: /^\d+/.test(c.code.split(' ')[1]) && parseInt(c.code.split(' ')[1]) >= 100 });
       }
     }
   }
-  const maxIdx = Math.max(...Object.values(plan.placements));
+  const maxIdx = Math.max(...Object.values(plan.placements), ...Object.values(plan.extraPlacements ?? {}).flat());
   if (maxIdx >= plan.termCount) plan.termCount = Math.ceil((maxIdx + 1) / 3) * 3;
   plan.lastCompleted = inferLastCompleted(cat, plan, now);
   const n = Object.keys(plan.placements).length;
   const nDone = Object.values(plan.placements).filter((i) => i <= plan.lastCompleted).length;
   notes.push(`Imported ${n} course${n === 1 ? '' : 's'}: ${nDone} completed, ${n - nDone} in progress. Starting ${plan.start.term} ${plan.start.year}.`);
   if (skipped.length) notes.push(`Not imported (no credit earned): ${skipped.join(', ')}.`);
+  if (repeats.length) notes.push(`Taken more than once (repeatable for credit): ${[...new Set(repeats)].join(', ')}.`);
   if (unknown.length) notes.push(`Not in this catalog, added as custom courses: ${unknown.join(', ')}. Set their GE tags in the planner if they carry any.`);
 
   // College and programs, from the most recent term that lists any.

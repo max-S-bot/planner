@@ -72,7 +72,7 @@ function toCourse(raw, report) {
   const ge = [...new Set(raw.ge.map(GE_AREA))];
   if (ge.length) c.ge = ge;
   if (raw.ge.some((g) => /-/.test(g))) notes.push(`GE: ${raw.ge.join(', ')}.`);
-  if (raw.repeatable) notes.push('Repeatable for credit.');
+  if (raw.repeatable) { notes.push('Repeatable for credit.'); c.repeatable = true; }
   if (raw.crossListed) notes.push(`Cross-listed: ${raw.crossListed}.`);
   c.level = raw.level;
   if (notes.length) c.note = notes.join(' ');

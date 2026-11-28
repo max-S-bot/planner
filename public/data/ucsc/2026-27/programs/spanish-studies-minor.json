@@ -236,6 +236,23 @@
      "SPAN 155"
     ]
    ]
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minUpperCredits": 25,
+   "match": [
+    {
+     "subject": "LIT"
+    },
+    {
+     "subject": "SPAN"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: There are a total of 25 upper-division credits required for the Spanish studies minor."
   }
  ],
  "prose": "Complete the following courses. Courses may be taken for a letter grade or Pass/No Pass.\nLower-Division Courses\nEither six courses in the regular track\nOr equivalent proficiency. SPAN 5M may substitute for SPAN 5 .\nOr three courses in the Spanish for Heritage Speakers (SPHS) track\nor equivalent proficiency\nPlus the following course\nUpper-Division Courses\nThere are a total of 25 upper-division credits required for the Spanish studies minor. Four required Spanish studies core courses (20 credits total), in addition to one upper-division Spanish studies elective course (5 credits total):\nLiterature (5 credits)\nChoose one of the following courses:\nSpanish Studies (5 credits)\nLinguistics (5 credits)\nSpanish Language (5 credits)\nChoose one of the following courses:\nSpanish Elective (5 credits)\nChoose one of the following courses:"

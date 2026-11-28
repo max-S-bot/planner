@@ -60,7 +60,7 @@ describe('start screen', () => {
     addProgram('applied math', 'Applied Mathematics B.S.');
     choose(document.querySelector<HTMLSelectElement>('select[aria-label="College"]')!, 'crown');
     expect(document.getElementById('welcome')!.textContent).toContain('Adds CRWN 1A (summer before you start) and CRWN 1');
-    choose(document.querySelector<HTMLSelectElement>('select[aria-label="Exam to add"]')!, 'ap-mathematics-calculus-bc');
+    choose(document.querySelector<HTMLSelectElement>('select[aria-label="AP exam to add"]')!, 'ap-mathematics-calculus-bc');
     choose(document.querySelector<HTMLSelectElement>('select[aria-label="Score for AP Mathematics: Calculus BC"]')!, '4');
     expect(document.getElementById('welcome')!.textContent).toContain('8 credits · counts as MATH 11A, MATH 11B, MATH 19A, MATH 19B');
     byText<HTMLButtonElement>('button', 'Add').click();
@@ -232,6 +232,38 @@ describe('planner', () => {
     expect(plan.loadOverrides).toEqual({ 0: true });
     expect(byText('button', 'Warnings').textContent).not.toContain('(');
     expect(document.querySelectorAll('.qcol')[1].querySelector('header')!.textContent).not.toContain('⚠');
+  });
+
+  it('takes a repeatable course again, and removes just one take', () => {
+    const plan = basePlan();
+    plan.placements['CRSN 55'] = 0;
+    showPlanner(cat, plan, () => {});
+    const chips = () => [...document.querySelectorAll('.chip')].filter((c) => c.querySelector('.cc')!.textContent!.startsWith('CRSN 55'));
+    (chips()[0] as HTMLElement).click(); // open its details
+    choose(document.querySelector<HTMLSelectElement>('select[aria-label="Take CRSN 55 again"]')!, '2');
+    expect(plan.extraPlacements).toEqual({ 'CRSN 55': [2] });
+    expect(chips().map((c) => c.querySelector('.cc')!.textContent)).toEqual(['CRSN 55', 'CRSN 55 (2nd)']);
+    const dt = { data: '', setData(_: string, v: string) { this.data = v; }, getData() { return this.data; }, effectAllowed: '' };
+    const ev = (type: string) => Object.assign(new Event(type, { bubbles: true, cancelable: true }), { dataTransfer: dt });
+    chips()[1].dispatchEvent(ev('dragstart'));
+    document.getElementById('panel')!.dispatchEvent(ev('drop')); // drag the second take off
+    expect(plan.placements['CRSN 55']).toBe(0);
+    expect(plan.extraPlacements).toBeUndefined();
+    expect(chips()).toHaveLength(1);
+  });
+
+  it('lists IB Higher Level exams with a 1–7 score and the UC IB policy note', () => {
+    showPlanner(cat, basePlan(), () => {});
+    byText<HTMLButtonElement>('#panel .tabs button', 'Plan').click();
+    const ap = document.querySelector<HTMLSelectElement>('select[aria-label="AP exam to add"]')!;
+    expect([...ap.options].every((o) => !o.value || o.value.startsWith('ap-'))).toBe(true);
+    const sel = document.querySelector<HTMLSelectElement>('select[aria-label="IB exam to add"]')!;
+    expect([...sel.querySelectorAll('optgroup')].map((g) => g.label)).toEqual(['IB Higher Level', 'IB Diploma']);
+    expect([...sel.options].some((o) => o.value.startsWith('ap-'))).toBe(false);
+    choose(sel, 'ib-hl-biology');
+    const score = document.querySelector<HTMLSelectElement>('select[aria-label="Score for IB HL Biology"]')!;
+    expect([...score.options].map((o) => o.value).filter(Boolean)).toEqual(['7', '6', '5', '4', '3', '2', '1']);
+    expect(document.getElementById('panel')!.textContent).toContain('UC grants credit only for IB Higher Level exams with a score of 5, 6 or 7');
   });
 
   it('removes a focused course with the Delete key', () => {

@@ -5,6 +5,14 @@
     "AP": [
       1,
       5
+    ],
+    "IB HL": [
+      1,
+      7
+    ],
+    "IB Diploma": [
+      24,
+      45
     ]
   },
   "caps": {
@@ -15,6 +23,9 @@
   },
   "rules": [
     "Credit is granted for AP scores of 3 or higher.",
+    "UC grants credit only for IB Higher Level exams with a score of 5, 6 or 7; Standard Level exams earn no credit.",
+    "An IB Diploma with a total score of 30 or higher adds 6 credits.",
+    "Credit isn’t given twice for the same subject on AP and IB (e.g. AP Biology and IB HL Biology).",
     "Footnoted subject areas (art and design, English, mathematics, physics) are capped at 8 units; all course and GE equivalencies still apply.",
     "Taking a UCSC course you already have exam credit for forfeits that exam’s units, course equivalency and GE credit (unless dropped by the add/drop deadline)."
   ],
@@ -62,7 +73,8 @@
           ]
         }
       ],
-      "capGroup": "art-design"
+      "capGroup": "art-design",
+      "subject": "visual-arts"
     },
     {
       "id": "ap-art-and-design-3-d-art-and-design",
@@ -85,7 +97,8 @@
           ]
         }
       ],
-      "capGroup": "art-design"
+      "capGroup": "art-design",
+      "subject": "visual-arts"
     },
     {
       "id": "ap-art-and-design-drawing",
@@ -119,7 +132,8 @@
           "geNote": "PR-C"
         }
       ],
-      "capGroup": "art-design"
+      "capGroup": "art-design",
+      "subject": "visual-arts"
     },
     {
       "id": "ap-art-history",
@@ -171,7 +185,8 @@
             "SI"
           ]
         }
-      ]
+      ],
+      "subject": "biology"
     },
     {
       "id": "ap-chemistry",
@@ -204,7 +219,8 @@
           ]
         }
       ],
-      "note": "Beginning Fall 2026, CHEM 3B includes the lab; AP exams from May 2026 on satisfy both lecture and lab."
+      "note": "Beginning Fall 2026, CHEM 3B includes the lab; AP exams from May 2026 on satisfy both lecture and lab.",
+      "subject": "chemistry"
     },
     {
       "id": "ap-computer-science-a",
@@ -237,7 +253,8 @@
             "MF"
           ]
         }
-      ]
+      ],
+      "subject": "computer-science"
     },
     {
       "id": "ap-computer-science-principles",
@@ -259,7 +276,8 @@
             "MF"
           ]
         }
-      ]
+      ],
+      "subject": "computer-science"
     },
     {
       "id": "ap-economics-microeconomics",
@@ -292,7 +310,8 @@
           ],
           "geNote": "PE-H"
         }
-      ]
+      ],
+      "subject": "economics"
     },
     {
       "id": "ap-economics-macroeconomics",
@@ -325,7 +344,8 @@
           ],
           "geNote": "PE-H"
         }
-      ]
+      ],
+      "subject": "economics"
     },
     {
       "id": "ap-english-language-and-composition",
@@ -447,7 +467,8 @@
           ],
           "geNote": "AH&I"
         }
-      ]
+      ],
+      "subject": "us-history"
     },
     {
       "id": "ap-history-european",
@@ -467,7 +488,8 @@
             "CC"
           ]
         }
-      ]
+      ],
+      "subject": "european-history"
     },
     {
       "id": "ap-history-modern-world",
@@ -487,7 +509,8 @@
             "CC"
           ]
         }
-      ]
+      ],
+      "subject": "world-history"
     },
     {
       "id": "ap-human-geography",
@@ -505,7 +528,8 @@
           "covers": [],
           "ge": []
         }
-      ]
+      ],
+      "subject": "geography"
     },
     {
       "id": "ap-language-and-culture-chinese",
@@ -805,7 +829,8 @@
           "ge": []
         }
       ],
-      "note": "Awarded on the overall Music Theory score; Aural and Nonaural subscores earn no credit."
+      "note": "Awarded on the overall Music Theory score; Aural and Nonaural subscores earn no credit.",
+      "subject": "music"
     },
     {
       "id": "ap-physics-1",
@@ -968,7 +993,8 @@
           ],
           "geNote": "PE-H"
         }
-      ]
+      ],
+      "subject": "psychology"
     },
     {
       "id": "ap-research",
@@ -1042,6 +1068,591 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ib-hl-anthropology-social-and-cultural",
+      "type": "IB HL",
+      "name": "IB HL Anthropology, Social and Cultural",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "PE"
+          ],
+          "geNote": "PE-H"
+        }
+      ]
+    },
+    {
+      "id": "ib-hl-biology",
+      "type": "IB HL",
+      "name": "IB HL Biology",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "SI"
+          ]
+        }
+      ],
+      "subject": "biology"
+    },
+    {
+      "id": "ib-hl-business-management",
+      "type": "IB HL",
+      "name": "IB HL Business Management",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": []
+        }
+      ]
+    },
+    {
+      "id": "ib-hl-chemistry",
+      "type": "IB HL",
+      "name": "IB HL Chemistry",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "SI"
+          ]
+        }
+      ],
+      "subject": "chemistry"
+    },
+    {
+      "id": "ib-hl-computer-science",
+      "type": "IB HL",
+      "name": "IB HL Computer Science",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [
+            "CSE 5J"
+          ],
+          "ge": [
+            "MF"
+          ]
+        }
+      ],
+      "subject": "computer-science"
+    },
+    {
+      "id": "ib-hl-dance",
+      "type": "IB HL",
+      "name": "IB HL Dance",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "IM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ib-hl-economics",
+      "type": "IB HL",
+      "name": "IB HL Economics",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "PE"
+          ],
+          "geNote": "PE-H"
+        }
+      ],
+      "subject": "economics"
+    },
+    {
+      "id": "ib-hl-english-a-language-and-literature",
+      "type": "IB HL",
+      "name": "IB HL English A: Language and Literature",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "ELWR"
+          ]
+        }
+      ],
+      "capGroup": "english"
+    },
+    {
+      "id": "ib-hl-english-a-literature",
+      "type": "IB HL",
+      "name": "IB HL English A: Literature",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "ELWR"
+          ]
+        }
+      ],
+      "capGroup": "english"
+    },
+    {
+      "id": "ib-hl-film",
+      "type": "IB HL",
+      "name": "IB HL Film",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "IM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ib-hl-geography",
+      "type": "IB HL",
+      "name": "IB HL Geography",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "PE"
+          ],
+          "geNote": "PE-E"
+        }
+      ],
+      "subject": "geography"
+    },
+    {
+      "id": "ib-hl-global-politics",
+      "type": "IB HL",
+      "name": "IB HL Global Politics",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "CC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ib-hl-history-africa",
+      "type": "IB HL",
+      "name": "IB HL History: Africa",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "CC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ib-hl-history-americas",
+      "type": "IB HL",
+      "name": "IB HL History: Americas",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "AHI"
+          ],
+          "geNote": "AH&I"
+        }
+      ],
+      "subject": "us-history"
+    },
+    {
+      "id": "ib-hl-history-southeast-asia-oceania",
+      "type": "IB HL",
+      "name": "IB HL History: Southeast Asia & Oceania",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "CC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ib-hl-history-europe-the-islamic-world",
+      "type": "IB HL",
+      "name": "IB HL History: Europe & the Islamic World",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "CC"
+          ]
+        }
+      ],
+      "subject": "european-history"
+    },
+    {
+      "id": "ib-hl-history-europe-the-middle-east",
+      "type": "IB HL",
+      "name": "IB HL History: Europe & the Middle East",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "CC"
+          ]
+        }
+      ],
+      "subject": "european-history"
+    },
+    {
+      "id": "ib-hl-history-world-history-20th-century",
+      "type": "IB HL",
+      "name": "IB HL History: World History (20th Century)",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "CC"
+          ]
+        }
+      ],
+      "subject": "world-history"
+    },
+    {
+      "id": "ib-hl-language-a-language-and-literature-all-non-english-languages",
+      "type": "IB HL",
+      "name": "IB HL Language A: Language and Literature (all non-English languages)",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": []
+        }
+      ]
+    },
+    {
+      "id": "ib-hl-language-a-literature-all-non-english-languages",
+      "type": "IB HL",
+      "name": "IB HL Language A: Literature (all non-English languages)",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": []
+        }
+      ]
+    },
+    {
+      "id": "ib-hl-language-b-all-languages",
+      "type": "IB HL",
+      "name": "IB HL Language B (all languages)",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": []
+        }
+      ]
+    },
+    {
+      "id": "ib-hl-mathematics-analysis-and-approaches",
+      "type": "IB HL",
+      "name": "IB HL Mathematics Analysis and Approaches",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [
+            "MATH 11A",
+            "MATH 11B",
+            "MATH 19A"
+          ],
+          "ge": [
+            "MF"
+          ]
+        }
+      ],
+      "capGroup": "math"
+    },
+    {
+      "id": "ib-hl-music",
+      "type": "IB HL",
+      "name": "IB HL Music",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "PR"
+          ],
+          "geNote": "PR-C"
+        }
+      ],
+      "subject": "music"
+    },
+    {
+      "id": "ib-hl-philosophy",
+      "type": "IB HL",
+      "name": "IB HL Philosophy",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "TA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ib-hl-physics",
+      "type": "IB HL",
+      "name": "IB HL Physics",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "SI"
+          ]
+        }
+      ],
+      "capGroup": "physics"
+    },
+    {
+      "id": "ib-hl-psychology",
+      "type": "IB HL",
+      "name": "IB HL Psychology",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "PE"
+          ],
+          "geNote": "PE-H"
+        }
+      ],
+      "subject": "psychology"
+    },
+    {
+      "id": "ib-hl-theatre-arts",
+      "type": "IB HL",
+      "name": "IB HL Theatre Arts",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "PR"
+          ],
+          "geNote": "PR-C"
+        }
+      ]
+    },
+    {
+      "id": "ib-hl-visual-arts",
+      "type": "IB HL",
+      "name": "IB HL Visual Arts",
+      "rules": [
+        {
+          "scores": [
+            5,
+            6,
+            7
+          ],
+          "credits": 8,
+          "covers": [],
+          "ge": [
+            "PR"
+          ],
+          "geNote": "PR-C"
+        }
+      ],
+      "subject": "visual-arts"
+    },
+    {
+      "id": "ib-diploma",
+      "type": "IB Diploma",
+      "name": "IB Diploma (total score)",
+      "rules": [
+        {
+          "scores": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ],
+          "credits": 6,
+          "covers": [],
+          "ge": []
+        }
+      ],
+      "note": "Diploma scores of 30 or higher add 6 credits to the credits from individual HL exams (usually 24, for 30 in total)."
     }
   ]
 }

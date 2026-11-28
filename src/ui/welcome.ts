@@ -125,7 +125,7 @@ export function showWelcome(root: HTMLElement, cat: Catalog, stored: Plan | null
           [6, 9, 12, 15].map((n) => h('option', { value: n, selected: d.termCount === n }, `${n / 3} years (${n} terms)`))))),
       h('p', { class: 'muted small' }, 'Transfer students: pick a shorter plan and add earlier coursework as custom courses later.'),
       h('h3', null, '4. Exam credit, test-outs and university requirements (optional)'),
-      h('h4', null, 'AP exams'),
+      h('h4', null, 'AP and IB exams'),
       examEditor(cat, d, change, st.pendingExam, render),
       h('h4', null, 'Test-outs'),
       testOutEditor(cat, d, change),

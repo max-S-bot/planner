@@ -268,6 +268,10 @@ function buildSet(tokens, idPrefix, flags) {
       if (how.guessed) { req.unverified = true; flags.push(`elective count not stated for "${base.label}" — using 1`); }
       if (how.fromProse) { req.unverified = true; flags.push(`elective count read from prose for "${base.label}": ${how.count}`); }
     } else req = { ...base, kind: 'allOf', courses: codes };
+    // "Take this course twice" / "three times": a repeatable course required more than once.
+    const repeatText = [src?.text ?? '', name].join(' ').toLowerCase();
+    const times = /\b(twice|two times)\b/.test(repeatText) ? 2 : /\b(three times|thrice)\b/.test(repeatText) ? 3 : 0;
+    if (times && req.kind === 'allOf' && codes.length === 1) { req.times = { [codes[0]]: times }; flags.push(`${codes[0]} required ${times} times`); }
     if (src) Object.defineProperty(req, '_src', { value: src, enumerable: false });
     reqs.push(req);
     pendingText = [];

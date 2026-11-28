@@ -43,6 +43,44 @@ export function addProgram(index: CatalogIndex, plan: Plan, id: string) {
   plan.programs = [...plan.programs, { id, choices: {} }];
 }
 
+// ---------- repeated courses ----------
+
+/**
+ * Put the takes of a course back in order: `placements` holds the earliest, `extraPlacements` the rest
+ * (sorted). Pass every term the course is taken in; an empty list removes the course.
+ */
+function setTakes(plan: Plan, code: string, terms: number[]) {
+  const sorted = [...terms].sort((a, b) => a - b);
+  const extra = { ...plan.extraPlacements };
+  if (!sorted.length) delete plan.placements[code]; else plan.placements[code] = sorted[0];
+  if (sorted.length > 1) extra[code] = sorted.slice(1); else delete extra[code];
+  if (Object.keys(extra).length) plan.extraPlacements = extra; else delete plan.extraPlacements;
+}
+const termsOf = (plan: Plan, code: string) =>
+  plan.placements[code] === undefined ? [] : [plan.placements[code], ...(plan.extraPlacements?.[code] ?? [])];
+
+/** Take a (repeatable) course again in `term`. */
+export function addTake(plan: Plan, code: string, term: number) {
+  setTakes(plan, code, [...termsOf(plan, code), term]);
+}
+
+/** Remove the take of `code` in `term` (one take; the others stay). */
+export function removeTake(plan: Plan, code: string, term: number) {
+  const t = termsOf(plan, code);
+  const i = t.indexOf(term);
+  if (i >= 0) t.splice(i, 1);
+  setTakes(plan, code, t);
+}
+
+/** Move the take of `code` in `from` to `to`. */
+export function moveTake(plan: Plan, code: string, from: number, to: number) {
+  const t = termsOf(plan, code);
+  const i = t.indexOf(from);
+  if (i < 0) return;
+  t[i] = to;
+  setTakes(plan, code, t);
+}
+
 // ---------- college ----------
 
 export const findCollege = (index: CatalogIndex, id: string | undefined) => index.colleges?.find((c) => c.id === id);
@@ -162,6 +200,12 @@ export function parsePlan(input: unknown): Plan {
   const geOverrides = recordOf(r.geOverrides, 'geOverrides', (x, k) => { need(isStrArr(x), `geOverrides["${k}"] must be a list of strings`); return x; });
   const prereqOverrides = recordOf(r.prereqOverrides, 'prereqOverrides', (x) => !!x);
   const loadOverrides = r.loadOverrides === undefined ? undefined : recordOf(r.loadOverrides, 'loadOverrides', (x) => !!x);
+  const extraPlacements = r.extraPlacements === undefined ? undefined : recordOf(r.extraPlacements, 'extraPlacements', (x, k) => {
+    need(Array.isArray(x) && x.every((t) => isInt(t) && t >= -1), `extraPlacements["${k}"] must be a list of term indices`);
+    return x as number[];
+  });
+  // Extra takes need a first take.
+  if (extraPlacements) for (const k of Object.keys(extraPlacements)) if (placements[k] === undefined || !extraPlacements[k].length) delete extraPlacements[k];
   need(Array.isArray(r.exams), '"exams" must be a list');
   const exams: PlanExam[] = r.exams.map((x, i) => {
     need(isObj(x) && typeof x.exam === 'string' && isInt(x.score), `exams[${i}] needs an "exam" id and an integer "score"`);
@@ -180,6 +224,7 @@ export function parsePlan(input: unknown): Plan {
     programs, start: { term: r.start.term, year: r.start.year }, summers: r.summers, termCount: r.termCount,
     lastCompleted: r.lastCompleted, placements, custom, geOverrides, prereqOverrides, exams, testOuts, manualGe: r.manualGe,
     ...(loadOverrides ? { loadOverrides } : {}),
+    ...(extraPlacements && Object.keys(extraPlacements).length ? { extraPlacements } : {}),
   };
 }
 

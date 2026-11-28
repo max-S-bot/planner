@@ -21,6 +21,7 @@ export interface CourseInfo {
   stub: boolean;
   custom: boolean;
   upperDivision: boolean;
+  repeatable: boolean;
 }
 
 export const baseCode = (token: string) => token.replace(/~$/, '');
@@ -37,7 +38,7 @@ export function courseInfo(cat: Catalog, plan: Plan, code: string): CourseInfo {
     return {
       code, title: cu.title, credits: cu.credits, prereqs: null, ge: cu.ge, note: 'Custom course (you entered it).', prereqText: '', restriction: '',
       approx: false, assumedCredits: !!cu.assumedCredits, unknownTitle: false, stub: false, custom: true,
-      upperDivision: cu.upperDivision,
+      upperDivision: cu.upperDivision, repeatable: false,
     };
   }
   const c: Course | undefined = cat.courses[code];
@@ -56,6 +57,7 @@ export function courseInfo(cat: Catalog, plan: Plan, code: string): CourseInfo {
     stub: !c,
     custom: false,
     upperDivision: c?.upperDivision ?? courseNumber(code) >= 100,
+    repeatable: !!c?.repeatable,
   };
 }
 
@@ -84,4 +86,11 @@ export function allCodes(cat: Catalog, plan: Plan): string[] {
   Object.values(cat.courses).forEach((c) => c.prereqs?.forEach((g) => g.forEach((t) => s.add(baseCode(t)))));
   cat.exams.exams.forEach((e) => e.rules.forEach((r) => r.covers.forEach((c) => s.add(c))));
   return [...s];
+}
+
+/** Every term a course is placed in: the first take, then any extra takes of a repeatable course. */
+export function takeTerms(plan: Plan, code: string): number[] {
+  const first = plan.placements[code];
+  if (first === undefined) return [];
+  return [first, ...(plan.extraPlacements?.[code] ?? [])];
 }

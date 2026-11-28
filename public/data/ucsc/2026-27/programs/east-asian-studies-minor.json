@@ -141,10 +141,26 @@
     "POLI 190T",
     "THEA 161D"
    ]
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minCourses": 6,
+   "minUpper": 5,
+   "minUpperCredits": 25,
+   "match": [
+    {
+     "subject": "HIS"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: The East Asian studies minor requires a minimum of six courses, five of which must be 5-credit upper-division courses (minimum of 25 upper-division credits)."
   }
  ],
  "unchecked": [
-  "The East Asian studies minor requires a minimum of six courses, five of which must be 5-credit upper-division courses (minimum of 25 upper-division credits). Additional lower-division coursework in Chinese or Japanese language may be needed in order to gain…"
+  "Checked as a count: The East Asian studies minor requires a minimum of six courses, five of which must be 5-credit upper-division courses (minimum of 25 upper-division credits). Additional lower-division coursework in Chinese or Japanese language may be needed in order to gain…"
  ],
  "prose": "The East Asian studies minor requires a minimum of six courses, five of which must be 5-credit upper-division courses (minimum of 25 upper-division credits). Additional lower-division coursework in Chinese or Japanese language may be needed in order to gain the proficiency necessary to take the upper-division Chinese or Japanese language courses required for this minor (see below). Students are allowed to complete up to two of their minor courses for pass/no pass grades.\nLower-Division Courses\nLanguage\nAll East Asian studies minors are expected to gain proficiency in Chinese or Japanese language. Students without prior knowledge of Chinese or Japanese should enroll in beginning Chinese ( CHIN 1 ) or Japanese ( JAPN 1 ) no later than fall quarter of their second year. Students with prior knowledge of Chinese or Japanese are required to complete a language placement exam to determine which course of Chinese or Japanese language instruction best suits their skill level. Instructions for the placement exam may be found on the Languages and Applied Linguistics website . Students may also pursue study abroad opportunities as a way of acquiring Chinese or Japanese language instruction.\nCore Courses\nChoose one of the following courses:\nUpper-Division Courses\nUpper-Division Chinese or Japanese Language\nAll East Asian studies minors are required to complete two 5-credit upper-division courses in Chinese language instruction or two 5-credit upper-division courses in Japanese language instruction. Additional upper-division courses in Chinese or Japanese language may be applied to the upper-division electives requirements (see below).\nChinese Language Courses\nJapanese Language Courses\nUpper-Division Electives\nThree additional 5-credit upper-division courses from the East Asian studies curriculum, one of which may be a topically appropriate individual study: CHIN 199 , HIS 199 , JAPN 199 , LIT 199, etc."
 }

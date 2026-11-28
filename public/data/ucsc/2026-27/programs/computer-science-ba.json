@@ -242,6 +242,21 @@
    "courses": [
     "CSE 195"
    ]
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minCourses": 16,
+   "minUpper": 8,
+   "match": [
+    {
+     "subject": "CSE"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: Every student must complete a minimum of 16 courses—eight lower-division and eight upper-division."
   }
  ],
  "unchecked": [

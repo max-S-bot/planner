@@ -2,13 +2,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadCatalog } from '../src/catalog';
-import { evaluate, requirementsFor } from '../src/engine/evaluate';
+import { evaluate, evaluateProgram, requirementsFor } from '../src/engine/evaluate';
 import { termLoadIssues } from '../src/engine/load';
 import { examSummary } from '../src/engine/exams';
 import { allPrereqIssues, prereqGaps } from '../src/engine/prereqs';
 import { inferLastCompleted, planTerms } from '../src/engine/terms';
-import { addProgram, defaultPlan, exportPlanJson, importPlanJson, keptCollegeCourses, PlanError, setCollege } from '../src/plan';
-import type { Catalog, Plan } from '../src/types';
+import { addProgram, addTake, defaultPlan, moveTake, removeTake, exportPlanJson, importPlanJson, keptCollegeCourses, PlanError, setCollege } from '../src/plan';
+import type { Catalog, Plan, Program } from '../src/types';
 
 const DIR = path.join(__dirname, '../public/data/ucsc/2026-27/');
 let cat: Catalog;
@@ -208,6 +208,102 @@ describe('credits and GE', () => {
     expect(ge(4)).toEqual(['SPAN 4 (via AP Language and Culture: Spanish)']);
     expect(ge(3)).toEqual([]);
   });
+  describe('count rules', () => {
+    const UD = ['HIS 100', 'HIS 101C', 'HIS 101D', 'HIS 101E', 'HIS 101F', 'HIS 101H', 'HIS 103C', 'HIS 104C'];
+    const LD = ['HIS 2A', 'HIS 2B', 'HIS 3A', 'HIS 4', 'HIS 5B', 'HIS 5C'];
+    const prog = (over: object): Program => ({
+      id: 't', name: 'T', type: 'major',
+      requirements: [
+        { id: 'count', label: 'Totals', kind: 'count', minCourses: 12, maxLower: 4, minUpper: 8, match: [{ subject: 'HIS' }], withProgramCourses: true, ...over },
+        { id: 'survey', label: 'Survey', kind: 'oneOf', options: [['HIS 2A'], ['LIT 1']] },
+      ],
+    });
+    const run = (codes: string[], over: object = {}) => {
+      const p = plan({ placements: Object.fromEntries(codes.map((c) => [c, 0])) });
+      const ev = evaluate(cat, p);
+      return evaluateProgram(cat, p, prog(over), ev.done, ev.takes).results[0];
+    };
+
+    it('counts upper-division courses, and at most maxLower lower-division ones', () => {
+      const r = run([...UD, ...LD]); // 8 UD + 6 LD, only 4 LD count
+      expect(r.tally).toMatchObject({ courses: 12, upper: 8, lower: 4, lowerDropped: 2 });
+      expect(r.ok).toBe(true);
+      expect(run([...UD.slice(0, 7), ...LD]).ok).toBe(false); // 7 UD + 4 LD = 11 < 12, and < 8 UD
+    });
+
+    it('includes courses the program’s other requirements counted, and doesn’t consume them', () => {
+      const r = run(['LIT 1', ...UD.slice(0, 2)], { match: [{ subject: 'XXX' }] });
+      expect(r.used.sort()).toEqual(['LIT 1']); // only the survey's course (no XXX courses)
+      const both = evaluateProgram(cat, plan({ placements: { 'HIS 2A': 0 } }), prog({}), new Set(['HIS 2A']), {}).results;
+      expect(both[1].ok).toBe(true); // the survey still gets HIS 2A
+      expect(both[0].used).toContain('HIS 2A');
+    });
+
+    it('checks credit bounds', () => {
+      expect(run(UD.slice(0, 5), { minCourses: undefined, minUpper: undefined, minUpperCredits: 25 }).ok).toBe(true);
+      expect(run(UD.slice(0, 4), { minCourses: undefined, minUpper: undefined, minUpperCredits: 25 }).ok).toBe(false);
+    });
+
+    it('is generated for History from its catalog text', () => {
+      const r = cat.programs['history-ba'].requirements.find((x) => x.kind === 'count');
+      expect(r).toMatchObject({ minCourses: 12, maxLower: 4, minUpper: 8, unverified: true });
+    });
+  });
+
+  describe('repeatable courses', () => {
+    it('keeps the first take in placements and the rest in extraPlacements', () => {
+      const p = plan({ placements: { 'CRSN 55': 2 } });
+      addTake(p, 'CRSN 55', 0); // earlier than the first: becomes the first
+      expect(p.placements['CRSN 55']).toBe(0);
+      expect(p.extraPlacements).toEqual({ 'CRSN 55': [2] });
+      moveTake(p, 'CRSN 55', 2, 4);
+      expect(p.extraPlacements).toEqual({ 'CRSN 55': [4] });
+      removeTake(p, 'CRSN 55', 0); // removing the first promotes the next take
+      expect(p.placements['CRSN 55']).toBe(4);
+      expect(p.extraPlacements).toBeUndefined();
+    });
+
+    it('counts credits per take and meets "take twice" only with two takes', () => {
+      const p = plan({ placements: { 'CRSN 55': 0 } });
+      const req: Program = { id: 't', name: 'T', type: 'minor', requirements: [{ id: 'a', label: 'Twice', kind: 'allOf', courses: ['CRSN 55'], times: { 'CRSN 55': 2 } }] };
+      const once = evaluate(cat, p);
+      expect(evaluateProgram(cat, p, req, once.done, once.takes).results[0].ok).toBe(false);
+      addTake(p, 'CRSN 55', 1);
+      const twice = evaluate(cat, p);
+      expect(twice.courseCredits).toBe(4);
+      expect(twice.perTerm).toMatchObject({ 0: 2, 1: 2 });
+      expect(evaluateProgram(cat, p, req, twice.done, twice.takes).results[0].ok).toBe(true);
+      expect(importPlanJson(exportPlanJson(p)).extraPlacements).toEqual({ 'CRSN 55': [1] });
+    });
+
+    it('is generated from "take this course twice"', () => {
+      const r = cat.programs['sustainability-studies-minor'].requirements.find((x) => x.kind === 'allOf' && x.times);
+      expect(r).toMatchObject({ courses: ['CRSN 55'], times: { 'CRSN 55': 2 } });
+      expect(cat.courses['CRSN 55'].repeatable).toBe(true);
+    });
+  });
+
+  describe('IB exams', () => {
+    const ib = (exams: Plan['exams']) => examSummary(cat, plan({ exams }));
+    it('awards HL exams 5–7 and nothing below, plus the Diploma bonus', () => {
+      expect(ib([{ exam: 'ib-hl-biology', score: 6 }]).credits).toBe(8);
+      expect(ib([{ exam: 'ib-hl-biology', score: 4 }]).credits).toBe(0);
+      expect(ib([{ exam: 'ib-diploma', score: 32 }]).credits).toBe(6);
+      expect(ib([{ exam: 'ib-diploma', score: 29 }]).credits).toBe(0);
+      expect(evaluate(cat, plan({ exams: [{ exam: 'ib-hl-biology', score: 5 }] })).ge.SI).toEqual(['IB HL Biology (5)']);
+      expect(cat.exams.exams.some((e) => /standard level|\bSL\b/i.test(e.name))).toBe(false);
+    });
+
+    it('gives units once for the same subject on AP and IB, keeping equivalencies', () => {
+      const s = ib([{ exam: 'ap-biology', score: 5 }, { exam: 'ib-hl-biology', score: 6 }]);
+      expect(s.credits).toBe(8);
+      expect(s.awarded[1].duplicateOf).toBe('AP Biology');
+      expect(s.covered.has('BIOL 20A')).toBe(true); // AP Biology 5's equivalency stays
+      // English: AP and IB English A share one 8-credit cap.
+      expect(ib([{ exam: 'ap-english-language-and-composition', score: 4 }, { exam: 'ib-hl-english-a-literature', score: 6 }]).credits).toBe(8);
+    });
+  });
+
   it('treats Undeclared as a major with no requirements, replaced when a major is added', () => {
     const p = plan();
     addProgram(cat.index, p, 'undeclared');

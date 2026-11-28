@@ -13,7 +13,10 @@
    "kind": "allOf",
    "courses": [
     "CRSN 55"
-   ]
+   ],
+   "times": {
+    "CRSN 55": 2
+   }
   },
   {
    "id": "r2",
@@ -33,7 +36,10 @@
    "kind": "allOf",
    "courses": [
     "CRSN 152"
-   ]
+   ],
+   "times": {
+    "CRSN 152": 3
+   }
   },
   {
    "id": "r4",
@@ -132,10 +138,18 @@
     "ANTH 110I"
    ],
    "unverified": true
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minUpperCredits": 25,
+   "note": "Read from the catalog text: A minimum of 25 upper-division credits are required to complete the minor."
   }
  ],
  "unchecked": [
-  "A minimum of 25 upper-division credits are required to complete the minor. Substitutes for any of the required courses must be approved by the program director. Courses may be taken for a letter grade or Pass/No Pass.",
+  "Checked as a count: A minimum of 25 upper-division credits are required to complete the minor. Substitutes for any of the required courses must be approved by the program director. Courses may be taken for a letter grade or Pass/No Pass.",
   "Upper-Division Elective: All students must take one 5-credit course from the CRSN or Breadth Electives lists below. The upper-division elective does not count toward the Breadth Capstone requirement. While not required, students are encourage…",
   "Option 2: Breadth Capstone: Students fulfill the Breadth Capstone by taking one upper-division Breadth Elective and either an upper-division CRSN or additional upper-division Breadth Elective course from the lists below."
  ],

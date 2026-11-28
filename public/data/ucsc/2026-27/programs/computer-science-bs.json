@@ -243,6 +243,20 @@
    "courses": [
     "CSE 195"
    ]
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minCourses": 21,
+   "match": [
+    {
+     "subject": "CSE"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: A minimum of 21 courses must be completed for the B.S."
   }
  ],
  "unchecked": [

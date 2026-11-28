@@ -92,6 +92,21 @@
      ]
     }
    }
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minCourses": 13,
+   "minUpper": 9,
+   "match": [
+    {
+     "subject": "HAVC"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: The HAVC major requires four lower-division and nine upper-division courses for a total of 13 courses, including the satisfactory completion of the senior comprehensive requirement."
   }
  ],
  "unchecked": [

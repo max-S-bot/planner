@@ -76,6 +76,20 @@
    "courses": [
     "CT 195"
    ]
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minUpper": 8,
+   "match": [
+    {
+     "subject": "CT"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: Students take six upper-division core courses, one special topics course, and one upper-division Breadth of Arts elective (see above), for a total of eight upper-division courses."
   }
  ],
  "unchecked": [

@@ -8,8 +8,10 @@ export interface AwardedExam {
   rule: ExamRule | null;
   /** Courses in the plan that duplicate this exam's equivalencies (forfeiting its credit). */
   forfeitedBy: string[];
-  /** Credits counted after forfeits and subject-area caps. */
+  /** Credits counted after forfeits, same-subject duplicates and subject-area caps. */
   credits: number;
+  /** Name of the exam on another exam type whose units this one duplicates (this one gets none). */
+  duplicateOf?: string;
 }
 
 export interface ExamSummary {
@@ -56,6 +58,19 @@ export function examSummary(cat: Catalog, plan: Plan): ExamSummary {
     const rule = examRule(exam, entry.score);
     const forfeitedBy = rule ? rule.covers.filter((c) => placed.has(c)) : [];
     awarded.push({ entry, exam, rule, forfeitedBy, credits: rule && !forfeitedBy.length ? rule.credits : 0 });
+  }
+
+  // Same subject on different exam types (AP and IB): only the type with more units keeps them;
+  // the others keep their course and GE equivalencies. Ties go to the type entered first.
+  const bySubject = new Map<string, AwardedExam[]>();
+  awarded.forEach((a) => { if (a.exam.subject && a.credits) bySubject.set(a.exam.subject, [...(bySubject.get(a.exam.subject) ?? []), a]); });
+  for (const list of bySubject.values()) {
+    const types = [...new Set(list.map((a) => a.exam.type))];
+    if (types.length < 2) continue;
+    const total = (t: string) => list.filter((a) => a.exam.type === t).reduce((s, a) => s + a.credits, 0);
+    const keep = types.reduce((best, t) => (total(t) > total(best) ? t : best));
+    const kept = list.find((a) => a.exam.type === keep)!;
+    list.filter((a) => a.exam.type !== keep).forEach((a) => { a.credits = 0; a.duplicateOf = kept.exam.name; });
   }
 
   const capped: ExamSummary['capped'] = {};

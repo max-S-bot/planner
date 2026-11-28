@@ -102,3 +102,5 @@ body.dragging #dropbar{display:block}
 .howto{margin-bottom:10px}.howto ol{margin:6px 0 0;padding-left:1.4em}.howto li{margin:2px 0}kbd{font:inherit;font-size:.9em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--panel)}
 .ld.bad{color:var(--bad);font-weight:600}.ld.ovr{color:var(--warn)}
 .progsec h4{margin:8px 0 4px}.progsec+.progsec{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.ibnote{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.chip .nth{font-weight:400;color:var(--mute)}

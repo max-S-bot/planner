@@ -6,7 +6,23 @@
  "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/arts-division/history-of-art-and-visual-culture/history-of-art-and-visual-culture-minor",
  "division": "arts-division",
  "department": "history-of-art-and-visual-culture",
- "requirements": [],
+ "requirements": [
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minCourses": 9,
+   "minUpper": 6,
+   "match": [
+    {
+     "subject": "HAVC"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: The HAVC minor requires three lower-division and six upper-division courses for a total of nine courses."
+  }
+ ],
  "unchecked": [
   "Lower-Division Courses: Three lower-division courses, each from a different geographic region listed below:",
   "Upper-Division Courses: Six upper-division courses. These are HAVC courses numbered 100-191."

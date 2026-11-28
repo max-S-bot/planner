@@ -63,10 +63,27 @@
      "LALS 100L"
     ]
    ]
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minCourses": 12,
+   "match": [
+    {
+     "subject": "LALS"
+    },
+    {
+     "subject": "POLI"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: A minimum of 12 courses and one lab are required for the Latin American and Latino Studies (LALS) and Politics Combined B.A."
   }
  ],
  "unchecked": [
-  "A minimum of 12 courses and one lab are required for the Latin American and Latino Studies (LALS) and Politics Combined B.A. Students considering a double major or major/minor plan with the combined major in LALS and politics should contact the LALS undergr…",
+  "Checked as a count: A minimum of 12 courses and one lab are required for the Latin American and Latino Studies (LALS) and Politics Combined B.A. Students considering a double major or major/minor plan with the combined major in LALS and politics should contact the LALS undergr…",
   "One lower-division POLI course: Students take one 5-credit course chosen from POLI 1 -70. See the courses section of the UCSC General Catalog for a list of options.",
   "Three upper-division electives: Students choose two additional 5-credit upper-division electives from LALS courses numbered 101-190, and one additional 5-credit upper-division elective from politics courses numbered 100-189."
  ],

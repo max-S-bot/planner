@@ -1,11 +1,11 @@
 import type { Catalog, Plan } from '../types';
-import { allCodes, courseInfo, courseNumber } from '../engine/courses';
+import { allCodes, courseInfo, courseNumber, takeTerms } from '../engine/courses';
 import { MANUAL_LABEL, eligibleCodes, evaluate, geTags, requirementsFor, type Evaluation, type ReqResult } from '../engine/evaluate';
 import type { AwardedExam } from '../engine/exams';
 import { allPrereqIssues, prereqGaps, type PrereqIssue } from '../engine/prereqs';
 import { termLoadIssues, type LoadIssue } from '../engine/load';
 import { inferLastCompleted, PRE_START, planTerms, preStartLabel, termLabel } from '../engine/terms';
-import { storePlan } from '../plan';
+import { addTake, moveTake, removeTake, storePlan } from '../plan';
 import { $, h } from './dom';
 import { collegePicker, emptyProgramSearch, examEditor, programPicker, type ProgramSearch, tagButtons, testOutEditor, toggle, universityReqToggles } from './shared';
 import { download } from './welcome';
@@ -73,19 +73,32 @@ const warningCount = (ev: Evaluation, iss: PrereqIssue[]) =>
 /** "over the usual 19-credit limit" / "below full-time (12 credits)". */
 const loadText = (x: LoadIssue) => x.kind === 'over' ? `over the usual ${x.limit}-credit limit` : `below full-time (${x.limit} credits)`;
 
-/** Remove a course from the plan, offering Undo. */
+/** Remove a course (every take of it) from the plan, offering Undo. */
 function removeCourse(code: string) {
-  const term = plan.placements[code];
-  if (term === undefined) return;
+  const terms = takeTerms(plan, code);
+  if (!terms.length) return;
   if (ui.sel === code) ui.sel = null;
-  ui.message = { text: `Removed ${code} (${termLabel(cat, plan, term)}).`, undo: () => { plan.placements[code] = term; } };
-  mutate(() => { delete plan.placements[code]; });
+  ui.message = { text: `Removed ${code} (${terms.map((t) => termLabel(cat, plan, t)).join(', ')}).`, undo: () => terms.forEach((t) => addTake(plan, code, t)) };
+  mutate(() => { terms.slice().reverse().forEach((t) => removeTake(plan, code, t)); });
+}
+
+/** Remove one take of a course (the chip in `term`), offering Undo. */
+function removeChip(code: string, term: number) {
+  if (takeTerms(plan, code).length < 2) { removeCourse(code); return; }
+  ui.message = { text: `Removed ${code} from ${termLabel(cat, plan, term)}.`, undo: () => addTake(plan, code, term) };
+  mutate(() => removeTake(plan, code, term));
+}
+
+/** Place a course in a term: moves its first take if it's already placed. */
+function placeCourse(code: string, term: number) {
+  const first = plan.placements[code];
+  if (first === undefined) plan.placements[code] = term; else moveTake(plan, code, first, term);
 }
 
 // ---------- drag a chip off its term to remove it ----------
 
-/** Code of the chip being dragged; null when no chip drag is in progress. */
-let dragCode: string | null = null;
+/** The chip being dragged (a course and the term of that take); null when no chip drag is in progress. */
+let dragCode: { code: string; term: number } | null = null;
 let dragListeners = false;
 
 function endDrag() {
@@ -99,12 +112,12 @@ function installDragListeners() {
   document.addEventListener('dragover', (e) => { if (dragCode) e.preventDefault(); });
   document.addEventListener('drop', (e) => {
     if (!dragCode) return;
-    const code = dragCode;
+    const { code, term } = dragCode;
     endDrag();
     // Drops on a term column are handled by that column.
     if ((e.target as Element | null)?.closest?.('.qcol')) return;
     e.preventDefault();
-    removeCourse(code);
+    removeChip(code, term);
   });
   document.addEventListener('dragend', endDrag);
 }
@@ -173,7 +186,9 @@ function renderHeader(ev: Evaluation, att: Evaluation, active: PrereqIssue[]) {
 
 // ---------- timeline ----------
 
-function chip(code: string, iss: PrereqIssue[], forfeit: AwardedExam[]) {
+const ORDINAL = ['', '', '2nd', '3rd'];
+/** A placed course in one term. `nth` > 1 marks a repeat take of a repeatable course. */
+function chip(code: string, iss: PrereqIssue[], forfeit: AwardedExam[], term: number, nth = 1) {
   const i = courseInfo(cat, plan, code);
   const pi = iss.find((x) => x.code === code);
   const lost = forfeit.filter((a) => a.forfeitedBy.includes(code));
@@ -185,15 +200,15 @@ function chip(code: string, iss: PrereqIssue[], forfeit: AwardedExam[]) {
     title: 'Drag to another term, or off the timeline to remove. Delete key removes.',
     ondragstart: (e: DragEvent) => {
       e.dataTransfer!.setData('text/plain', code); e.dataTransfer!.effectAllowed = 'move';
-      dragCode = code; document.body.classList.add('dragging');
+      dragCode = { code, term }; document.body.classList.add('dragging');
     },
     onclick: () => selectCourse(code),
     onkeydown: (e: KeyboardEvent) => {
       if (e.key === 'Enter') selectCourse(code);
-      if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); removeCourse(code); }
+      if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); removeChip(code, term); }
     },
   },
-    h('div', { class: 'cc' }, code), h('div', { class: 'ct' }, i.title),
+    h('div', { class: 'cc' }, code, nth > 1 ? h('span', { class: 'nth' }, ` (${ORDINAL[nth] ?? nth + 'th'})`) : null), h('div', { class: 'ct' }, i.title),
     h('div', { class: 'cm' }, i.credits + ' cr' + (i.assumedCredits ? ' ?' : '') +
       (pi && !pi.overridden ? ' · ⚠ prereq' : pi ? ' · override' : '') +
       (lost.length ? ' · ⚠ forfeits ' + lost.map((a) => a.exam.name).join(', ') : '')));
@@ -213,7 +228,10 @@ function renderTimeline(ev: Evaluation, iss: PrereqIssue[]) {
   const root = $('timeline');
   root.replaceChildren();
   for (const T of cols) {
-    const codes = Object.keys(plan.placements).filter((c) => plan.placements[c] === T.index).sort(byCode);
+    // Every take in this term: [code, which take (1 = first)].
+    const codes: [string, number][] = Object.keys(plan.placements).flatMap((c) =>
+      takeTerms(plan, c).map((t, k) => [t, k + 1] as const).filter(([t]) => t === T.index).map(([, k]) => [c, k] as [string, number]))
+      .sort((a, b) => byCode(a[0], b[0]) || a[1] - b[1]);
     const isDone = T.index <= plan.lastCompleted;
     const col = h('section', {
       class: 'qcol' + (isDone ? ' done' : ''),
@@ -221,15 +239,17 @@ function renderTimeline(ev: Evaluation, iss: PrereqIssue[]) {
       ondragleave: () => col.classList.remove('over'),
       ondrop: (e: DragEvent) => {
         e.preventDefault(); col.classList.remove('over');
+        const take = dragCode;
         endDrag();
+        // A chip moves its own take; a Courses-tab row places the course (or moves its first take).
+        if (take) { mutate(() => moveTake(plan, take.code, take.term, T.index)); return; }
         const c = e.dataTransfer!.getData('text/plain');
-        // Chips (moved between terms) and Courses-tab rows (placed) both carry the course code;
-        // ignore text dragged in from elsewhere.
-        if (c && (cat.courses[c] || plan.custom.some((x) => x.code === c))) mutate(() => { plan.placements[c] = T.index; });
+        // Ignore text dragged in from elsewhere.
+        if (c && (cat.courses[c] || plan.custom.some((x) => x.code === c))) mutate(() => placeCourse(c, T.index));
       },
     },
       h('header', null, h('b', null, T.label + (isDone ? ' ✓' : '')), loadLabel(T.index, isDone, ev.perTerm[T.index] ?? 0)),
-      codes.map((c) => chip(c, iss, lost)),
+      codes.map(([c, k]) => chip(c, iss, lost, T.index, k)),
       codes.length ? null : h('div', { class: 'empty' }, 'drop courses here'));
     root.append(col);
   }
@@ -270,12 +290,29 @@ function termSelect(code: string) {
     'aria-label': 'Term for ' + code,
     onchange: (e: Event) => {
       const v = (e.target as HTMLSelectElement).value;
-      mutate(() => { if (v === '') delete plan.placements[code]; else plan.placements[code] = +v; });
+      if (v === '') { removeCourse(code); return; }
+      mutate(() => placeCourse(code, +v));
     },
   },
     h('option', { value: '' }, '— not in plan —'),
     h('option', { value: PRE_START, selected: plan.placements[code] === PRE_START }, preStartLabel(cat, plan)),
     planTerms(cat, plan).map((T) => h('option', { value: T.index, selected: plan.placements[code] === T.index }, T.label)));
+}
+
+/** For a repeatable course: its extra takes (each removable) and a control to take it again. */
+function repeatControls(code: string) {
+  const terms = takeTerms(plan, code);
+  const termOptions = () => [h('option', { value: PRE_START }, preStartLabel(cat, plan)),
+    ...planTerms(cat, plan).map((T) => h('option', { value: T.index }, T.label))];
+  return h('div', null,
+    h('p', { class: 'muted small' }, 'Repeatable for credit: you can take it in more than one term.'),
+    terms.length > 1 ? h('div', { class: 'rchips' }, h('span', { class: 'small' }, 'Taken in:'),
+      terms.map((t) => h('span', { class: 'rchip' }, termLabel(cat, plan, t),
+        h('button', { class: 'rx', 'aria-label': `Remove ${code} from ${termLabel(cat, plan, t)}`, onclick: () => removeChip(code, t) }, '×')))) : null,
+    terms.length ? h('label', { class: 'row' }, 'Take again in ', h('select', {
+      'aria-label': `Take ${code} again`,
+      onchange: (e: Event) => { const v = (e.target as HTMLSelectElement).value; if (v !== '') mutate(() => addTake(plan, code, +v)); },
+    }, h('option', { value: '' }, 'Choose a term…'), termOptions())) : null);
 }
 
 /** Exams whose equivalencies include this course. */
@@ -293,6 +330,7 @@ function detail(code: string, ev: Evaluation, iss: PrereqIssue[]) {
       h('button', { class: 'x', 'aria-label': 'Close', onclick: () => { ui.sel = null; render(); } }, '×')),
     h('div', null, i.title),
     h('label', { class: 'row' }, 'Term ', termSelect(code)),
+    i.repeatable ? repeatControls(code) : null,
     viaExam.length ? h('p', { class: 'flag small' }, `You have credit for this through ${viaExam.map((a) => `${a.exam.name} (${a.entry.score})`).join(', ')}. Taking it would cancel that exam’s credit.`) : null,
     plan.testOuts.some((t) => t.code === code)
       ? h('div', { class: 'row' }, h('span', { class: 'okt small' }, 'You tested out of this course.'),
@@ -518,12 +556,37 @@ function reqLine(r: ReqResult, att: ReqResult | undefined, key: string, done: Se
       h('ul', { class: 'reqs nested' }, kids.map((c, i) => reqLine(c, att?.children?.[i], `${key}:${c.req.id}`, done))),
       r.req.note ? h('div', { class: 'flag small' }, r.req.note) : null));
   }
+  if (e.kind === 'count') {
+    // A numeric rule: what it asks for, and what is counted so far.
+    const st: Status = r.ok ? (attained ? 'ok' : 'pl') : 'no';
+    const t = r.tally!;
+    const what = e.match?.length ? e.match.map((m) => m.subject).join('/') + ' ' : '';
+    const asks = [
+      e.minCourses !== undefined ? `${e.minCourses} ${what}courses` : '',
+      e.minCredits !== undefined ? `${e.minCredits} credits` : '',
+      e.minUpper !== undefined ? `at least ${e.minUpper} upper-division` : '',
+      e.minUpperCredits !== undefined ? `${e.minUpperCredits} upper-division credits` : '',
+      e.maxLower !== undefined ? `no more than ${e.maxLower} lower-division count` : '',
+    ].filter(Boolean).join(', ');
+    const have = `So far: ${t.courses} course${t.courses === 1 ? '' : 's'} (${t.upper} upper-, ${t.lower} lower-division), ${t.credits} credits (${t.upperCredits} upper-division)`
+      + (t.lowerDropped ? `; ${t.lowerDropped} more lower-division course${t.lowerDropped === 1 ? '' : 's'} not counted` : '') + '.';
+    return h('li', { class: st }, mark(st), h('div', { class: 'slotb' },
+      h('b', null, r.req.label), unverified,
+      h('div', { class: 'small' }, asks + (e.match?.length || e.pool?.length ? '' : ' (from this program’s courses)')),
+      h('div', { class: 'muted small' }, have),
+      r.req.note ? h('div', { class: 'muted small' }, r.req.note) : null));
+  }
   let txt = '';
   if (r.ok) txt = '';
   else if (e.kind === 'oneOf') txt = 'Options: ' + e.options.map((o) => o.join(' + ')).join('  |  ');
   else if (e.kind === 'pick') txt = `${r.count}/${e.count} chosen`;
   else if (e.kind === 'credits') txt = `${r.count}/${e.minCredits} credits`;
-  else txt = 'Missing: ' + r.missing.join(', ');
+  else if (e.kind === 'allOf' && e.times) {
+    txt = 'Missing: ' + r.missing.map((c) => {
+      const need = e.times![c];
+      return need ? `${c} (taken ${takeTerms(plan, c).length} of ${need} times; use “Take again” in its details)` : c;
+    }).join(', ');
+  } else txt = 'Missing: ' + r.missing.join(', ');
   const st: Status = r.ok ? (attained ? 'ok' : 'pl') : 'no';
   return h('li', { class: st }, mark(st), h('div', { class: 'slotb' },
     h('b', null, r.req.label + (r.chosen ? ` — ${r.chosen}` : '')), unverified, usedChips(r), txt ? h('div', { class: 'muted small' }, txt) : null,

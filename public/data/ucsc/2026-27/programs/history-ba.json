@@ -165,11 +165,27 @@
      ]
     }
    }
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minCourses": 12,
+   "maxLower": 4,
+   "minUpper": 8,
+   "match": [
+    {
+     "subject": "HIS"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: A minimum of 12 unique courses are required for the major, of which no more than four may be lower-division. At least eight of the 12 courses must be 5-credit upper-division courses, including the comprehensive requirement."
   }
  ],
  "unchecked": [
   "General History Major: Distribution requirements. Among the 12 courses required for the major, at least two must be set in periods prior to the year 1800 CE in order to meet the chronological distribution requirement.",
-  "General History Major: A minimum of 12 unique courses are required for the major, of which no more than four may be lower-division. At least eight of the 12 courses must be 5-credit upper-division courses, including the comprehensive requirement.",
+  "Checked as a count: General History Major: A minimum of 12 unique courses are required for the major, of which no more than four may be lower-division. At least eight of the 12 courses must be 5-credit upper-division courses, including the comprehensive requirement.",
   "General History Major: Additional Concentration Courses (4 Courses): Four additional courses in the region of concentration, at least three of which must be 5-credit upper-division courses.",
   "General History Major: Breadth Requirements (4 Courses): Two courses from each of the remaining two regions of concentration.",
   "General History Major: Elective (1 Course): One 5-credit upper-division history course from any of the three regions of concentration.",

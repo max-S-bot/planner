@@ -107,10 +107,25 @@
     "YIDD 2",
     "YIDD 3"
    ]
+  },
+  {
+   "id": "count",
+   "label": "Overall course and credit totals",
+   "kind": "count",
+   "unverified": true,
+   "minCourses": 8,
+   "minUpper": 5,
+   "match": [
+    {
+     "subject": "HIS"
+    }
+   ],
+   "withProgramCourses": true,
+   "note": "Read from the catalog text: The minor requires a minimum of eight courses. A minimum of five 5-credit upper-division courses must be completed within the Jewish studies minor course requirements."
   }
  ],
  "unchecked": [
-  "The minor requires a minimum of eight courses. A minimum of five 5-credit upper-division courses must be completed within the Jewish studies minor course requirements. Students are allowed to complete up to two of their minor courses for pass/no pass grades…"
+  "Checked as a count: The minor requires a minimum of eight courses. A minimum of five 5-credit upper-division courses must be completed within the Jewish studies minor course requirements. Students are allowed to complete up to two of their minor courses for pass/no pass grades…"
  ],
  "prose": "The minor requires a minimum of eight courses. A minimum of five 5-credit upper-division courses must be completed within the Jewish studies minor course requirements. Students are allowed to complete up to two of their minor courses for pass/no pass grades. In consultation with a faculty advis e or, students will plan a program of study to fulfill the following distribution of courses:\nLower-Division Courses\nOne of the following Jewish studies core courses:\nUpper-Division Courses\nThree 5-credit upper-division Jewish studies core courses:\nElectives\nFour courses chosen from the list below or any courses not already taken in the above lower- or upper-division core requirements. Two of the electives must be 5-credit upper-division courses."
 }
