@@ -1,0 +1,143 @@
+{
+ "id": "sustainability-studies-minor",
+ "name": "Sustainability Studies Minor",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/the-colleges/rachel-carson-college/sustainability-studies/sustainability-studies-minor",
+ "division": "the-colleges",
+ "department": "sustainability-studies",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Introductory Courses: take this course twice",
+   "kind": "allOf",
+   "courses": [
+    "CRSN 55"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Take all of the following courses",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CRSN 151A",
+    "CRSN 151B",
+    "CRSN 151C"
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Option 1: IDEASS Capstone: take the following course three times (9 credits total)",
+   "upperDivision": true,
+   "kind": "allOf",
+   "courses": [
+    "CRSN 152"
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "CRSN Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 1,
+   "pool": [
+    "CRSN 151C",
+    "CRSN 155S",
+    "CRSN 161"
+   ],
+   "unverified": true
+  },
+  {
+   "id": "r5",
+   "label": "Breadth Electives",
+   "upperDivision": true,
+   "kind": "pick",
+   "count": 1,
+   "pool": [
+    "ANTH 110E",
+    "ANTH 110K",
+    "ANTH 111",
+    "ANTH 135A",
+    "ANTH 137",
+    "ANTH 146",
+    "ANTH 147",
+    "ANTH 160",
+    "ANTH 161",
+    "ART 125",
+    "BIOE 107",
+    "BIOE 108",
+    "BIOE 145",
+    "BIOE 147",
+    "BIOE 155",
+    "CMMU 133",
+    "CMMU 149",
+    "CMMU 156",
+    "CMMU 162",
+    "CMMU 186",
+    "EART 116",
+    "EART 121",
+    "EART 142",
+    "EART 146",
+    "EART 191",
+    "ECE 175",
+    "ECE 175L",
+    "ECE 176",
+    "ECE 176L",
+    "ECE 177",
+    "ECE 177L",
+    "ECE 180J",
+    "ECON 170",
+    "ECON 171",
+    "ECON 175",
+    "ENVS 110",
+    "ENVS 120",
+    "ENVS 130A",
+    "ENVS 130C",
+    "ENVS 135",
+    "ENVS 142",
+    "ENVS 143",
+    "ENVS 145",
+    "ENVS 166",
+    "FMST 124",
+    "FMST 131",
+    "FMST 133",
+    "HAVC 48",
+    "HAVC 141K",
+    "HAVC 143B",
+    "HIS 101C",
+    "HIS 101F",
+    "HIS 151",
+    "HIS 196F",
+    "LALS 152",
+    "LALS 163",
+    "LGST 137",
+    "LGST 159",
+    "METX 101",
+    "OCEA 101",
+    "OCEA 102",
+    "POLI 174",
+    "PSYC 159E",
+    "SOCY 30A",
+    "SOCY 119",
+    "SOCY 125",
+    "SOCY 130",
+    "SOCY 132",
+    "SOCY 167",
+    "SOCY 173",
+    "SOCY 177E",
+    "SOCY 177G",
+    "SOCY 179",
+    "ANTH 110IG",
+    "ANTH 110I"
+   ],
+   "unverified": true
+  }
+ ],
+ "unchecked": [
+  "A minimum of 25 upper-division credits are required to complete the minor. Substitutes for any of the required courses must be approved by the program director. Courses may be taken for a letter grade or Pass/No Pass.",
+  "Upper-Division Elective: All students must take one 5-credit course from the CRSN or Breadth Electives lists below. The upper-division elective does not count toward the Breadth Capstone requirement. While not required, students are encourage…",
+  "Option 2: Breadth Capstone: Students fulfill the Breadth Capstone by taking one upper-division Breadth Elective and either an upper-division CRSN or additional upper-division Breadth Elective course from the lists below."
+ ],
+ "prose": "A minimum of 25 upper-division credits are required to complete the minor. Substitutes for any of the required courses must be approved by the program director. Courses may be taken for a letter grade or Pass/No Pass.\nIntroductory Courses\nTake this course twice:\nUpper-Division Core Courses\nTake all of the following courses:\nTopics taught in CRSN 151C vary by quarter. It may be repeated for additional upper-division credit or as a capstone option if the repeated course is on a different topic.\nUpper-Division Elective\nAll students must take one 5-credit course from the CRSN or Breadth Electives lists below. The upper-division elective does not count toward the Breadth Capstone requirement. While not required, students are encouraged to take a CRSN course to fulfill this elective.\nCapstone\nStudents choose from one of the following options:\nOption 1: IDEASS Capstone\nTake the following course three times (9 credits total):\nOption 2: Breadth Capstone\nStudents fulfill the Breadth Capstone by taking one upper-division Breadth Elective and either an upper-division CRSN or additional upper-division Breadth Elective course from the lists below.\nUpper-Division Breadth and CRSN Courses\nThe following courses fulfill the upper-division Elective requirement and Breadth Capstone requirement.\nCRSN Electives\nBreadth Electives\nThe following courses are offered outside of Rachel Carson College and are subject to department availability. Check course descriptions for prerequisite or concurrent enrollment requirements. Lecture/lab combos count as one course. Labs are required only when required by the lecture.\nThe list of breadth elective courses applies to all of the upper-division options above. This list is updated regularly, but course offerings change. Please consult course lists prior to each quarter to see what is being offered. Some of these courses require permission of the instructor to enroll). You can find the most updated listing of breadth electives here ."
+}

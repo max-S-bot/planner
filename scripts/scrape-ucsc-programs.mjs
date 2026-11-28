@@ -1,6 +1,6 @@
 // Generate every UCSC undergraduate major and minor from the General Catalog.
 //
-// Crawl: academic-units -> divisions -> departments -> program pages (undergraduate slugs only).
+// Crawl: the catalog's "Bachelor's Degrees" and "Undergraduate Minors" lists -> program pages.
 // Pages are cached under .cache/catalog/<segment>/programs/ (1 request/second, re-runs are free).
 // Parse: scripts/lib/ucsc-program-parser.mjs turns each page's requirement tables into program JSON.
 // Output: public/data/ucsc/<year>/programs/<id>.json (status "draft"), the `programs` list in
@@ -20,32 +20,27 @@ const ROOT = path.join(import.meta.dirname, '..');
 const CACHE = path.join(ROOT, '.cache/catalog', SEGMENT, 'programs');
 const get = makeFetcher(CACHE, { refresh: args.includes('--refresh') });
 
-const UNITS = `/en/${SEGMENT}/general-catalog/academic-units`;
-const UNDERGRAD = /-(ba|bs|bm|bfa|minor)$/;
-
-/** Links one level below `prefix` (e.g. /academic-units/<division>/<x>). */
-function childLinks(html, prefix) {
-  const re = new RegExp(`href="${prefix}/([a-z0-9-]+)"`, 'g');
-  return [...new Set([...html.matchAll(re)].map((m) => m[1]))];
-}
+// The catalog's own lists of undergraduate programs. Program pages live under academic-units at
+// varying depths (division/department/slug, or deeper, e.g. the-colleges/<college>/<program>/slug),
+// and their slugs don't always end in the degree (e.g. "education-minor-general").
+const LISTS = [
+  [`/en/${SEGMENT}/general-catalog/academic-programs/bachelors-degrees`, 'list--bachelors-degrees.html', 'major'],
+  [`/en/${SEGMENT}/general-catalog/academic-programs/undergraduate-minors`, 'list--undergraduate-minors.html', 'minor'],
+];
+const UNIT_LINK = new RegExp(`href="(/en/${SEGMENT}/general-catalog/academic-units/([a-z0-9/-]+))"`, 'g');
 
 export async function crawl() {
   const programs = [];
-  const unitsHtml = await get(UNITS, 'units.html');
-  for (const division of childLinks(unitsHtml, UNITS)) {
-    const divPath = `${UNITS}/${division}`;
-    const divHtml = await get(divPath, `${division}.html`);
-    for (const child of childLinks(divHtml, divPath)) {
-      // A division may link programs directly or through departments.
-      if (UNDERGRAD.test(child)) { programs.push({ division, department: null, slug: child, path: `${divPath}/${child}` }); continue; }
-      const deptPath = `${divPath}/${child}`;
-      const deptHtml = await get(deptPath, `${division}--${child}.html`);
-      for (const prog of childLinks(deptHtml, deptPath)) {
-        if (UNDERGRAD.test(prog)) programs.push({ division, department: child, slug: prog, path: `${deptPath}/${prog}` });
-      }
+  for (const [listPath, cacheName, type] of LISTS) {
+    const html = await get(listPath, cacheName);
+    const main = html.slice(html.indexOf('id="main"')); // skip the navigation sidebar
+    for (const m of main.matchAll(UNIT_LINK)) {
+      const parts = m[2].split('/');
+      // division / [department …] / slug: the department is the segment just above the program.
+      programs.push({ type, division: parts[0], department: parts.length > 2 ? parts[parts.length - 2] : null, slug: parts[parts.length - 1], path: m[1] });
     }
   }
-  // Fetch each program page (the same program can be linked from more than one place).
+  // Fetch each program page (the same program can be listed more than once).
   const seen = new Set();
   const unique = programs.filter((p) => !seen.has(p.slug) && seen.add(p.slug));
   for (const [i, p] of unique.entries()) {
@@ -78,7 +73,7 @@ const refs = [];
 let unknownTotal = 0;
 for (const p of programs) {
   const url = 'https://catalog.ucsc.edu' + p.path;
-  const { program, flags } = parseProgramPage(p.html, { id: p.slug, url, division: p.division, department: p.department ?? undefined });
+  const { program, flags } = parseProgramPage(p.html, { id: p.slug, url, type: p.type, division: p.division, department: p.department ?? undefined });
   const unknown = [...programCodes(program.requirements)].filter((c) => !courses[c]);
   if (unknown.length) { flags.push(`unknown course codes: ${unknown.join(', ')}`); unknownTotal += unknown.length; }
   for (const f of flags) { const k = f.replace(/".*?"|\(.*?\)|:.*$/g, '').trim(); flagCounts[k] = (flagCounts[k] ?? 0) + 1; }

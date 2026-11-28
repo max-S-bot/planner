@@ -8,6 +8,9 @@ AM degree planner (kept in `reference/` for comparison).
 - "Undeclared" (`programs/undeclared.json`, hand-written, added to the index by the program generator)
   is a major with no requirements, so undeclared students still get GE / credit tracking. Adding a real
   major replaces it (`addProgram` in `src/plan.ts`).
+- Credit-load warnings (`src/engine/load.ts`): a planned term above `termLoad.max` (19) or, for regular
+  terms with courses, below `termLoad.min` (12, full-time) is flagged on the timeline and the Warnings tab.
+  Nothing is blocked; students can acknowledge a warning (`plan.loadOverrides`, keyed by term index).
 - Completed terms aren't chosen by hand: `inferLastCompleted` (`src/engine/terms.ts`) compares today's
   date with approximate term end dates (`terms.ends` in the catalog index, "MM-DD") whenever a plan is
   opened or changed. Courses in ended terms count as attained.
@@ -74,10 +77,11 @@ is modeled. The run writes a report of unparsed courses to `.cache/catalog/<segm
 ## Refreshing majors and minors
 
     node scripts/scrape-ucsc-programs.mjs                # uses cached pages in .cache/ if present
-    node scripts/scrape-ucsc-programs.mjs --refresh      # re-download (~300 requests, 1 per second)
+    node scripts/scrape-ucsc-programs.mjs --refresh      # re-download (~120 requests, 1 per second)
 
-Crawls academic units → departments → undergraduate program pages (`-ba`, `-bs`, `-bm`, `-bfa`,
-`-minor`) and parses each page's requirement tables (`scripts/lib/ucsc-program-parser.mjs`, tests in
+Reads the catalog's own lists (Academic Programs → "Bachelor's Degrees" and "Undergraduate Minors";
+the list decides major vs minor), fetches each program page wherever it sits under academic units,
+and parses each page's requirement tables (`scripts/lib/ucsc-program-parser.mjs`, tests in
 `test/program-parser.test.ts`). Output: `public/data/ucsc/<year>/programs/<id>.json` (with the raw
 requirement `prose`, kept for later rule extraction), a `programs.json` bundle the app loads (without
 prose), and the `programs` list in `index.json`.

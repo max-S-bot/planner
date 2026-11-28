@@ -2,13 +2,13 @@ import type { Catalog, Plan } from '../types';
 import { defaultPlan, exportPlanJson, importPlanJson, importWarnings, PlanError } from '../plan';
 import { parseTranscript, transcriptToPlan, TranscriptError } from '../transcript';
 import { h } from './dom';
-import { collegePicker, universityReqToggles, examEditor, programPicker, testOutEditor } from './shared';
+import { collegePicker, emptyProgramSearch, examEditor, programPicker, testOutEditor, universityReqToggles, type ProgramSearch } from './shared';
 
 interface WelcomeState {
   mode: 'choose' | 'new';
   draft: Plan;
   pendingExam: { exam: string; score: number | '' };
-  programSearch: { q: string };
+  programSearch: ProgramSearch;
   error: string;
   /** Where the file input that failed lives ('open' or 'transcript'), for showing the error there. */
   errorAt: 'open' | 'transcript';
@@ -21,7 +21,7 @@ interface WelcomeState {
  * (programs, start term, exam scores), or open an exported plan file.
  */
 export function showWelcome(root: HTMLElement, cat: Catalog, stored: Plan | null, open: (plan: Plan, message?: string) => void) {
-  const st: WelcomeState = { mode: 'choose', draft: defaultPlan(cat.index), pendingExam: { exam: '', score: '' }, programSearch: { q: '' }, error: '', errorAt: 'open', notes: [] };
+  const st: WelcomeState = { mode: 'choose', draft: defaultPlan(cat.index), pendingExam: { exam: '', score: '' }, programSearch: emptyProgramSearch(), error: '', errorAt: 'open', notes: [] };
 
   const render = () => {
     const y = window.scrollY;
@@ -59,7 +59,7 @@ export function showWelcome(root: HTMLElement, cat: Catalog, stored: Plan | null
         if (!f) return;
         try {
           const r = transcriptToPlan(cat, parseTranscript(await f.text()), defaultPlan(cat.index));
-          Object.assign(st, { draft: r.plan, notes: r.notes, programSearch: { q: r.programQuery }, mode: 'new', error: '' });
+          Object.assign(st, { draft: r.plan, notes: r.notes, programSearch: r.programSearch, mode: 'new', error: '' });
           render();
           window.scrollTo(0, 0);
         } catch (err) {
@@ -80,7 +80,7 @@ export function showWelcome(root: HTMLElement, cat: Catalog, stored: Plan | null
         h('h2', null, 'Start a new plan'),
         h('p', null, 'Choose your major, when you start, and any AP exam scores or test-outs. You can change all of this later.'),
         stored ? h('p', { class: 'flag small' }, 'This replaces the plan saved in this browser once you create it. Export that one first if you want to keep it.') : null,
-        h('button', { class: 'primary', onclick: () => { Object.assign(st, { mode: 'new', error: '', notes: [], draft: defaultPlan(cat.index), programSearch: { q: '' } }); render(); window.scrollTo(0, 0); } }, 'Start new plan')),
+        h('button', { class: 'primary', onclick: () => { Object.assign(st, { mode: 'new', error: '', notes: [], draft: defaultPlan(cat.index), programSearch: emptyProgramSearch() }); render(); window.scrollTo(0, 0); } }, 'Start new plan')),
       h('section', { class: 'card' },
         h('h2', null, 'Start from your transcript'),
         h('p', null, 'Fill in your courses, start term, college, major and writing/history requirements from your UCSC unofficial transcript.'),

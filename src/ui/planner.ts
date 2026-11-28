@@ -3,10 +3,11 @@ import { allCodes, courseInfo, courseNumber } from '../engine/courses';
 import { MANUAL_LABEL, eligibleCodes, evaluate, geTags, requirementsFor, type Evaluation, type ReqResult } from '../engine/evaluate';
 import type { AwardedExam } from '../engine/exams';
 import { allPrereqIssues, prereqGaps, type PrereqIssue } from '../engine/prereqs';
+import { termLoadIssues, type LoadIssue } from '../engine/load';
 import { inferLastCompleted, PRE_START, planTerms, preStartLabel, termLabel } from '../engine/terms';
 import { storePlan } from '../plan';
 import { $, h } from './dom';
-import { collegePicker, examEditor, programPicker, tagButtons, testOutEditor, toggle, universityReqToggles } from './shared';
+import { collegePicker, emptyProgramSearch, examEditor, programPicker, type ProgramSearch, tagButtons, testOutEditor, toggle, universityReqToggles } from './shared';
 import { download } from './welcome';
 
 type Tab = 'bank' | 'req' | 'warn' | 'plan';
@@ -18,7 +19,7 @@ interface UiState {
   sel: string | null;
   pick: Record<string, { o: string; t: string }>;
   pendingExam: { exam: string; score: number | '' };
-  programSearch: { q: string };
+  programSearch: ProgramSearch;
   message: { text: string; error?: boolean; undo?: () => void } | null;
   saveMsg: string;
   /** Panel scroll position per tab, so re-renders and tab switches don't jump to the top. */
@@ -43,7 +44,7 @@ export function showPlanner(catalog: Catalog, p: Plan, close: () => void, messag
   plan = p;
   onClose = close;
   renderedTab = null;
-  ui = { tab: 'req', q: '', facets: emptyFacets(), sel: null, pick: {}, pendingExam: { exam: '', score: '' }, programSearch: { q: '' }, message: message ? { text: message } : null, saveMsg: '', scroll: {} };
+  ui = { tab: 'req', q: '', facets: emptyFacets(), sel: null, pick: {}, pendingExam: { exam: '', score: '' }, programSearch: emptyProgramSearch(), message: message ? { text: message } : null, saveMsg: '', scroll: {} };
   installDragListeners();
   plan.lastCompleted = inferLastCompleted(cat, plan);
   save();
@@ -64,8 +65,13 @@ function mutate(fn: () => void) {
 
 const byCode = (a: string, b: string) => a.localeCompare(b, undefined, { numeric: true });
 const forfeits = (ev: Evaluation) => ev.exams.awarded.filter((a) => a.forfeitedBy.length);
+/** Credit-load issues for the plan as last rendered (computed once per render). */
+let load: LoadIssue[] = [];
 const warningCount = (ev: Evaluation, iss: PrereqIssue[]) =>
-  iss.filter((i) => !i.overridden).length + forfeits(ev).length + ev.exams.redundantTestOuts.length;
+  iss.filter((i) => !i.overridden).length + forfeits(ev).length + ev.exams.redundantTestOuts.length + load.filter((x) => !x.overridden).length;
+
+/** "over the usual 19-credit limit" / "below full-time (12 credits)". */
+const loadText = (x: LoadIssue) => x.kind === 'over' ? `over the usual ${x.limit}-credit limit` : `below full-time (${x.limit} credits)`;
 
 /** Remove a course from the plan, offering Undo. */
 function removeCourse(code: string) {
@@ -111,6 +117,7 @@ function render() {
   const ev = evaluate(cat, plan);
   const att = evaluate(cat, plan, true);
   const iss = allPrereqIssues(cat, plan);
+  load = termLoadIssues(cat, plan, ev);
   $('planname').textContent = plan.name;
   renderHeader(ev, att, iss.filter((i) => !i.overridden));
   renderTimeline(ev, iss);
@@ -192,6 +199,14 @@ function chip(code: string, iss: PrereqIssue[], forfeit: AwardedExam[]) {
       (lost.length ? ' · ⚠ forfeits ' + lost.map((a) => a.exam.name).join(', ') : '')));
 }
 
+/** A term's credit total; flagged when the load is over the limit or below full-time. */
+function loadLabel(term: number, isDone: boolean, credits: number) {
+  const x = load.find((l) => l.term === term);
+  if (!x) return h('span', { class: 'ld' }, (isDone ? 'completed · ' : '') + credits + ' cr');
+  const tip = `${credits} credits, ${loadText(x)}` + (x.overridden ? ' (acknowledged)' : '. See Warnings.');
+  return h('span', { class: 'ld ' + (x.overridden ? 'ovr' : 'bad'), title: tip }, (x.overridden ? '' : '⚠ ') + credits + ' cr');
+}
+
 function renderTimeline(ev: Evaluation, iss: PrereqIssue[]) {
   const lost = forfeits(ev);
   const cols = [{ index: PRE_START, label: preStartLabel(cat, plan) }, ...planTerms(cat, plan)];
@@ -213,7 +228,7 @@ function renderTimeline(ev: Evaluation, iss: PrereqIssue[]) {
         if (c && (cat.courses[c] || plan.custom.some((x) => x.code === c))) mutate(() => { plan.placements[c] = T.index; });
       },
     },
-      h('header', null, h('b', null, T.label + (isDone ? ' ✓' : '')), h('span', { class: 'ld' }, (isDone ? 'completed · ' : '') + (ev.perTerm[T.index] ?? 0) + ' cr')),
+      h('header', null, h('b', null, T.label + (isDone ? ' ✓' : '')), loadLabel(T.index, isDone, ev.perTerm[T.index] ?? 0)),
       codes.map((c) => chip(c, iss, lost)),
       codes.length ? null : h('div', { class: 'empty' }, 'drop courses here'));
     root.append(col);
@@ -576,7 +591,23 @@ function lastDoneLabel() {
 function warnTab(body: HTMLElement, ev: Evaluation, iss: PrereqIssue[]) {
   const lost = forfeits(ev);
   const redundant = ev.exams.redundantTestOuts;
-  if (!iss.length && !lost.length && !redundant.length) body.append(h('p', null, 'No problems found in the current plan.'));
+  if (!iss.length && !lost.length && !redundant.length && !load.length) body.append(h('p', null, 'No problems found in the current plan.'));
+  for (const x of load) {
+    const codes = Object.keys(plan.placements).filter((c) => plan.placements[c] === x.term).sort(byCode);
+    body.append(h('div', { class: 'warn' + (x.overridden ? ' ovr' : '') },
+      h('div', { class: 'wh' }, h('b', null, termLabel(cat, plan, x.term)), `: ${x.credits} credits, ${loadText(x)}`, x.overridden ? h('span', { class: 'pill' }, 'acknowledged') : null),
+      h('div', { class: 'small' }, codes.map((c) => `${c} (${courseInfo(cat, plan, c).credits})`).join(', ')),
+      cat.index.termLoad?.note ? h('div', { class: 'muted small' }, cat.index.termLoad.note) : null,
+      h('label', { class: 'small' }, h('input', {
+        type: 'checkbox', checked: x.overridden,
+        onchange: (e: Event) => mutate(() => {
+          const on = (e.target as HTMLInputElement).checked;
+          const o = { ...plan.loadOverrides };
+          if (on) o[x.term] = true; else delete o[x.term];
+          if (Object.keys(o).length) plan.loadOverrides = o; else delete plan.loadOverrides;
+        }),
+      }), x.kind === 'over' ? ' I have approval for this load' : ' This light load is intentional')));
+  }
   for (const c of redundant) {
     body.append(h('div', { class: 'warn ovr' },
       h('div', { class: 'wh' }, h('b', null, c), ' is already satisfied by a test-out'),

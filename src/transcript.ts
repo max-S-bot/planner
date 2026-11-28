@@ -113,8 +113,9 @@ export interface TranscriptImport {
   plan: Plan;
   /** What was imported, and what the student should still check (one line each). */
   notes: string[];
-  /** Declared programs that matched several catalog programs (e.g. a B.A. and a B.S.): pick one. */
-  programQuery: string;
+  /** Pre-filled program searches for declared programs that matched several catalog programs
+   *  (e.g. a B.A. and a B.S.), so the student can pick one. */
+  programSearch: { major: string; minor: string };
 }
 
 const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
@@ -193,13 +194,14 @@ export function transcriptToPlan(cat: Catalog, tr: Transcript, base: Plan, now: 
 
   plan.programs = [];
   const ambiguous: string[] = [];
+  const programSearch = { major: '', minor: '' };
   for (const p of declared) {
     if (collegeOf(p) || NOT_PROGRAMS.test(p)) continue;
     const minor = /\bminor\b/i.test(p);
     const want = baseName(p.replace(/\(.*?\)/g, ''));
     const hits = (cat.index.programs ?? []).filter((r) => baseName(r.name) === want && (r.type === 'minor') === minor);
     if (hits.length === 1) { plan.programs.push({ id: hits[0].id, choices: {} }); notes.push(sentence(`${minor ? 'Minor' : 'Major'}: ${hits[0].name}`)); }
-    else if (hits.length > 1) { ambiguous.push(p); notes.push(`Your transcript lists “${p}”, which matches ${hits.map((h) => h.name).join(' and ')}. Choose one in step 1.`); }
+    else if (hits.length > 1) { ambiguous.push(p); programSearch[minor ? 'minor' : 'major'] ||= p.replace(/\s*\bminor\b\s*/i, ' ').trim(); notes.push(`Your transcript lists “${p}”, which matches ${hits.map((h) => h.name).join(' and ')}. Choose one in step 1.`); }
     else notes.push(`Your transcript lists “${p}”, which didn’t match a program in this catalog. Choose it in step 1.`);
   }
   const latestPlans = [...tr.terms].reverse().find((x) => x.plans.length)?.plans ?? [];
@@ -222,5 +224,5 @@ export function transcriptToPlan(cat: Catalog, tr: Transcript, base: Plan, now: 
   if (tr.testCredits) notes.push(`Your transcript shows ${tr.testCredits} credits of test credit (AP, IB, …) but doesn’t list the exams. Add them in step 4 so they count toward requirements.`);
   if (tr.otherCredit.length) notes.push(`Other credit lines were not imported: ${tr.otherCredit.slice(0, 5).join('; ')}${tr.otherCredit.length > 5 ? '; …' : ''}. Add them as custom courses or exams.`);
   notes.push('GE areas come from the catalog, not from your transcript. Check the Requirements tab after creating the plan.');
-  return { plan, notes, programQuery: ambiguous[0] ?? '' };
+  return { plan, notes, programSearch };
 }

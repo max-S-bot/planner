@@ -22,6 +22,11 @@
     "minCredits": 180,
     "maxTerms": 15
   },
+  "termLoad": {
+    "max": 19,
+    "min": 12,
+    "note": "Typical UCSC undergraduate limits; enrolling above the maximum needs approval and full-time status needs the minimum. Confirm current rules with the Registrar or your adviser."
+  },
   "ge": [
     {
       "code": "CC",
@@ -896,6 +901,15 @@
       "department": "performance-play-and-design"
     },
     {
+      "id": "digital-justice-studies-minor-formerly-gises",
+      "name": "Digital Justice Studies Minor (formerly GISES)",
+      "type": "minor",
+      "file": "programs/digital-justice-studies-minor-formerly-gises.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "sociology"
+    },
+    {
       "id": "earth-sciences-minor",
       "name": "Earth Sciences Minor",
       "type": "minor",
@@ -921,6 +935,15 @@
       "status": "draft",
       "division": "social-sciences-division",
       "department": "economics"
+    },
+    {
+      "id": "education-minor-general",
+      "name": "Education Minor General",
+      "type": "minor",
+      "file": "programs/education-minor-general.json",
+      "status": "draft",
+      "division": "social-sciences-division",
+      "department": "education"
     },
     {
       "id": "ee-minor",
@@ -1118,6 +1141,15 @@
       "status": "reviewed",
       "division": "baskin-engineering",
       "department": "statistics"
+    },
+    {
+      "id": "sustainability-studies-minor",
+      "name": "Sustainability Studies Minor",
+      "type": "minor",
+      "file": "programs/sustainability-studies-minor.json",
+      "status": "draft",
+      "division": "the-colleges",
+      "department": "sustainability-studies"
     },
     {
       "id": "technology-and-information-management-minor",

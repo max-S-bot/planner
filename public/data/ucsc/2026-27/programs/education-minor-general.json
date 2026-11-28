@@ -1,0 +1,37 @@
+{
+ "id": "education-minor-general",
+ "name": "Education Minor General",
+ "type": "minor",
+ "status": "draft",
+ "source": "https://catalog.ucsc.edu/en/current/general-catalog/academic-units/social-sciences-division/education/education-minor-general",
+ "division": "social-sciences-division",
+ "department": "education",
+ "requirements": [
+  {
+   "id": "r1",
+   "label": "Lower-Division Courses: take the following course",
+   "kind": "allOf",
+   "courses": [
+    "EDUC 60"
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "Upper-Division Courses: take one of the following courses",
+   "upperDivision": true,
+   "kind": "oneOf",
+   "options": [
+    [
+     "EDUC 110"
+    ],
+    [
+     "EDUC 180"
+    ]
+   ]
+  }
+ ],
+ "unchecked": [
+  "Upper-Division Electives: Students take four 5-credit electives chosen EDUC 102 -187."
+ ],
+ "prose": "The general minor in education consists of six courses totaling 30 credits. Courses may be taken for a letter grade or Pass/No Pass.\nLower-Division Courses\nTake the following course:\nUpper-Division Courses\nTake one of the following courses:\nEDUC 180 includes a 30-hour classroom observation practicum, plus additional travel time to school sites.\nFor EDUC 180 , background checks (Live Scan Fingerprinting), evidence of a negative TB test or Risk Assessment Form, and Online Mandated Reporter training are required of all participants prior to the first day of instruction. The department will contact enrolled students with information about how to complete these items.\nUpper-Division Electives\nStudents take four 5-credit electives chosen EDUC 102 -187.\nElectives may be taken before EDUC 110 /180."
+}

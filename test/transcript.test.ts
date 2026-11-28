@@ -52,7 +52,7 @@ describe('transcript import', () => {
   });
 
   it('builds a plan: start term, summers, completed vs in progress, retakes, college, programs', () => {
-    const { plan, notes, programQuery } = transcriptToPlan(cat, parseTranscript(SAMPLE), defaultPlan(cat.index), new Date(2027, 1, 10).getTime());
+    const { plan, notes, programSearch } = transcriptToPlan(cat, parseTranscript(SAMPLE), defaultPlan(cat.index), new Date(2027, 1, 10).getTime());
     expect(plan.start).toEqual({ term: 'Fall', year: 2026 });
     expect(plan.summers).toBe(true); // a summer after the start has courses
     // Fall 2026 = 0, Winter 2027 = 1, Spring = 2, Summer 2027 = 3; the summer before the start = -1.
@@ -62,7 +62,7 @@ describe('transcript import', () => {
     expect(plan.custom).toEqual([{ code: 'ZZZ 1', title: 'Mystery Course', credits: 3, ge: [], upperDivision: false }]);
     // "Computer Science" is both a B.A. and a B.S.: left for the student, with the search pre-filled.
     expect(plan.programs).toEqual([{ id: 'stat-minor', choices: {} }]);
-    expect(programQuery).toBe('Computer Science');
+    expect(programSearch).toEqual({ major: 'Computer Science', minor: '' });
     expect(plan.manualGe).toEqual(['ELWR']); // AHI needs both history and institutions
     const all = notes.join('\n');
     expect(all).toContain('Not imported (no credit earned): CSE 20 (F, Fall 2026)');
@@ -94,6 +94,6 @@ describe('transcript import', () => {
     const text = document.getElementById('welcome')!.textContent!;
     expect(text).toContain('From your transcript');
     expect(text).toContain('Imported 6 courses');
-    expect(document.querySelector<HTMLInputElement>('input[aria-label="Search programs"]')!.value).toBe('Computer Science');
+    expect(document.querySelector<HTMLInputElement>('input[aria-label="Search majors"]')!.value).toBe('Computer Science');
   });
 });

@@ -185,6 +185,8 @@ export interface CatalogIndex {
     ends?: Record<string, string>;
   };
   graduation: { minCredits: number; maxTerms?: number };
+  /** Usual credits per term: above `max` or below `min` (full-time) is warned about, never prevented. */
+  termLoad?: { max?: number; min?: number; note?: string };
   ge: GeArea[];
   examsFile: string;
   programs: ProgramRef[];
@@ -251,6 +253,8 @@ export interface Plan {
   custom: CustomCourse[];
   geOverrides: Record<string, string[]>;
   prereqOverrides: Record<string, boolean>;
+  /** Term index → credit-load warning acknowledged (approved overload or intentional light term). */
+  loadOverrides?: Record<string, boolean>;
   exams: PlanExam[];
   /** Courses tested out of or waived: count as completed before the plan starts. */
   testOuts: TestOut[];

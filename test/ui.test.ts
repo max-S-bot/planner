@@ -34,12 +34,14 @@ function choose(select: HTMLSelectElement, value: string) {
   select.value = value;
   select.dispatchEvent(new Event('change'));
 }
-function addProgram(query: string, name: string) {
-  const input = document.querySelector<HTMLInputElement>('input[aria-label="Search programs"]')!;
+function search(type: 'majors' | 'minors', query: string) {
+  const input = document.querySelector<HTMLInputElement>(`input[aria-label="Search ${type}"]`)!;
   input.value = query;
   input.dispatchEvent(new Event('input'));
-  const row = [...document.querySelectorAll('.bank .bi')].find((li) => li.querySelector('b')?.textContent === name)!;
-  row.querySelector<HTMLButtonElement>('button')!.click();
+}
+function addProgram(query: string, name: string, type: 'majors' | 'minors' = 'majors') {
+  search(type, query);
+  document.querySelector<HTMLButtonElement>(`button[aria-label="Add ${name}"]`)!.click();
 }
 function check(label: string) {
   const input = byText<HTMLLabelElement>('label', label).querySelector('input')!;
@@ -81,6 +83,23 @@ describe('start screen', () => {
     expect(opened!.placements).toEqual({ 'CRWN 1A': -1, 'CRWN 1': 0 });
   });
 
+  it('searches majors and minors separately', () => {
+    showWelcome(document.getElementById('welcome')!, cat, null, () => {});
+    byText<HTMLButtonElement>('button', 'Start new plan').click();
+    const names = () => [...document.querySelectorAll('.progsec .bank .bi b')].map((b) => b.textContent!);
+    search('majors', 'math');
+    expect(names().length).toBeGreaterThan(0);
+    expect(names().some((n) => /minor/i.test(n))).toBe(false);
+    search('majors', '');
+    search('minors', 'statistics');
+    expect(names()).toContain('Statistics');
+    expect(names().some((n) => /B\.[AS]\./.test(n))).toBe(false);
+    addProgram('statistics', 'Statistics', 'minors');
+    const [majors, minors] = document.querySelectorAll('.progsec');
+    expect(majors.textContent).toContain('No major chosen yet');
+    expect(minors.querySelector('.exams')!.textContent).toContain('Statistics');
+  });
+
   it('creates a plan for an undeclared student', () => {
     let opened: Plan | null = null;
     showWelcome(document.getElementById('welcome')!, cat, null, (p) => { opened = p; });
@@ -118,16 +137,18 @@ describe('planner', () => {
     let closed = false;
     showPlanner(cat, plan, () => { closed = true; });
     expect(document.getElementById('timeline')!.textContent).toContain('Fall 2026');
-    expect(byText('button', 'Warnings').textContent).toContain('(1)');
+    // The forfeit, plus Fall 2026's 5 credits being below full-time.
+    expect(byText('button', 'Warnings').textContent).toContain('(2)');
 
     byText<HTMLButtonElement>('button', 'Warnings').click();
     expect(document.getElementById('panel')!.textContent).toContain('credit is forfeited');
+    expect(document.getElementById('panel')!.textContent).toContain('Fall 2026: 5 credits, below full-time (12 credits)');
     byText<HTMLButtonElement>('button', 'Remove MATH 19A from plan').click();
     expect(plan.placements['MATH 19A']).toBeUndefined();
     expect(JSON.parse(localStorage.getItem('degree-planner:plan')!).placements).toEqual({});
 
     byText<HTMLButtonElement>('button', 'Plan').click();
-    addProgram('statistics minor', 'Statistics');
+    addProgram('statistics', 'Statistics', 'minors');
     expect(plan.programs.map((p) => p.id)).toEqual(['am-bs', 'stat-minor']);
     byText<HTMLButtonElement>('button', 'Close plan').click();
     expect(closed).toBe(true);
@@ -193,6 +214,24 @@ describe('planner', () => {
     HTMLAnchorElement.prototype.click = function () { clicks.push(this.download); };
     try { btn.click(); } finally { HTMLAnchorElement.prototype.click = orig; }
     expect(clicks).toEqual(['T.json']);
+  });
+
+  it('warns about an overloaded term, and the warning can be acknowledged', () => {
+    const plan = basePlan();
+    Object.assign(plan.placements, { 'MATH 19A': 0, 'HIS 2A': 0, 'CSE 20': 0, 'LING 80D': 0 }); // 20 credits in Fall, no prereq problems
+    plan.placements['MATH 19B'] = 1;
+    Object.assign(plan.placements, { 'MATH 21': 1, 'CSE 30': 1 }); // 15 in Winter: fine
+    showPlanner(cat, plan, () => {});
+    const fall = document.querySelectorAll('.qcol')[1].querySelector('header')!;
+    expect(fall.textContent).toContain('⚠ 20 cr');
+    byText<HTMLButtonElement>('#panel .tabs button', 'Warnings').click();
+    expect(byText('button', 'Warnings').textContent).toContain('(1)');
+    expect(document.getElementById('panel')!.textContent).toContain('Fall 2026: 20 credits, over the usual 19-credit limit');
+    const box = byText<HTMLLabelElement>('#panel label', 'I have approval for this load').querySelector('input')!;
+    box.checked = true; box.dispatchEvent(new Event('change'));
+    expect(plan.loadOverrides).toEqual({ 0: true });
+    expect(byText('button', 'Warnings').textContent).not.toContain('(');
+    expect(document.querySelectorAll('.qcol')[1].querySelector('header')!.textContent).not.toContain('⚠');
   });
 
   it('removes a focused course with the Delete key', () => {
@@ -287,9 +326,7 @@ describe('planner', () => {
     plan.programs = [];
     showPlanner(cat, plan, () => {});
     byText<HTMLButtonElement>('#panel .tabs button', 'Plan').click();
-    const input = document.querySelector<HTMLInputElement>('input[aria-label="Search programs"]')!;
-    input.value = 'computer engineering';
-    input.dispatchEvent(new Event('input'));
+    search('majors', 'computer engineering');
     const results = [...document.querySelectorAll('#panel .bank .bi b')].map((b) => b.textContent);
     expect(results).toContain('Computer Engineering B.S.');
     addProgram('computer engineering', 'Computer Engineering B.S.');

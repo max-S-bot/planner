@@ -86,6 +86,7 @@ const index = {
     // Approximate last day of each quarter incl. finals (UCSC academic calendar), for inferring completed terms.
     ends: { Fall: '12-12', Winter: '03-20', Spring: '06-12', Summer: '08-28' } },
   graduation: { minCredits: 180, maxTerms: 15 },
+  termLoad: { max: 19, min: 12, note: 'Typical UCSC undergraduate limits; enrolling above the maximum needs approval and full-time status needs the minimum. Confirm current rules with the Registrar or your adviser.' },
   ge: [...GE_AREAS.map(([code, name, credits]) => ({ code, name: name.replace(/ \(via major: [^)]*\)/, ' (via your major)'), credits })), { code: 'CORE', name: 'College core course', credits: 5 },
     { code: 'ELWR', name: 'Entry Level Writing Requirement', credits: 0 }, { code: 'AHI', name: 'American History and Institutions', credits: 0 }],
   examsFile: 'exams.json',

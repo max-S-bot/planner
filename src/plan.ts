@@ -161,6 +161,7 @@ export function parsePlan(input: unknown): Plan {
   });
   const geOverrides = recordOf(r.geOverrides, 'geOverrides', (x, k) => { need(isStrArr(x), `geOverrides["${k}"] must be a list of strings`); return x; });
   const prereqOverrides = recordOf(r.prereqOverrides, 'prereqOverrides', (x) => !!x);
+  const loadOverrides = r.loadOverrides === undefined ? undefined : recordOf(r.loadOverrides, 'loadOverrides', (x) => !!x);
   need(Array.isArray(r.exams), '"exams" must be a list');
   const exams: PlanExam[] = r.exams.map((x, i) => {
     need(isObj(x) && typeof x.exam === 'string' && isInt(x.score), `exams[${i}] needs an "exam" id and an integer "score"`);
@@ -178,6 +179,7 @@ export function parsePlan(input: unknown): Plan {
     ...(typeof r.college === 'string' ? { college: r.college } : {}),
     programs, start: { term: r.start.term, year: r.start.year }, summers: r.summers, termCount: r.termCount,
     lastCompleted: r.lastCompleted, placements, custom, geOverrides, prereqOverrides, exams, testOuts, manualGe: r.manualGe,
+    ...(loadOverrides ? { loadOverrides } : {}),
   };
 }
 

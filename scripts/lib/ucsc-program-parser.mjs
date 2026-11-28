@@ -283,13 +283,14 @@ function buildSet(tokens, idPrefix, flags) {
 const tidyLabel = (s) => s.replace(/[:.]\s*$/, '').replace(/^(plus|and|then)\s*,?\s+/i, '').replace(/^\w/, (c) => c.toUpperCase());
 
 /**
- * Parse one program page.
+ * Parse one program page. `type` comes from the catalog list the page was found on; without it,
+ * a "minor" in the slug or title decides.
  * @returns {{ program: object, flags: string[] }}
  */
-export function parseProgramPage(html, { id, url, division, department }) {
+export function parseProgramPage(html, { id, url, division, department, type: knownType }) {
   const tokens = tokenize(html);
   const name = tokens.find((t) => t.t === 'h' && t.level === 1)?.text ?? id;
-  const type = /-minor$/.test(id) ? 'minor' : 'major';
+  const type = knownType ?? (/-minor(-|$)/.test(id) || /\bminor\b/i.test(name) ? 'minor' : 'major');
   const flags = [];
   const sets = requirementSets(tokens);
   if (!sets.length) flags.push('no "Course Requirements" section found');

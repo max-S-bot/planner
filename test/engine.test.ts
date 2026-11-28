@@ -3,6 +3,7 @@ import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadCatalog } from '../src/catalog';
 import { evaluate, requirementsFor } from '../src/engine/evaluate';
+import { termLoadIssues } from '../src/engine/load';
 import { examSummary } from '../src/engine/exams';
 import { allPrereqIssues, prereqGaps } from '../src/engine/prereqs';
 import { inferLastCompleted, planTerms } from '../src/engine/terms';
@@ -218,6 +219,27 @@ describe('credits and GE', () => {
     expect(p.programs.map((x) => x.id)).toEqual(['stat-minor', 'am-bs']);
     addProgram(cat.index, p, 'undeclared'); // not with a major
     expect(p.programs.map((x) => x.id)).toEqual(['stat-minor', 'am-bs']);
+  });
+
+  it('warns about term loads over the maximum or below full-time, but not empty, summer or completed terms', () => {
+    const issues = (over: Partial<Plan>) => { const p = plan(over); return termLoadIssues(cat, p, evaluate(cat, p)); };
+    const four = { 'MATH 19A': 0, 'AM 10': 0, 'CSE 20': 0, 'LING 80D': 0 }; // 20 credits
+    expect(issues({ placements: four })).toEqual([{ term: 0, credits: 20, kind: 'over', limit: 19, overridden: false }]);
+    expect(issues({ placements: four, lastCompleted: 0 })).toEqual([]); // already taken
+    expect(issues({ placements: four, loadOverrides: { 0: true } })[0].overridden).toBe(true);
+    expect(issues({ placements: { 'MATH 19A': 1, 'AM 10': 1 } })).toEqual([{ term: 1, credits: 10, kind: 'under', limit: 12, overridden: false }]);
+    // Term 3 is Summer 2027 when summers are on: a light summer is normal.
+    expect(issues({ summers: true, placements: { 'MATH 19A': 3 } })).toEqual([]);
+    expect(issues({ placements: {} })).toEqual([]); // empty terms aren't flagged
+    const noLimits = { ...cat, index: { ...cat.index, termLoad: undefined } };
+    const p = plan({ placements: four });
+    expect(termLoadIssues(noLimits, p, evaluate(cat, p))).toEqual([]);
+  });
+
+  it('round-trips load acknowledgements and still imports plans without them', () => {
+    const p = plan({ loadOverrides: { 2: true } });
+    expect(importPlanJson(exportPlanJson(p)).loadOverrides).toEqual({ 2: true });
+    expect(importPlanJson(exportPlanJson(plan())).loadOverrides).toBeUndefined();
   });
 
   it('infers the last completed term from the date', () => {

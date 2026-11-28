@@ -34,59 +34,78 @@ function choicesOf(reqs: Requirement[], plan: Plan, programId: string): ChoiceRe
 }
 
 /**
- * Chosen programs (with their track/concentration choices) plus a search box to add more.
- * `search` holds the query between renders; `rerender` redraws without saving.
+ * Two sections, majors then minors: the chosen ones (with their track/concentration choices) and
+ * a search box limited to that type. `search` holds both queries between renders; `rerender`
+ * redraws without saving.
  */
-export function programPicker(cat: Catalog, plan: Plan, change: Change, search: { q: string }, rerender: () => void) {
+export function programPicker(cat: Catalog, plan: Plan, change: Change, search: ProgramSearch, rerender: () => void) {
+  return h('div', null,
+    programSection(cat, plan, change, search, rerender, 'major'),
+    programSection(cat, plan, change, search, rerender, 'minor'));
+}
+
+/** Search text for each half of the program picker, kept between renders. */
+export interface ProgramSearch { major: string; minor: string }
+export const emptyProgramSearch = (): ProgramSearch => ({ major: '', minor: '' });
+
+/** One half of the picker: the chosen majors (or minors), then a search limited to that type. */
+function programSection(cat: Catalog, plan: Plan, change: Change, search: ProgramSearch, rerender: () => void, type: 'major' | 'minor') {
   const refs = cat.index.programs;
-  const chosen = plan.programs.map((pp) => ({ pp, ref: refs.find((r) => r.id === pp.id), prog: cat.programs[pp.id] }));
+  const typeOf = (id: string) => refs.find((r) => r.id === id)?.type;
+  const chosen = plan.programs.filter((pp) => (typeOf(pp.id) ?? 'major') === type)
+    .map((pp) => ({ pp, ref: refs.find((r) => r.id === pp.id), prog: cat.programs[pp.id] }));
+  const noun = type === 'major' ? 'majors' : 'minors';
+  const label = type === 'major' ? 'Search majors' : 'Search minors';
 
   const chosenList = chosen.length
     ? h('ul', { class: 'exams' }, chosen.map(({ pp, ref, prog }) => h('li', { class: 'erow' },
       h('div', null,
-        h('b', null, ref?.name ?? pp.id), ' ', h('span', { class: 'muted small' }, pp.id === UNDECLARED ? 'no major yet' : ref?.type === 'minor' ? 'minor' : 'major'),
+        h('b', null, ref?.name ?? pp.id), pp.id === UNDECLARED ? [' ', h('span', { class: 'muted small' }, 'no major yet')] : null,
         ref?.status === 'draft' ? h('span', { class: 'pill draft', title: 'Generated from the catalog; not yet reviewed' }, 'draft') : null,
         prog ? choicesOf(prog.requirements, plan, pp.id).map((r) => h('label', { class: 'row choice' }, r.label + ' ',
           h('select', { onchange: (e: Event) => change(() => { pp.choices[r.id] = (e.target as HTMLSelectElement).value; }) },
             Object.keys(r.options).map((o) => h('option', { value: o, selected: chosenOption(plan, pp.id, r) === o }, o))))) : null),
       h('span', null),
       h('button', { type: 'button', class: 'x', 'aria-label': `Remove ${ref?.name ?? pp.id}`, onclick: () => change(() => { plan.programs = plan.programs.filter((x) => x !== pp); }) }, '×'))))
-    : h('p', { class: 'muted small' }, 'No programs chosen yet.');
+    : h('p', { class: 'muted small' }, type === 'major' ? 'No major chosen yet.' : 'No minors chosen (optional).');
 
+  const q = search[type];
   const input = h('input', {
-    type: 'search', value: search.q, placeholder: 'Search majors and minors, e.g. psychology', 'aria-label': 'Search programs', style: 'flex:1 1 auto',
+    type: 'search', value: q, placeholder: type === 'major' ? 'Search majors, e.g. psychology' : 'Search minors, e.g. statistics',
+    'aria-label': label, style: 'flex:1 1 auto',
     oninput: (e: Event) => {
-      search.q = (e.target as HTMLInputElement).value;
+      search[type] = (e.target as HTMLInputElement).value;
       rerender();
-      const n = document.querySelector<HTMLInputElement>('input[aria-label="Search programs"]');
-      if (n) { n.focus(); n.setSelectionRange(search.q.length, search.q.length); }
+      const n = document.querySelector<HTMLInputElement>(`input[aria-label="${label}"]`);
+      if (n) { n.focus(); n.setSelectionRange(search[type].length, search[type].length); }
     },
   });
 
-  const words = search.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   const taken = new Set(plan.programs.map((p) => p.id));
-  const hay = (r: typeof refs[number]) => [r.name, r.type, r.department ?? '', r.division ?? ''].join(' ').toLowerCase().replace(/-/g, ' ');
-  const hasMajor = plan.programs.some((p) => p.id !== UNDECLARED && refs.find((r) => r.id === p.id)?.type === 'major');
-  const offerUndeclared = !hasMajor && !taken.has(UNDECLARED) && refs.some((r) => r.id === UNDECLARED);
-  const matches = words.length ? refs.filter((r) => !taken.has(r.id) && !(r.id === UNDECLARED && !offerUndeclared) && words.every((w) => hay(r).includes(w))) : [];
-  matches.sort((a, b) => Number(a.type === 'minor') - Number(b.type === 'minor') || a.name.localeCompare(b.name));
+  const hay = (r: typeof refs[number]) => [r.name, r.department ?? '', r.division ?? ''].join(' ').toLowerCase().replace(/-/g, ' ');
+  const hasMajor = plan.programs.some((p) => p.id !== UNDECLARED && typeOf(p.id) === 'major');
+  const offerUndeclared = type === 'major' && !hasMajor && !taken.has(UNDECLARED) && refs.some((r) => r.id === UNDECLARED);
+  const pool = refs.filter((r) => r.type === type && !taken.has(r.id) && (r.id !== UNDECLARED || offerUndeclared));
+  const matches = words.length ? pool.filter((r) => words.every((w) => hay(r).includes(w))) : [];
+  matches.sort((a, b) => a.name.localeCompare(b.name));
   const shown = matches.slice(0, 12);
+  const total = refs.filter((r) => r.type === type && r.id !== UNDECLARED).length;
 
-  const catalogRefs = refs.filter((r) => r.id !== UNDECLARED);
-  const nMajors = catalogRefs.filter((r) => r.type === 'major').length;
-  return h('div', null,
+  return h('div', { class: 'progsec' },
+    h('h4', null, type === 'major' ? 'Majors' : 'Minors'),
     chosenList,
     h('div', { class: 'row' }, input,
       offerUndeclared ? h('button', { type: 'button', onclick: () => change(() => addProgram(cat.index, plan, UNDECLARED)) }, 'I haven’t declared a major yet') : null),
     words.length
       ? (shown.length
         ? h('ul', { class: 'bank' }, shown.map((r) => h('li', { class: 'bi' },
-          h('div', { style: 'grid-column:1' }, h('b', null, r.name), ' ', h('span', { class: 'muted small' }, r.type),
+          h('div', { style: 'grid-column:1' }, h('b', null, r.name),
             r.status === 'draft' ? h('span', { class: 'pill draft' }, 'draft') : null,
             r.division ? h('div', { class: 'muted small' }, [r.department ? titleCase(r.department) : null, titleCase(r.division)].filter(Boolean).join(' · ')) : null),
-          h('button', { type: 'button', style: 'grid-row:1;grid-column:2', onclick: () => { search.q = ''; change(() => addProgram(cat.index, plan, r.id)); } }, 'Add'))))
-        : h('p', { class: 'muted small' }, 'No matching programs.'))
-      : h('p', { class: 'muted small' }, `${nMajors} majors and ${catalogRefs.length - nMajors} minors. “draft” programs were generated from the catalog and not yet reviewed.`),
+          h('button', { type: 'button', style: 'grid-row:1;grid-column:2', 'aria-label': `Add ${r.name}`, onclick: () => { search[type] = ''; change(() => addProgram(cat.index, plan, r.id)); } }, 'Add'))))
+        : h('p', { class: 'muted small' }, `No matching ${noun}.`))
+      : h('p', { class: 'muted small' }, `${total} ${noun}. “draft” ones were generated from the catalog and not yet reviewed.`),
     matches.length > shown.length ? h('p', { class: 'muted small' }, `${matches.length - shown.length} more — keep typing to narrow.`) : null);
 }
 
