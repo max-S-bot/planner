@@ -208,6 +208,14 @@ describe('credits and GE', () => {
     expect(ge(4)).toEqual(['SPAN 4 (via AP Language and Culture: Spanish)']);
     expect(ge(3)).toEqual([]);
   });
+  it('reads prerequisites stated only in a course description (AM 195), and levels from the number', () => {
+    expect(cat.courses['AM 195']).toMatchObject({ prereqs: [['AM 129', 'AM 209'], ['AM 112'], ['AM 147'], ['AM 170A']], level: 'upper' });
+    expect(cat.courses['AM 195'].restriction).toMatch(/restricted to seniors/);
+    expect(cat.courses['ANTH 106A'].level).toBe('upper');
+    const p = plan({ placements: { 'AM 195': 3 } });
+    expect(prereqGaps(cat, p, 'AM 195').map((g) => g.need)).toEqual([['AM 129', 'AM 209'], ['AM 112'], ['AM 147'], ['AM 170A']]);
+  });
+
   describe('Disciplinary Communication through the major', () => {
     const dc = (programs: string[], placements: Record<string, number>, over: Partial<Plan> = {}, attained = false) =>
       evaluate(cat, plan({ programs: programs.map((id) => ({ id, choices: {} })), placements, ...over }), attained).ge.DC;

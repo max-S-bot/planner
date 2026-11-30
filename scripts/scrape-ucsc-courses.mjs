@@ -33,15 +33,28 @@ function parseSubjectPage(html, slug) {
     const head = /<a href="([^"]+)"><span>([^<]+)<\/span>([\s\S]*?)<\/a>/.exec(c);
     if (!head) continue;
     const code = decode(head[2]).replace(/\s+/g, ' ');
-    const level = /\/graduate\//.test(head[1]) ? 'graduate' : /\/upper-division\//.test(head[1]) ? 'upper' : 'lower';
+    // Level from the course number (UCSC: 1–99 lower, 100–199 upper, 200+ graduate). The catalog's
+    // URL path isn't reliable (ANTH 106A is filed under lower-division).
+    const n = parseInt(/\d+/.exec(code.split(' ')[1] ?? '')?.[0] ?? '0', 10);
+    const level = n >= 200 ? 'graduate' : n >= 100 ? 'upper' : 'lower';
     const credText = decode(/<div class="credits">([\s\S]*?)<\/div>/.exec(c)?.[1] ?? '');
-    const reqHtml = /<h4>\s*Requirements\s*<\/h4>([\s\S]*?)<\/div>/.exec(c)?.[1];
+    let reqHtml = /<h4>\s*Requirements\s*<\/h4>([\s\S]*?)<\/div>/.exec(c)?.[1];
+    // Some courses state prerequisites only in the description ("… Prerequisite(s): AM 129 or AM 209,
+    // and AM 112 …. Enrollment is restricted to seniors …"): read from there when there's no
+    // Requirements box. "(Formerly …)" notes after it aren't requirements.
+    let fromDescription = false;
+    if (!reqHtml) {
+      const desc = /<div class="desc">([\s\S]*?)<\/div>/.exec(c)?.[1] ?? '';
+      const i = desc.search(/Prerequisites?(?:\(s\))?\s*:/i);
+      if (i >= 0) { reqHtml = desc.slice(i).replace(/\(Formerly[\s\S]*?\)\.?/gi, ''); fromDescription = true; }
+    }
     const geText = decode(/<div class="genEd">[\s\S]*?<p>([\s\S]*?)<\/p>/.exec(c)?.[1] ?? '');
     courses.push({
       code, slug, level,
       title: decode(head[3]),
       credText,
       requirements: reqHtml ? decode(reqHtml) : '',
+      fromDescription,
       ge: geText ? geText.split(/[,\s]+/).filter(Boolean) : [],
       repeatable: /<h4>\s*Repeatable for credit\s*<\/h4>/.test(c),
       crossListed: decode(/<div class="cross-listed">([\s\S]*?)<\/div>\s*<\/div>/.exec(c)?.[1] ?? '').replace(/^Cross Listed Courses\s*/i, ''),
@@ -59,6 +72,7 @@ function toCourse(raw, report) {
   else report.noCredits.push(raw.code);
 
   if (raw.requirements) {
+    if (raw.fromDescription) report.fromDescription.push(raw.code);
     const r = parseRequirements(raw.requirements, { subjects: SUBJECTS });
     if (r.prereqs) c.prereqs = r.prereqs;
     else report.unparsed.push({ code: raw.code, reason: r.reason, text: r.prereqText });
@@ -96,7 +110,7 @@ for (const [i, slug] of slugs.entries()) {
 fs.writeFileSync(path.join(CACHE, 'courses.raw.json'), JSON.stringify(raws, null, 1));
 
 const SUBJECTS = new Set(raws.map((r) => r.code.split(' ')[0]));
-const report = { unparsed: [], noCredits: [], duplicates: [] };
+const report = { unparsed: [], noCredits: [], duplicates: [], fromDescription: [] };
 // Cross-listed courses appear on several subject pages; keep the copy from the course's own subject.
 const home = (r) => r.slug.startsWith(r.code.split(' ')[0].toLowerCase() + '-');
 const chosen = new Map();
@@ -130,6 +144,7 @@ for (const u of report.unparsed) { const k = (u.reason ?? '?').replace(/"[^"]*"/
 const lines = [
   `UCSC ${YEAR} (${SEGMENT}) — ${Object.keys(courses).length} courses (${raws.length} scraped, ${kept} kept from previous data)`,
   `Requirements text: ${withReq}; prerequisites parsed: ${withReq - report.unparsed.length}; not parsed: ${report.unparsed.length}`,
+  `Prerequisites read from the course description (no Requirements box): ${report.fromDescription.length}; of those not parsed: ${report.unparsed.filter((u) => report.fromDescription.includes(u.code)).length}`,
   `No credits found: ${report.noCredits.length} ${report.noCredits.slice(0, 10).join(', ')}`,
   `Cross-listed duplicates merged: ${report.duplicates.length} ${report.duplicates.slice(0, 10).join(', ')}`,
   '', 'Unparsed by reason:', ...Object.entries(reasons).sort((a, b) => b[1] - a[1]).map(([k, n]) => `  ${n}\t${k}`),
