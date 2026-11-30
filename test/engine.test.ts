@@ -363,6 +363,13 @@ describe('credits and GE', () => {
     expect(termLoadIssues(noLimits, p, evaluate(cat, p))).toEqual([]);
   });
 
+  it('moves old GE overrides on custom courses onto the course', () => {
+    const p = plan({ custom: [{ code: 'XFER 1', title: 'Transfer', credits: 4, ge: [], upperDivision: false }], geOverrides: { 'XFER 1': ['TA'], 'PHYS 5A': ['MF'] } });
+    const back = importPlanJson(exportPlanJson(p));
+    expect(back.custom[0].ge).toEqual(['TA']);
+    expect(back.geOverrides).toEqual({ 'PHYS 5A': ['MF'] }); // cleared (with a notice) when the planner opens
+  });
+
   it('round-trips load acknowledgements and still imports plans without them', () => {
     const p = plan({ loadOverrides: { 2: true } });
     expect(importPlanJson(exportPlanJson(p)).loadOverrides).toEqual({ 2: true });
@@ -395,13 +402,13 @@ describe('credits and GE', () => {
     const p = plan({ manualGe: ['ELWR'] });
     expect(evaluate(cat, p, true).ge.ELWR).toEqual(['Marked satisfied (e.g. Directed Self-Placement)']); // counts as attained
   });
-  it('collects GE areas from courses, overrides, exams and manual entries', () => {
+  it('collects GE areas from catalog courses, custom courses, exams and manual entries', () => {
     const p = plan({ placements: { 'PHYS 5A': 2, 'ANTH 1': 0 }, custom: [{ code: 'ANTH 1', title: 'Intro', credits: 5, ge: ['CC'], upperDivision: false }],
       geOverrides: { 'PHYS 5A': ['SI'] }, exams: [{ exam: 'ap-statistics', score: 3 }], manualGe: ['TA'] });
     const ge = evaluate(cat, p).ge;
     expect(ge.CC).toEqual(['ANTH 1']);
-    expect(ge.SI).toEqual(['PHYS 5A']);
-    expect(ge.MF).toEqual([]);
+    expect(ge.MF).toEqual(['PHYS 5A']); // from the catalog
+    expect(ge.SI).toEqual([]); // an old override on a catalog course is ignored
     expect(ge.SR).toHaveLength(1);
     expect(ge.TA).toHaveLength(1);
   });

@@ -275,8 +275,9 @@ export function majorGeRequirements(cat: Catalog, plan: Plan, ge: string): { pro
   return out;
 }
 
+/** GE areas a course carries: the catalog's designation, or what the student set on a custom course. */
 export function geTags(cat: Catalog, plan: Plan, code: string): string[] {
-  return plan.geOverrides[code] ?? courseInfo(cat, plan, code).ge;
+  return courseInfo(cat, plan, code).ge;
 }
 
 function upperDivisionCheck(cat: Catalog, plan: Plan, programs: ProgramResult[]): UpperDivisionCheck | null {

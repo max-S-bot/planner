@@ -340,6 +340,29 @@ describe('planner', () => {
     expect(dcRow().textContent).toContain('Planned: AM 170A (Applied Mathematics B.S. DC requirement)');
   });
 
+  it('shows catalog GE as read-only, lets custom courses be tagged, and drops old catalog overrides', () => {
+    const plan = basePlan();
+    plan.geOverrides = { 'MATH 19A': ['TA'] };
+    plan.custom = [{ code: 'XFER 1', title: 'Transfer', credits: 4, ge: [], upperDivision: false }];
+    plan.placements['XFER 1'] = 1;
+    showPlanner(cat, plan, () => {});
+    expect(plan.geOverrides).toEqual({});
+    expect(document.getElementById('panel')!.textContent).toContain('GE tags you edited on 1 catalog course (MATH 19A) are no longer used');
+    byText<HTMLElement>('.chip', 'MATH 19A').click();
+    const box = document.querySelector('#panel .detail')!;
+    expect(box.textContent).toContain('GE: MF (from the catalog)');
+    expect(box.querySelector('.tags button, button.tag')).toBeNull();
+    byText<HTMLElement>('.chip', 'XFER 1').click();
+    byText<HTMLButtonElement>('#panel .detail button', 'TA').click();
+    expect(plan.custom[0].ge).toEqual(['TA']);
+  });
+
+  it('offers to find courses for an unmet GE area', () => {
+    showPlanner(cat, basePlan(), () => {});
+    byText<HTMLButtonElement>('#panel button', 'Find ER courses').click();
+    expect(document.querySelector<HTMLSelectElement>('select[aria-label="Filter by GE area"]')!.value).toBe('ER');
+  });
+
   it('marks AHI satisfied from the Requirements tab', () => {
     const plan = basePlan();
     showPlanner(cat, plan, () => {});

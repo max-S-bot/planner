@@ -198,6 +198,10 @@ export function parsePlan(input: unknown): Plan {
     };
   });
   const geOverrides = recordOf(r.geOverrides, 'geOverrides', (x, k) => { need(isStrArr(x), `geOverrides["${k}"] must be a list of strings`); return x; });
+  // GE tags are only editable on custom courses, where they live on the course itself. Older plans
+  // kept them in geOverrides: move those onto the custom course. Entries left for catalog courses
+  // are no longer used; the planner reports and clears them when the plan opens.
+  for (const c of custom) if (geOverrides[c.code]) { c.ge = geOverrides[c.code]; delete geOverrides[c.code]; }
   const prereqOverrides = recordOf(r.prereqOverrides, 'prereqOverrides', (x) => !!x);
   const loadOverrides = r.loadOverrides === undefined ? undefined : recordOf(r.loadOverrides, 'loadOverrides', (x) => !!x);
   const extraPlacements = r.extraPlacements === undefined ? undefined : recordOf(r.extraPlacements, 'extraPlacements', (x, k) => {

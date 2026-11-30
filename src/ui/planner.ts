@@ -46,6 +46,13 @@ export function showPlanner(catalog: Catalog, p: Plan, close: () => void, messag
   renderedTab = null;
   ui = { tab: 'req', q: '', facets: emptyFacets(), sel: null, pick: {}, pendingExam: { exam: '', score: '' }, programSearch: emptyProgramSearch(), message: message ? { text: message } : null, saveMsg: '', scroll: {} };
   installDragListeners();
+  // GE tags edited on catalog courses (older plans) are no longer used: GE comes from the catalog.
+  const edited = Object.keys(plan.geOverrides);
+  if (edited.length) {
+    const note = `GE tags you edited on ${edited.length} catalog course${edited.length === 1 ? '' : 's'} (${edited.slice(0, 5).join(', ')}${edited.length > 5 ? ', …' : ''}) are no longer used: GE now comes from the catalog. For GE earned some other way, use “GE areas satisfied some other way” in the Plan tab.`;
+    ui.message = { text: [message, note].filter(Boolean).join(' ') };
+    plan.geOverrides = {};
+  }
   plan.lastCompleted = inferLastCompleted(cat, plan);
   save();
   render();
@@ -351,8 +358,7 @@ function detail(code: string, ev: Evaluation, iss: PrereqIssue[]) {
     i.prereqText ? h('p', { class: 'muted small' }, h('b', null, 'Catalog: '), 'Prerequisite(s): ' + i.prereqText) : null,
     i.restriction ? h('p', { class: 'flag small' }, h('b', null, 'Restriction (not checked): '), i.restriction) : null,
     i.stub ? h('p', { class: 'flag' }, `Not in the loaded catalog data; credits assumed ${i.credits}.`) : null,
-    h('div', { class: 'row' }, h('span', null, 'GE tags:'), tagButtons(cat, tags, (t) => mutate(() => { plan.geOverrides[code] = toggle(geTags(cat, plan, code), t); }))),
-    h('p', { class: 'muted small' }, 'GE tags come from the catalog data where known; otherwise tag the course yourself from its catalog page.'),
+    i.custom ? null : h('p', null, h('b', null, 'GE: '), tags.length ? tags.join(', ') : 'none', h('span', { class: 'muted small' }, ' (from the catalog)')),
     pi ? h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: !!plan.prereqOverrides[code], onchange: (e: Event) => mutate(() => { plan.prereqOverrides[code] = (e.target as HTMLInputElement).checked; }) }),
       ' I have an override / permission for this course (silences its prerequisite warning)') : null);
   const cu = plan.custom.find((c) => c.code === code);
@@ -360,7 +366,10 @@ function detail(code: string, ev: Evaluation, iss: PrereqIssue[]) {
     box.append(h('div', { class: 'row' },
       h('label', null, 'Credits ', h('input', { type: 'number', min: 0, max: 20, value: cu.credits, style: 'width:4.5em', onchange: (e: Event) => mutate(() => { cu.credits = +(e.target as HTMLInputElement).value || 0; delete cu.assumedCredits; }) })),
       h('label', null, 'Title ', h('input', { type: 'text', value: cu.title, onchange: (e: Event) => mutate(() => { cu.title = (e.target as HTMLInputElement).value; }) })),
-      h('button', { class: 'danger', onclick: () => mutate(() => { plan.custom = plan.custom.filter((c) => c !== cu); delete plan.placements[code]; ui.sel = null; }) }, 'Delete custom course')));
+      h('button', { class: 'danger', onclick: () => mutate(() => { plan.custom = plan.custom.filter((c) => c !== cu); delete plan.placements[code]; ui.sel = null; }) }, 'Delete custom course')),
+      // A custom course (transfer work, anything not in the catalog) is the one place GE is set by hand.
+      h('div', { class: 'row' }, h('span', null, 'GE areas:'), tagButtons(cat, cu.ge, (t) => mutate(() => { cu.ge = toggle(cu.ge, t); }))),
+      h('p', { class: 'muted small' }, 'Tag the GE areas this course satisfies (for transfer work, as shown on your transfer credit report).'));
   }
   return box;
 }
@@ -639,10 +648,21 @@ function reqTab(body: HTMLElement, ev: Evaluation, att: Evaluation) {
       const st: Status = ha.length ? 'ok' : have.length ? 'pl' : 'no';
       return h('li', { class: st }, mark(st), h('div', null, h('b', null, `${a.code} — ${a.name}`),
         h('div', { class: 'muted small' }, have.length ? (ha.length ? 'Attained: ' + ha.join(', ') : 'Planned: ' + have.join(', '))
-          : viaMajor(a.code) ?? 'Tag a course (select it → GE tags)' + (a.credits ? `. ${a.credits} credits.` : '.')),
+          : viaMajor(a.code) ?? geHint(a.code)),
+        !have.length && !viaMajor(a.code) && !NON_COURSE_GE.has(a.code)
+          ? h('button', { class: 'small', onclick: () => { ui.facets = { ...emptyFacets(), ge: a.code }; ui.q = ''; ui.sel = null; setTab('bank'); } }, `Find ${a.code} courses`) : null,
         MANUAL_LABEL[a.code] && !have.length ? h('button', { class: 'small', onclick: () => mutate(() => { plan.manualGe = [...new Set([...plan.manualGe, a.code])]; }) }, MANUAL_LABEL[a.code].replace('Marked', 'Mark')) : null));
     })),
     h('p', { class: 'muted small' }, 'A course counts for an area only if it is tagged. ✓ = attained, ◐ = planned only, ○ = not met.')));
+}
+
+/** University requirements that no course is tagged with: they come from the college, exams or a check-off. */
+const NON_COURSE_GE = new Set(['CORE', 'ELWR', 'AHI', 'DC']);
+function geHint(ge: string): string {
+  if (ge === 'CORE') return 'Comes from your college’s core course: choose your college in the Plan tab.';
+  if (ge === 'DC') return 'Comes from your major’s Disciplinary Communication requirement.';
+  if (ge === 'ELWR' || ge === 'AHI') return 'Met by an exam, a course, or marking it satisfied.';
+  return 'Any course carrying this area in the catalog counts once it’s in your plan.';
 }
 
 /** "Met by your major's requirement: …" for a GE area that a major on the plan satisfies. */

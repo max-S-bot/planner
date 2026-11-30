@@ -282,6 +282,10 @@ export interface Plan {
   /** course code -> term index (-1 = the term before the start, e.g. summer orientation). */
   placements: Record<string, number>;
   custom: CustomCourse[];
+  /**
+   * No longer used: GE comes from the catalog, and custom courses carry their own `ge`. Kept so
+   * older plan files load; the planner reports and clears any entries.
+   */
   geOverrides: Record<string, string[]>;
   prereqOverrides: Record<string, boolean>;
   /** Term index → credit-load warning acknowledged (approved overload or intentional light term). */
