@@ -19,6 +19,8 @@ const NUMWORD = '(one|two|three|four|five|six|seven|eight|nine|ten|\\d+)';
 /** Sections whose tables are not degree requirements. */
 const SKIP = /recommend|transfer|qualif|getting started|prior to|preparation|planner|sample|suggested|prerequisite|articulation|C-ID|community college/i;
 const UPPER = /upper[- ]division/i;
+/** A major's Disciplinary Communication section (satisfies the DC GE area for that major). */
+const DC = /disciplinary communication|\bDC\b/i;
 const LOWER = /lower[- ]division/i;
 
 // ---------- tokenizing ----------
@@ -218,6 +220,7 @@ function buildSet(tokens, idPrefix, flags) {
       const parent = headings.filter((h) => !ALT.test(h)).pop();
       const req = { id: `${idPrefix}r${++n}`, label: tidyLabel(parent ?? 'One of these options'), kind: 'oneOf', options: [codes] };
       if (headings.some((h) => UPPER.test(h)) || codes.every((c) => +/\d+/.exec(c)[0] >= 100)) req.upperDivision = true;
+      if (headings.some((t) => DC.test(t))) req.satisfiesGe = ['DC'];
       Object.defineProperty(req, '_alt', { value: true, enumerable: false });
       reqs.push(req);
       pendingText = [];
@@ -252,6 +255,8 @@ function buildSet(tokens, idPrefix, flags) {
       if (descriptive) name = `${descriptive.replace(/[:.]\s*$/, '')}: ${name.replace(/^(plus|and)\s*,?\s+/i, '').replace(/^\w/, (c) => c.toLowerCase())}`;
     }
     const base = { id, label: tidyLabel(name) };
+    // A major's Disciplinary Communication section: meeting it satisfies the DC GE area (for that major only).
+    if ([name, ...headings].some((t) => DC.test(t))) base.satisfiesGe = ['DC'];
     if (headings.some((h) => UPPER.test(h)) || (!headings.some((h) => LOWER.test(h)) && codes.every((c) => +/\d+/.exec(c)[0] >= 100))) base.upperDivision = true;
     const grade = [...pendingText, ...headings].find((t) => /\b[A-D][+-]? or (better|higher)|grade of/i.test(t));
     if (grade) base.note = grade.length > 160 ? grade.slice(0, 157) + '…' : grade;

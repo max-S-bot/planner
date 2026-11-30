@@ -61,6 +61,9 @@
   {
    "id": "r5",
    "label": "Disciplinary Communication DC Requirement",
+   "satisfiesGe": [
+    "DC"
+   ],
    "upperDivision": true,
    "kind": "allOf",
    "courses": [

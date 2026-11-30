@@ -72,6 +72,9 @@
   {
    "id": "r6",
    "label": "Disciplinary Communication (DC) Requirement",
+   "satisfiesGe": [
+    "DC"
+   ],
    "upperDivision": true,
    "kind": "oneOf",
    "options": [

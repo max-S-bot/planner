@@ -176,6 +176,9 @@
       {
        "id": "c1-r7",
        "label": "Disciplinary Communication (DC) Requirement",
+       "satisfiesGe": [
+        "DC"
+       ],
        "upperDivision": true,
        "kind": "oneOf",
        "options": [
@@ -348,6 +351,9 @@
       {
        "id": "c2-r4",
        "label": "Disciplinary Communication (DC) Requirement",
+       "satisfiesGe": [
+        "DC"
+       ],
        "upperDivision": true,
        "kind": "oneOf",
        "options": [
@@ -765,6 +771,9 @@
       {
        "id": "c3-r10",
        "label": "Disciplinary Communication (DC) Requirement",
+       "satisfiesGe": [
+        "DC"
+       ],
        "upperDivision": true,
        "kind": "oneOf",
        "options": [

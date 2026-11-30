@@ -50,6 +50,11 @@ interface RequirementBase {
   note?: string;
   /** Generated with a guessed detail (e.g. the number of electives); shown with a warning tag. */
   unverified?: boolean;
+  /**
+   * GE areas this requirement satisfies when met, e.g. ["DC"] on a major's Disciplinary
+   * Communication requirement. Only counts for majors on the plan (see `majorGe` in evaluate.ts).
+   */
+  satisfiesGe?: string[];
 }
 
 /** Satisfied by completing every course in any one of the option lists. */

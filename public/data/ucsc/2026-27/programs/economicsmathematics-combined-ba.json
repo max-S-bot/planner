@@ -168,6 +168,9 @@
   {
    "id": "r11",
    "label": "Option 1: Economics",
+   "satisfiesGe": [
+    "DC"
+   ],
    "upperDivision": true,
    "kind": "oneOf",
    "options": [
@@ -182,6 +185,9 @@
   {
    "id": "r12",
    "label": "Option 2: Mathematics",
+   "satisfiesGe": [
+    "DC"
+   ],
    "upperDivision": true,
    "kind": "allOf",
    "courses": [
@@ -191,6 +197,9 @@
   {
    "id": "r13",
    "label": "Option 2: Mathematics",
+   "satisfiesGe": [
+    "DC"
+   ],
    "upperDivision": true,
    "kind": "oneOf",
    "options": [

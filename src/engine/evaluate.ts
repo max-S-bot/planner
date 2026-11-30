@@ -224,12 +224,55 @@ export function evaluate(cat: Catalog, plan: Plan, attainedOnly = false): Evalua
     // Course equivalencies bring their own GE areas (AP Spanish 5 -> SPAN 4 -> CC).
     equivalencyGe(cat, a.rule).forEach((x) => addGe(`${x.code} (via ${a.exam.name})`, x.ge));
   });
+  majorGe(programs).forEach(({ name, ge }) => addGe(name, [ge]));
   plan.manualGe.forEach((g) => addGe(MANUAL_LABEL[g] ?? 'Marked satisfied (Plan tab)', [g]));
 
   return {
     done, takes, programs, examCredits, courseCredits, total: examCredits + courseCredits, perTerm,
     assumedCredits, exams, ge, ud: upperDivisionCheck(cat, plan, programs),
   };
+}
+
+/** Every evaluated requirement, including group members and the chosen option of a choice. */
+function flatResults(results: ReqResult[]): ReqResult[] {
+  return results.flatMap((r) => [r, ...flatResults(r.children ?? [])]);
+}
+
+/**
+ * GE areas met through a major's own requirements (e.g. its Disciplinary Communication
+ * requirement → DC). Only majors on the plan count: a course like AM 170A satisfies DC for an
+ * Applied Math major, not for anyone else who takes it. All of a major's requirements marked for
+ * an area must be met.
+ */
+export function majorGe(programs: ProgramResult[]): { name: string; ge: string }[] {
+  const out: { name: string; ge: string }[] = [];
+  for (const pr of programs) {
+    if (pr.program.type !== 'major') continue;
+    const marked = flatResults(pr.results).filter((r) => (r.req.satisfiesGe ?? r.effective.satisfiesGe)?.length);
+    const areas = new Set(marked.flatMap((r) => r.req.satisfiesGe ?? r.effective.satisfiesGe ?? []));
+    for (const ge of areas) {
+      const reqs = marked.filter((r) => (r.req.satisfiesGe ?? r.effective.satisfiesGe ?? []).includes(ge));
+      if (!reqs.every((r) => r.ok)) continue;
+      const courses = [...new Set(reqs.flatMap((r) => r.used))];
+      out.push({ name: `${courses.join(' + ')} (${pr.program.name} ${ge} requirement)`, ge });
+    }
+  }
+  return out;
+}
+
+/** Requirements of the plan's majors that satisfy a GE area (for hints when it isn't met yet). */
+export function majorGeRequirements(cat: Catalog, plan: Plan, ge: string): { program: string; label: string }[] {
+  const out: { program: string; label: string }[] = [];
+  const visit = (p: Program, r: Requirement) => {
+    const eff = r.kind === 'choice' ? r.options[chosenOption(plan, p.id, r)] : r;
+    if ((r.satisfiesGe ?? eff.satisfiesGe ?? []).includes(ge)) out.push({ program: p.name, label: r.label });
+    else if (eff.kind === 'group') eff.requirements.forEach((c) => visit(p, c));
+  };
+  for (const pp of plan.programs) {
+    const p = cat.programs[pp.id];
+    if (p?.type === 'major') p.requirements.forEach((r) => visit(p, r));
+  }
+  return out;
 }
 
 export function geTags(cat: Catalog, plan: Plan, code: string): string[] {

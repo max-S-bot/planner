@@ -243,7 +243,10 @@
      "ECE 195"
     ]
    ],
-   "upperDivision": true
+   "upperDivision": true,
+   "satisfiesGe": [
+    "DC"
+   ]
   },
   {
    "id": "r15",

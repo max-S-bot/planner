@@ -233,6 +233,9 @@
   {
    "id": "r16",
    "label": "Disciplinary Communication (DC) Requirement: choose one of the following courses",
+   "satisfiesGe": [
+    "DC"
+   ],
    "upperDivision": true,
    "kind": "oneOf",
    "options": [
@@ -247,6 +250,9 @@
   {
    "id": "r17",
    "label": "Disciplinary Communication (DC) Requirement: the following course",
+   "satisfiesGe": [
+    "DC"
+   ],
    "upperDivision": true,
    "kind": "allOf",
    "courses": [

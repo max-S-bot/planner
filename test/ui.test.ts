@@ -330,6 +330,16 @@ describe('planner', () => {
     expect(box.checked).toBe(true);
   });
 
+  it('explains that DC comes from the major, and shows it once the course is planned', () => {
+    const plan = basePlan(); // AM B.S.
+    showPlanner(cat, plan, () => {});
+    const dcRow = () => [...document.querySelectorAll('#panel li')].find((li) => li.textContent!.includes('DC — Disciplinary Communication'))!;
+    expect(dcRow().textContent).toContain('Met by completing your major’s requirement: Capstone + DC: AM 170A (Applied Mathematics B.S.)');
+    plan.placements['AM 170A'] = 8;
+    showPlanner(cat, plan, () => {});
+    expect(dcRow().textContent).toContain('Planned: AM 170A (Applied Mathematics B.S. DC requirement)');
+  });
+
   it('marks AHI satisfied from the Requirements tab', () => {
     const plan = basePlan();
     showPlanner(cat, plan, () => {});

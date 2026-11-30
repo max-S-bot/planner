@@ -39,6 +39,9 @@
       {
        "id": "c1-r3",
        "label": "Disciplinary Communication (DC) Requirement",
+       "satisfiesGe": [
+        "DC"
+       ],
        "upperDivision": true,
        "kind": "allOf",
        "courses": [
@@ -115,6 +118,9 @@
       {
        "id": "c2-r5",
        "label": "Disciplinary Communication (DC) Requirement",
+       "satisfiesGe": [
+        "DC"
+       ],
        "upperDivision": true,
        "kind": "allOf",
        "courses": [

@@ -216,6 +216,9 @@
   {
    "id": "r11",
    "label": "Disciplinary Communication (DC) Requirement",
+   "satisfiesGe": [
+    "DC"
+   ],
    "upperDivision": true,
    "kind": "oneOf",
    "options": [
@@ -302,6 +305,9 @@
   {
    "id": "r12",
    "label": "Disciplinary Communication (DC) Requirement: for the BIOL option, choose one course from this group",
+   "satisfiesGe": [
+    "DC"
+   ],
    "upperDivision": true,
    "kind": "oneOf",
    "options": [

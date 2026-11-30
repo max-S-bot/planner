@@ -193,6 +193,9 @@
       {
        "id": "c1-r9",
        "label": "Disciplinary Communication (DC) Requirement",
+       "satisfiesGe": [
+        "DC"
+       ],
        "upperDivision": true,
        "kind": "oneOf",
        "options": [
@@ -207,6 +210,9 @@
       {
        "id": "c1-r10",
        "label": "Disciplinary Communication (DC) Requirement: one of the following",
+       "satisfiesGe": [
+        "DC"
+       ],
        "upperDivision": true,
        "kind": "oneOf",
        "options": [
@@ -453,6 +459,9 @@
       {
        "id": "c2-r10",
        "label": "Disciplinary Communication (DC) Requirement",
+       "satisfiesGe": [
+        "DC"
+       ],
        "upperDivision": true,
        "kind": "oneOf",
        "options": [
@@ -467,6 +476,9 @@
       {
        "id": "c2-r11",
        "label": "Disciplinary Communication (DC) Requirement: one of the following",
+       "satisfiesGe": [
+        "DC"
+       ],
        "upperDivision": true,
        "kind": "oneOf",
        "options": [
@@ -690,6 +702,9 @@
       {
        "id": "c3-r10",
        "label": "Disciplinary Communication (DC) Requirement",
+       "satisfiesGe": [
+        "DC"
+       ],
        "upperDivision": true,
        "kind": "oneOf",
        "options": [
@@ -704,6 +719,9 @@
       {
        "id": "c3-r11",
        "label": "Disciplinary Communication (DC) Requirement: one of the following",
+       "satisfiesGe": [
+        "DC"
+       ],
        "upperDivision": true,
        "kind": "oneOf",
        "options": [
@@ -1018,6 +1036,9 @@
       {
        "id": "c4-r11",
        "label": "Disciplinary Communication (DC) Requirement",
+       "satisfiesGe": [
+        "DC"
+       ],
        "upperDivision": true,
        "kind": "oneOf",
        "options": [
@@ -1032,6 +1053,9 @@
       {
        "id": "c4-r12",
        "label": "Disciplinary Communication (DC) Requirement: one of the following",
+       "satisfiesGe": [
+        "DC"
+       ],
        "upperDivision": true,
        "kind": "oneOf",
        "options": [

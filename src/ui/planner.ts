@@ -1,6 +1,6 @@
 import type { Catalog, Plan } from '../types';
 import { allCodes, courseInfo, courseNumber, takeTerms } from '../engine/courses';
-import { MANUAL_LABEL, eligibleCodes, evaluate, geTags, requirementsFor, type Evaluation, type ReqResult } from '../engine/evaluate';
+import { MANUAL_LABEL, eligibleCodes, evaluate, geTags, majorGeRequirements, requirementsFor, type Evaluation, type ReqResult } from '../engine/evaluate';
 import type { AwardedExam } from '../engine/exams';
 import { allPrereqIssues, prereqGaps, type PrereqIssue } from '../engine/prereqs';
 import { termLoadIssues, type LoadIssue } from '../engine/load';
@@ -638,10 +638,17 @@ function reqTab(body: HTMLElement, ev: Evaluation, att: Evaluation) {
       const have = ev.ge[a.code] ?? [], ha = att.ge[a.code] ?? [];
       const st: Status = ha.length ? 'ok' : have.length ? 'pl' : 'no';
       return h('li', { class: st }, mark(st), h('div', null, h('b', null, `${a.code} — ${a.name}`),
-        h('div', { class: 'muted small' }, have.length ? (ha.length ? 'Attained: ' + ha.join(', ') : 'Planned: ' + have.join(', ')) : 'Tag a course (select it → GE tags)' + (a.credits ? `. ${a.credits} credits.` : '.')),
+        h('div', { class: 'muted small' }, have.length ? (ha.length ? 'Attained: ' + ha.join(', ') : 'Planned: ' + have.join(', '))
+          : viaMajor(a.code) ?? 'Tag a course (select it → GE tags)' + (a.credits ? `. ${a.credits} credits.` : '.')),
         MANUAL_LABEL[a.code] && !have.length ? h('button', { class: 'small', onclick: () => mutate(() => { plan.manualGe = [...new Set([...plan.manualGe, a.code])]; }) }, MANUAL_LABEL[a.code].replace('Marked', 'Mark')) : null));
     })),
     h('p', { class: 'muted small' }, 'A course counts for an area only if it is tagged. ✓ = attained, ◐ = planned only, ○ = not met.')));
+}
+
+/** "Met by your major's requirement: …" for a GE area that a major on the plan satisfies. */
+function viaMajor(ge: string): string | null {
+  const reqs = majorGeRequirements(cat, plan, ge);
+  return reqs.length ? 'Met by completing your major’s requirement: ' + reqs.map((r) => `${r.label} (${r.program})`).join('; ') + '.' : null;
 }
 
 function lastDoneLabel() {

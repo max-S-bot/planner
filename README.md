@@ -21,6 +21,9 @@ AM degree planner (kept in `reference/` for comparison).
 - Exams: AP and IB Higher Level (scores 5–7 earn credit; Standard Level earns none, so it isn't listed),
   plus the IB Diploma (30+ adds 6 credits), all from `scripts/ucsc-ap-chart.mjs`. The same subject on
   AP and IB (`Exam.subject`) awards units once.
+- Disciplinary Communication (DC) isn't a course tag: a requirement with `satisfiesGe: ["DC"]` (set by
+  the program generator on a major's DC section, by hand on AM B.S.) satisfies the DC area when met,
+  and only for majors on the plan (`majorGe` in `src/engine/evaluate.ts`).
 - Completed terms aren't chosen by hand: `inferLastCompleted` (`src/engine/terms.ts`) compares today's
   date with approximate term end dates (`terms.ends` in the catalog index, "MM-DD") whenever a plan is
   opened or changed. Courses in ended terms count as attained.

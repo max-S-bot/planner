@@ -260,6 +260,9 @@
   {
    "id": "r8",
    "label": "Option 1",
+   "satisfiesGe": [
+    "DC"
+   ],
    "upperDivision": true,
    "kind": "allOf",
    "courses": [
@@ -270,6 +273,9 @@
   {
    "id": "r9",
    "label": "Option 2",
+   "satisfiesGe": [
+    "DC"
+   ],
    "upperDivision": true,
    "kind": "allOf",
    "courses": [
@@ -280,6 +286,9 @@
   {
    "id": "r10",
    "label": "Option 3",
+   "satisfiesGe": [
+    "DC"
+   ],
    "upperDivision": true,
    "kind": "pick",
    "count": 3,

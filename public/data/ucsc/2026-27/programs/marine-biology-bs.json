@@ -280,6 +280,9 @@
   {
    "id": "r14",
    "label": "Disciplinary Communication (DC) Requirement",
+   "satisfiesGe": [
+    "DC"
+   ],
    "upperDivision": true,
    "kind": "pick",
    "count": 2,

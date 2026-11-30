@@ -208,6 +208,37 @@ describe('credits and GE', () => {
     expect(ge(4)).toEqual(['SPAN 4 (via AP Language and Culture: Spanish)']);
     expect(ge(3)).toEqual([]);
   });
+  describe('Disciplinary Communication through the major', () => {
+    const dc = (programs: string[], placements: Record<string, number>, over: Partial<Plan> = {}, attained = false) =>
+      evaluate(cat, plan({ programs: programs.map((id) => ({ id, choices: {} })), placements, ...over }), attained).ge.DC;
+
+    it('counts AM 170A as DC for an Applied Math major only', () => {
+      expect(dc(['am-bs'], { 'AM 170A': 3 })).toEqual(['AM 170A (Applied Mathematics B.S. DC requirement)']);
+      expect(dc(['mathematics-bs'], { 'AM 170A': 3 })).toEqual([]);
+      expect(dc(['applied-physics-bs'], { 'AM 170A': 3 })).toEqual([]);
+      expect(dc(['applied-mathematics-minor'], { 'AM 170A': 3 })).toEqual([]); // a minor's courses never give DC
+      expect(dc(['am-bs'], {})).toEqual([]);
+    });
+
+    it('uses each major’s own DC courses', () => {
+      expect(dc(['applied-physics-bs'], { 'PHYS 182': 3 })).toEqual(['PHYS 182 (Applied Physics B.S. DC requirement)']);
+      // Double major: either major's DC fills the GE line.
+      expect(dc(['mathematics-bs', 'am-bs'], { 'AM 170A': 3 })).toHaveLength(1);
+    });
+
+    it('is planned until the term is completed', () => {
+      expect(dc(['am-bs'], { 'AM 170A': 3 }, { lastCompleted: 2 }, true)).toEqual([]);
+      expect(dc(['am-bs'], { 'AM 170A': 3 }, { lastCompleted: 3 }, true)).toHaveLength(1);
+    });
+
+    it('is marked on generated majors’ DC requirements, and never on minors', () => {
+      const marked = (id: string) => JSON.stringify(cat.programs[id].requirements).includes('"satisfiesGe":["DC"]');
+      expect(marked('applied-physics-bs')).toBe(true);
+      expect(marked('electrical-engineering-bs')).toBe(true);
+      expect(Object.values(cat.programs).filter((p) => p.type === 'minor').some((p) => marked(p.id))).toBe(false);
+    });
+  });
+
   describe('count rules', () => {
     const UD = ['HIS 100', 'HIS 101C', 'HIS 101D', 'HIS 101E', 'HIS 101F', 'HIS 101H', 'HIS 103C', 'HIS 104C'];
     const LD = ['HIS 2A', 'HIS 2B', 'HIS 3A', 'HIS 4', 'HIS 5B', 'HIS 5C'];
