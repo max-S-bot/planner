@@ -12,11 +12,14 @@ import { collegePicker, emptyProgramSearch, examEditor, programPicker, type Prog
 import { download } from './welcome';
 
 type Tab = 'bank' | 'req' | 'warn' | 'plan';
+type Level = 'lower' | 'upper' | 'grad';
+/** Course level from its number: 1–99 lower, 100–199 upper, 200+ graduate. */
+const levelOf = (n: number): Level => (n >= 200 ? 'grad' : n >= 100 ? 'upper' : 'lower');
 interface UiState {
   tab: Tab;
   q: string;
   /** Courses-tab filters; empty string = any. */
-  facets: { ge: string; subject: string; min: string; max: string; exclude: string[] };
+  facets: { ge: string; subject: string; num: string; levels: Record<Level, boolean>; exclude: string[] };
   sel: string | null;
   pick: Record<string, { o: string; t: string }>;
   pendingExam: { exam: string; score: number | '' };
@@ -503,7 +506,7 @@ function bankTab(body: HTMLElement, ev: Evaluation, iss: PrereqIssue[]) {
   body.append(h('div', { class: 'row' }, search), facetControls());
 
   const f = ui.facets;
-  const min = f.min === '' ? null : +f.min, max = f.max === '' ? null : +f.max;
+  const num = f.num === '' ? null : +f.num;
   const term = ui.q.trim().toLowerCase();
   const list = allCodes(cat, plan).map((c) => courseInfo(cat, plan, c)).filter((c) => {
     if (term && !(c.code.toLowerCase().includes(term) || c.title.toLowerCase().includes(term))) return false;
@@ -514,9 +517,10 @@ function bankTab(body: HTMLElement, ev: Evaluation, iss: PrereqIssue[]) {
       const tags = geTags(cat, plan, c.code);
       if (f.ge === '*' ? !tags.length : !tags.includes(f.ge)) return false;
     }
+    // "19" finds MATH 19A, 19B, … (the number part of the code).
     const n = courseNumber(c.code);
-    if (min !== null && n < min) return false;
-    if (max !== null && n > max) return false;
+    if (num !== null && n !== num) return false;
+    if (!f.levels[levelOf(n)]) return false;
     return true;
   });
   list.sort((a, b) => Number(courseNumber(a.code) >= 100) - Number(courseNumber(b.code) >= 100) || byCode(a.code, b.code));
@@ -542,8 +546,8 @@ function bankTab(body: HTMLElement, ev: Evaluation, iss: PrereqIssue[]) {
   body.append(ul, addCustom());
 }
 
-function emptyFacets(): UiState['facets'] { return { ge: '', subject: '', min: '', max: '', exclude: [] }; }
-const facetsActive = () => { const f = ui.facets; return !!(f.ge || f.subject || f.min || f.max || f.exclude.length); };
+function emptyFacets(): UiState['facets'] { return { ge: '', subject: '', num: '', levels: { lower: true, upper: true, grad: true }, exclude: [] }; }
+const facetsActive = () => { const f = ui.facets; return !!(f.ge || f.subject || f.num || f.exclude.length || !Object.values(f.levels).every(Boolean)); };
 
 // Subject codes for the filter menu, computed once per catalog.
 let subjectCache: { cat: Catalog; list: string[] } | null = null;
@@ -555,10 +559,8 @@ function subjects() {
 /** GE / subject / course-number filters for the Courses tab. */
 function facetControls() {
   const f = ui.facets;
-  const set = (k: 'ge' | 'subject' | 'min' | 'max') => (e: Event) => { f[k] = (e.target as HTMLInputElement | HTMLSelectElement).value.trim(); render(); };
-  const num = (k: 'min' | 'max', label: string, placeholder: string) => h('input', {
-    type: 'number', min: 0, max: 299, value: f[k], placeholder, 'aria-label': label, style: 'width:5em', onchange: set(k),
-  });
+  const set = (k: 'ge' | 'subject' | 'num') => (e: Event) => { f[k] = (e.target as HTMLInputElement | HTMLSelectElement).value.trim(); render(); };
+  const LEVELS: [Level, string][] = [['lower', 'Lower div'], ['upper', 'Upper div'], ['grad', 'Graduate']];
   return h('div', { class: 'row facets' },
     h('select', { 'aria-label': 'Filter by GE area', onchange: set('ge') },
       h('option', { value: '' }, 'GE: all courses (with or without)'),
@@ -567,7 +569,9 @@ function facetControls() {
     h('select', { 'aria-label': 'Filter by subject', onchange: set('subject') },
       h('option', { value: '' }, 'Any subject'),
       subjects().map((sj) => h('option', { value: sj, selected: f.subject === sj }, sj))),
-    h('span', { class: 'numrange' }, 'No. ', num('min', 'Lowest course number', 'from'), '–', num('max', 'Highest course number', 'to')),
+    h('input', { type: 'number', min: 0, max: 299, value: f.num, placeholder: 'No.', 'aria-label': 'Course number', title: 'Course number, e.g. 19 finds 19A and 19B', style: 'width:5em', onchange: set('num') }),
+    h('span', { class: 'levels' }, LEVELS.map(([k, label]) => h('label', { class: 'small' },
+      h('input', { type: 'checkbox', checked: f.levels[k], onchange: (e: Event) => { f.levels[k] = (e.target as HTMLInputElement).checked; render(); } }), ' ' + label))),
     h('select', {
       'aria-label': 'Exclude a subject',
       onchange: (e: Event) => { const v = (e.target as HTMLSelectElement).value; if (v && !f.exclude.includes(v)) f.exclude = [...f.exclude, v].sort(); render(); },

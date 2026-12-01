@@ -312,7 +312,7 @@ describe('planner', () => {
     expect(plan.placements['MATH 19A']).toBeUndefined();
   });
 
-  it('filters the course list by subject, number range and GE', () => {
+  it('filters the course list by subject, number, level and GE', () => {
     showPlanner(cat, basePlan(), () => {});
     byText<HTMLButtonElement>('#panel .tabs button', 'Courses').click();
     const sel = (label: string) => document.querySelector<HTMLSelectElement>(`#panel select[aria-label="${label}"]`)!;
@@ -322,16 +322,27 @@ describe('planner', () => {
     };
     const listed = () => [...document.querySelectorAll('#panel .bank .bn b')].map((b) => b.textContent!);
 
+    const level = (label: string) => {
+      const box = byText<HTMLLabelElement>('#panel .levels label', label).querySelector('input')!;
+      box.checked = !box.checked; box.dispatchEvent(new Event('change'));
+    };
+    // All three levels are on by default; unchecking lower and graduate leaves upper division.
     choose(sel('Filter by subject'), 'AM');
-    num('Lowest course number', '100');
-    num('Highest course number', '199');
+    level('Lower div');
+    level('Graduate');
     const am = listed();
     expect(am.length).toBeGreaterThan(5);
     expect(am.every((c) => /^AM 1\d\d/.test(c))).toBe(true);
+    level('Lower div');
+    level('Graduate');
+
+    // One number finds every course with that number part: MATH 19A and 19B, not 190.
+    choose(sel('Filter by subject'), 'MATH');
+    num('Course number', '19');
+    expect(listed().sort()).toEqual(['MATH 19A', 'MATH 19B']);
 
     choose(sel('Filter by subject'), '');
-    num('Lowest course number', '');
-    num('Highest course number', '');
+    num('Course number', '');
     choose(sel('Filter by GE area'), 'CC');
     const cc = listed();
     expect(cc.length).toBeGreaterThan(5);
