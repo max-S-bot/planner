@@ -292,9 +292,19 @@ export interface Plan {
   loadOverrides?: Record<string, boolean>;
   /** Repeatable courses taken again: code → term indices of the extra takes (`placements` holds the first). */
   extraPlacements?: Record<string, number[]>;
+  /** "Decide the course later": a requirement or GE slot planned for a term without a course yet. */
+  placeholders?: Placeholder[];
   exams: PlanExam[];
   /** Courses tested out of or waived: count as completed before the plan starts. */
   testOuts: TestOut[];
   /** GE areas satisfied some other way (e.g. exam credit not listed). */
   manualGe: string[];
 }
+
+/**
+ * One course in one term whose exact course is decided later: a slot of a program requirement
+ * (an elective, or a "one of" with single-course options), or a course-based GE area.
+ */
+export type Placeholder = { id: string; term: number; credits: number } & PlaceholderTarget;
+/** What a placeholder stands for: a requirement (by id, inside its program) or a GE area. */
+export type PlaceholderTarget = { for: 'requirement'; program: string; req: string } | { for: 'ge'; ge: string };

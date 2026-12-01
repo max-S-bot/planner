@@ -4,10 +4,11 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { loadCatalog } from '../src/catalog';
 import { evaluate, evaluateProgram, requirementsFor } from '../src/engine/evaluate';
 import { termLoadIssues } from '../src/engine/load';
+import { defaultPlaceholderCredits, placeholderIssues, placeholderPrereqs, prereqSummary } from '../src/engine/placeholders';
 import { examSummary } from '../src/engine/exams';
 import { allPrereqIssues, prereqGaps } from '../src/engine/prereqs';
 import { inferLastCompleted, planTerms } from '../src/engine/terms';
-import { addProgram, addTake, defaultPlan, moveTake, removeTake, exportPlanJson, importPlanJson, keptCollegeCourses, PlanError, setCollege } from '../src/plan';
+import { addPlaceholder, addProgram, addTake, defaultPlan, moveTake, removeTake, exportPlanJson, importPlanJson, keptCollegeCourses, PlanError, setCollege } from '../src/plan';
 import type { Catalog, Plan, Program } from '../src/types';
 
 const DIR = path.join(__dirname, '../public/data/ucsc/2026-27/');
@@ -214,6 +215,83 @@ describe('credits and GE', () => {
     expect(cat.courses['ANTH 106A'].level).toBe('upper');
     const p = plan({ placements: { 'AM 195': 3 } });
     expect(prereqGaps(cat, p, 'AM 195').map((g) => g.need)).toEqual([['AM 129', 'AM 209'], ['AM 112'], ['AM 147'], ['AM 170A']]);
+  });
+
+  describe('placeholders (decide the course later)', () => {
+    const am = (over: Partial<Plan> = {}) => plan({ programs: [{ id: 'am-bs', choices: {} }], ...over });
+    const result = (p: Plan, id: string, attained = false) => evaluate(cat, p, attained).programs[0].results.find((r) => r.req.id === id)!;
+
+    it('fills an elective slot and a one-of, counting credits and term load', () => {
+      const p = am({ placements: { 'AM 114': 1 } });
+      addPlaceholder(p, { for: 'requirement', program: 'am-bs', req: 'ldel', term: 2, credits: 5 });
+      expect(result(p, 'ldel')).toMatchObject({ ok: false, count: 1, slots: { n: 1, credits: 5 } }); // pick 2: one placeholder
+      addPlaceholder(p, { for: 'requirement', program: 'am-bs', req: 'ldel', term: 3, credits: 5 });
+      expect(result(p, 'ldel').ok).toBe(true);
+      addPlaceholder(p, { for: 'requirement', program: 'am-bs', req: 'cap2', term: 8, credits: 5 });
+      expect(result(p, 'cap2').ok).toBe(true);
+      const ev = evaluate(cat, p);
+      expect(ev.perTerm[2]).toBe(5);
+      expect(ev.courseCredits).toBe(5 + 15);
+    });
+
+    it('counts as attained only once its term is completed', () => {
+      const p = am();
+      addPlaceholder(p, { for: 'requirement', program: 'am-bs', req: 'cap2', term: 3, credits: 5 });
+      expect(result(p, 'cap2', true).ok).toBe(false);
+      p.lastCompleted = 3;
+      expect(result(p, 'cap2', true).ok).toBe(true);
+      expect(placeholderIssues(cat, p).map((i) => i.kind)).toContain('completed'); // choose the course you took
+    });
+
+    it('a GE placeholder plans the area; PR defaults to 2 credits', () => {
+      const p = plan();
+      addPlaceholder(p, { for: 'ge', ge: 'CC', term: 1, credits: 5 });
+      expect(evaluate(cat, p).ge.CC).toEqual(['CC course (not chosen yet)']);
+      expect(defaultPlaceholderCredits(cat, p, { for: 'ge', ge: 'PR' })).toBe(2);
+      expect(defaultPlaceholderCredits(cat, p, { for: 'ge', ge: 'CC' })).toBe(5);
+      expect(placeholderPrereqs(cat, p, p.placeholders![0]).broad).toBe(true); // prerequisites vary by course
+    });
+
+    it('warns only when every option is blocked, listing shared prerequisites and the differences', () => {
+      const p = am();
+      const ph = addPlaceholder(p, { for: 'requirement', program: 'am-bs', req: 'cap2', term: 8, credits: 5 });
+      const blocked = placeholderPrereqs(cat, p, ph);
+      expect(blocked.issue).toBe(true);
+      expect(prereqSummary(blocked)).toBe('Needs AM 112 and AM 147 and AM 170A; plus AM 129 (for AM 170B) or AM 129 or AM 209 (for AM 195)');
+      // With AM 209 instead of AM 129, AM 195 works (AM 170B doesn't): no warning.
+      Object.assign(p.placements, { 'AM 112': 4, 'AM 147': 5, 'AM 170A': 6, 'AM 209': 7 });
+      const one = placeholderPrereqs(cat, p, ph);
+      expect(one).toMatchObject({ issue: false, ready: ['AM 195'] });
+      expect(one.blocked.map((b) => b.code)).toEqual(['AM 170B']);
+    });
+
+    it('never warns for broad pools, but reports how many options are ready', () => {
+      const p = am();
+      const ph = addPlaceholder(p, { for: 'requirement', program: 'am-bs', req: 'udel', term: 8, credits: 5 });
+      const r = placeholderPrereqs(cat, p, ph);
+      expect(r.broad).toBe(true);
+      expect(r.options).toBeGreaterThan(8);
+      expect(r.issue).toBe(false);
+      expect(placeholderIssues(cat, p)).toEqual([]);
+    });
+
+    it('finds requirements inside the chosen concentration, and orphans them when it changes', () => {
+      const p = plan({ programs: [{ id: 'computer-engineering-bs', choices: { concentration: 'Digital Hardware' } }] });
+      addPlaceholder(p, { for: 'requirement', program: 'computer-engineering-bs', req: 'k2-r3', term: 8, credits: 5 });
+      const conc = evaluate(cat, p).programs[0].results.find((r) => r.req.id === 'concentration')!;
+      expect(conc.children!.find((c) => c.req.id === 'k2-r3')!.ok).toBe(true);
+      p.programs[0].choices.concentration = 'Networks';
+      expect(placeholderIssues(cat, p).map((i) => i.kind)).toEqual(['orphan']);
+    });
+
+    it('flags a placeholder whose program left the plan, and round-trips', () => {
+      const p = am();
+      addPlaceholder(p, { for: 'requirement', program: 'am-bs', req: 'cap2', term: 8, credits: 5 });
+      expect(importPlanJson(exportPlanJson(p)).placeholders).toEqual(p.placeholders);
+      p.programs = [];
+      expect(placeholderIssues(cat, p).map((i) => i.kind)).toEqual(['orphan']);
+      expect(evaluate(cat, p).courseCredits).toBe(5); // still counts its credits
+    });
   });
 
   describe('Disciplinary Communication through the major', () => {

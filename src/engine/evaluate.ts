@@ -22,6 +22,8 @@ export interface ReqResult {
   count: number;
   /** group: results of the sub-requirements. */
   children?: ReqResult[];
+  /** Placeholders ("decide the course later") counted here: how many, and their credits. */
+  slots?: { n: number; credits: number };
   /** count: what was counted (after the lower-division limit). */
   tally?: { courses: number; credits: number; upper: number; upperCredits: number; lower: number; lowerDropped: number };
 }
@@ -79,8 +81,23 @@ export function eligibleCodes(cat: Catalog, plan: Plan, req: Simple): string[] {
   return [...set];
 }
 
+/** Placeholders per requirement, keyed "programId:reqId". */
+export type Slots = Record<string, { n: number; credits: number }>;
+
 /** Evaluation context shared by a program's requirements. */
-interface Ctx { done: Set<string>; takes: Record<string, number>; used: Set<string> }
+interface Ctx {
+  done: Set<string>;
+  takes: Record<string, number>;
+  used: Set<string>;
+  slots: Slots;
+  /** Placeholders the program's requirements counted, for count rules: credits and whether upper-division. */
+  slotUsed: { credits: number; upper: boolean }[];
+}
+
+/** A requirement a placeholder can stand in for: an elective pick/credits, or a "one of" single courses. */
+export function takesPlaceholder(req: Simple): boolean {
+  return req.kind === 'pick' || req.kind === 'credits' || (req.kind === 'oneOf' && req.options.length > 0 && req.options.every((o) => o.length === 1));
+}
 
 function evalRequirement(cat: Catalog, plan: Plan, programId: string, req: Requirement, ctx: Ctx): ReqResult {
   const { done, used } = ctx;
@@ -92,6 +109,16 @@ function evalRequirement(cat: Catalog, plan: Plan, programId: string, req: Requi
   } else effective = req;
 
   const base = { req, effective, chosen, used: [] as string[], missing: [] as string[], have: [] as string[], count: 0 };
+  // Placeholders for this requirement (or, for a choice, for its chosen option).
+  const slot = takesPlaceholder(effective) ? ctx.slots[`${programId}:${effective.id}`] ?? (effective !== req ? ctx.slots[`${programId}:${req.id}`] : undefined) : undefined;
+  const useSlots = (n: number) => {
+    if (!slot || n <= 0) return undefined;
+    const k = Math.min(n, slot.n);
+    const per = slot.credits / slot.n;
+    const upper = eligibleCodes(cat, plan, effective).every((c) => courseInfo(cat, plan, c).upperDivision);
+    for (let i = 0; i < k; i++) ctx.slotUsed.push({ credits: per, upper });
+    return { n: k, credits: per * k };
+  };
   switch (effective.kind) {
     case 'group': {
       const children = effective.requirements.map((r) => evalRequirement(cat, plan, programId, r, ctx));
@@ -105,6 +132,8 @@ function evalRequirement(cat: Catalog, plan: Plan, programId: string, req: Requi
         const n = o.filter((c) => done.has(c)).length;
         if (n > bn) { bn = n; best = o; }
       }
+      const slots = useSlots(1);
+      if (slots) return { ...base, ok: true, slots };
       return { ...base, ok: false, have: best.filter((c) => done.has(c)), missing: best.filter((c) => !done.has(c)) };
     }
     case 'allOf': {
@@ -120,13 +149,22 @@ function evalRequirement(cat: Catalog, plan: Plan, programId: string, req: Requi
     case 'pick': {
       const take = eligibleCodes(cat, plan, effective).filter((c) => done.has(c) && !used.has(c)).slice(0, effective.count);
       take.forEach((c) => used.add(c));
-      return { ...base, ok: take.length >= effective.count, used: take, count: take.length };
+      const slots = useSlots(effective.count - take.length);
+      const n = take.length + (slots?.n ?? 0);
+      return { ...base, ok: n >= effective.count, used: take, count: n, slots };
     }
     case 'credits': {
       const take = eligibleCodes(cat, plan, effective).filter((c) => done.has(c) && !used.has(c));
       let sum = 0;
       take.forEach((c) => { sum += courseInfo(cat, plan, c).credits; used.add(c); });
-      return { ...base, ok: sum >= effective.minCredits, used: take, count: sum };
+      // Each placeholder adds its credits until the minimum is reached.
+      let slots: ReqResult['slots'];
+      if (slot && sum < effective.minCredits) {
+        const per = slot.credits / slot.n;
+        slots = useSlots(Math.min(slot.n, Math.ceil((effective.minCredits - sum) / (per || 1))));
+        sum += slots?.credits ?? 0;
+      }
+      return { ...base, ok: sum >= effective.minCredits, used: take, count: sum, slots };
     }
   }
 }
@@ -147,7 +185,10 @@ function evalCount(cat: Catalog, plan: Plan, base: Omit<ReqResult, 'ok'>, req: C
     ...(scoped ? eligibleCodes(cat, plan, req).filter((c) => ctx.done.has(c)) : []),
     ...(!scoped || req.withProgramCourses ? ctx.used : []),
   ])];
-  const info = candidates.map((c) => courseInfo(cat, plan, c));
+  // Placeholders counted by the program's other requirements are courses too (credits known, code not).
+  const slotInfo = !scoped || req.withProgramCourses
+    ? ctx.slotUsed.map((x, i) => ({ code: `placeholder ${i + 1}`, credits: x.credits, upperDivision: x.upper })) : [];
+  const info = [...candidates.map((c) => courseInfo(cat, plan, c)), ...slotInfo];
   const upper = info.filter((i) => i.upperDivision);
   const lowerAll = info.filter((i) => !i.upperDivision);
   const lower = req.maxLower === undefined ? lowerAll : lowerAll.slice(0, req.maxLower);
@@ -158,13 +199,13 @@ function evalCount(cat: Catalog, plan: Plan, base: Omit<ReqResult, 'ok'>, req: C
     && (req.minCredits === undefined || tally.credits >= req.minCredits)
     && (req.minUpper === undefined || tally.upper >= req.minUpper)
     && (req.minUpperCredits === undefined || tally.upperCredits >= req.minUpperCredits);
-  return { ...base, ok, used: counted.map((i) => i.code), count: tally.courses, tally };
+  return { ...base, ok, used: counted.filter((i) => !i.code.startsWith('placeholder ')).map((i) => i.code), count: tally.courses, tally };
 }
 
 const isCount = (r: Requirement) => r.kind === 'count';
 
-export function evaluateProgram(cat: Catalog, plan: Plan, program: Program, done: Set<string>, takes: Record<string, number> = {}): ProgramResult {
-  const ctx: Ctx = { done, takes, used: new Set<string>() };
+export function evaluateProgram(cat: Catalog, plan: Plan, program: Program, done: Set<string>, takes: Record<string, number> = {}, slots: Slots = {}): ProgramResult {
+  const ctx: Ctx = { done, takes, used: new Set<string>(), slots, slotUsed: [] };
   // Count rules run last, over everything the other requirements counted.
   const results: ReqResult[] = new Array(program.requirements.length);
   program.requirements.forEach((r, i) => { if (!isCount(r)) results[i] = evalRequirement(cat, plan, program.id, r, ctx); });
@@ -197,10 +238,20 @@ export function evaluate(cat: Catalog, plan: Plan, attainedOnly = false): Evalua
   }
   takeList.forEach(([c]) => { takes[c] = (takes[c] ?? 0) + 1; });
 
+  // Placeholders in scope: requirement slots (for programs on the plan) and GE slots.
+  const holders = (plan.placeholders ?? []).filter((p) => inScope(p.term));
+  const onPlan = new Set(plan.programs.map((p) => p.id));
+  const slots: Slots = {};
+  for (const p of holders) {
+    if (p.for !== 'requirement' || !onPlan.has(p.program)) continue;
+    const k = `${p.program}:${p.req}`;
+    slots[k] = { n: (slots[k]?.n ?? 0) + 1, credits: (slots[k]?.credits ?? 0) + p.credits };
+  }
+
   const programs = plan.programs
     .map((pp) => cat.programs[pp.id])
     .filter((p): p is Program => !!p)
-    .map((p) => evaluateProgram(cat, plan, p, done, takes));
+    .map((p) => evaluateProgram(cat, plan, p, done, takes, slots));
 
   const examCredits = exams.credits;
 
@@ -213,11 +264,17 @@ export function evaluate(cat: Catalog, plan: Plan, attainedOnly = false): Evalua
     perTerm[t] = (perTerm[t] ?? 0) + info.credits;
     if (info.assumedCredits && !assumedCredits.includes(code)) assumedCredits.push(code);
   }
+  // Placeholders carry their own (estimated) credits.
+  for (const p of holders) {
+    courseCredits += p.credits;
+    perTerm[p.term] = (perTerm[p.term] ?? 0) + p.credits;
+  }
 
   const ge: Record<string, string[]> = {};
   cat.index.ge.forEach((a) => (ge[a.code] = []));
   const addGe = (name: string, tags: string[]) => tags.forEach((t) => (ge[t] ??= []).push(name));
   placed.forEach((c) => addGe(c, geTags(cat, plan, c)));
+  holders.forEach((p) => { if (p.for === 'ge') addGe(`${p.ge} course (not chosen yet)`, [p.ge]); });
   exams.awarded.forEach((a) => {
     if (!a.rule || a.forfeitedBy.length) return;
     addGe(`${a.exam.name} (${a.entry.score})`, a.rule.ge);

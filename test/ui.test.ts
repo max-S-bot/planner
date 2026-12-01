@@ -266,6 +266,44 @@ describe('planner', () => {
     expect(document.getElementById('panel')!.textContent).toContain('UC grants credit only for IB Higher Level exams with a score of 5, 6 or 7');
   });
 
+  it('adds a requirement placeholder, then replaces it with a chosen course', () => {
+    const plan = basePlan(); // AM B.S.
+    showPlanner(cat, plan, () => {});
+    choose(document.querySelector<HTMLSelectElement>('select[aria-label="Option for Capstone: AM 170B or AM 195"]')!, 'later');
+    choose(document.querySelector<HTMLSelectElement>('select[aria-label="Term for Capstone: AM 170B or AM 195"]')!, '8');
+    expect(document.getElementById('panel')!.textContent).toContain('No option has its prerequisites met by');
+    document.querySelector('select[aria-label="Term for Capstone: AM 170B or AM 195"]')!.closest('.addc')!.querySelector<HTMLButtonElement>('button')!.click();
+    expect(plan.placeholders).toEqual([{ id: 'ph1', term: 8, credits: 5, for: 'requirement', program: 'am-bs', req: 'cap2' }]);
+    const chip = document.querySelector<HTMLElement>('.chip.ph')!;
+    expect(chip.textContent).toContain('Capstone: AM 170B or AM 195');
+    expect(byText('button', 'Warnings').textContent).toMatch(/\(\d+\)/); // the all-options-blocked warning
+    chip.click(); // open its details
+    expect(document.querySelector('#panel .detail')!.textContent).toContain('Needs AM 112 and AM 147 and AM 170A');
+    document.querySelector<HTMLButtonElement>('button[aria-label="Choose AM 195"]')!.click();
+    expect(plan.placements['AM 195']).toBe(8);
+    expect(plan.placeholders).toBeUndefined();
+    expect(document.querySelector('.chip.ph')).toBeNull();
+  });
+
+  it('removes a dragged-off placeholder, with undo; GE placeholders ignore prerequisites', () => {
+    const plan = basePlan();
+    showPlanner(cat, plan, () => {});
+    const before = byText('button', 'Warnings').textContent;
+    // Fall 2026 (term 0) is already a light term, so the only change is GE, not a new warning.
+    choose(document.querySelector<HTMLSelectElement>('select[aria-label="Plan a CC course"]')!, '0');
+    expect(plan.placeholders).toEqual([{ id: 'ph1', term: 0, credits: 5, for: 'ge', ge: 'CC' }]);
+    expect(byText('button', 'Warnings').textContent).toBe(before);
+    document.querySelector<HTMLElement>('.chip.ph')!.click();
+    expect(document.querySelector('#panel .detail')!.textContent).toContain('Prerequisites vary by course');
+    const dt = { data: '', setData(_: string, v: string) { this.data = v; }, getData() { return this.data; }, effectAllowed: '' };
+    const ev = (type: string) => Object.assign(new Event(type, { bubbles: true, cancelable: true }), { dataTransfer: dt });
+    document.querySelector('.chip.ph')!.dispatchEvent(ev('dragstart'));
+    document.getElementById('summary')!.dispatchEvent(ev('drop'));
+    expect(plan.placeholders).toBeUndefined();
+    byText<HTMLButtonElement>('#panel button', 'Undo').click();
+    expect(plan.placeholders).toHaveLength(1);
+  });
+
   it('removes a focused course with the Delete key', () => {
     const plan = basePlan();
     showPlanner(cat, plan, () => {});

@@ -24,6 +24,12 @@ AM degree planner (kept in `reference/` for comparison).
 - GE comes from the catalog and can't be edited on catalog courses; only custom courses (transfer work)
   are tagged by hand, and "GE areas satisfied some other way" covers area-level credit. Old plans'
   `geOverrides` are moved onto custom courses or, for catalog courses, cleared with a notice.
+- Placeholders (`plan.placeholders`, `src/engine/placeholders.ts`): "decide the course later" for one
+  course of an elective or single-course "one of" requirement, or of a GE area. They count their
+  credits and fill the requirement as planned. A requirement placeholder's prerequisites are an OR
+  over its options: it warns only when every option is blocked, listing what they share and what
+  each needs beyond that. Pools of more than `BROAD_POOL` (8) options and GE placeholders never warn
+  ("prerequisites vary by course"). GE placeholders default to the area's credits (PR = 2).
 - Disciplinary Communication (DC) isn't a course tag: a requirement with `satisfiesGe: ["DC"]` (set by
   the program generator on a major's DC section, by hand on AM B.S.) satisfies the DC area when met,
   and only for majors on the plan (`majorGe` in `src/engine/evaluate.ts`).

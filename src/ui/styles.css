@@ -104,3 +104,5 @@ body.dragging #dropbar{display:block}
 .progsec h4{margin:8px 0 4px}.progsec+.progsec{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
 .ibnote{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
 .chip .nth{font-weight:400;color:var(--mute)}
+.chip.ph{border-style:dashed;background:transparent}.chip.ph .cc{font-style:italic}
+.rchip.ph{border-style:dashed}

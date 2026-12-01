@@ -1,4 +1,4 @@
-import type { Catalog, CatalogIndex, CustomCourse, Plan, PlanExam, PlanProgram, TestOut } from './types';
+import type { Catalog, CatalogIndex, CustomCourse, Placeholder, PlaceholderTarget, Plan, PlanExam, PlanProgram, TestOut } from './types';
 
 export const PLAN_FORMAT = 'degree-planner-plan';
 export const PLAN_VERSION = 3;
@@ -210,6 +210,17 @@ export function parsePlan(input: unknown): Plan {
   });
   // Extra takes need a first take.
   if (extraPlacements) for (const k of Object.keys(extraPlacements)) if (placements[k] === undefined || !extraPlacements[k].length) delete extraPlacements[k];
+  need(r.placeholders === undefined || Array.isArray(r.placeholders), '"placeholders" must be a list');
+  const placeholders: Placeholder[] | undefined = (r.placeholders as unknown[] | undefined)?.map((x, i) => {
+    need(isObj(x) && typeof x.id === 'string' && isInt(x.term) && x.term >= -1 && typeof x.credits === 'number' && x.credits >= 0,
+      `placeholders[${i}] needs an "id", a "term" index and "credits"`);
+    if (x.for === 'ge') {
+      need(typeof x.ge === 'string', `placeholders[${i}] needs a GE area`);
+      return { id: x.id, term: x.term, credits: x.credits, for: 'ge', ge: x.ge };
+    }
+    need(x.for === 'requirement' && typeof x.program === 'string' && typeof x.req === 'string', `placeholders[${i}] needs a "program" and "req"`);
+    return { id: x.id, term: x.term, credits: x.credits, for: 'requirement', program: x.program, req: x.req };
+  });
   need(Array.isArray(r.exams), '"exams" must be a list');
   const exams: PlanExam[] = r.exams.map((x, i) => {
     need(isObj(x) && typeof x.exam === 'string' && isInt(x.score), `exams[${i}] needs an "exam" id and an integer "score"`);
@@ -229,7 +240,26 @@ export function parsePlan(input: unknown): Plan {
     lastCompleted: r.lastCompleted, placements, custom, geOverrides, prereqOverrides, exams, testOuts, manualGe: r.manualGe,
     ...(loadOverrides ? { loadOverrides } : {}),
     ...(extraPlacements && Object.keys(extraPlacements).length ? { extraPlacements } : {}),
+    ...(placeholders?.length ? { placeholders } : {}),
   };
+}
+
+// ---------- placeholders ----------
+
+/** Add a placeholder (a fresh id is assigned). */
+export function addPlaceholder(plan: Plan, ph: PlaceholderTarget & { term: number; credits: number }): Placeholder {
+  const used = new Set((plan.placeholders ?? []).map((p) => p.id));
+  let n = 1;
+  while (used.has('ph' + n)) n++;
+  const full = { ...ph, id: 'ph' + n } as Placeholder;
+  plan.placeholders = [...(plan.placeholders ?? []), full];
+  return full;
+}
+
+export function removePlaceholder(plan: Plan, id: string) {
+  const left = (plan.placeholders ?? []).filter((p) => p.id !== id);
+  if (left.length) plan.placeholders = left; else delete plan.placeholders;
+  delete plan.prereqOverrides['placeholder:' + id];
 }
 
 // ---------- import / export ----------

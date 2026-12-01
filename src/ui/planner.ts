@@ -1,11 +1,12 @@
-import type { Catalog, Plan } from '../types';
+import type { Catalog, Placeholder, Plan } from '../types';
 import { allCodes, courseInfo, courseNumber, takeTerms } from '../engine/courses';
 import { MANUAL_LABEL, eligibleCodes, evaluate, geTags, majorGeRequirements, requirementsFor, type Evaluation, type ReqResult } from '../engine/evaluate';
 import type { AwardedExam } from '../engine/exams';
 import { allPrereqIssues, prereqGaps, type PrereqIssue } from '../engine/prereqs';
 import { termLoadIssues, type LoadIssue } from '../engine/load';
 import { inferLastCompleted, PRE_START, planTerms, preStartLabel, termLabel } from '../engine/terms';
-import { addTake, moveTake, removeTake, storePlan } from '../plan';
+import { addPlaceholder, addTake, moveTake, removePlaceholder, removeTake, storePlan } from '../plan';
+import { BROAD_POOL, defaultPlaceholderCredits, NON_COURSE_GE, placeholderIssues, placeholderLabel, placeholderOptions, placeholderPrereqs, prereqSummary, takesPlaceholder, type PlaceholderIssue } from '../engine/placeholders';
 import { $, h } from './dom';
 import { collegePicker, emptyProgramSearch, examEditor, programPicker, type ProgramSearch, tagButtons, testOutEditor, toggle, universityReqToggles } from './shared';
 import { download } from './welcome';
@@ -24,6 +25,8 @@ interface UiState {
   saveMsg: string;
   /** Panel scroll position per tab, so re-renders and tab switches don't jump to the top. */
   scroll: Partial<Record<Tab, number>>;
+  /** Search text in a placeholder's list of options. */
+  phq: string;
 }
 
 let cat: Catalog;
@@ -44,7 +47,7 @@ export function showPlanner(catalog: Catalog, p: Plan, close: () => void, messag
   plan = p;
   onClose = close;
   renderedTab = null;
-  ui = { tab: 'req', q: '', facets: emptyFacets(), sel: null, pick: {}, pendingExam: { exam: '', score: '' }, programSearch: emptyProgramSearch(), message: message ? { text: message } : null, saveMsg: '', scroll: {} };
+  ui = { tab: 'req', q: '', facets: emptyFacets(), sel: null, pick: {}, pendingExam: { exam: '', score: '' }, programSearch: emptyProgramSearch(), message: message ? { text: message } : null, saveMsg: '', scroll: {}, phq: '' };
   installDragListeners();
   // GE tags edited on catalog courses (older plans) are no longer used: GE comes from the catalog.
   const edited = Object.keys(plan.geOverrides);
@@ -74,8 +77,11 @@ const byCode = (a: string, b: string) => a.localeCompare(b, undefined, { numeric
 const forfeits = (ev: Evaluation) => ev.exams.awarded.filter((a) => a.forfeitedBy.length);
 /** Credit-load issues for the plan as last rendered (computed once per render). */
 let load: LoadIssue[] = [];
+/** Placeholder warnings for the plan as last rendered. */
+let phIssues: PlaceholderIssue[] = [];
 const warningCount = (ev: Evaluation, iss: PrereqIssue[]) =>
-  iss.filter((i) => !i.overridden).length + forfeits(ev).length + ev.exams.redundantTestOuts.length + load.filter((x) => !x.overridden).length;
+  iss.filter((i) => !i.overridden).length + forfeits(ev).length + ev.exams.redundantTestOuts.length + load.filter((x) => !x.overridden).length
+  + phIssues.filter((x) => !x.overridden).length;
 
 /** "over the usual 19-credit limit" / "below full-time (12 credits)". */
 const loadText = (x: LoadIssue) => x.kind === 'over' ? `over the usual ${x.limit}-credit limit` : `below full-time (${x.limit} credits)`;
@@ -96,6 +102,15 @@ function removeChip(code: string, term: number) {
   mutate(() => removeTake(plan, code, term));
 }
 
+/** Remove a placeholder, offering Undo. */
+function removePlaceholderChip(id: string) {
+  const ph = plan.placeholders?.find((p) => p.id === id);
+  if (!ph) return;
+  if (ui.sel === 'ph:' + id) ui.sel = null;
+  ui.message = { text: `Removed the placeholder ${placeholderLabel(cat, plan, ph)} (${termLabel(cat, plan, ph.term)}).`, undo: () => { plan.placeholders = [...(plan.placeholders ?? []), ph]; } };
+  mutate(() => removePlaceholder(plan, id));
+}
+
 /** Place a course in a term: moves its first take if it's already placed. */
 function placeCourse(code: string, term: number) {
   const first = plan.placements[code];
@@ -104,8 +119,8 @@ function placeCourse(code: string, term: number) {
 
 // ---------- drag a chip off its term to remove it ----------
 
-/** The chip being dragged (a course and the term of that take); null when no chip drag is in progress. */
-let dragCode: { code: string; term: number } | null = null;
+/** The chip being dragged (a course and the term of that take, or a placeholder); null when no chip drag is in progress. */
+let dragCode: { code: string; term: number } | { placeholder: string } | null = null;
 let dragListeners = false;
 
 function endDrag() {
@@ -119,12 +134,12 @@ function installDragListeners() {
   document.addEventListener('dragover', (e) => { if (dragCode) e.preventDefault(); });
   document.addEventListener('drop', (e) => {
     if (!dragCode) return;
-    const { code, term } = dragCode;
+    const drag = dragCode;
     endDrag();
     // Drops on a term column are handled by that column.
     if ((e.target as Element | null)?.closest?.('.qcol')) return;
     e.preventDefault();
-    removeChip(code, term);
+    if ('placeholder' in drag) removePlaceholderChip(drag.placeholder); else removeChip(drag.code, drag.term);
   });
   document.addEventListener('dragend', endDrag);
 }
@@ -138,6 +153,7 @@ function render() {
   const att = evaluate(cat, plan, true);
   const iss = allPrereqIssues(cat, plan);
   load = termLoadIssues(cat, plan, ev);
+  phIssues = placeholderIssues(cat, plan);
   $('planname').textContent = plan.name;
   renderHeader(ev, att, iss.filter((i) => !i.overridden));
   renderTimeline(ev, iss);
@@ -158,6 +174,7 @@ function setTab(tab: Tab) {
 function selectCourse(code: string) {
   saveScroll();
   renderedTab = null; // don't let render() overwrite the reset below
+  if (ui.sel !== code) ui.phq = '';
   ui.sel = code;
   ui.tab = 'bank';
   ui.scroll.bank = 0; // show the detail box at the top
@@ -221,6 +238,31 @@ function chip(code: string, iss: PrereqIssue[], forfeit: AwardedExam[], term: nu
       (lost.length ? ' · ⚠ forfeits ' + lost.map((a) => a.exam.name).join(', ') : '')));
 }
 
+/** A dashed chip for a placeholder ("decide the course later"); drags and removes like a course chip. */
+function placeholderChip(ph: Placeholder) {
+  const issue = phIssues.find((x) => x.ph.id === ph.id && !x.overridden);
+  const cls = ['chip', 'ph'];
+  if (issue) cls.push('bad');
+  if (ui.sel === 'ph:' + ph.id) cls.push('sel');
+  const select = () => selectCourse('ph:' + ph.id);
+  return h('div', {
+    class: cls.join(' '), draggable: true, tabindex: 0,
+    title: 'Placeholder: choose the course later. Drag to another term, or off the timeline to remove. Delete key removes.',
+    ondragstart: (e: DragEvent) => {
+      e.dataTransfer!.setData('text/plain', ph.id); e.dataTransfer!.effectAllowed = 'move';
+      dragCode = { placeholder: ph.id }; document.body.classList.add('dragging');
+    },
+    onclick: select,
+    onkeydown: (e: KeyboardEvent) => {
+      if (e.key === 'Enter') select();
+      if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); removePlaceholderChip(ph.id); }
+    },
+  },
+    h('div', { class: 'cc' }, ph.for === 'ge' ? `GE: ${ph.ge}` : 'Choose later'),
+    h('div', { class: 'ct' }, ph.for === 'ge' ? (cat.index.ge.find((g) => g.code === ph.ge)?.name ?? '') : placeholderLabel(cat, plan, ph)),
+    h('div', { class: 'cm' }, `${ph.credits} cr · placeholder` + (issue ? ' · ⚠ ' + (issue.kind === 'prereq' ? 'prereq' : issue.kind === 'completed' ? 'choose course' : 'not on plan') : '')));
+}
+
 /** A term's credit total; flagged when the load is over the limit or below full-time. */
 function loadLabel(term: number, isDone: boolean, credits: number) {
   const x = load.find((l) => l.term === term);
@@ -240,6 +282,7 @@ function renderTimeline(ev: Evaluation, iss: PrereqIssue[]) {
       takeTerms(plan, c).map((t, k) => [t, k + 1] as const).filter(([t]) => t === T.index).map(([, k]) => [c, k] as [string, number]))
       .sort((a, b) => byCode(a[0], b[0]) || a[1] - b[1]);
     const isDone = T.index <= plan.lastCompleted;
+    const holders = (plan.placeholders ?? []).filter((p) => p.term === T.index);
     const col = h('section', {
       class: 'qcol' + (isDone ? ' done' : ''),
       ondragover: (e: DragEvent) => { e.preventDefault(); col.classList.add('over'); },
@@ -248,7 +291,11 @@ function renderTimeline(ev: Evaluation, iss: PrereqIssue[]) {
         e.preventDefault(); col.classList.remove('over');
         const take = dragCode;
         endDrag();
-        // A chip moves its own take; a Courses-tab row places the course (or moves its first take).
+        // A chip moves its own take (or placeholder); a Courses-tab row places the course (or moves its first take).
+        if (take && 'placeholder' in take) {
+          mutate(() => { const ph = plan.placeholders?.find((p) => p.id === take.placeholder); if (ph) ph.term = T.index; });
+          return;
+        }
         if (take) { mutate(() => moveTake(plan, take.code, take.term, T.index)); return; }
         const c = e.dataTransfer!.getData('text/plain');
         // Ignore text dragged in from elsewhere.
@@ -257,7 +304,8 @@ function renderTimeline(ev: Evaluation, iss: PrereqIssue[]) {
     },
       h('header', null, h('b', null, T.label + (isDone ? ' ✓' : '')), loadLabel(T.index, isDone, ev.perTerm[T.index] ?? 0)),
       codes.map(([c, k]) => chip(c, iss, lost, T.index, k)),
-      codes.length ? null : h('div', { class: 'empty' }, 'drop courses here'));
+      holders.map(placeholderChip),
+      codes.length || holders.length ? null : h('div', { class: 'empty' }, 'drop courses here'));
     root.append(col);
   }
   const max = cat.index.graduation.maxTerms;
@@ -374,8 +422,76 @@ function detail(code: string, ev: Evaluation, iss: PrereqIssue[]) {
   return box;
 }
 
+/** Details of a placeholder: what it's for, its credits and term, and the courses that could fill it. */
+function placeholderDetail(id: string) {
+  const ph = plan.placeholders?.find((p) => p.id === id);
+  if (!ph) return null;
+  const close = h('button', { class: 'x', 'aria-label': 'Close', onclick: () => { ui.sel = null; render(); } }, '×');
+  const termSel = h('select', { 'aria-label': 'Term for placeholder', onchange: (e: Event) => mutate(() => { ph.term = +(e.target as HTMLSelectElement).value; }) },
+    h('option', { value: PRE_START, selected: ph.term === PRE_START }, preStartLabel(cat, plan)),
+    planTerms(cat, plan).map((T) => h('option', { value: T.index, selected: ph.term === T.index }, T.label)));
+  const credits = h('input', { type: 'number', min: 0, max: 20, value: ph.credits, style: 'width:4.5em', 'aria-label': 'Placeholder credits',
+    onchange: (e: Event) => mutate(() => { ph.credits = Math.max(0, +(e.target as HTMLInputElement).value || 0); }) });
+  const issue = phIssues.find((x) => x.ph.id === ph.id);
+  const box = h('div', { class: 'detail' },
+    h('div', { class: 'dh' }, h('b', null, ph.for === 'ge' ? `GE placeholder: ${ph.ge}` : 'Placeholder'), close),
+    h('div', null, placeholderLabel(cat, plan, ph), ph.for === 'requirement' && cat.programs[ph.program] ? h('span', { class: 'muted' }, ` · ${cat.programs[ph.program].name}`) : null),
+    h('div', { class: 'row' }, h('label', null, 'Term ', termSel), h('label', null, 'Credits ', credits),
+      h('button', { onclick: () => removePlaceholderChip(ph.id) }, 'Remove placeholder')),
+    issue && issue.kind !== 'prereq' ? h('p', { class: 'flag small' }, issue.text) : null);
+
+  if (ph.for === 'ge') {
+    box.append(h('p', { class: 'muted small' }, 'Prerequisites vary by course. Any course carrying this area counts; choose one when you’re ready.'),
+      h('div', { class: 'row' }, h('button', { onclick: () => { ui.facets = { ...emptyFacets(), ge: ph.ge }; ui.q = ''; render(); } }, `Find ${ph.ge} courses`)));
+    return box;
+  }
+  const pre = placeholderPrereqs(cat, plan, ph);
+  const when = termLabel(cat, plan, ph.term);
+  box.append(pre.broad
+    ? h('p', { class: 'muted small' }, `Prerequisites vary by course: ${pre.ready.length} of ${pre.options} options have theirs met by ${when}` + (pre.unknown.length ? ` (${pre.unknown.length} not checked)` : '') + '.')
+    : pre.issue
+      ? h('div', { class: 'flag small' }, `⚠ No option has its prerequisites met by ${when}. ${prereqSummary(pre)}.`)
+      : h('p', { class: 'okt small' }, `${pre.ready.length + pre.unknown.length} of ${pre.options} option${pre.options === 1 ? '' : 's'} can be taken in ${when}` + (pre.unknown.length ? ' (some not checked)' : '') + '.'));
+
+  // The courses that could fill it, ready ones first; choosing one replaces the placeholder.
+  const status = new Map<string, string>();
+  pre.ready.forEach((c) => status.set(c, 'ready'));
+  pre.unknown.forEach((c) => status.set(c, 'prerequisites not checked'));
+  pre.blocked.forEach((b) => status.set(b.code, 'needs ' + b.gaps.map((g) => g.need.join(' or ')).join(' and ')));
+  const rank = (c: string) => (pre.ready.includes(c) ? 0 : pre.unknown.includes(c) ? 1 : 2);
+  const q = ui.phq.trim().toLowerCase();
+  const opts = placeholderOptions(cat, plan, ph)
+    .filter((c) => !q || c.toLowerCase().includes(q) || courseInfo(cat, plan, c).title.toLowerCase().includes(q))
+    .sort((a, b) => rank(a) - rank(b) || byCode(a, b));
+  if (pre.options > BROAD_POOL) {
+    box.append(h('div', { class: 'row' }, h('input', {
+      type: 'search', placeholder: 'Search these options', value: ui.phq, 'aria-label': 'Search placeholder options',
+      oninput: (e: Event) => {
+        ui.phq = (e.target as HTMLInputElement).value; render();
+        const n = document.querySelector<HTMLInputElement>('input[aria-label="Search placeholder options"]');
+        if (n) { n.focus(); n.setSelectionRange(ui.phq.length, ui.phq.length); }
+      },
+    })));
+  }
+  box.append(h('ul', { class: 'bank' }, opts.slice(0, 60).map((c) => {
+    const i = courseInfo(cat, plan, c);
+    return h('li', { class: 'bi' },
+      h('div', { style: 'grid-column:1' }, h('b', null, c), ' ', i.title, h('span', { class: 'muted' }, ` · ${i.credits} cr`),
+        h('div', { class: 'small ' + (rank(c) === 2 ? 'flag' : 'muted') }, status.get(c) ?? '')),
+      h('button', { style: 'grid-row:1;grid-column:2', 'aria-label': `Choose ${c}`, onclick: () => mutate(() => {
+        plan.placements[c] = ph.term;
+        removePlaceholder(plan, ph.id);
+        ui.sel = c;
+        ui.message = { text: `Chose ${c} for ${termLabel(cat, plan, ph.term)}.` };
+      }) }, 'Choose'));
+  })));
+  if (opts.length > 60) box.append(h('p', { class: 'muted small' }, `${opts.length - 60} more — search to narrow.`));
+  return box;
+}
+
 function bankTab(body: HTMLElement, ev: Evaluation, iss: PrereqIssue[]) {
-  if (ui.sel) body.append(detail(ui.sel, ev, iss));
+  if (ui.sel?.startsWith('ph:')) { const box = placeholderDetail(ui.sel.slice(3)); if (box) body.append(box); }
+  else if (ui.sel) body.append(detail(ui.sel, ev, iss));
   const search = h('input', {
     type: 'search', placeholder: 'Search code or title', value: ui.q, 'aria-label': 'Search courses',
     oninput: (e: Event) => {
@@ -510,7 +626,24 @@ function addControl(r: ReqResult, key: string, done: Set<string>) {
   const opts = optionsFor(r, done);
   if (!opts.length) return null;
   const st = (ui.pick[key] ??= { o: '', t: '' });
-  const sel = st.o !== '' ? opts[+st.o] : null;
+  // "Decide the course later": a placeholder for one course of this requirement.
+  const later = takesPlaceholder(r.effective);
+  const target = { for: 'requirement' as const, program: key.split(':')[0], req: r.req.id };
+  if (st.o === 'later' && st.t !== '') {
+    const pre = placeholderPrereqs(cat, plan, { id: 'preview', term: +st.t, credits: 0, ...target });
+    const when = termLabel(cat, plan, +st.t);
+    const preview = pre.broad
+      ? h('div', { class: 'muted small' }, `Prerequisites vary by course: ${pre.ready.length} of ${pre.options} options have theirs met by ${when}.`)
+      : pre.issue
+        ? h('div', { class: 'flag small' }, `⚠ No option has its prerequisites met by ${when}. ${prereqSummary(pre)}.`)
+        : h('div', { class: 'okt small' }, `${pre.ready.length + pre.unknown.length} of ${pre.options} options can be taken then.`);
+    return addRow(r, st, opts, later, preview, () => {
+      const t = +st.t;
+      ui.pick[key] = { o: '', t: st.t };
+      mutate(() => { addPlaceholder(plan, { ...target, term: t, credits: defaultPlaceholderCredits(cat, plan, target) }); });
+    });
+  }
+  const sel = st.o !== '' && st.o !== 'later' ? opts[+st.o] : null;
   let preview: HTMLElement | null = null;
   if (sel && st.t !== '') {
     // Check prerequisites as if the courses were placed in the chosen term.
@@ -520,16 +653,24 @@ function addControl(r: ReqResult, key: string, done: Set<string>) {
     sel.codes.forEach((c) => { if (saved[c] === undefined) delete plan.placements[c]; else plan.placements[c] = saved[c]!; });
     preview = bad.length ? h('div', { class: 'flag small' }, '⚠ If added there: ' + bad.join('; ')) : h('div', { class: 'okt small' }, 'No prerequisite problems in that term.');
   }
+  return addRow(r, st, opts, later, preview, sel && st.t !== '' ? () => {
+    const codes = sel.codes.slice(), t = +st.t;
+    ui.pick[key] = { o: '', t: st.t };
+    mutate(() => codes.forEach((c) => { plan.placements[c] = t; }));
+  } : null);
+}
+
+/** The option select, term select and "Add to plan" button of a requirement line. */
+function addRow(r: ReqResult, st: { o: string; t: string }, opts: { label: string }[], later: boolean, preview: HTMLElement | null, add: (() => void) | null) {
   return h('div', { class: 'addc' },
     h('select', { 'aria-label': 'Option for ' + r.req.label, onchange: (e: Event) => { st.o = (e.target as HTMLSelectElement).value; render(); } },
-      h('option', { value: '' }, 'Choose an option…'), opts.map((o, i) => h('option', { value: i, selected: st.o === String(i) }, o.label))),
+      h('option', { value: '' }, 'Choose an option…'),
+      later ? h('option', { value: 'later', selected: st.o === 'later' }, 'Decide the course later (placeholder)') : null,
+      opts.map((o, i) => h('option', { value: i, selected: st.o === String(i) }, o.label))),
     h('select', { 'aria-label': 'Term for ' + r.req.label, onchange: (e: Event) => { st.t = (e.target as HTMLSelectElement).value; render(); } },
       h('option', { value: '' }, 'Term…'), h('option', { value: PRE_START, selected: st.t === String(PRE_START) }, preStartLabel(cat, plan)),
       planTerms(cat, plan).map((T) => h('option', { value: T.index, selected: st.t === String(T.index) }, T.label))),
-    h('button', {
-      class: 'addb', disabled: !(sel && st.t !== ''),
-      onclick: () => { const codes = sel!.codes.slice(), t = +st.t; ui.pick[key] = { o: '', t: st.t }; mutate(() => codes.forEach((c) => { plan.placements[c] = t; })); },
-    }, 'Add to plan'),
+    h('button', { class: 'addb', disabled: !add, onclick: () => add?.() }, 'Add to plan'),
     preview);
 }
 
@@ -598,8 +739,32 @@ function reqLine(r: ReqResult, att: ReqResult | undefined, key: string, done: Se
   } else txt = 'Missing: ' + r.missing.join(', ');
   const st: Status = r.ok ? (attained ? 'ok' : 'pl') : 'no';
   return h('li', { class: st }, mark(st), h('div', { class: 'slotb' },
-    h('b', null, r.req.label + (r.chosen ? ` — ${r.chosen}` : '')), unverified, usedChips(r), txt ? h('div', { class: 'muted small' }, txt) : null,
+    h('b', null, r.req.label + (r.chosen ? ` — ${r.chosen}` : '')), unverified, usedChips(r), placeholderChips(key, r), txt ? h('div', { class: 'muted small' }, txt) : null,
     addControl(r, key, done), r.req.note ? h('div', { class: 'flag small' }, r.req.note) : null));
+}
+
+/** Placeholders standing in for a requirement, as chips (click to open, × to remove). */
+function placeholderChips(key: string, r: ReqResult) {
+  const program = key.split(':')[0];
+  const phs = (plan.placeholders ?? []).filter((p) => p.for === 'requirement' && p.program === program && (p.req === r.req.id || p.req === r.effective.id));
+  if (!phs.length) return null;
+  return h('div', { class: 'rchips' }, phs.map((p) => h('span', { class: 'rchip ph' },
+    h('button', { class: 'bn', onclick: () => selectCourse('ph:' + p.id) }, `placeholder · ${termLabel(cat, plan, p.term)}`),
+    h('button', { class: 'rx', 'aria-label': `Remove placeholder in ${termLabel(cat, plan, p.term)}`, onclick: () => removePlaceholderChip(p.id) }, '×'))));
+}
+
+/** "Plan a CC course in [term]": a GE placeholder. */
+function gePlaceholderControl(ge: string) {
+  return h('select', {
+    class: 'small', 'aria-label': `Plan a ${ge} course`,
+    onchange: (e: Event) => {
+      const v = (e.target as HTMLSelectElement).value;
+      if (v === '') return;
+      mutate(() => { addPlaceholder(plan, { for: 'ge', ge, term: +v, credits: defaultPlaceholderCredits(cat, plan, { for: 'ge', ge }) }); });
+    },
+  }, h('option', { value: '' }, `Plan a ${ge} course in…`),
+    h('option', { value: PRE_START }, preStartLabel(cat, plan)),
+    planTerms(cat, plan).map((T) => h('option', { value: T.index }, T.label)));
 }
 
 function reqTab(body: HTMLElement, ev: Evaluation, att: Evaluation) {
@@ -650,14 +815,14 @@ function reqTab(body: HTMLElement, ev: Evaluation, att: Evaluation) {
         h('div', { class: 'muted small' }, have.length ? (ha.length ? 'Attained: ' + ha.join(', ') : 'Planned: ' + have.join(', '))
           : viaMajor(a.code) ?? geHint(a.code)),
         !have.length && !viaMajor(a.code) && !NON_COURSE_GE.has(a.code)
-          ? h('button', { class: 'small', onclick: () => { ui.facets = { ...emptyFacets(), ge: a.code }; ui.q = ''; ui.sel = null; setTab('bank'); } }, `Find ${a.code} courses`) : null,
+          ? h('div', { class: 'row' }, h('button', { class: 'small', onclick: () => { ui.facets = { ...emptyFacets(), ge: a.code }; ui.q = ''; ui.sel = null; setTab('bank'); } }, `Find ${a.code} courses`),
+            gePlaceholderControl(a.code)) : null,
+        have.some((x) => x.endsWith('(not chosen yet)')) ? h('div', { class: 'muted small' }, 'Prerequisites vary by course.') : null,
         MANUAL_LABEL[a.code] && !have.length ? h('button', { class: 'small', onclick: () => mutate(() => { plan.manualGe = [...new Set([...plan.manualGe, a.code])]; }) }, MANUAL_LABEL[a.code].replace('Marked', 'Mark')) : null));
     })),
     h('p', { class: 'muted small' }, 'A course counts for an area only if it is tagged. ✓ = attained, ◐ = planned only, ○ = not met.')));
 }
 
-/** University requirements that no course is tagged with: they come from the college, exams or a check-off. */
-const NON_COURSE_GE = new Set(['CORE', 'ELWR', 'AHI', 'DC']);
 function geHint(ge: string): string {
   if (ge === 'CORE') return 'Comes from your college’s core course: choose your college in the Plan tab.';
   if (ge === 'DC') return 'Comes from your major’s Disciplinary Communication requirement.';
@@ -681,7 +846,19 @@ function lastDoneLabel() {
 function warnTab(body: HTMLElement, ev: Evaluation, iss: PrereqIssue[]) {
   const lost = forfeits(ev);
   const redundant = ev.exams.redundantTestOuts;
-  if (!iss.length && !lost.length && !redundant.length && !load.length) body.append(h('p', null, 'No problems found in the current plan.'));
+  if (!iss.length && !lost.length && !redundant.length && !load.length && !phIssues.length) body.append(h('p', null, 'No problems found in the current plan.'));
+  for (const x of phIssues) {
+    const where = termLabel(cat, plan, x.ph.term);
+    body.append(h('div', { class: 'warn' + (x.overridden || x.kind === 'orphan' ? ' ovr' : '') },
+      h('div', { class: 'wh' }, h('button', { class: 'bn', onclick: () => selectCourse('ph:' + x.ph.id) }, h('b', null, 'Placeholder: ' + placeholderLabel(cat, plan, x.ph))),
+        ' in ', where, x.overridden ? h('span', { class: 'pill' }, 'override noted') : null),
+      h('div', { class: 'small' }, x.kind === 'prereq' ? `No option has its prerequisites met by ${where}. ${x.text}.` : x.text),
+      x.kind === 'prereq' ? h('label', { class: 'small' }, h('input', {
+        type: 'checkbox', checked: x.overridden,
+        onchange: (e: Event) => mutate(() => { plan.prereqOverrides['placeholder:' + x.ph.id] = (e.target as HTMLInputElement).checked; }),
+      }), ' I have permission / an override for this') : null,
+      h('div', { class: 'row' }, h('button', { onclick: () => removePlaceholderChip(x.ph.id) }, 'Remove placeholder'))));
+  }
   for (const x of load) {
     const codes = Object.keys(plan.placements).filter((c) => plan.placements[c] === x.term).sort(byCode);
     body.append(h('div', { class: 'warn' + (x.overridden ? ' ovr' : '') },
