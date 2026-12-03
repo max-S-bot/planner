@@ -6,7 +6,7 @@ import { allPrereqIssues, prereqGaps, type PrereqIssue } from '../engine/prereqs
 import { termLoadIssues, type LoadIssue } from '../engine/load';
 import { inferLastCompleted, PRE_START, planTerms, preStartLabel, termLabel } from '../engine/terms';
 import { addPlaceholder, addTake, moveTake, removePlaceholder, removeTake, storePlan } from '../plan';
-import { BROAD_POOL, defaultPlaceholderCredits, NON_COURSE_GE, placeholderIssues, placeholderLabel, placeholderOptions, placeholderPrereqs, prereqSummary, takesPlaceholder, type PlaceholderIssue } from '../engine/placeholders';
+import { BROAD_POOL, courseChoiceRequirements, defaultPlaceholderCredits, NON_COURSE_GE, placeholderIssues, placeholderLabel, placeholderOptions, placeholderPrereqs, prereqSummary, takesPlaceholder, type PlaceholderIssue } from '../engine/placeholders';
 import { $, h } from './dom';
 import { collegePicker, emptyProgramSearch, examEditor, programPicker, type ProgramSearch, tagButtons, testOutEditor, toggle, universityReqToggles } from './shared';
 import { download } from './welcome';
@@ -19,7 +19,7 @@ interface UiState {
   tab: Tab;
   q: string;
   /** Courses-tab filters; empty string = any. */
-  facets: { ge: string; subject: string; num: string; levels: Record<Level, boolean>; exclude: string[] };
+  facets: { ge: string; subject: string; num: string; levels: Record<Level, boolean>; exclude: string[]; req: string };
   sel: string | null;
   pick: Record<string, { o: string; t: string }>;
   pendingExam: { exam: string; score: number | '' };
@@ -507,9 +507,13 @@ function bankTab(body: HTMLElement, ev: Evaluation, iss: PrereqIssue[]) {
 
   const f = ui.facets;
   const num = f.num === '' ? null : +f.num;
+  // Requirement filter: only courses that count toward it.
+  const reqPick = f.req ? courseChoiceRequirements(cat, plan).find((x) => x.key === f.req) : undefined;
+  const reqCodes = reqPick ? new Set(eligibleCodes(cat, plan, reqPick.req)) : null;
   const term = ui.q.trim().toLowerCase();
   const list = allCodes(cat, plan).map((c) => courseInfo(cat, plan, c)).filter((c) => {
     if (term && !(c.code.toLowerCase().includes(term) || c.title.toLowerCase().includes(term))) return false;
+    if (reqCodes && !reqCodes.has(c.code)) return false;
     const subj = c.code.split(' ')[0];
     if (f.subject && subj !== f.subject) return false;
     if (f.exclude.includes(subj)) return false;
@@ -524,6 +528,9 @@ function bankTab(body: HTMLElement, ev: Evaluation, iss: PrereqIssue[]) {
     return true;
   });
   list.sort((a, b) => Number(courseNumber(a.code) >= 100) - Number(courseNumber(b.code) >= 100) || byCode(a.code, b.code));
+  if (reqPick) {
+    body.append(h('p', { class: 'small' }, h('b', null, `${reqPick.label}`), ` (${reqPick.program.name}): courses that count toward it. Pick a term on one to place it, or drag it onto the timeline.`));
+  }
   body.append(h('p', { class: 'muted small' }, list.length + ' courses' + (list.length > 300 ? ' (showing 300 — search or filter to narrow)' : '')));
 
   const ul = h('ul', { class: 'bank' });
@@ -546,8 +553,17 @@ function bankTab(body: HTMLElement, ev: Evaluation, iss: PrereqIssue[]) {
   body.append(ul, addCustom());
 }
 
-function emptyFacets(): UiState['facets'] { return { ge: '', subject: '', num: '', levels: { lower: true, upper: true, grad: true }, exclude: [] }; }
-const facetsActive = () => { const f = ui.facets; return !!(f.ge || f.subject || f.num || f.exclude.length || !Object.values(f.levels).every(Boolean)); };
+function emptyFacets(): UiState['facets'] { return { ge: '', subject: '', num: '', levels: { lower: true, upper: true, grad: true }, exclude: [], req: '' }; }
+const facetsActive = () => { const f = ui.facets; return !!(f.ge || f.subject || f.num || f.req || f.exclude.length || !Object.values(f.levels).every(Boolean)); };
+
+/** Show the Courses tab filtered to one requirement's courses ("programId|reqId"). */
+function browseRequirement(key: string) {
+  ui.facets = { ...emptyFacets(), req: key };
+  ui.q = '';
+  ui.sel = null;
+  ui.scroll.bank = 0;
+  setTab('bank');
+}
 
 // Subject codes for the filter menu, computed once per catalog.
 let subjectCache: { cat: Catalog; list: string[] } | null = null;
@@ -561,7 +577,14 @@ function facetControls() {
   const f = ui.facets;
   const set = (k: 'ge' | 'subject' | 'num') => (e: Event) => { f[k] = (e.target as HTMLInputElement | HTMLSelectElement).value.trim(); render(); };
   const LEVELS: [Level, string][] = [['lower', 'Lower div'], ['upper', 'Upper div'], ['grad', 'Graduate']];
+  // Only long lists (electives and the like): short ones are easier to pick from in the Requirements tab.
+  const reqs = courseChoiceRequirements(cat, plan).filter((x) => eligibleCodes(cat, plan, x.req).length > BROAD_POOL);
+  const byProgram = [...new Set(reqs.map((x) => x.program))];
   return h('div', { class: 'row facets' },
+    reqs.length ? h('select', { 'aria-label': 'Filter by requirement', onchange: (e: Event) => { f.req = (e.target as HTMLSelectElement).value; render(); } },
+      h('option', { value: '' }, 'Any requirement'),
+      byProgram.map((p) => h('optgroup', { label: p.name }, reqs.filter((x) => x.program === p)
+        .map((x) => h('option', { value: x.key, selected: f.req === x.key }, x.label))))) : null,
     h('select', { 'aria-label': 'Filter by GE area', onchange: set('ge') },
       h('option', { value: '' }, 'GE: all courses (with or without)'),
       h('option', { value: '*', selected: f.ge === '*' }, 'Any GE area'),
@@ -627,12 +650,18 @@ function optionsFor(r: ReqResult, done: Set<string>): { label: string; codes: st
 
 function addControl(r: ReqResult, key: string, done: Set<string>) {
   if (r.ok) return null;
-  const opts = optionsFor(r, done);
-  if (!opts.length) return null;
+  const all = optionsFor(r, done);
+  if (!all.length) return null;
   const st = (ui.pick[key] ??= { o: '', t: '' });
   // "Decide the course later": a placeholder for one course of this requirement.
   const later = takesPlaceholder(r.effective);
   const target = { for: 'requirement' as const, program: key.split(':')[0], req: r.req.id };
+  // A long list of courses (e.g. upper-division electives) is browsed in the Courses tab instead.
+  const browse = all.length > BROAD_POOL
+    ? h('button', { class: 'small', onclick: () => browseRequirement(`${target.program}|${r.req.id}`) }, `Browse the ${all.length} courses`)
+    : null;
+  const opts = browse ? [] : all;
+  if (browse && !later) return h('div', { class: 'addc' }, browse);
   if (st.o === 'later' && st.t !== '') {
     const pre = placeholderPrereqs(cat, plan, { id: 'preview', term: +st.t, credits: 0, ...target });
     const when = termLabel(cat, plan, +st.t);
@@ -641,7 +670,7 @@ function addControl(r: ReqResult, key: string, done: Set<string>) {
       : pre.issue
         ? h('div', { class: 'flag small' }, `⚠ No option has its prerequisites met by ${when}. ${prereqSummary(pre)}.`)
         : h('div', { class: 'okt small' }, `${pre.ready.length + pre.unknown.length} of ${pre.options} options can be taken then.`);
-    return addRow(r, st, opts, later, preview, () => {
+    return addRow(r, st, opts, later, preview, browse, () => {
       const t = +st.t;
       ui.pick[key] = { o: '', t: st.t };
       mutate(() => { addPlaceholder(plan, { ...target, term: t, credits: defaultPlaceholderCredits(cat, plan, target) }); });
@@ -657,7 +686,7 @@ function addControl(r: ReqResult, key: string, done: Set<string>) {
     sel.codes.forEach((c) => { if (saved[c] === undefined) delete plan.placements[c]; else plan.placements[c] = saved[c]!; });
     preview = bad.length ? h('div', { class: 'flag small' }, '⚠ If added there: ' + bad.join('; ')) : h('div', { class: 'okt small' }, 'No prerequisite problems in that term.');
   }
-  return addRow(r, st, opts, later, preview, sel && st.t !== '' ? () => {
+  return addRow(r, st, opts, later, preview, browse, sel && st.t !== '' ? () => {
     const codes = sel.codes.slice(), t = +st.t;
     ui.pick[key] = { o: '', t: st.t };
     mutate(() => codes.forEach((c) => { plan.placements[c] = t; }));
@@ -665,10 +694,11 @@ function addControl(r: ReqResult, key: string, done: Set<string>) {
 }
 
 /** The option select, term select and "Add to plan" button of a requirement line. */
-function addRow(r: ReqResult, st: { o: string; t: string }, opts: { label: string }[], later: boolean, preview: HTMLElement | null, add: (() => void) | null) {
+function addRow(r: ReqResult, st: { o: string; t: string }, opts: { label: string }[], later: boolean, preview: HTMLElement | null, browse: HTMLElement | null, add: (() => void) | null) {
   return h('div', { class: 'addc' },
+    browse,
     h('select', { 'aria-label': 'Option for ' + r.req.label, onchange: (e: Event) => { st.o = (e.target as HTMLSelectElement).value; render(); } },
-      h('option', { value: '' }, 'Choose an option…'),
+      h('option', { value: '' }, opts.length ? 'Choose an option…' : 'Plan it without a course…'),
       later ? h('option', { value: 'later', selected: st.o === 'later' }, 'Decide the course later (placeholder)') : null,
       opts.map((o, i) => h('option', { value: i, selected: st.o === String(i) }, o.label))),
     h('select', { 'aria-label': 'Term for ' + r.req.label, onchange: (e: Event) => { st.t = (e.target as HTMLSelectElement).value; render(); } },

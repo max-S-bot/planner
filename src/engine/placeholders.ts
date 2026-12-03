@@ -154,3 +154,25 @@ export function placeholderIssues(cat: Catalog, plan: Plan): PlaceholderIssue[] 
 }
 
 export { takesPlaceholder };
+
+/**
+ * The plan's requirements that are a choice among courses (electives, "one of" lists), for the
+ * Courses tab's requirement filter. Walks groups and the chosen option of each choice.
+ */
+export function courseChoiceRequirements(cat: Catalog, plan: Plan): { program: Program; req: Simple; label: string; key: string }[] {
+  const out: { program: Program; req: Simple; label: string; key: string }[] = [];
+  for (const pp of plan.programs) {
+    const program = cat.programs[pp.id];
+    if (!program) continue;
+    const visit = (r: Requirement, prefix: string) => {
+      const eff = r.kind === 'choice' ? r.options[chosenOption(plan, program.id, r)] : r;
+      if (!eff) return;
+      if (eff.kind === 'group') { eff.requirements.forEach((c) => visit(c, `${prefix}${r.label}: `)); return; }
+      if (eff.kind === 'pick' || eff.kind === 'credits' || eff.kind === 'oneOf') {
+        out.push({ program, req: eff, label: prefix + r.label, key: `${program.id}|${r.id}` });
+      }
+    };
+    program.requirements.forEach((r) => visit(r, ''));
+  }
+  return out;
+}

@@ -304,6 +304,25 @@ describe('planner', () => {
     expect(plan.placeholders).toHaveLength(1);
   });
 
+  it('browses a long elective list in the Courses tab instead of a dropdown', () => {
+    showPlanner(cat, basePlan(), () => {}); // AM B.S.
+    const row = [...document.querySelectorAll('#panel li')].find((li) => li.querySelector('b')?.textContent?.startsWith('Upper-division electives'))!;
+    expect(row.querySelector('select')!.options.length).toBe(2); // only "plan it without a course" and the placeholder
+    [...row.querySelectorAll('button')].find((b) => b.textContent!.startsWith('Browse the'))!.click();
+    expect(document.querySelector<HTMLSelectElement>('select[aria-label="Filter by requirement"]')!.value).toBe('am-bs|udel');
+    const listed = [...document.querySelectorAll('#panel .bank .bn b')].map((b) => b.textContent!);
+    expect(listed.length).toBeGreaterThan(8);
+    expect(listed.every((c) => +/\d+/.exec(c)![0] >= 100)).toBe(true); // all upper-division or graduate
+    expect(listed).toContain('AM 107');
+    expect(document.getElementById('panel')!.textContent).toContain('courses that count toward it');
+    const filterOptions = [...document.querySelectorAll<HTMLOptionElement>('select[aria-label="Filter by requirement"] option')].map((o) => o.value);
+    expect(filterOptions).toEqual(['', 'am-bs|ldel', 'am-bs|udel']); // short lists like the capstone aren't in the filter
+    // Short lists keep their dropdown.
+    byText<HTMLButtonElement>('#panel .tabs button', 'Requirements').click();
+    const cap = document.querySelector<HTMLSelectElement>('select[aria-label="Option for Capstone: AM 170B or AM 195"]')!;
+    expect(cap.options.length).toBe(4);
+  });
+
   it('removes a focused course with the Delete key', () => {
     const plan = basePlan();
     showPlanner(cat, plan, () => {});
